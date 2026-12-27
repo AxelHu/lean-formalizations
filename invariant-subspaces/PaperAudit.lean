@@ -1,0 +1,81 @@
+module
+import MultiOrbit.MultiOrbitNoDesignReader
+import MultiOrbit.MixedRankFanoSharp
+import MultiOrbit.MultiOrbitTwoLayer
+import MultiOrbit.MultiOrbitMinimaxCompact
+import MultiOrbit.MultiOrbitMinimaxLattice
+import MultiOrbit.MultiOrbitGeneral
+import MultiOrbit.MultiOrbitGeneralSet
+
+/-! # Axiom checks for results used in the paper -/
+
+#print axioms DotExplore.MultiOrbit.group_multi_orbit_one
+#print axioms DotExplore.MultiOrbit.irreducible_cross_bound
+#print axioms DotExplore.MultiOrbit.irreducible_mixed_rank_bound
+#print axioms DotExplore.MultiOrbit.irreducible_multi_orbit_quadratic
+#print axioms DotExplore.MixedFano.mixed_fano_sharp
+#print axioms DotExplore.MultiOrbit.irreducible_sharp_profile
+#print axioms DotExplore.MultiOrbit.uniform_irreducible_density
+#print axioms DotExplore.MultiOrbit.uniform_cross_equality
+#print axioms DotExplore.MultiOrbit.finite_sharp_mixed_cross
+#print axioms DotExplore.MultiOrbit.irreducible_group_multi_orbit_quadratic
+#print axioms DotExplore.MultiOrbit.augmented_feasible
+#print axioms DotExplore.MultiOrbit.irreducible_word_packing_mass
+#print axioms DotExplore.MultiOrbit.mixed_completion_attainment
+#print axioms DotExplore.MultiOrbit.mixed_completion_design
+#print axioms DotExplore.MultiOrbit.irreducible_sharp_requires_design
+#print axioms DotExplore.MultiOrbit.irreducible_multi_orbit_no_design
+#print axioms DotExplore.MultiOrbit.infinite_irreducible_multi_orbit_linear
+#print axioms DotExplore.MultiOrbit.irreducible_group_multi_orbit_no_design
+#print axioms DotExplore.MultiOrbit.relative_near_directed_bounds
+#print axioms DotExplore.MultiOrbit.directed_window_round
+#print axioms DotExplore.MultiOrbit.distinguished_orbit_quadratic
+#print axioms DotExplore.MultiOrbit.minimal_height_orbit_quadratic
+#print axioms DotExplore.MultiOrbit.packing_common_saturation
+#print axioms DotExplore.MultiOrbit.irreducible_common_saturation
+#print axioms DotExplore.MultiOrbit.quotient_kernel_distance_budget
+#print axioms DotExplore.MultiOrbit.saturated_quotient_kernel_le
+#print axioms DotExplore.MultiOrbit.critical_quotient_quadratic
+#print axioms DotExplore.MultiOrbit.irreducible_common_sum
+#print axioms DotExplore.MultiOrbit.quotient_kernel_uniform_budget
+#print axioms DotExplore.MultiOrbit.two_layer_quadratic
+#print axioms DotExplore.MultiOrbit.quotient_kernel_quantitative
+#print axioms DotExplore.MultiOrbit.quotientEquiv
+#print axioms DotExplore.MultiOrbit.restrictionEquiv
+#print axioms DotExplore.MultiOrbit.finite_dual_distance_exact
+#print axioms DotExplore.MultiOrbit.relDist_chain_add
+#print axioms DotExplore.MultiOrbit.clique_triangle
+#print axioms DotExplore.MultiOrbit.clique_inter_or_sum
+#print axioms DotExplore.MultiOrbit.group_multi_orbit_one
+#print axioms DotExplore.MultiOrbit.minimax_chain_bounds
+#print axioms DotExplore.MultiOrbit.height_modular
+#print axioms DotExplore.MultiOrbit.height_square_gain
+#print axioms DotExplore.MultiOrbit.bounded_height_invariant
+#print axioms DotExplore.MultiOrbit.stabilize_two_objectives
+#print axioms DotExplore.MultiOrbit.finite_simplex_fip
+#print axioms DotExplore.MultiOrbit.optimal_support_chain
+#print axioms DotExplore.MultiOrbit.optimal_supports_comparable
+#print axioms DotExplore.MultiOrbit.actual_optimal_supports_comparable
+#print axioms DotExplore.MultiOrbit.finite_matrix_game
+#print axioms DotExplore.MultiOrbit.finite_profile_saddle
+#print axioms DotExplore.MultiOrbit.actual_game_finite_saddle
+#print axioms DotExplore.MultiOrbit.expect_map
+#print axioms DotExplore.MultiOrbit.saddle_support_exact
+#print axioms DotExplore.MultiOrbit.finite_profile_potential_max
+#print axioms DotExplore.MultiOrbit.actual_finite_optimal
+#print axioms DotExplore.MultiOrbit.game_weak_duality
+#print axioms DotExplore.MultiOrbit.game_values_mono
+#print axioms DotExplore.MultiOrbit.finite_coded_game_values
+#print axioms DotExplore.MultiOrbit.global_game_of_finite_values
+#print axioms DotExplore.MultiOrbit.actual_optimal_on
+#print axioms DotExplore.MultiOrbit.actual_global_optimal
+#print axioms DotExplore.MultiOrbit.group_multi_orbit_quadratic
+#print axioms DotExplore.MultiOrbit.group_multi_orbit_quadratic_set
+#print axioms DotExplore.MultiOrbit.group_multi_orbit_quadratic_closed
+#print axioms DotExplore.MultiOrbit.finite_coded_game_value_certificate
+#print axioms DotExplore.MultiOrbit.finite_witness_rows
+#print axioms DotExplore.MultiOrbit.witness_all_supersets
+#print axioms DotExplore.MultiOrbit.witness_support_union_stable
+#print axioms DotExplore.MultiOrbit.bounded_finite_witness
+#print axioms DotExplore.MultiOrbit.actual_global_optimal_finite_witness
+#print axioms DotExplore.MultiOrbit.actual_bounded_finite_witness

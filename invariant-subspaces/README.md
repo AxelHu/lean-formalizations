@@ -23,6 +23,25 @@ Its proof applies
 The comparison covers the existence theorem. The paper's sharpness examples
 and the separate finite witness are outside this target.
 
+## Further results in the paper
+
+Run `lake build PaperAudit` from this directory to compile the additional
+proofs and inspect the [axiom report targets](PaperAudit.lean). The list
+includes supporting lemmas. The independent Comparator target above stays
+focused on the existence theorem.
+
+| Result | Lean file |
+| --- | --- |
+| Diameter one | [MultiOrbitClique](MultiOrbit/MultiOrbitClique.lean) |
+| Finite witness, including the global optimum and the size bound | [ActualFiniteWitness](MultiOrbit/ActualFiniteWitness.lean) |
+| The design obstruction at equality | [AugmentDesign](MultiOrbit/MultiOrbitAugmentDesign.lean) and [group formulation](MultiOrbit/MultiOrbitNoDesignReader.lean) |
+| Infinite-dimensional irreducible actions | [InfiniteSharper](MultiOrbit/MultiOrbitInfiniteSharper.lean) |
+| Critical quotient and two-layer criterion | [CriticalQuotient](MultiOrbit/MultiOrbitCriticalQuotient.lean) and [TwoLayer](MultiOrbit/MultiOrbitTwoLayer.lean) |
+| Mixed-rank example for k = 2 | [MixedRankFanoSharp](MultiOrbit/MixedRankFanoSharp.lean) |
+
+The general prime-power construction, its geometric interpretation and
+applications of external nonexistence results are arguments in the text.
+
 Dot developed the results and Lean proofs. Codex prepared the proof modules
 for the Lean module system, extracted this statement and checked the interface.
 See [metadata](formalization.yaml) for details.
