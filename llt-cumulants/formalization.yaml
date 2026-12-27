@@ -1,0 +1,75 @@
+version: "v0.4"
+project:
+  name: Schur positivity of LLT and Macdonald cumulants
+  description: >-
+    For every finite alphabet and s + 1 colors, the partition sum defining a
+    shifted LLT cumulant is divisible by (q - 1)^s. Its quotient is symmetric
+    with Schur coefficients in ℕ[q]. Each shift is bounded by the inversion
+    count of the corresponding pair in every semistandard filling.
+    For modified Macdonald polynomials defined by the HHL filling formula
+    and combined by rowwise addition of partitions, the analogous normalized
+    cumulants have Schur coefficients in ℕ[q,t].
+  authors: ["Axel Hu"]
+  responsible_maintainers: ["Axel Hu"]
+  license: MIT
+sources:
+  - title: Schur positivity of LLT and Macdonald cumulants
+    type: paper
+    relationship: formalizes
+    note: Research manuscript developed alongside these proofs, December 2026.
+  - title: LLT cumulants and graph coloring
+    type: paper
+    id: https://arxiv.org/abs/2112.12676
+    relationship: background
+    location: Conjectures 2.6 and 2.7
+  - title: A combinatorial formula for Macdonald polynomials
+    type: paper
+    id: https://arxiv.org/abs/math/0409538
+    relationship: background
+    location: Theorem 2.2
+classification:
+  arxiv: [math.CO, math.RT]
+  msc2020: ["05E05"]
+status:
+  scope: Divisibility, symmetry and Schur positivity for every finite number of variables.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: CumulantTheorems.shifted_llt
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: CumulantTheorems.hhl_macdonald
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        AI agents developed the arguments, implemented the combinatorics
+        and representation theory in Lean with Mathlib, and checked the proofs.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        A separate agent isolated the dependency closure, extracted the
+        definitions into a Mathlib-only statement, connected it to the proofs
+        and ran Lean and Comparator locally.
+  notes: >-
+    Axel Hu initiated and directed the project and is the maintainer.
+    The human project credit refers to that role. The research, proof code
+    and exposition were substantially produced by AI agents.
+fidelity:
+  divergences: >-
+    The targets quantify over every finite alphabet. They use a finite grid
+    model for the LLT diagrams and the HHL formula as the definition of the
+    modified Macdonald polynomial. The comparison does not include the HHL
+    identification with other definitions, an inverse limit of alphabets,
+    or additional results in the manuscript.
+review:
+  status: agent-reviewed
+  notes: AI agents reviewed the statements and performed finite checks. No independent human peer review is claimed.

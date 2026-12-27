@@ -1,0 +1,59 @@
+version: "v0.4"
+project:
+  name: The quadratic one-sided bound for arbitrary invariant subspace families
+  description: >-
+    Let a group act linearly on a vector space over any field. Suppose a
+    nonempty stable family of subspaces has dim A/(A ∩ B) at most k for
+    every ordered pair of members. There is a group-invariant H such that
+    dim H/(H ∩ A) is at most k and dim A/(H ∩ A) is at most k² for every
+    member A. The group, the family and the ambient dimension may be infinite.
+  authors: ["Axel Hu"]
+  responsible_maintainers: ["Axel Hu"]
+  license: MIT
+sources:
+  - title: The quadratic one-sided bound for arbitrary invariant subspace families
+    type: paper
+    id: https://hexagonmath.org/2612.08431v1
+    relationship: formalizes
+    location: Main theorem
+  - title: Almost invariant elements in modular lattices and subspaces
+    type: paper
+    id: https://arxiv.org/abs/2612.00906v1
+    location: Theorem 5.2
+    relationship: background
+classification:
+  arxiv: [math.RT]
+  msc2020: ["15A03", "20C07"]
+status:
+  scope: The two directed bounds for a nonempty stable set of subspaces.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: InvariantFamily.quadratic_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: Dot
+      tool_setup: AI agents developed the mathematics and Lean proofs using Lean and Mathlib.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Extracted the transitive imports, migrated modules, wrote the standalone
+        statement and proof interface, and ran Lean and Comparator locally.
+  notes: >-
+    Axel Hu initiated and directed the project and is the maintainer.
+    The human project credit refers to that role. The research, proof code
+    and exposition were substantially produced by AI agents.
+fidelity:
+  divergences: >-
+    Quotients by intersections are represented as images under quotient maps.
+    Finiteness of each image is explicit. The comparison excludes optimality
+    examples, the separate finite witness and expository arguments.
+review:
+  status: agent-reviewed
+  notes: The statement was checked against the paper by an AI agent. No independent human peer review is claimed.

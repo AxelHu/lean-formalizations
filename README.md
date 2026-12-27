@@ -1,0 +1,46 @@
+# Lean formalizations
+
+Each directory is an independent Lean project for one paper. Start with its
+**statement** to inspect the hypotheses without loading the proof library.
+The **proof** connects the same claims to the development in that directory.
+
+| Paper | Statement | Proof |
+| --- | --- | --- |
+| [The quadratic one-sided bound for arbitrary invariant subspace families](invariant-subspaces/) | [One theorem](invariant-subspaces/Challenge.lean) | [Solution](invariant-subspaces/Solution.lean) |
+| [Schur positivity of LLT and Macdonald cumulants](llt-cumulants/) | [Two theorems](llt-cumulants/Challenge.lean) | [Solution](llt-cumulants/Solution.lean) |
+
+## Reproduce a check
+
+Install [Elan](https://lean-lang.org/install/) and Git. On Linux, make sure
+Bubblewrap is available for the Comparator sandbox. From a fresh clone of
+this repository, choose one directory and run these commands there.
+
+```sh
+cd invariant-subspaces    # or cd llt-cumulants
+lake exe cache get
+lake build Solution Challenge
+lake comparator --json
+```
+
+Each directory pins its own toolchain and Mathlib revision. The two projects
+use the same entry module names. Run them separately.
+
+* `Challenge.lean` imports only Mathlib modules. Its deliberate `sorry` holes
+  mark the claims to be checked. There is one hole per target.
+* `Solution.lean` imports the proof modules and proves each target without
+  importing the challenge. The proofs have no such holes.
+* `comparator.json` selects the targets and permits only `propext`,
+  `Classical.choice` and `Quot.sound`. Look for a top-level judgement of
+  `accepted` with `sandboxed` set to `true`.
+* `formalization.yaml` records the scope of the comparison, sources, AI
+  contribution and review status. Matching formal statements still need
+  mathematical review against the paper.
+
+To cite a paper's proof, link to its directory at a full commit SHA.
+The Actions workflow checks one selected directory on demand. It does
+not register a result with Palomar or submit a manuscript.
+
+Axel Hu directs and maintains this project. AI agents developed the
+mathematics and Lean code. Each project describes their roles. The
+[MIT license](LICENSE) covers the code in this repository. Cited papers
+and dependencies retain their own licenses.
