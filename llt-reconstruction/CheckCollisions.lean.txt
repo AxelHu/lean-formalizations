@@ -1,0 +1,365 @@
+import CommutingLifts.CollisionsAffineDiagramPositive
+import CommutingLifts.CollisionsColors
+import CommutingLifts.CollisionsCycleObstruction
+import CommutingLifts.CollisionsFiniteWeighted
+import CommutingLifts.CollisionsGeometryLifts
+import CommutingLifts.CollisionsPlacementKernels
+import CommutingLifts.CollisionsRowCriterion
+import CommutingLifts.CollisionsSolverCumulant
+import CommutingLifts.CollisionsTwoPolynomial
+
+open CommutingLifts.Collisions
+
+-- §§6 and 9.3. Images, the coefficient rule and actual word slices
+#check Bridge.intersection
+#check Bridge.pair_image
+#check Bridge.flag_test
+#check Bridge.coefficients
+#check Split.tensor_image
+#check Split.singles
+#check Split.section_iff
+#check Split.reconstruction
+
+-- The filtered characters and their comparison
+#check Regular.young_rank
+#check Regular.schur
+#check Regular.value_one
+#check Regular.all_iff
+#check Split.local_score
+#check Split.local_ungraded
+#check Types.classify
+#check Types.extend_iso
+#check Types.contains
+#check Motion.realize
+#check Motion.match_summands
+#check Motion.carry_pair
+#check Motion.simple_power
+
+-- §1. Numerical reconstruction and comparison under any matching
+#check Cumulative.Difference
+#check Cumulative.Positive
+#check Labelled
+#check Labelled.SameSingles
+#check Labelled.SamePairs
+#check Labelled.Simple
+#check Labelled.Order
+#check Labelled.selected_total
+#check Labelled.reconstruct
+#check Labelled.comparison
+#check Labelled.cumulant
+#check Labelled.rectangles
+
+-- Appendix A. The rectangular input and consequences
+#check Rect.schur_branch
+#check Rect.multiplicity_formula
+#check Rect.rectangles
+#check Rect.realize
+#check Rect.translate
+#check Motion.rectangular_reconstruction
+#check Motion.rectangular_comparison
+#check Motion.rectangular_cumulant
+
+-- §8. Forest differences on the labelled tuples
+#check Staircase.Ladder.exact
+#check Staircase.Action.score
+#check Forest.independent_iff
+#check Forest.exposed
+#check Forest.compress
+#check Forest.Changes
+#check Forest.Board.coefficient
+#check Forest.Board.mixed
+#check Forest.Board.ordinary_kernel
+#check Forest.pair_powers
+#check Forest.rectangles
+#check Forest.kernel_coefficient
+
+-- §8. Prescribed subspaces, without a multiplicity bound
+#check Labelled.Placement
+#check Labelled.Placement.level
+#check Labelled.Placement.complete
+#check Labelled.Placement.compare
+#check Labelled.Placement.recover
+#check Labelled.Placement.subtuple
+#check Labelled.Placement.reconstruct
+#check Labelled.Placement.coefficient
+#check Labelled.Placement.cumulant
+#check Forest.Placed
+#check Forest.Placed.path
+#check Forest.Placed.locality
+#check Forest.Placed.mixed
+#check Forest.Placed.connected_kernel
+
+-- §11.1. Rows
+#check Rows.Pair.two_rows
+#check Rows.Pair.concrete
+#check Rows.Pair.layers
+#check Rows.criterion
+#check Rows.graph
+#check Rows.comparison
+#check Rows.cumulant
+#check Rows.forest
+
+-- §§10–11. Exact examples in all alphabets
+#check Four.Skew.multiplicity
+#check Four.Skew.counterexample
+#check Four.Merged.counterexample
+#check Four.Cycle.realizes_changes
+#check Four.Cycle.alternating
+#check Four.Cycle.mixed
+#check Four.Cycle.counterexample
+#check TwoOrders.four_positions
+
+-- §§9–10. Concrete invariance and rise tests
+#check Slice.Diagram.preserve
+#check Slice.Diagram.admitted_iff
+#check Slice.Diagram.normalized
+#check Slice.Profile.invariant
+#check Slice.Profile.read_iff
+#check Slice.Profile.ties
+#check Slice.Profile.degree
+
+-- §§3–5. Flags and spectral separation at the level of linear algebra
+#check Slice.Spectra.product
+#check Slice.Model.punctured
+#check Slice.Model.constant
+#check Slice.Model.equivariant
+#check Slice.Echelon.index
+#check Slice.Echelon.cellEquiv
+#check Slice.Echelon.expand
+#check Slice.Echelon.section_zero
+#check Slice.Echelon.cell_scaled
+#check Slice.Echelon.division
+#check Slice.Echelon.compose
+#check Slice.Echelon.shift
+
+-- §§4–7. The finite deductions from the filtered complexes
+#check Cellular.origin_range
+#check Cellular.Diagram.filtered
+#check Cellular.Diagram.align_proposed
+#check Geometric.Input
+#check Geometric.Input.changing
+#check Geometric.Input.reconstruct
+#check Geometric.Input.exact
+#check Geometric.Input.fromLifts
+#check Geometric.Input.fromLifts_coords
+#check Geometric.Input.Degrees.capacity_test
+#check Geometric.Input.Degrees.coefficients
+#check Geometric.Input.Degrees.intrinsic
+#check Geometric.Input.Degrees.constant_test
+
+-- §§2, 9 and 10. Conditional geometric conclusions and shifts
+#check Geometric.Slices
+#check Geometric.Slices.Topology
+#check Geometric.Slices.Springer
+#check Geometric.Slices.Springer.positivity
+#check Geometric.Slices.Springer.realization
+#check Geometric.Slices.Springer.localized
+#check Geometric.Slices.Springer.constant_pairs
+#check Geometric.Slices.Springer.sufficient
+#check Geometric.Slices.Springer.exact_minimum
+#check Slice.Profile.Selection.positive
+#check Slice.Diagram.geometric
+
+-- §§6–8. Varying internal weights
+#check Geometric.Stage
+#check Geometric.Stage.normalize
+#check Geometric.Stage.value
+#check Geometric.Stage.pure
+#check Geometric.Stage.separated_score
+#check Geometric.Stage.Increase.coefficient
+#check Geometric.Stage.Increase.cumulant
+#check Geometric.Stage.Increase.ordinary
+#check Geometric.Stage.Components.compare
+#check Geometric.Stage.Matching.every
+#check Geometric.Stage.Comparisons.connected_kernel
+#check Geometric.Stage.Comparisons.ordinary_kernel
+
+-- Common shuffle coordinates, comparisons and all forest maps
+#check Geometric.Shuffle.Patterns
+#check Geometric.Shuffle.Layout
+#check Geometric.Shuffle.Chart
+#check Geometric.Shuffle.Bases.productImage
+#check Geometric.Shuffle.Atoms.identification
+#check Geometric.Shuffle.Chart.blocks
+#check Geometric.Shuffle.Chart.compare
+#check Geometric.Shuffle.Chart.cumulant
+#check Geometric.Shuffle.Chart.reconstruct
+#check Geometric.Shuffle.subtuple
+#check Geometric.Shuffle.CubeData
+#check Geometric.Shuffle.CubeData.comparisons
+#check Geometric.Shuffle.CubeData.mixed
+
+-- §§1 and 8. One finite test alphabet and finitely many partitions
+#check Alphabet.detect
+#check Labelled.test_singles
+#check Labelled.test_pairs
+#check Labelled.test_simple
+#check Labelled.test_order
+#check Forest.Tests
+#check Forest.test_changes
+
+-- §9.3. Finite linear systems and the explicit polynomial readout
+#check Solver.Data
+#check Solver.Tests
+#check Solver.meets
+#check Solver.output_eq
+#check Solver.permRows_eq
+#check Solver.stop
+#check Solver.bySize
+#check Solver.stop_le
+#check Solver.increment_eq
+#check Solver.rebuild
+#check Solver.rebuild_eq
+#check Solver.from_sizes
+#check Solver.subtuple
+#check Solver.product
+#check Solver.connected_iff
+
+-- Finite numerical tests with varying internal degrees
+#check Geometric.Stage.test_simple
+#check Geometric.Stage.test_order
+#check Geometric.Shuffle.Atoms.test_singles
+#check Geometric.Shuffle.Bases.test_pairs
+
+#print axioms CommutingLifts.Collisions.Bridge.intersection
+#print axioms CommutingLifts.Collisions.Bridge.pair_image
+#print axioms CommutingLifts.Collisions.Bridge.flag_test
+#print axioms CommutingLifts.Collisions.Bridge.coefficients
+#print axioms CommutingLifts.Collisions.Split.tensor_image
+#print axioms CommutingLifts.Collisions.Split.singles
+#print axioms CommutingLifts.Collisions.Split.section_iff
+#print axioms CommutingLifts.Collisions.Split.reconstruction
+#print axioms CommutingLifts.Collisions.Regular.young_rank
+#print axioms CommutingLifts.Collisions.Regular.schur
+#print axioms CommutingLifts.Collisions.Regular.value_one
+#print axioms CommutingLifts.Collisions.Regular.all_iff
+#print axioms CommutingLifts.Collisions.Split.local_score
+#print axioms CommutingLifts.Collisions.Split.local_ungraded
+#print axioms CommutingLifts.Collisions.Types.classify
+#print axioms CommutingLifts.Collisions.Types.extend_iso
+#print axioms CommutingLifts.Collisions.Types.contains
+#print axioms CommutingLifts.Collisions.Motion.realize
+#print axioms CommutingLifts.Collisions.Motion.match_summands
+#print axioms CommutingLifts.Collisions.Motion.carry_pair
+#print axioms CommutingLifts.Collisions.Motion.simple_power
+#print axioms CommutingLifts.Collisions.Labelled.selected_total
+#print axioms CommutingLifts.Collisions.Labelled.reconstruct
+#print axioms CommutingLifts.Collisions.Labelled.comparison
+#print axioms CommutingLifts.Collisions.Labelled.cumulant
+#print axioms CommutingLifts.Collisions.Labelled.rectangles
+#print axioms CommutingLifts.Collisions.Rect.schur_branch
+#print axioms CommutingLifts.Collisions.Rect.multiplicity_formula
+#print axioms CommutingLifts.Collisions.Rect.rectangles
+#print axioms CommutingLifts.Collisions.Rect.realize
+#print axioms CommutingLifts.Collisions.Rect.translate
+#print axioms CommutingLifts.Collisions.Motion.rectangular_reconstruction
+#print axioms CommutingLifts.Collisions.Motion.rectangular_comparison
+#print axioms CommutingLifts.Collisions.Motion.rectangular_cumulant
+#print axioms CommutingLifts.Collisions.Staircase.Ladder.exact
+#print axioms CommutingLifts.Collisions.Staircase.Action.score
+#print axioms CommutingLifts.Collisions.Forest.independent_iff
+#print axioms CommutingLifts.Collisions.Forest.exposed
+#print axioms CommutingLifts.Collisions.Forest.compress
+#print axioms CommutingLifts.Collisions.Forest.Board.coefficient
+#print axioms CommutingLifts.Collisions.Forest.Board.mixed
+#print axioms CommutingLifts.Collisions.Forest.Board.ordinary_kernel
+#print axioms CommutingLifts.Collisions.Forest.pair_powers
+#print axioms CommutingLifts.Collisions.Forest.rectangles
+#print axioms CommutingLifts.Collisions.Forest.kernel_coefficient
+#print axioms CommutingLifts.Collisions.Labelled.Placement.complete
+#print axioms CommutingLifts.Collisions.Labelled.Placement.compare
+#print axioms CommutingLifts.Collisions.Labelled.Placement.recover
+#print axioms CommutingLifts.Collisions.Labelled.Placement.subtuple
+#print axioms CommutingLifts.Collisions.Labelled.Placement.reconstruct
+#print axioms CommutingLifts.Collisions.Labelled.Placement.coefficient
+#print axioms CommutingLifts.Collisions.Labelled.Placement.cumulant
+#print axioms CommutingLifts.Collisions.Forest.Placed.path
+#print axioms CommutingLifts.Collisions.Forest.Placed.locality
+#print axioms CommutingLifts.Collisions.Forest.Placed.mixed
+#print axioms CommutingLifts.Collisions.Forest.Placed.connected_kernel
+#print axioms CommutingLifts.Collisions.Rows.Pair.two_rows
+#print axioms CommutingLifts.Collisions.Rows.Pair.concrete
+#print axioms CommutingLifts.Collisions.Rows.Pair.layers
+#print axioms CommutingLifts.Collisions.Rows.criterion
+#print axioms CommutingLifts.Collisions.Rows.graph
+#print axioms CommutingLifts.Collisions.Rows.comparison
+#print axioms CommutingLifts.Collisions.Rows.cumulant
+#print axioms CommutingLifts.Collisions.Rows.forest
+#print axioms CommutingLifts.Collisions.Four.Skew.multiplicity
+#print axioms CommutingLifts.Collisions.Four.Skew.counterexample
+#print axioms CommutingLifts.Collisions.Four.Merged.counterexample
+#print axioms CommutingLifts.Collisions.Four.Cycle.realizes_changes
+#print axioms CommutingLifts.Collisions.Four.Cycle.alternating
+#print axioms CommutingLifts.Collisions.Four.Cycle.mixed
+#print axioms CommutingLifts.Collisions.Four.Cycle.counterexample
+#print axioms CommutingLifts.Collisions.TwoOrders.four_positions
+#print axioms CommutingLifts.Collisions.Slice.Diagram.preserve
+#print axioms CommutingLifts.Collisions.Slice.Diagram.admitted_iff
+#print axioms CommutingLifts.Collisions.Slice.Diagram.normalized
+#print axioms CommutingLifts.Collisions.Slice.Profile.invariant
+#print axioms CommutingLifts.Collisions.Slice.Profile.read_iff
+#print axioms CommutingLifts.Collisions.Slice.Profile.ties
+#print axioms CommutingLifts.Collisions.Slice.Profile.degree
+#print axioms CommutingLifts.Collisions.Slice.Model.punctured
+#print axioms CommutingLifts.Collisions.Slice.Model.constant
+#print axioms CommutingLifts.Collisions.Slice.Model.equivariant
+#print axioms CommutingLifts.Collisions.Slice.Echelon.index
+#print axioms CommutingLifts.Collisions.Slice.Echelon.section_zero
+#print axioms CommutingLifts.Collisions.Slice.Echelon.cell_scaled
+#print axioms CommutingLifts.Collisions.Slice.Echelon.division
+#print axioms CommutingLifts.Collisions.Slice.Echelon.compose
+#print axioms CommutingLifts.Collisions.Slice.Echelon.shift
+#print axioms CommutingLifts.Collisions.Cellular.origin_range
+#print axioms CommutingLifts.Collisions.Cellular.Diagram.filtered
+#print axioms CommutingLifts.Collisions.Cellular.Diagram.align_proposed
+#print axioms CommutingLifts.Collisions.Geometric.Input.changing
+#print axioms CommutingLifts.Collisions.Geometric.Input.reconstruct
+#print axioms CommutingLifts.Collisions.Geometric.Input.exact
+#print axioms CommutingLifts.Collisions.Geometric.Input.fromLifts_coords
+#print axioms CommutingLifts.Collisions.Geometric.Input.Degrees.capacity_test
+#print axioms CommutingLifts.Collisions.Geometric.Input.Degrees.coefficients
+#print axioms CommutingLifts.Collisions.Geometric.Input.Degrees.intrinsic
+#print axioms CommutingLifts.Collisions.Geometric.Input.Degrees.constant_test
+#print axioms CommutingLifts.Collisions.Geometric.Slices.Springer.positivity
+#print axioms CommutingLifts.Collisions.Geometric.Slices.Springer.realization
+#print axioms CommutingLifts.Collisions.Geometric.Slices.Springer.constant_pairs
+#print axioms CommutingLifts.Collisions.Geometric.Slices.Springer.sufficient
+#print axioms CommutingLifts.Collisions.Geometric.Slices.Springer.exact_minimum
+#print axioms CommutingLifts.Collisions.Slice.Profile.Selection.positive
+#print axioms CommutingLifts.Collisions.Slice.Diagram.geometric
+#print axioms CommutingLifts.Collisions.Geometric.Stage.normalize
+#print axioms CommutingLifts.Collisions.Geometric.Stage.pure
+#print axioms CommutingLifts.Collisions.Geometric.Stage.separated_score
+#print axioms CommutingLifts.Collisions.Geometric.Stage.Increase.coefficient
+#print axioms CommutingLifts.Collisions.Geometric.Stage.Increase.cumulant
+#print axioms CommutingLifts.Collisions.Geometric.Stage.Increase.ordinary
+#print axioms CommutingLifts.Collisions.Geometric.Stage.Components.compare
+#print axioms CommutingLifts.Collisions.Geometric.Stage.Matching.every
+#print axioms CommutingLifts.Collisions.Geometric.Stage.Comparisons.connected_kernel
+#print axioms CommutingLifts.Collisions.Geometric.Stage.Comparisons.ordinary_kernel
+#print axioms CommutingLifts.Collisions.Geometric.Shuffle.Atoms.identification
+#print axioms CommutingLifts.Collisions.Geometric.Shuffle.Chart.compare
+#print axioms CommutingLifts.Collisions.Geometric.Shuffle.Chart.cumulant
+#print axioms CommutingLifts.Collisions.Geometric.Shuffle.Chart.reconstruct
+#print axioms CommutingLifts.Collisions.Geometric.Shuffle.subtuple
+#print axioms CommutingLifts.Collisions.Geometric.Shuffle.CubeData.mixed
+#print axioms CommutingLifts.Collisions.Alphabet.detect
+#print axioms CommutingLifts.Collisions.Labelled.test_singles
+#print axioms CommutingLifts.Collisions.Labelled.test_pairs
+#print axioms CommutingLifts.Collisions.Labelled.test_simple
+#print axioms CommutingLifts.Collisions.Labelled.test_order
+#print axioms CommutingLifts.Collisions.Forest.test_changes
+#print axioms CommutingLifts.Collisions.Solver.meets
+#print axioms CommutingLifts.Collisions.Solver.output_eq
+#print axioms CommutingLifts.Collisions.Solver.permRows_eq
+#print axioms CommutingLifts.Collisions.Solver.stop_le
+#print axioms CommutingLifts.Collisions.Solver.increment_eq
+#print axioms CommutingLifts.Collisions.Solver.rebuild_eq
+#print axioms CommutingLifts.Collisions.Solver.from_sizes
+#print axioms CommutingLifts.Collisions.Solver.subtuple
+#print axioms CommutingLifts.Collisions.Solver.product
+#print axioms CommutingLifts.Collisions.Solver.connected_iff
+#print axioms CommutingLifts.Collisions.Geometric.Stage.test_simple
+#print axioms CommutingLifts.Collisions.Geometric.Stage.test_order
+#print axioms CommutingLifts.Collisions.Geometric.Shuffle.Atoms.test_singles
+#print axioms CommutingLifts.Collisions.Geometric.Shuffle.Bases.test_pairs

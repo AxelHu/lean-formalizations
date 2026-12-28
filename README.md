@@ -1,6 +1,6 @@
 # Lean formalizations
 
-Each directory is an independent Lean project for one paper. Start with its
+The following projects use Comparator. Start with a project's
 **statement** to inspect the hypotheses without loading the proof library.
 The **proof** connects the same claims to the development in that directory.
 
@@ -9,11 +9,18 @@ The **proof** connects the same claims to the development in that directory.
 | [The quadratic one-sided bound for arbitrary invariant subspace families](invariant-subspaces/) | [One theorem](invariant-subspaces/Challenge.lean) | [Solution](invariant-subspaces/Solution.lean) |
 | [Schur positivity of LLT and Macdonald cumulants](llt-cumulants/) | [Two theorems](llt-cumulants/Challenge.lean) | [Solution](llt-cumulants/Solution.lean) |
 
+## Standalone project
+
+[Pairwise filtrations and Schur-positive cumulants from collisions of eigenvalues](llt-reconstruction/)
+comes with a [theorem guide](llt-reconstruction/CollisionsCoverage.md) and
+a [self-contained project archive](llt-reconstruction/paper-proof.zip?raw=true).
+Use its own Lake and kernel replay instructions. It has no Comparator target.
+
 ## Reproduce a check
 
 Install [Elan](https://lean-lang.org/install/) and Git. On Linux, make sure
 Bubblewrap is available for the Comparator sandbox. From a fresh clone of
-this repository, choose one directory and run these commands there.
+this repository, choose one of the two Comparator projects and run these commands there.
 
 ```sh
 cd invariant-subspaces    # or cd llt-cumulants
