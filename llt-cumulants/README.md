@@ -27,3 +27,25 @@ variables or certify all auxiliary results in the manuscript.
 See [Dołęga and Kowalski](https://arxiv.org/abs/2112.12676) for the
 conjectures and [metadata](formalization.yaml) for the scope and the role
 of Codex in the research, formalization and checking.
+
+## Full paper package
+
+[Download the standalone Lean project](paper-proof.zip?raw=true) for the
+22-page manuscript. It contains the 224 proof modules, a separate import
+root, the pinned environment, a declaration index and four small-case
+checks. The files above remain the independent statements and the proof
+closure for the two positivity theorems.
+
+The package also treats changes of shifts, integral constructions, the cut
+presentation and the graded pieces. See `notes/CumulantsCoverage.md` in
+the archive for the scope of each theorem. Identifying the HHL sum with
+the classical polynomial, changing to the integral form by plethysm and
+the Frobenius interpretation of Young invariants use mathematics outside
+the formalization.
+
+Extract the archive into a separate empty directory, then follow
+`README.md` there. The project uses Lean 4.37.1 and mathlib
+`58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`.
+
+SHA-256 of `paper-proof.zip` is
+`7f71175b56c0b7aa743f1d04531e688743f70c6a8ff99568e70662096bb098c7`.
