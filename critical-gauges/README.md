@@ -11,9 +11,9 @@ This companion contains Lean proofs and exact numerical checks. The [statement g
 | What about real dimensions and observed marks? | [EuclideanVolumes.lean](formal/EuclideanVolumes.lean) connects exterior powers to singular values and to the common carrier for the affine series. |
 | What survives merging return words with the same action? | [RenewalApplications.lean](formal/RenewalApplications.lean) and [RenewalSeparatorClock.lean](formal/RenewalSeparatorClock.lean) compare clocks, rates and the entropy of one merged symbol. |
 | How much information can one collision destroy? | [RenewalSemigroup.lean](formal/RenewalSemigroup.lean) covers arbitrary semigroups. [RenewalWindowRelations.lean](formal/RenewalWindowRelations.lean) gives the lower bound for every fixed regrouping of injective maps. |
-| What determines the exact fluctuation? | [SharpValue](formal/SharpValue.lean) handles the general moment case given the joint stationary model and explicit limit principles. |
-| How does the critical cover select prefixes? | [ScalarGauge](formal/ScalarGauge.lean) derives the conditional carrier under stated martingale, geometry and trace hypotheses. |
-| Which parts of the Cantor example require an external dimension theorem? | [CantorGauges](formal/CantorGauges.lean) separates the common gauge and distance estimates from the conditional dimension assertion. |
+| What determines the exact fluctuation? | [SharpSimultaneous](formal/SharpSimultaneous.lean) and [SharpContracting](formal/SharpContracting.lean) start with the law and the growth rates, with explicit literature inputs. |
+| How does the critical cover select prefixes? | [EuclideanPoints](formal/EuclideanPoints.lean) and [EuclideanFlags](formal/EuclideanFlags.lean) build the common model and derive the conditional carriers relative to the stated external inputs. |
+| Which parts of the Cantor example require an external dimension theorem? | [CantorGauges](formal/CantorGauges.lean) separates the common gauge and distance estimates from the conditional dimension assertion. [NearbyStable](formal/NearbyStable.lean) handles the full open neighborhood. |
 
 Consult the [proof guide](formal/README.md) for all inputs. In particular the finite unconditional results, the reductions for arbitrary iid laws and the external projection premise have different scopes.
 

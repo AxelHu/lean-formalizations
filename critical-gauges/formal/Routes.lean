@@ -129,11 +129,51 @@ import SharpCriteria
 import SharpKernelGroup
 import SharpPrimitive
 import SharpQuotient
+import SharpTape
+import SharpErgodic
+import SharpPack
+import SharpStitch
+import SharpFlip
 import SharpTrace
+import SharpCompression
+import SharpPrepared
+import PositiveReturn
+import SharpTuple
+import SharpTurn
+import SharpDual
+import SharpPaths
+import SharpClocks
+import SharpOrigin
+import SharpOrthogonal
+import SharpPair
+import SharpBias
+import SharpInnovation
+import SharpMarginals
+import SharpLeaf
+import SharpValid
 import SharpValue
+import SharpVariance
+import SharpMirrors
+import SharpDrift
+import SharpAngle
+import SharpLiterature
+import SharpTwins
+import SharpProximal
+import SharpPreparedFlags
+import SharpMatch
+import SharpOrientation
+import SharpBoth
+import SharpFull
+import SharpSupport
+import SharpReentry
+import SharpGeneral
+import SharpSizes
+import SharpSimultaneous
+import SharpContracting
 import ShuffleDensity
 import SpecialPairs
 import SLPerfect
+import CentralLift
 import ShuffleTest
 import ExchangeLaw
 import BlockPlan
@@ -233,6 +273,21 @@ import NearbyChord
 import NearbyCone
 import NearbyForward
 import NearbyInterval
+import NearbyInverse
+import NearbyNormalize
+import NearbyPanel
+import NearbyFamily
+import NearbyWindows
+import NearbyDepletion
+import NearbyQuantitative
+import NearbyPolynomial
+import NearbyCentres
+import NearbyStop
+import NearbyTangent
+import NearbyTube
+import NearbySteps
+import NearbyTail
+import NearbyExact
 import WordBills
 import FreshFrames
 import Threshold
@@ -246,20 +301,92 @@ import TiedSingularity
 import BinaryGauge
 import Coordinates
 import DirectGauge
+import FlagCuts
+import FlagCell
+import NearbySavings
+import NearbyGauge
+import NearbyFrame
+import NearbyReadings
+import NearbyEigen
+import NearbyBasis
+import NearbyRaw
+import NearbyPhysical
+import NearbyExponent
+import NearbyStable
+import OpenCell
 import RationalExample
 import CantorGauges
 import TracePrice
 import ChartSource
+import AffineFrame
+import AffineGeometry
+import AffineConverge
+import AffineAddress
+import AffineLetters
+import FlagChart
+import FlagLip
+import FlagGeometry
 import KnownGains
+import MeasurableAxes
+import AffineSetup
 import PastTransfer
 import MarkedGauge
+import BudgetRange
 import LinearPrices
+import EndpointPrice
+import DiagonalPrices
+import ReductiveLaw
+import CartanBorel
+import ExcursionProducts
 import StrassenPrices
 import ActionGauge
 import PriceModel
 import ScalarGauge
+import FlagGauge
 import ObservableTrace
 import ExchangeGauge
+import PointGauge
+import ReturnedLaw
+import PositiveSupport
+import SignedBoost
+import PositiveWalk
+import PositiveFlat
+import SpectralTape
+import SpectralModel
+import SpectralForms
+import SpectralMean
+import SpectralFit
+import SpectralRigidity
+import FlagCarrier
+import PointCarrier
+import SpectralRows
+import SpectralAssemble
+import SpectralLine
+import SpectralCocycle
+import SpectralIndep
+import SpectralDetect
+import SpectralProduct
+import SpectralLeading
+import SpectralMoment
+import SpectralSpectrum
+import SpectralJoint
+import ScalarVolume
+import RealNormalize
+import SignedWords
+import SignedContinuous
+import SignedNorm
+import SignedMoments
+import ActualWalk
+import SpectralHit
+import SpectralChoice
+import SpectralMomentInput
+import EuclideanPoints
+import SpectralFrame
+import SpectralSVD
+import SpectralSelect
+import SpectralEquivariance
+import SpectralFlag
+import EuclideanFlags
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -405,11 +532,51 @@ run_cmd do
     `SharpKernelGroup,
     `SharpPrimitive,
     `SharpQuotient,
+    `SharpTape,
+    `SharpErgodic,
+    `SharpPack,
+    `SharpStitch,
+    `SharpFlip,
     `SharpTrace,
+    `SharpCompression,
+    `SharpPrepared,
+    `PositiveReturn,
+    `SharpTuple,
+    `SharpTurn,
+    `SharpDual,
+    `SharpPaths,
+    `SharpClocks,
+    `SharpOrigin,
+    `SharpOrthogonal,
+    `SharpPair,
+    `SharpBias,
+    `SharpInnovation,
+    `SharpMarginals,
+    `SharpLeaf,
+    `SharpValid,
     `SharpValue,
+    `SharpVariance,
+    `SharpMirrors,
+    `SharpDrift,
+    `SharpAngle,
+    `SharpLiterature,
+    `SharpTwins,
+    `SharpProximal,
+    `SharpPreparedFlags,
+    `SharpMatch,
+    `SharpOrientation,
+    `SharpBoth,
+    `SharpFull,
+    `SharpSupport,
+    `SharpReentry,
+    `SharpGeneral,
+    `SharpSizes,
+    `SharpSimultaneous,
+    `SharpContracting,
     `ShuffleDensity,
     `SpecialPairs,
     `SLPerfect,
+    `CentralLift,
     `ShuffleTest,
     `ExchangeLaw,
     `BlockPlan,
@@ -509,6 +676,21 @@ run_cmd do
     `NearbyCone,
     `NearbyForward,
     `NearbyInterval,
+    `NearbyInverse,
+    `NearbyNormalize,
+    `NearbyPanel,
+    `NearbyFamily,
+    `NearbyWindows,
+    `NearbyDepletion,
+    `NearbyQuantitative,
+    `NearbyPolynomial,
+    `NearbyCentres,
+    `NearbyStop,
+    `NearbyTangent,
+    `NearbyTube,
+    `NearbySteps,
+    `NearbyTail,
+    `NearbyExact,
     `WordBills,
     `FreshFrames,
     `Threshold,
@@ -522,20 +704,92 @@ run_cmd do
     `BinaryGauge,
     `Coordinates,
     `DirectGauge,
+    `FlagCuts,
+    `FlagCell,
+    `NearbySavings,
+    `NearbyGauge,
+    `NearbyFrame,
+    `NearbyReadings,
+    `NearbyEigen,
+    `NearbyBasis,
+    `NearbyRaw,
+    `NearbyPhysical,
+    `NearbyExponent,
+    `NearbyStable,
+    `OpenCell,
     `RationalExample,
     `CantorGauges,
     `TracePrice,
     `ChartSource,
+    `AffineFrame,
+    `AffineGeometry,
+    `AffineConverge,
+    `AffineAddress,
+    `AffineLetters,
+    `FlagChart,
+    `FlagLip,
+    `FlagGeometry,
     `KnownGains,
+    `MeasurableAxes,
+    `AffineSetup,
     `PastTransfer,
     `MarkedGauge,
+    `BudgetRange,
     `LinearPrices,
+    `EndpointPrice,
+    `DiagonalPrices,
+    `ReductiveLaw,
+    `CartanBorel,
+    `ExcursionProducts,
     `StrassenPrices,
     `ActionGauge,
     `PriceModel,
     `ScalarGauge,
+    `FlagGauge,
     `ObservableTrace,
-    `ExchangeGauge]
+    `ExchangeGauge,
+    `PointGauge,
+    `ReturnedLaw,
+    `PositiveSupport,
+    `SignedBoost,
+    `PositiveWalk,
+    `PositiveFlat,
+    `SpectralTape,
+    `SpectralModel,
+    `SpectralForms,
+    `SpectralMean,
+    `SpectralFit,
+    `SpectralRigidity,
+    `FlagCarrier,
+    `PointCarrier,
+    `SpectralRows,
+    `SpectralAssemble,
+    `SpectralLine,
+    `SpectralCocycle,
+    `SpectralIndep,
+    `SpectralDetect,
+    `SpectralProduct,
+    `SpectralLeading,
+    `SpectralMoment,
+    `SpectralSpectrum,
+    `SpectralJoint,
+    `ScalarVolume,
+    `RealNormalize,
+    `SignedWords,
+    `SignedContinuous,
+    `SignedNorm,
+    `SignedMoments,
+    `ActualWalk,
+    `SpectralHit,
+    `SpectralChoice,
+    `SpectralMomentInput,
+    `EuclideanPoints,
+    `SpectralFrame,
+    `SpectralSVD,
+    `SpectralSelect,
+    `SpectralEquivariance,
+    `SpectralFlag,
+    `EuclideanFlags]
   for mod in env.header.moduleNames, data in env.header.moduleData do
     let app := targets.contains mod
     if app then modules := modules + 1
@@ -768,6 +1022,10 @@ run_cmd do
       [`Renewal.Window.entropy_at_length, `Renewal.residual_lower], [`Renewal.collision_loss]),
     (`Renewal.Window.fixed_block,
       [`Renewal.Window.entropy_at_length, `Renewal.Window.collision_loss, `Renewal.residual_lower, `Renewal.excess_monotone], [`Renewal.collision_loss]),
+    (`FlagRecovery.Barrier.Passage.Sharp.one_contracting_word,
+      [`FlagRecovery.Barrier.Passage.Sharp.general_one, `FlagRecovery.Barrier.Passage.Sharp.general_joint, `FlagRecovery.Barrier.Passage.Sharp.one, `FlagRecovery.Barrier.Passage.Sharp.norm_zero, `FlagRecovery.Barrier.Passage.Sharp.support_powers], []),
+    (`FlagRecovery.Barrier.Passage.Sharp.simultaneous_test,
+      [`FlagRecovery.Barrier.Passage.Sharp.zero_from_binary, `FlagRecovery.Barrier.Passage.Sharp.general_joint, `FlagRecovery.Barrier.Passage.Sharp.full_joint, `FlagRecovery.Barrier.Passage.Sharp.Tape.oriented, `FlagRecovery.Barrier.Passage.Sharp.Second.flags, `FlagRecovery.Barrier.Passage.Sharp.SimpleFlag.paired, `FlagRecovery.Barrier.Passage.Sharp.Tape.proximal_leaf, `FlagRecovery.Barrier.Passage.Sharp.simultaneous, `FlagRecovery.Barrier.Passage.Sharp.Forward.paths], []),
     (`FlagRecovery.Barrier.Passage.Sharp.joint,
       [`FlagRecovery.Barrier.Passage.Sharp.joint_ticks, `FlagRecovery.Barrier.Passage.Sharp.ScalarTree.represented, `FlagRecovery.Barrier.Passage.Sharp.realize, `FlagRecovery.Barrier.Passage.Sharp.canonical_joint], []),
     (`FlagRecovery.Barrier.Passage.Sharp.single,
@@ -794,6 +1052,14 @@ run_cmd do
       [`FlagRecovery.Barrier.Passage.Sharp.deep_prefix, `FlagRecovery.Barrier.Passage.Sharp.positive_of_cylinders], []),
     (`Critical.Cantor.Fibre.all_centres,
       [`Critical.Cantor.Walk.singular_critical, `Critical.Cantor.Fibre.exact_quad, `Critical.Cantor.Fibre.exact_distance, `Critical.Cantor.Fibre.exact_reading], []),
+    (`Critical.Cantor.Near.stable,
+      [`Critical.Cantor.Near.admissible, `Critical.Cantor.Near.diagonalized, `Critical.Cantor.Near.eigenvectors, `Critical.Cantor.Near.implicit_column, `Critical.Cantor.Near.physical, `Critical.Cantor.Near.common_gauge, `Critical.Cantor.Near.Admissible.lyapunov, `Critical.Cantor.Near.Admissible.unique, `Critical.Cantor.Near.qualitative, `Critical.Cantor.Near.analytic_reading, `Critical.Cantor.Near.smooth_reading, `Critical.Cantor.Near.Patch.distance_laws, `Critical.Cantor.Near.Patch.polynomial_laws], []),
+    (`Critical.Cantor.Near.Patch.polynomial_laws,
+      [`Critical.Cantor.Near.Patch.polynomials, `Critical.Cantor.Near.complete, `Critical.Cantor.Near.poly_control], []),
+    (`Critical.Cantor.Near.Patch.distance_laws,
+      [`Critical.Cantor.Near.Patch.centres, `Critical.Cantor.Near.projections, `Critical.Cantor.Near.exact_controlled, `Critical.Cantor.Near.common_chart], []),
+    (`Critical.Cantor.Near.common_gauge,
+      [`Critical.Cantor.Near.direct_carrier, `Critical.Selected.binary_comparison], []),
     (`Critical.Cantor.Near.Patch.access,
       [`Critical.Cantor.Near.Patch.detect, `Critical.Cantor.Near.Small.vanish], []),
     (`Critical.Cantor.Near.cover_interval,
@@ -818,14 +1084,38 @@ run_cmd do
       [`Critical.Cantor.Jets.polynomial_controlled, `Critical.Cantor.Jets.bounded_degree], []),
     (`Critical.Cantor.Jets.analytic_test,
       [`Critical.Cantor.Jets.successful_test, `Critical.Cantor.Jets.analytic_nonflat], []),
+    (`Critical.Returns.actualWalk,
+      [`Critical.Returns.lift_cont, `Critical.Returns.lift_append, `Critical.Returns.bound_word, `Critical.Returns.cost_second, `Critical.Returns.neutral_logs, `Critical.Returns.neutral_det, `Critical.Returns.scale_logs, `Critical.Returns.raw_equals], []),
+    (`Critical.Returns.Walk.flat,
+      [`Critical.Returns.boost_finite, `Critical.Returns.boost_bound, `Critical.Returns.boost_cont, `Critical.Returns.Walk.tag_dense, `Critical.Returns.dense_projection, `Critical.Returns.returned_flat, `Critical.Returns.assembled, `Critical.Returns.derived, `Critical.Returns.visible, `Critical.Returns.flat_of_bounded, `Critical.Shuffle.Lift.derived, `Critical.Shuffle.nonzero_limit], []),
+    (`Critical.Shuffle.Lift.derived,
+      [`Critical.Shuffle.sl_perfect, `Critical.Shuffle.comm_reg, `Critical.Shuffle.regular_inverse], []),
     (`Critical.Shuffle.plan_trace,
       [`Critical.Shuffle.trace_by_exchange, `Critical.Shuffle.same_bill, `Critical.Shuffle.exchanged_law, `Critical.Shuffle.rearrange, `Critical.Shuffle.Plan.measurable_index, `Critical.Shuffle.Plan.stable], []),
     (`Critical.Shuffle.trace_by_exchange,
       [`Critical.Shuffle.coupling_test, `Critical.Shuffle.nonzero_limit, `Critical.Shuffle.shuffled_SL, `Critical.Shuffle.pair_dense, `Critical.Shuffle.sl_perfect], []),
+    (`Critical.Selected.Spectral.singular_points,
+      [`Critical.Selected.Spectral.point_carrier, `Critical.Selected.Spectral.joint_model, `Critical.Selected.Spectral.matrix_moment, `Critical.Returns.actualWalk], []),
+    (`Critical.Selected.Spectral.singular_flags,
+      [`Critical.Selected.Spectral.flag_carrier, `Critical.Selected.Spectral.joint_model, `Critical.Selected.Spectral.FlagInputs.setup, `Critical.Selected.Spectral.measurable_svd, `Critical.Selected.Spectral.factorization, `Critical.Selected.Spectral.Equivariant.all, `Critical.Returns.actualWalk], []),
+    (`Critical.Selected.Spectral.flag_carrier,
+      [`Critical.Selected.budget_exists, `Critical.Selected.positive_choice, `Critical.Selected.FlagSetup.flag_gauge, `Critical.Selected.Spectral.Model.rigid], []),
+    (`Critical.Selected.Spectral.point_carrier,
+      [`Critical.Selected.budget_exists, `Critical.Selected.endpoint, `Critical.Selected.point_gauge, `Critical.Selected.Spectral.Model.negative_rigid, `Critical.Selected.Spectral.Model.balance_iff], []),
+    (`Critical.Selected.Spectral.Model.rigid,
+      [`Critical.Selected.symmetric_track, `Critical.Selected.Spectral.Model.forms, `Critical.Returns.Walk.flat, `Critical.Returns.withCentre_meas], []),
+    (`Critical.Selected.Spectral.joint_model,
+      [`Critical.Selected.Spectral.assemble, `Critical.Selected.Spectral.ExteriorInputs.degree, `Critical.Selected.Spectral.Line.cocycle, `Critical.Selected.Spectral.Line.track, `Critical.Selected.Spectral.spectrum_operator, `Critical.Selected.Spectral.spectrum_determinant], []),
+    (`Critical.Selected.FlagSetup.flag_gauge,
+      [`Critical.Selected.FlagSetup.geometry, `Critical.Selected.Cuts.uniform_decoder, `Critical.Selected.Cuts.cover, `Critical.Selected.Cuts.cell_open, `Critical.Selected.Cuts.cell_full, `Critical.Selected.Cuts.cell_action, `Critical.Selected.scalar_gauge], []),
     (`Critical.Selected.scalar_gauge,
-      [`Critical.Selected.action_gauge, `Critical.Selected.model_ticks, `Critical.Selected.model_sum, `FlagRecovery.Barrier.Passage.Sharp.realize], []),
+      [`Critical.Selected.scalar_inclusive, `Critical.Selected.action_inclusive, `Critical.Selected.model_ticks, `Critical.Selected.model_sum, `FlagRecovery.Barrier.Passage.Sharp.realize], []),
     (`Critical.Selected.symmetric_track,
       [`Critical.Selected.bounded_descend, `Critical.Selected.bill_measurable, `Critical.Selected.packed], []),
+    (`Critical.Selected.point_gauge,
+      [`Critical.Selected.point_condition, `Critical.Selected.affine_setup, `Critical.Selected.affineGeometry, `Critical.Selected.affine_frame, `Critical.Selected.measurable_axes, `Critical.Selected.pull_closed, `Critical.Selected.measurable_address, `Critical.Selected.affine_converges, `Critical.Selected.translation_small, `Critical.Selected.scalar_inclusive, `Critical.Selected.endpoint_prices], []),
+    (`Critical.Selected.Cuts.cell_planes,
+      [`Critical.Selected.Cuts.pivot_inside, `Critical.Selected.Cuts.entry, `Critical.Selected.Cuts.unipotent], []),
     (`Critical.Selected.exchange_gauge,
       [`Critical.Selected.symmetric_track, `Critical.Shuffle.plan_trace, `Critical.Selected.scalar_gauge], []),
     (`Critical.Selected.action_gauge,
@@ -1062,6 +1352,10 @@ run_cmd do
 #print Renewal.Window.left
 #print Renewal.Window.productBits
 
+#check FlagRecovery.Barrier.Passage.Sharp.one_contracting_word
+#print axioms FlagRecovery.Barrier.Passage.Sharp.one_contracting_word
+#check FlagRecovery.Barrier.Passage.Sharp.simultaneous_test
+#print axioms FlagRecovery.Barrier.Passage.Sharp.simultaneous_test
 #check FlagRecovery.Barrier.Passage.Sharp.joint
 #print axioms FlagRecovery.Barrier.Passage.Sharp.joint
 #check FlagRecovery.Barrier.Passage.Sharp.single
@@ -1088,6 +1382,14 @@ run_cmd do
 #print axioms FlagRecovery.Barrier.Passage.Sharp.positive_of_strict
 #check Critical.Cantor.Fibre.all_centres
 #print axioms Critical.Cantor.Fibre.all_centres
+#check Critical.Cantor.Near.stable
+#print axioms Critical.Cantor.Near.stable
+#check Critical.Cantor.Near.Patch.polynomial_laws
+#print axioms Critical.Cantor.Near.Patch.polynomial_laws
+#check Critical.Cantor.Near.Patch.distance_laws
+#print axioms Critical.Cantor.Near.Patch.distance_laws
+#check Critical.Cantor.Near.common_gauge
+#print axioms Critical.Cantor.Near.common_gauge
 #check Critical.Cantor.Near.Patch.access
 #print axioms Critical.Cantor.Near.Patch.access
 #check Critical.Cantor.Near.cover_interval
@@ -1112,14 +1414,38 @@ run_cmd do
 #print axioms Critical.Cantor.Jets.polynomial_readings
 #check Critical.Cantor.Jets.analytic_test
 #print axioms Critical.Cantor.Jets.analytic_test
+#check Critical.Returns.actualWalk
+#print axioms Critical.Returns.actualWalk
+#check Critical.Returns.Walk.flat
+#print axioms Critical.Returns.Walk.flat
+#check Critical.Shuffle.Lift.derived
+#print axioms Critical.Shuffle.Lift.derived
 #check Critical.Shuffle.plan_trace
 #print axioms Critical.Shuffle.plan_trace
 #check Critical.Shuffle.trace_by_exchange
 #print axioms Critical.Shuffle.trace_by_exchange
+#check Critical.Selected.Spectral.singular_points
+#print axioms Critical.Selected.Spectral.singular_points
+#check Critical.Selected.Spectral.singular_flags
+#print axioms Critical.Selected.Spectral.singular_flags
+#check Critical.Selected.Spectral.flag_carrier
+#print axioms Critical.Selected.Spectral.flag_carrier
+#check Critical.Selected.Spectral.point_carrier
+#print axioms Critical.Selected.Spectral.point_carrier
+#check Critical.Selected.Spectral.Model.rigid
+#print axioms Critical.Selected.Spectral.Model.rigid
+#check Critical.Selected.Spectral.joint_model
+#print axioms Critical.Selected.Spectral.joint_model
+#check Critical.Selected.FlagSetup.flag_gauge
+#print axioms Critical.Selected.FlagSetup.flag_gauge
 #check Critical.Selected.scalar_gauge
 #print axioms Critical.Selected.scalar_gauge
 #check Critical.Selected.symmetric_track
 #print axioms Critical.Selected.symmetric_track
+#check Critical.Selected.point_gauge
+#print axioms Critical.Selected.point_gauge
+#check Critical.Selected.Cuts.cell_planes
+#print axioms Critical.Selected.Cuts.cell_planes
 #check Critical.Selected.exchange_gauge
 #print axioms Critical.Selected.exchange_gauge
 #check Critical.Selected.action_gauge

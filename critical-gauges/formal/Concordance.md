@@ -2,6 +2,18 @@
 
 See the [guide](README.md) for hypotheses and [Routes](Routes.lean) for proof dependencies.
 
+## From the law to a common constant
+
+[SharpSimultaneous](SharpSimultaneous.lean) and [SharpContracting](SharpContracting.lean) are the general entries. The flags are constructed jointly in [SharpTuple](SharpTuple.lean). The usual past direction and the future transpose direction are read on opposite halves of the same tape. The two log gains differ by the change of the log absolute pairing. This supplies matching means and a comparison of sums, without identifying samples under time reversal. [SharpMatch](SharpMatch.lean) and [SharpBoth](SharpBoth.lean) identify the limiting norms on the active hull and hence the coefficient. In the word argument the interior of a finite cylinder in the support suffices. No contribution at a prescribed singleton is required.
+
+## Matrix fluctuation and one-letter information
+
+For the second proof in Section 20 use [PositiveFlat](PositiveFlat.lean), [SpectralRigidity](SpectralRigidity.lean) and [ActualWalk](ActualWalk.lean). For each vector u subtract an arbitrary square-integrable letter bill b. Record the centered matrix and the additive coordinate z = (sum of u) log|det| / d − b. The residual at any positive-sign time is exactly the functional of the normalized log singular values plus the central sum. The absolute determinant, not a signed logarithm, enters the lift.
+
+The original density assumption is on positive words of the marginal support. Mapping the support of the augmented law may miss individual points. [PositiveSupport](PositiveSupport.lean) uses open cylinders and continuity to transfer polynomial vanishing. [ExcursionProducts](ExcursionProducts.lean) splits a word into primitive returns. Their normalized products lie in the support of the return law. [CentralLift](CentralLift.lean) handles any subgroup with an algebraically closed slice at central value zero. In particular it applies to the Zariski closure of the augmented semigroup. The reductive input and its limits are specified in the [guide](README.md). The original minor perturbation proof and the optional paired-word contrast proof are independent of this route.
+
+The ordered log singular values are natural logarithms in the model. [ScalarVolume](ScalarVolume.lean) uses consecutive exterior degrees to transport them through normalization even at ties. [SignedNorm](SignedNorm.lean) gives an integrable square envelope. Neither the model nor the point cover assumes that knowing a matrix determines its information.
+
 ## Nonlinear readings
 
 For the fixed pair, [JetTests](JetTests.lean) and [JetNonflat](JetNonflat.lean) use the gap between the smallest diagonal rate and the square of the largest. The linear terms are detected successively above the quadratic error. If every first-direction test vanishes, the gradient vanishes on the finite orbit. Applying the argument to each derivative forces all positive-order derivatives at zero to vanish.
