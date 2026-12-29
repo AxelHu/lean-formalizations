@@ -1,0 +1,2013 @@
+DEPENDENCY mathlib 8a178386ffc0f5fef0b77738bb5449d50efeea95 True
+DEPENDENCY plausible 83e90935a17ca19ebe4b7893c7f7066e266f50d3 True
+DEPENDENCY LeanSearchClient c5d5b8fe6e5158def25cd28eb94e4141ad97c843 True
+DEPENDENCY importGraph 48d5698bc464786347c1b0d859b18f938420f060 True
+DEPENDENCY proofwidgets 3c52dee17f0cd89c1ec14de78920d1bdaa3d26b3 True
+DEPENDENCY aesop 7152850e7b216a0d409701617721b6e469d34bf6 True
+DEPENDENCY Qq 707efb56d0696634e9e965523a1bbe9ac6ce141d True
+DEPENDENCY batteries 756e3321fd3b02a85ffda19fef789916223e578c True
+DEPENDENCY Cli 7802da01beb530bf051ab657443f9cd9bc3e1a29 False
+SOURCE PassageFoundations f581403c35e99b4d32b67ce248b4356683472566ef4247df306730f30412845b
+SOURCE FiniteGeometry 6311d188a85b6402d5b771139215e0e5bc6cc2fd169fd61b566e5c86f8b1fbf8
+SOURCE BarrierEstimates 0f4c742076c91f0ea57264caf51768ff72226c11a6ecb46e2b0ff91c6ea6d0cf
+SOURCE IndependentCoding 2e5a4c7974bc7e7c4d60758b8ef0235c8ec7621dd9104d8e414d19adf203e68e
+SOURCE PositiveWords d440fb339dcf524f0265c0b477c96c48f4c9be78b39054331489d46f8249fc4c
+SOURCE PersistentDirections 79e47a64078ba2313f6dc48b1003c3e863c9eccbbf74e40930d497a32186aad5
+SOURCE OperatorGrowth 04f64869d6c1fdb6c7ceb5563ae5a37f18ad07cc4d7399eb1b357dce4cc97f99
+SOURCE EllipticCase be46ec8deabfb69924ad368fd70da051bf5fc818a1a790a118c3ffb21d45d760
+SOURCE IntegralCarrier a44a05dc8e33d96ed508c3e8ddbc0a82ac1d0b97cc2bd5c4933b8f05497f2bbf
+SOURCE MinimalOrbit 6bc27c308eb75637fb6df203e07089dafb46548093f21e9e38d2fc7027cbc032
+SOURCE RelativeGains 0d350ca115febc75502aff7a9808c674b1c0b3caf82a5c37734dd698d08fe11b
+SOURCE ReplacementDrift d07aa8de85b4d839514c6f99f266c80045cf8db1e850fa7bdc05305abbaa6048
+SOURCE TriangularProducts 97bdb9a123235240fdfc4c2601bc3a5047b3e65bebf4b5ceb7a24a2a1363dc95
+SOURCE UpperControls 1f31efc126269d30ec135ebe77752c89a907e683c06b5bbace3de2796fc0bcac
+SOURCE FirstHits 752bb86aeab858c30f2d3c4442ddeca5efb098305f9f7ac2bfeca6585dad8f31
+SOURCE IteratedGains 419d935d1cc0468065d9ed8bb53ada6da173c092cdd1a6cd01466d739438f9cd
+SOURCE WordExcursions 7d54781d5c2ea41446fd88d66de169d1a62fd48364491efebca72724e40693a1
+SOURCE ExteriorCosts 7c7292fcd4b9a123b9773c7c697990ef89c61c688ae20e2b9d7759ecee0911a4
+SOURCE GaugedCovers faab68d81f92403077bcc1c5366011ebbfb0989daf06d69d8a4988e076c6280d
+SOURCE RealDimension 544334ae71727aad9078d4873738f46781219758ea639592b065b279a8e9a81a
+SOURCE VisibleLabels 97ae1875a5ead5ae68d1d34a6f399983fa22f3ce1f39565bb64dc7288372354a
+SOURCE AveragedSeries 106481e1ba2f8e2cd3d175d5555ef795379aaf13159b44bb90feebf01e6d1e11
+SOURCE ObservationModuli 28e66fc5a30d1ca44c51965f6966730e7a944560cce0a054869681d5f8cc13d6
+SOURCE EuclideanVolumes cc9b26717968516509fbac638c13e1b0ed590c1e50cfd7cc317472295fc07718
+SOURCE SimultaneousRates fe4d0e919a34eb0845a06f770f4eb6610806a145089c755b4f456bbca0ba57a2
+SOURCE ComplexPowers c0334d454efd034713d6bdbe8d8aed0c074cb7701ab3bc6ab70c0ec6396518f3
+SOURCE FiniteCriterion 879cf34852070980b0bb6155d5df02f4249c509ddc012a64d0d2f16a94b20b7d
+SOURCE JointSpectrum 5b865fbbe0b777b7896a30bd31ab0299a3357251b895cc1473da8631634f7a2f
+SOURCE RenewalReports edc26a3bd945fe69fa04103ebe45a8d28e6483eff0e5228a107588dc35d089b6
+SOURCE RenewalWords b6e1c7e008feb0940caee869b888af637f0109758d50494b5b2bd14ab5645f11
+SOURCE RenewalReading 1b893b9a2e89a06b873860c2266d1f3e032dd853661aba4e1f528ec17d2ed76f
+SOURCE RenewalDraws 7b9199149c722b6a987810c32781d1ff04b55ca6b381ea701eacb54d284a753b
+SOURCE RenewalMoments 2c165c5a872ff72022832154157bcdfccfbb422eee501124b541a5b3c81ce6be
+SOURCE RenewalClock 849d7c104c5f8b8e1a1a9b976a52f473d634a3121e7ddeefd6129b12559fcf04
+SOURCE RenewalPositions dac1dc682e68f1070770b0f9ea8bd5bb2dcef9b6ac6646c45188cff34cf6adcf
+SOURCE RenewalLoss e1b6b7a533499395301e3afa7cad820722a8b62d53e6fe0767fec714078b6303
+SOURCE RenewalIndependent eee88e4d966912469a1cbf3ce20f7279db348a36461684656d8a99d0c1dbaf40
+SOURCE RenewalProducts f050603f0163229a469d8d8dd31d617443cc574c0c5498c7b7c697469f247d89
+SOURCE RenewalConditioning a78c3c4e44d90f73fa1a1229b871a2f4e63097812a5eb40712262ba8438afd9c
+SOURCE RenewalPairs a115d7699990d92b28eb4307cfa328bd552dc14161477b12849fddafdc88a58b
+SOURCE RenewalDrift 46a15583aa1260676d299bb7cd09eeda7196832c4ea84a54b7393c44ec3f9335
+SOURCE RenewalIncrements 9780f7e19b5682e1801424c988211dc385c3999520e31922532ae9e29b7dc3b4
+SOURCE RenewalSlopes a7298f319a41696925f9a6a38501812399e6b793726216ebee43f481fe632038
+SOURCE RenewalCollisions 50e34afbb767e15ee41a805bd64bc505810422f419a3a585f1845dc0c9fdd889
+SOURCE RenewalMerged e2c781470c94dea6b749f06118b6f0b193f13321a5156ede2bc4188c61f2c921
+SOURCE RenewalReturnLaw 438e85034331b92e3a52c0d88d551295ce6bf44fe83767829ce0b3e12d29dfba
+SOURCE RenewalApplications 03643c18e1f16acbce1b844dcb6f2ddc82360d569c9694ece48bbcd065878f2a
+SOURCE RenewalRelations a66b4b28ae50d7917d4293b0b97fe908fa242fed8ed66c2fdf4603668ed685b5
+SOURCE RenewalSeparatorClock f2946275a8988b96bf50bc46d6753ca22730c80a84ff3ff4011d46617a66c981
+SOURCE RenewalWindowData caf48150dda2cf5d31f694eb0c32e1929fab9c16306e26f34daf50bacf63345e
+SOURCE RenewalWindowShift e3029fd75c9ab988795b6fe5b8620cb1f31cdad1d4ca3d774152158e97cd07b9
+SOURCE RenewalWindowRate 58c17014e816a322496fe653a0aa01f864e8a375751b7e51b973dec209e6cff7
+SOURCE RenewalWindows d192baad1975f6d4b37e354a053f88f3e0cc93f8875ecc7f6894990f5fea79ee
+SOURCE RenewalSemigroup 0781083ef098182e8ebc56c84f87a07865b040beb7975370ad30597a60a61ece
+SOURCE RenewalWindowRelations e011f60912a7004b199e58d8ad20bbb47e5e2954226b11b8540c3f5b7df12c7b
+SOURCE Routes 91ad8ba1dc197d238cee921fa075614e7feaf86246127cddde1f0fa3121d22f8
+Lean (version 4.29.0, x86_64-unknown-linux-gnu, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)
+REUSE PassageFoundations 55224686460f7b43e103db335debbf1d7e45c302cf41d436a82699eba5c056c2
+REUSE FiniteGeometry 383fe6a57fdd8c89c5f646030e22ba6a4cbfc2ff6c88737432ff614d86dd2fcc
+REUSE BarrierEstimates d6b0f38c76fa7faa75fa05fc88b13c8093ec789dd5e439a737744577b7ff1e4b
+REUSE IndependentCoding 7d860703aaf50586f9d6eadb9013006cbe97b4834575b246f8532ffdeb5a24cd
+REUSE PositiveWords 6a5ecc03a482bc06fcecc8bdedb2f5c6630a0f7148577209f979562d20d975e3
+REUSE PersistentDirections deaff1dac9bc14296a0b5a5cb2912282ce68526892ff19d3d35066d54e958aed
+REUSE OperatorGrowth 975bd8a606f7a069749a03f831b54e083d550b7bab02898d00c3693ca0be062b
+REUSE EllipticCase f680669e12462ff74f788513924fe6964d14f115936cf54665aefea00af798e4
+REUSE IntegralCarrier c845836dd426e0cb10ccbc7396a4e662ce3681b586747251724146943715aa11
+REUSE MinimalOrbit b137c1cd163eacbb37c37359437fc41957c4264a135f962cfc7cd8104cc03ddb
+REUSE RelativeGains f2eaedf9f6fbfb98650fe945489f1cd380b59d8873a8dfb230a8d706fe2221a4
+REUSE ReplacementDrift 7d3cd391fd9670ef25425a6d82050c033ac7e9ec63a4b6b4558de36d9d5313c4
+REUSE TriangularProducts 22f7ca04db502aa76be40771b41609fef6bf037c49fb9c3b49e3b5560b2e3d79
+REUSE UpperControls c822a13d80caccd2bd8d8260486e4473bc73cfbe42295b275c008c40b5e1e7af
+REUSE FirstHits 6896c8efde5fb2a7120968da82e3dadc9e20708200cf8c617a9bfab448214914
+REUSE IteratedGains 6f3f4ed1d4f476a2c1c49e51c3e2d30e4981dbc2b57d67e99fc97afb7345eed2
+REUSE WordExcursions 8843786109dd46d63209eaf87c5ff295f4989388b51eeb62870f4665447ac7d0
+REUSE ExteriorCosts 3e11437c3e7e75781cd5e1fdb68ca135531e9453a5471aaf303443ae159e7f91
+REUSE GaugedCovers dd046adb6409ed2c12d1110c522140b8d8e06d7d7443aac5239e608d716227fd
+REUSE RealDimension c63dcbb606c0a713af13e2b001cd3eaf26f43a4cb8a202564ba707dfaae0d030
+REUSE VisibleLabels 1c9072c8c626a9787fbb75765e8f0926c3b715a354dd52c9ca0e2585dc6679de
+REUSE AveragedSeries a3adca489d33b73cc2751bf28e071d1fc68ed0f66e20d46df781ea92b0a26daf
+REUSE ObservationModuli 844195977b2926302ddbc33cfe9535b4efab3bd18bea89e53bc3629580ecceed
+REUSE EuclideanVolumes d721c42fe860446adb3096a98193f794694ecbc5cad855ce0b8d5aad01d4f73d
+REUSE SimultaneousRates f9b2e9e165eec60b1def9ddc28ee799b75a03444b21b3f1ab32b56c83ddd4f78
+REUSE ComplexPowers 889a69750e7981e36a1ecbe836c07eba061b9ef8cb17f0d763dcab8316c4e2b5
+REUSE FiniteCriterion 714f97f00173d774dae05d76f175c64712e75260932f48e035a0dec1ac993606
+REUSE JointSpectrum bcc1e2c3f6897ce9e3bcec3742d5f9b532194978940942a7400b296f3829fc73
+REUSE RenewalReports 5405d6010d68172cd9b4b72bffe306423f96f19360a62a9dc8686cc0e567af4e
+REUSE RenewalWords d08db202074afa56150dd863f17be3b746a2a9b2e351e047ca46683a7e1c1cae
+REUSE RenewalReading 7c63fcaa9002f94c5058d601624f2710652f9f7b2acd6e8f02ae6e013f17019f
+REUSE RenewalDraws c41d225c167272408cb197d03a24a4aa50114155053544ccd8d7eb2d8f2b8716
+REUSE RenewalMoments 5160850d4528bbc7c40505d295ec75fb2164694f6b931a3e8d4b4a66c7d2f4d0
+REUSE RenewalClock 998f4e386050d91efd85e9fcc38933b098eed2e95f41eb595e1d25975695d566
+REUSE RenewalPositions a5399219e510b30e5b52cc2323db0e2346da7a55f28bb59217e76a5030f92317
+REUSE RenewalLoss 34b96dfbfe273a1256df25c1201a169f7635204e0dd7036d0a0db61c5ac79760
+REUSE RenewalIndependent 08758ccfa5ebf6684ef9d6e2578f8962884cbeb2b5280d32eb4906e47cb3391b
+REUSE RenewalProducts 82213536fbefe9df13a4421d68eb6ceccf87eec3de5d0c616c469b326b550e2a
+REUSE RenewalConditioning 615a4682a77219c4eeac90dceeb1f95689e1203f22d1188de081d90696c49b80
+REUSE RenewalPairs f4e35be5e3e9b0045835c4ebe0d4821bbc15377049cfd492ef7533aa7ed31d89
+REUSE RenewalDrift 3e67ad311e86abd9fa93d375ac227342eb298838b99022965a7251730b8b98cb
+REUSE RenewalIncrements f5c057e88b20900e0f0b63cfc507a6dfd85da885257094430c373afcbe82d943
+REUSE RenewalSlopes ff759cf4716ebbd6769f970ccb5d948518bcac3e9c2658721749b4f4344ff853
+REUSE RenewalCollisions 5526610ab4de967b66ca31db6d0679f15569779d0d634ec9afce75555d35d653
+REUSE RenewalMerged e8f7d5730ed4533fd162e07a9099b0a7bf9ae2bcd19245e4c72f548f05a2c944
+REUSE RenewalReturnLaw 2b008fe718bb591f1b8b23bea4006bdd3a3a808d082761654cf624568251ec23
+REUSE RenewalApplications 4ce6c83c09bd619c89ac37688a966b6ce175a51a7c4c2e39aadbda8a6945712c
+REUSE RenewalRelations e6d6ee2ae3f9babab2e7389bae2d5914412c113efeabab0aa14ffe070ba0ff1b
+REUSE RenewalSeparatorClock 2ca56835815ae8a036de0095d94ca8d4e00e0402fa013145c209876c4c47c001
+BUILD RenewalWindowData
+BUILD RenewalWindowShift
+BUILD RenewalWindowRate
+BUILD RenewalWindows
+BUILD RenewalSemigroup
+BUILD RenewalWindowRelations
+AUDIT_PASS 55 modules / 2066 constants / 1590 proof constants / [propext, Quot.sound, Classical.choice]
+ROUTE_PASS FlagRecovery.Barrier.Passage.all_directions includes [FlagRecovery.Barrier.Passage.bridges,
+ FlagRecovery.Barrier.Passage.nonzero_bridge,
+ FlagRecovery.Barrier.Passage.escape,
+ FlagRecovery.Barrier.Irreducible.Strong.escape,
+ FlagRecovery.Barrier.Passage.nearby_directions,
+ FlagRecovery.Barrier.Passage.general_position,
+ FlagRecovery.Barrier.Passage.thick_position,
+ FlagRecovery.Barrier.Passage.survives_some,
+ FlagRecovery.Barrier.Passage.sum_charge,
+ FlagRecovery.Barrier.Passage.Bridges.compare,
+ FlagRecovery.Barrier.Passage.Bridges.thin_word,
+ FlagRecovery.Barrier.Passage.pay_once,
+ FlagRecovery.Barrier.Passage.pay_prefix,
+ FlagRecovery.Barrier.Passage.compact_lower] excludes [FlagRecovery.Barrier.Passage.Sustained.downside]
+ROUTE_PASS FlagRecovery.Barrier.Passage.positive_block includes [FlagRecovery.Barrier.Passage.thin_strip,
+ FlagRecovery.Barrier.Passage.live_geometric,
+ FlagRecovery.Barrier.Passage.miss_word,
+ FlagRecovery.Barrier.Passage.Sustained.downside,
+ FlagRecovery.Barrier.Passage.Sustained.upside,
+ FlagRecovery.Barrier.Passage.upper_pay] excludes [FlagRecovery.Barrier.Passage.all_directions]
+ROUTE_PASS FlagRecovery.Barrier.Passage.first_passage includes [FlagRecovery.Barrier.Passage.all_directions,
+ FlagRecovery.Barrier.Passage.sustained,
+ FlagRecovery.Barrier.Passage.height_lower,
+ FlagRecovery.Barrier.Passage.uniform_rise,
+ FlagRecovery.Barrier.Passage.all_unbounded,
+ FlagRecovery.Barrier.Passage.positive_block,
+ FlagRecovery.Barrier.Passage.no_positive_block,
+ FlagRecovery.Barrier.Passage.positive_rate,
+ FlagRecovery.Barrier.Passage.log_dominates] excludes [FlagRecovery.Barrier.Passage.harmonic_form,
+ FlagRecovery.Barrier.Walk.survival]
+ROUTE_PASS FlagRecovery.Barrier.Passage.harmonic_form includes [FlagRecovery.Barrier.Passage.quad_lower,
+ FlagRecovery.Barrier.Passage.fixed_average,
+ FlagRecovery.Barrier.Passage.level_bound,
+ FlagRecovery.Barrier.Passage.level_eval,
+ FlagRecovery.Barrier.Passage.persistence_lower] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.rigidity includes [FlagRecovery.Barrier.Passage.shell_invariant,
+ FlagRecovery.Barrier.Passage.equations_backwards,
+ FlagRecovery.Barrier.Passage.onto_invariant,
+ FlagRecovery.Barrier.Passage.shift_inj,
+ FlagRecovery.Barrier.Passage.twoSided_of_set,
+ FlagRecovery.Barrier.Passage.invert,
+ FlagRecovery.Barrier.Irreducible.Strong.escape] excludes [FlagRecovery.Barrier.Passage.fixed_average]
+ROUTE_PASS FlagRecovery.Barrier.Passage.noncompact_passage includes [FlagRecovery.Barrier.Passage.first_passage,
+ FlagRecovery.Barrier.Passage.all_directions,
+ FlagRecovery.Barrier.Passage.harmonic_form,
+ FlagRecovery.Barrier.Passage.peak_on,
+ FlagRecovery.Barrier.Passage.at_maximum,
+ FlagRecovery.Barrier.Passage.rigidity] excludes [FlagRecovery.Barrier.Walk.survival]
+ROUTE_PASS FlagRecovery.Barrier.Passage.twoSided_iff includes [FlagRecovery.Barrier.Passage.TwoSided.harmonic,
+ FlagRecovery.Barrier.Passage.TwoSided.persists,
+ FlagRecovery.Barrier.Passage.harmonic_form,
+ FlagRecovery.Barrier.Passage.TwoSided.isometry,
+ FlagRecovery.Barrier.Passage.peak_on,
+ FlagRecovery.Barrier.Passage.pull_into_shell,
+ FlagRecovery.Barrier.Passage.equations_backwards,
+ FlagRecovery.Barrier.Passage.Elliptic.twoSided] excludes [FlagRecovery.Barrier.Passage.first_passage]
+ROUTE_PASS FlagRecovery.Barrier.Passage.elliptic_obstruction includes [FlagRecovery.Barrier.Passage.Elliptic.twoSided,
+ FlagRecovery.Barrier.Passage.no_exit] excludes [FlagRecovery.Barrier.Passage.first_passage]
+ROUTE_PASS FlagRecovery.Barrier.Passage.rate_rescale includes [FlagRecovery.Barrier.Passage.rate_limit,
+ FlagRecovery.Barrier.Passage.logmean_subadd,
+ FlagRecovery.Barrier.Passage.logmean_floor,
+ FlagRecovery.Barrier.Passage.logmean_rescale,
+ FlagRecovery.Barrier.Passage.scaled_mean] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.exponential_passage includes [FlagRecovery.Barrier.Passage.laplace_derivative,
+ FlagRecovery.Barrier.Passage.laplace_strict,
+ FlagRecovery.Barrier.Passage.comp_log,
+ FlagRecovery.Barrier.Passage.op_on] excludes [FlagRecovery.Barrier.Passage.first_passage,
+ FlagRecovery.Barrier.Passage.all_directions,
+ FlagRecovery.Barrier.Passage.harmonic_form]
+ROUTE_PASS FlagRecovery.Barrier.Passage.entropy_passage includes [FlagRecovery.Barrier.Passage.rate_rescale,
+ FlagRecovery.Barrier.Passage.finite_test,
+ FlagRecovery.Barrier.Passage.exponential_passage,
+ FlagRecovery.Barrier.Passage.strong_rescale,
+ FlagRecovery.Barrier.Passage.twoSided_iff,
+ FlagRecovery.Barrier.Passage.noncompact_passage] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.cover_by_forms includes [FlagRecovery.Barrier.Passage.cap_zero,
+ FlagRecovery.Barrier.Passage.split_vector,
+ FlagRecovery.Barrier.Passage.cap_project,
+ FlagRecovery.Barrier.Passage.lift_eval,
+ FlagRecovery.Barrier.Passage.lift_bound,
+ FlagRecovery.Barrier.Passage.tube,
+ FlagRecovery.Barrier.Passage.grid] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.stopped_cover includes [FlagRecovery.Barrier.Passage.Reached.combine,
+ FlagRecovery.Barrier.Passage.give_up,
+ FlagRecovery.Barrier.Passage.pay_image,
+ FlagRecovery.Barrier.Passage.image_cost,
+ FlagRecovery.Barrier.Passage.cover_by_forms,
+ FlagRecovery.Barrier.Passage.cap_image,
+ FlagRecovery.Barrier.Passage.weighted_step,
+ FlagRecovery.Barrier.Passage.Cost.all] excludes [FlagRecovery.Barrier.Passage.entropy_passage]
+ROUTE_PASS FlagRecovery.Barrier.Passage.Cheap.carrier includes [FlagRecovery.Barrier.Passage.Cheap.compact_null,
+ FlagRecovery.Barrier.Passage.hausdorff_zero] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.Stationary.cheap includes [FlagRecovery.Barrier.Row.tight,
+ FlagRecovery.Barrier.Passage.stopped_cover] excludes [FlagRecovery.Barrier.Passage.entropy_passage,
+ FlagRecovery.Barrier.Address.series_stationary]
+ROUTE_PASS FlagRecovery.Barrier.Passage.Stationary.null_carrier includes [FlagRecovery.Barrier.Passage.form_finite,
+ FlagRecovery.Barrier.Passage.pull_injective,
+ FlagRecovery.Barrier.Passage.entropy_passage,
+ FlagRecovery.Barrier.Passage.Stationary.cheap,
+ FlagRecovery.Barrier.Passage.Cheap.carrier] excludes [FlagRecovery.Barrier.Images.singular,
+ FlagRecovery.Barrier.Address.series_stationary]
+ROUTE_PASS FlagRecovery.Barrier.Passage.series_carrier includes [FlagRecovery.Barrier.Address.series_stationary,
+ FlagRecovery.Barrier.Address.iid_prepend,
+ FlagRecovery.Barrier.Address.series_limit,
+ FlagRecovery.Barrier.Passage.Stationary.null_carrier] excludes [FlagRecovery.Barrier.Row.singular_affine]
+ROUTE_PASS FlagRecovery.Barrier.Passage.holder_parts includes [FlagRecovery.Barrier.Passage.small_image] excludes [FlagRecovery.Barrier.Passage.volume_image]
+ROUTE_PASS FlagRecovery.Barrier.Passage.singular_observation includes [FlagRecovery.Barrier.Passage.series_carrier,
+ FlagRecovery.Barrier.Passage.volume_image,
+ FlagRecovery.Barrier.Passage.local_image,
+ FlagRecovery.Barrier.Passage.small_image] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.singular_distance includes [FlagRecovery.Barrier.Passage.singular_observation,
+ FlagRecovery.Barrier.Passage.cover_by_forms,
+ FlagRecovery.Barrier.Passage.all_directions,
+ FlagRecovery.Barrier.Passage.exponential_passage,
+ FlagRecovery.Barrier.Passage.twoSided_iff,
+ FlagRecovery.Barrier.Address.series_stationary] excludes [FlagRecovery.Barrier.Walk.survival,
+ FlagRecovery.Barrier.Row.singular_affine]
+ROUTE_PASS FlagRecovery.Barrier.Passage.LeastOrbit.same_piece includes [FlagRecovery.Barrier.Passage.LeastOrbit.positions,
+ FlagRecovery.Barrier.Passage.LeastOrbit.strong,
+ FlagRecovery.Barrier.Passage.finite_of_loops,
+ FlagRecovery.Barrier.Passage.covered_by_one,
+ FlagRecovery.Barrier.Passage.Aligns.select,
+ FlagRecovery.Barrier.Passage.Aligns.ratio,
+ FlagRecovery.Barrier.Passage.Aligns.charge_word,
+ FlagRecovery.Barrier.Passage.ratio_prefix,
+ FlagRecovery.Barrier.Passage.thick_in_target,
+ FlagRecovery.Barrier.Passage.nearby_images] excludes [FlagRecovery.Barrier.Passage.all_directions]
+ROUTE_PASS FlagRecovery.Barrier.Passage.LeastOrbit.oscillation includes [FlagRecovery.Barrier.Passage.LeastOrbit.same_piece,
+ FlagRecovery.Barrier.Passage.LeastOrbit.relative,
+ FlagRecovery.Barrier.Passage.gain_budget,
+ FlagRecovery.Barrier.Passage.trip_back] excludes [FlagRecovery.Barrier.Passage.sustained]
+ROUTE_PASS FlagRecovery.Barrier.Passage.simple_response includes [FlagRecovery.Barrier.Passage.least_orbit,
+ FlagRecovery.Barrier.Passage.LeastOrbit.drift,
+ FlagRecovery.Barrier.Passage.LeastOrbit.tests,
+ FlagRecovery.Barrier.Passage.LeastOrbit.oscillation,
+ FlagRecovery.Barrier.Passage.NearDrift.bias,
+ FlagRecovery.Barrier.Passage.Descent.moments,
+ FlagRecovery.Barrier.Passage.fourth_by_tests] excludes [FlagRecovery.Barrier.Passage.first_passage]
+ROUTE_PASS FlagRecovery.Barrier.Passage.Extension.response includes [FlagRecovery.Barrier.Passage.Fourth.maximal,
+ FlagRecovery.Barrier.Passage.edge_split,
+ FlagRecovery.Barrier.Passage.joined_fourth,
+ FlagRecovery.Barrier.Passage.Extension.walk_est,
+ FlagRecovery.Barrier.Passage.Extension.logs] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.response includes [FlagRecovery.Barrier.Passage.response_dim,
+ FlagRecovery.Barrier.Passage.extension_of_subspace,
+ FlagRecovery.Barrier.Passage.split_dims,
+ FlagRecovery.Barrier.Passage.Extension.response,
+ FlagRecovery.Barrier.Passage.simple_response,
+ FlagRecovery.Barrier.Passage.subquotient_log] excludes [FlagRecovery.Barrier.Passage.all_directions,
+ FlagRecovery.Barrier.Passage.harmonic_form]
+ROUTE_PASS FlagRecovery.Barrier.Passage.UpperRate.op includes [FlagRecovery.Barrier.Passage.control_at_rate,
+ FlagRecovery.Barrier.Passage.response,
+ FlagRecovery.Barrier.Passage.adjusted_cost,
+ FlagRecovery.Barrier.Passage.finite_test,
+ FlagRecovery.Barrier.Passage.Law.avg_center] excludes [FlagRecovery.Barrier.Passage.entropy_passage]
+ROUTE_PASS FlagRecovery.Barrier.Passage.UpperRate.sup includes [FlagRecovery.Barrier.Passage.Control.sup] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.Control.window includes [FlagRecovery.Barrier.Passage.Control.powered,
+ FlagRecovery.Barrier.Passage.Control.half,
+ FlagRecovery.Barrier.Passage.price_to_lower,
+ FlagRecovery.Barrier.Passage.Fourth.all_lengths,
+ FlagRecovery.Barrier.Passage.Law.price_bound] excludes [FlagRecovery.Barrier.Passage.Control.fourth]
+ROUTE_PASS FlagRecovery.Barrier.Passage.one_word includes [FlagRecovery.Barrier.Passage.Crosses.saving,
+ FlagRecovery.Barrier.Passage.Control.passage,
+ FlagRecovery.Barrier.Passage.UpperRate.op,
+ FlagRecovery.Barrier.Passage.Control.window,
+ FlagRecovery.Barrier.Passage.live_restart] excludes [FlagRecovery.Barrier.Passage.first_passage]
+ROUTE_PASS FlagRecovery.Barrier.Passage.Stationary.saving_carrier includes [FlagRecovery.Barrier.Passage.Savings.crosses,
+ FlagRecovery.Barrier.Passage.one_word,
+ FlagRecovery.Barrier.Passage.weighted_rate,
+ FlagRecovery.Barrier.Passage.Stationary.cheap] excludes [FlagRecovery.Barrier.Passage.entropy_passage]
+ROUTE_PASS FlagRecovery.Barrier.Passage.saving_distance includes [FlagRecovery.Barrier.Passage.saving_observation,
+ FlagRecovery.Barrier.Passage.series_saving_carrier,
+ FlagRecovery.Barrier.Passage.Stationary.saving_carrier,
+ FlagRecovery.Barrier.Passage.volume_image] excludes [FlagRecovery.Barrier.Passage.entropy_passage]
+ROUTE_PASS FlagRecovery.Barrier.Passage.Control.deep includes [FlagRecovery.Barrier.Passage.frontier_gain,
+ FlagRecovery.Barrier.Passage.Control.fourth,
+ FlagRecovery.Barrier.Passage.Control.window,
+ FlagRecovery.Barrier.Passage.no_harmonic_loss,
+ FlagRecovery.Barrier.Passage.one_deep_step,
+ FlagRecovery.Barrier.Passage.depth_four] excludes [FlagRecovery.Barrier.Passage.Control.passage]
+ROUTE_PASS FlagRecovery.Barrier.Passage.op_excursions includes [FlagRecovery.Barrier.Passage.Excursions.negative,
+ FlagRecovery.Barrier.Passage.Deep.realized,
+ FlagRecovery.Barrier.Passage.Control.excursions_iff,
+ FlagRecovery.Barrier.Passage.almost_hits,
+ FlagRecovery.Barrier.Passage.live_mass,
+ FlagRecovery.Barrier.Passage.Control.deep,
+ FlagRecovery.Barrier.Passage.response] excludes [FlagRecovery.Barrier.Passage.one_word]
+ROUTE_PASS FlagRecovery.Barrier.Passage.fractional_depth includes [FlagRecovery.Barrier.Passage.fractional_control,
+ FlagRecovery.Barrier.Passage.UpperRate.scale,
+ FlagRecovery.Barrier.Passage.UpperRate.add,
+ FlagRecovery.Barrier.Passage.UpperRate.strict,
+ FlagRecovery.Barrier.Passage.volume_ratio,
+ FlagRecovery.Barrier.Passage.Control.deep] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.adjacent_cover includes [FlagRecovery.Barrier.Passage.both_tube,
+ FlagRecovery.Barrier.Passage.cap_project,
+ FlagRecovery.Barrier.Passage.grid_price] excludes [FlagRecovery.Barrier.Passage.cover_by_forms]
+ROUTE_PASS FlagRecovery.Barrier.Passage.FractionalSavings.uniform_carrier includes [FlagRecovery.Barrier.Passage.Stationary.priced_stop,
+ FlagRecovery.Barrier.Passage.Stationary.small_gauge,
+ FlagRecovery.Barrier.Passage.fractional_depth,
+ FlagRecovery.Barrier.Passage.balance,
+ FlagRecovery.Barrier.Passage.adjacent_gap,
+ FlagRecovery.Barrier.Passage.adjacent_cover,
+ FlagRecovery.Barrier.Passage.priced_image,
+ FlagRecovery.Barrier.Passage.gauge_null,
+ FlagRecovery.Barrier.Passage.SmallGauge.carrier,
+ FlagRecovery.Barrier.Passage.form_nontrivial] excludes [FlagRecovery.Barrier.Passage.Stationary.null_carrier]
+ROUTE_PASS FlagRecovery.Barrier.Passage.strict_carrier includes [FlagRecovery.Barrier.Passage.UpperRate.any_barrier,
+ FlagRecovery.Barrier.Passage.fixed_balance,
+ FlagRecovery.Barrier.Passage.Stationary.small_gauge] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.ObservedSavings.deep includes [FlagRecovery.Barrier.Passage.observed_ratio,
+ FlagRecovery.Barrier.Passage.signal_weight,
+ FlagRecovery.Barrier.Passage.observed_control,
+ FlagRecovery.Barrier.Passage.conditional_chain,
+ FlagRecovery.Barrier.Passage.UpperRate.wordSum,
+ FlagRecovery.Barrier.Passage.scalar_rate] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.ObservedSavings.common includes [FlagRecovery.Barrier.Passage.ObservedSavings.deep,
+ FlagRecovery.Barrier.Passage.JointStationary.uniform,
+ FlagRecovery.Barrier.Passage.JointStationary.stop,
+ FlagRecovery.Barrier.Passage.Screen.combine,
+ FlagRecovery.Barrier.Passage.conditional_sum,
+ FlagRecovery.Barrier.Passage.UniformContent.common,
+ FlagRecovery.Barrier.Passage.UniformContent.compact,
+ FlagRecovery.Barrier.Passage.gauge_null] excludes [FlagRecovery.Barrier.Passage.FractionalSavings.uniform_carrier]
+ROUTE_PASS FlagRecovery.Barrier.Passage.JointStationary.strict includes [FlagRecovery.Barrier.Passage.UpperRate.any_barrier,
+ FlagRecovery.Barrier.Passage.JointStationary.uniform] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.conditional_series includes [FlagRecovery.Barrier.Passage.marked_series,
+ FlagRecovery.Barrier.Passage.CommonNullSet.conditional,
+ FlagRecovery.Barrier.Passage.ObservedSavings.common,
+ FlagRecovery.Barrier.Passage.joint_stationary] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.average_limit includes [FlagRecovery.Barrier.Passage.decaying_cylinders,
+ FlagRecovery.Barrier.Passage.UpperRate.cylinder_fourth,
+ FlagRecovery.Barrier.Passage.Law.avg_reverse,
+ FlagRecovery.Barrier.Passage.eventual_upper,
+ FlagRecovery.Barrier.Passage.cylinder_increment] excludes [FlagRecovery.Barrier.Passage.UpperRate.any_barrier]
+ROUTE_PASS FlagRecovery.Barrier.Passage.average_gauge includes [FlagRecovery.Barrier.Passage.convergent_gauge,
+ FlagRecovery.Barrier.Passage.Converges.stationary,
+ FlagRecovery.Barrier.Passage.average_limit,
+ FlagRecovery.Barrier.Passage.FractionalSavings.uniform_carrier,
+ FlagRecovery.Barrier.Passage.invariant_ae] excludes [FlagRecovery.Barrier.Passage.series_saving_carrier]
+ROUTE_PASS FlagRecovery.Barrier.Passage.average_conditional includes [FlagRecovery.Barrier.Passage.convergent_marks,
+ FlagRecovery.Barrier.Passage.Converges.joint,
+ FlagRecovery.Barrier.Passage.average_limit,
+ FlagRecovery.Barrier.Passage.ObservedSavings.common,
+ FlagRecovery.Barrier.Passage.CommonNullSet.conditional,
+ FlagRecovery.Barrier.Passage.invariant_ae] excludes [FlagRecovery.Barrier.Passage.conditional_series]
+ROUTE_PASS FlagRecovery.Barrier.Passage.modulus_parts includes [FlagRecovery.Barrier.Passage.ModulusOn.null,
+ FlagRecovery.Barrier.Passage.gauge_spend,
+ FlagRecovery.Barrier.Passage.wave_spend,
+ FlagRecovery.Barrier.Passage.wave_increment,
+ FlagRecovery.Barrier.Passage.wave_ratio,
+ FlagRecovery.Barrier.Passage.modulus_mesh] excludes [FlagRecovery.Barrier.Passage.holder_parts]
+ROUTE_PASS FlagRecovery.Barrier.Passage.average_observation includes [FlagRecovery.Barrier.Passage.holder_gauge,
+ FlagRecovery.Barrier.Passage.average_gauge,
+ FlagRecovery.Barrier.Passage.modulus_parts] excludes [FlagRecovery.Barrier.Passage.series_saving_carrier]
+ROUTE_PASS FlagRecovery.Barrier.Passage.conditional_observation includes [FlagRecovery.Barrier.Passage.holder_gauge,
+ FlagRecovery.Barrier.Passage.average_conditional,
+ FlagRecovery.Barrier.Passage.modulus_parts,
+ FlagRecovery.Barrier.Passage.CommonNullSet.conditional] excludes [FlagRecovery.Barrier.Passage.conditional_series]
+ROUTE_PASS FlagRecovery.Barrier.Passage.euclidean_volume includes [FlagRecovery.Barrier.Passage.pull_compare,
+ FlagRecovery.Barrier.Passage.axial_exact,
+ FlagRecovery.Barrier.Passage.remove_clip,
+ FlagRecovery.Barrier.Passage.stretch_bound,
+ FlagRecovery.Barrier.Passage.switch_affine,
+ FlagRecovery.Barrier.Passage.evaluation_bound,
+ FlagRecovery.Barrier.Passage.coordinate_volume,
+ FlagRecovery.Barrier.Passage.principal_norm] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.singular_test includes [FlagRecovery.Barrier.Passage.euclidean_volume,
+ FlagRecovery.Barrier.Passage.singular_cost,
+ FlagRecovery.Barrier.Passage.pull_cylinder,
+ FlagRecovery.Barrier.Passage.volume_rate] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.SingularSavings.carrier includes [FlagRecovery.Barrier.Passage.singular_test,
+ FlagRecovery.Barrier.Passage.FractionalSavings.uniform_carrier,
+ FlagRecovery.Barrier.Passage.euclidean_volume] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.visible_series includes [FlagRecovery.Barrier.Passage.VisibleSavings.common,
+ FlagRecovery.Barrier.Passage.visible_test,
+ FlagRecovery.Barrier.Passage.first_rate,
+ FlagRecovery.Barrier.Passage.one_volume,
+ FlagRecovery.Barrier.Passage.CommonNullSet.conditional,
+ FlagRecovery.Barrier.Passage.average_limit,
+ FlagRecovery.Barrier.Passage.Converges.joint,
+ FlagRecovery.Barrier.Passage.ObservedSavings.deep,
+ FlagRecovery.Barrier.Passage.euclidean_volume] excludes [FlagRecovery.Barrier.Passage.conditional_series]
+ROUTE_PASS FlagRecovery.Barrier.Passage.Control.interval_moment includes [FlagRecovery.Barrier.Passage.Fourth.maximal,
+ FlagRecovery.Barrier.Passage.edge_sub,
+ FlagRecovery.Barrier.Passage.fourth_to_first,
+ FlagRecovery.Barrier.Passage.Control.fourth] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.logarithm_window includes [FlagRecovery.Barrier.Passage.positive_error,
+ FlagRecovery.Barrier.Passage.UpperRate.realized,
+ FlagRecovery.Barrier.Passage.Control.on_blocks,
+ FlagRecovery.Barrier.Passage.whole_window,
+ FlagRecovery.Barrier.Passage.all_intervals] excludes [FlagRecovery.Barrier.Passage.Control.deep]
+ROUTE_PASS FlagRecovery.Barrier.Passage.singular_window includes [FlagRecovery.Barrier.Passage.volume_window,
+ FlagRecovery.Barrier.Passage.euclidean_volume,
+ FlagRecovery.Barrier.Passage.WindowRate.sub,
+ FlagRecovery.Barrier.Passage.logarithm_window,
+ FlagRecovery.Barrier.Passage.singular_difference] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.WindowRate.limit includes [] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.joint_excursions includes [FlagRecovery.Barrier.Passage.joint_control,
+ FlagRecovery.Barrier.Passage.UpperRate.sum_terms,
+ FlagRecovery.Barrier.Passage.UpperRate.max_terms,
+ FlagRecovery.Barrier.Passage.UpperRate.sup,
+ FlagRecovery.Barrier.Passage.Control.excursions_iff,
+ FlagRecovery.Barrier.Passage.response] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.joint_window includes [FlagRecovery.Barrier.Passage.joint_control,
+ FlagRecovery.Barrier.Passage.positive_error,
+ FlagRecovery.Barrier.Passage.UpperRate.realized,
+ FlagRecovery.Barrier.Passage.all_intervals] excludes [FlagRecovery.Barrier.Passage.Control.deep]
+ROUTE_PASS FlagRecovery.Barrier.Passage.complex_small_power includes [FlagRecovery.Barrier.Passage.complexMatrix_power_limit,
+ FlagRecovery.Barrier.Passage.complexMatrix_embedding,
+ FlagRecovery.Barrier.Passage.spectral_small_power] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.contracting_spectral includes [FlagRecovery.Barrier.Passage.complex_small_power,
+ FlagRecovery.Barrier.Passage.prod_copies,
+ FlagRecovery.Barrier.Passage.prod_append] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.zero_growth_criterion includes [FlagRecovery.Barrier.Passage.finite_word_criterion,
+ FlagRecovery.Barrier.Passage.binary_growth,
+ FlagRecovery.Barrier.Passage.logarithm_window,
+ FlagRecovery.Barrier.Passage.op_excursions,
+ FlagRecovery.Barrier.Passage.logLower_of_hits,
+ FlagRecovery.Barrier.Passage.normLower_of_hits,
+ FlagRecovery.Barrier.Passage.contracting_spectral,
+ FlagRecovery.Barrier.Passage.complex_small_power,
+ FlagRecovery.Barrier.Passage.prod_copies] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.recurrent_unit_iff includes [FlagRecovery.Barrier.Passage.unit_visits_force,
+ FlagRecovery.Barrier.Passage.logarithm_window,
+ FlagRecovery.Barrier.Passage.op_excursions,
+ FlagRecovery.Barrier.Passage.normLower_of_hits] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.negative_drift includes [FlagRecovery.Barrier.Passage.binary_growth,
+ FlagRecovery.Barrier.Passage.scale_sublinear] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.positive_drift includes [FlagRecovery.Barrier.Passage.binary_growth,
+ FlagRecovery.Barrier.Passage.scale_sublinear] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.joint_spectral_eventually includes [FlagRecovery.Barrier.Passage.log_gelfand_real,
+ FlagRecovery.Barrier.Passage.log_gelfand_complex,
+ FlagRecovery.Barrier.Passage.prod_copies] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.joint_spectral_words includes [FlagRecovery.Barrier.Passage.joint_spectral_eventually,
+ FlagRecovery.Barrier.Passage.logRadius_le_log_norm] excludes []
+ROUTE_PASS FlagRecovery.Barrier.Passage.joint_spectral_excursions includes [FlagRecovery.Barrier.Passage.joint_spectral_words,
+ FlagRecovery.Barrier.Passage.joint_excursions,
+ FlagRecovery.Barrier.Passage.log_gelfand_complex,
+ FlagRecovery.Barrier.Passage.joint_spectral_eventually,
+ FlagRecovery.Barrier.Passage.logRadius_le_log_norm] excludes []
+ROUTE_PASS Renewal.Blocks.separator includes [Renewal.bijective_run,
+ Renewal.Blocks.return_finite,
+ Renewal.Blocks.return_limit,
+ Renewal.Blocks.raw_identity,
+ Renewal.Blocks.raw_le,
+ Renewal.Blocks.raw_eq_iff,
+ Renewal.Blocks.raw_loss] excludes []
+ROUTE_PASS Renewal.Blocks.return_finite includes [Renewal.merged_finite,
+ Renewal.Blocks.law_finite,
+ Renewal.Blocks.duration_real,
+ Renewal.price,
+ Renewal.head_emit] excludes []
+ROUTE_PASS Renewal.Blocks.return_positive includes [Renewal.merged_positive,
+ Renewal.merged_atom,
+ Renewal.Blocks.law_positive,
+ Renewal.Blocks.mass_pos] excludes []
+ROUTE_PASS Renewal.Blocks.return_atom includes [Renewal.merged_atom, Renewal.mergeLaw] excludes []
+ROUTE_PASS Renewal.Blocks.return_clock includes [Renewal.merged_position,
+ Renewal.Blocks.clock,
+ Renewal.Blocks.burden,
+ Renewal.convert_both,
+ Renewal.decode] excludes []
+ROUTE_PASS Renewal.Blocks.raw_identity includes [Renewal.Blocks.raw_limit,
+ Renewal.Blocks.return_clock,
+ Renewal.Blocks.return_limit,
+ Renewal.Blocks.carry,
+ Renewal.Blocks.raw_finite,
+ Renewal.rate_limit] excludes [Renewal.free_rate]
+ROUTE_PASS Renewal.rate_limit includes [Renewal.product_subadditive,
+ Renewal.draw_append,
+ Renewal.Report.both_cost] excludes []
+ROUTE_PASS Renewal.merged_position includes [Renewal.observed,
+ Renewal.draw_map,
+ Renewal.embed_product,
+ Renewal.H_product] excludes []
+ROUTE_PASS Renewal.Blocks.raw_eq_iff includes [Renewal.Blocks.raw_identity,
+ Renewal.free_rate_iff,
+ Renewal.free_entropy,
+ Renewal.collision_loss,
+ Renewal.charge_pos] excludes []
+ROUTE_PASS Renewal.Blocks.raw_loss includes [Renewal.Blocks.raw_identity,
+ Renewal.collision_loss,
+ Renewal.rate_le_slope,
+ Renewal.collision_head,
+ Renewal.charge_pos] excludes [Renewal.free_rate]
+ROUTE_PASS Renewal.collision_head includes [Renewal.visible_loss,
+ Renewal.charge_scale,
+ Renewal.probability_cons,
+ Renewal.uncertainty_monotone,
+ Renewal.Report.pair_lower] excludes []
+ROUTE_PASS Renewal.slope_decreases includes [Renewal.Report.predict_post,
+ Renewal.Report.both_cost,
+ Renewal.marked_cost,
+ Renewal.draw_append] excludes []
+ROUTE_PASS Renewal.uncertainty_limit includes [Renewal.slope_limit,
+ Renewal.rate_le_slope,
+ Renewal.slope_le_mean,
+ Renewal.slope_decreases] excludes []
+ROUTE_PASS Renewal.Blocks.return_window includes [Renewal.collision_window,
+ Renewal.collision_head] excludes [Renewal.rate_le_slope]
+ROUTE_PASS Renewal.Blocks.raw_regroup includes [Renewal.every_loss,
+ Renewal.one_entropy,
+ Renewal.excess_monotone,
+ Renewal.Blocks.raw_identity] excludes []
+ROUTE_PASS Renewal.Blocks.raw_eq_injective includes [Renewal.Blocks.raw_eq_iff,
+ Renewal.all_lengths_iff,
+ Renewal.distinguish,
+ Renewal.interchange] excludes []
+ROUTE_PASS Renewal.different_lengths_loss includes [Renewal.interchange,
+ Renewal.distinguish,
+ Renewal.charge_equal,
+ Renewal.collision_loss,
+ Renewal.probability_append] excludes []
+ROUTE_PASS Renewal.commuting_loss includes [Renewal.charge_equal,
+ Renewal.collision_loss,
+ Renewal.probability_append] excludes []
+ROUTE_PASS Renewal.Blocks.separator_mismatch includes [Renewal.Blocks.raw_preserving,
+ Renewal.draw_take,
+ Renewal.merged_position,
+ Renewal.suffixes_iff,
+ Renewal.suffix_lengths,
+ Renewal.convert_both,
+ Renewal.price] excludes [Renewal.Blocks.burden]
+ROUTE_PASS Renewal.Blocks.separator_clock includes [Renewal.Blocks.separator_mismatch,
+ Renewal.Blocks.fluctuation,
+ Renewal.Blocks.first_moment,
+ Renewal.Blocks.square_moment] excludes []
+ROUTE_PASS Renewal.bijective_run_iff includes [Renewal.bijective_run, Renewal.bijective_branch] excludes []
+ROUTE_PASS Renewal.Report.compare_increments includes [Renewal.Report.predict_post,
+ Renewal.Report.equivalent_cost] excludes []
+ROUTE_PASS Renewal.Window.translate includes [Renewal.Report.compare_increments,
+ Renewal.Window.frame_step,
+ Renewal.Window.frame_coarse,
+ Renewal.draw_append,
+ Renewal.Report.both_cost] excludes [Renewal.marked_cost]
+ROUTE_PASS Renewal.Window.chain includes [Renewal.Window.d,
+ Renewal.Window.view,
+ Renewal.draw_cost,
+ Renewal.H_product] excludes [Renewal.marked_cost]
+ROUTE_PASS Renewal.Window.pack includes [Renewal.Window.chain,
+ Renewal.Window.translate,
+ Renewal.Window.nonneg] excludes [Renewal.slope_decreases]
+ROUTE_PASS Renewal.Window.local_le includes [Renewal.Window.pack,
+ Renewal.product_subadditive] excludes [Renewal.rate_le_slope]
+ROUTE_PASS Renewal.Window.loss_sup includes [Renewal.Window.loss_lub,
+ Renewal.Window.local_le,
+ Renewal.Window.chain,
+ Renewal.rate_limit] excludes [Renewal.slope_decreases, Renewal.uncertainty_limit]
+ROUTE_PASS Renewal.Window.collision_local includes [Renewal.Window.first_difference,
+ Renewal.Report.pair_lower,
+ Renewal.Window.view_finite] excludes [Renewal.marked_cost]
+ROUTE_PASS Renewal.Window.collision_window includes [Renewal.Window.collision_local,
+ Renewal.Window.pack] excludes [Renewal.collision_window, Renewal.rate_le_slope]
+ROUTE_PASS Renewal.Window.collision_loss includes [Renewal.Window.collision_local,
+ Renewal.Window.local_le] excludes [Renewal.collision_loss, Renewal.marked_cost]
+ROUTE_PASS Renewal.Window.free_rate_iff includes [Renewal.Window.collision_loss,
+ Renewal.Window.entropy_at_length,
+ Renewal.Window.positive_words,
+ Renewal.charge_pos] excludes [Renewal.free_rate_iff, Renewal.slope_decreases]
+ROUTE_PASS Renewal.Window.semigroup includes [Renewal.Window.product_eq,
+ Renewal.Window.faithful,
+ Renewal.Window.act_value,
+ Renewal.Window.loss_sup,
+ Renewal.Window.free_rate_iff,
+ Renewal.Window.collision_loss,
+ Renewal.Window.collision_window] excludes [Renewal.slope_decreases, Renewal.bijective_run]
+ROUTE_PASS Renewal.Window.view_value includes [Renewal.Window.view_eq, Renewal.Window.faithful] excludes []
+ROUTE_PASS Renewal.Window.value_cons includes [Renewal.Window.value] excludes []
+ROUTE_PASS Renewal.Window.injective_iff includes [Renewal.Window.full_support_iff,
+ Renewal.all_lengths_iff] excludes [Renewal.free_rate_iff]
+ROUTE_PASS Renewal.Window.different_lengths_loss includes [Renewal.Window.collision_loss,
+ Renewal.interchange,
+ Renewal.distinguish,
+ Renewal.charge_equal] excludes [Renewal.different_lengths_loss]
+ROUTE_PASS Renewal.Window.commuting_loss includes [Renewal.Window.collision_loss,
+ Renewal.probability_append,
+ Renewal.charge_equal] excludes [Renewal.commuting_loss]
+ROUTE_PASS Renewal.Window.residual_prefix includes [Renewal.Window.entropy_at_length,
+ Renewal.residual_lower] excludes [Renewal.collision_loss]
+ROUTE_PASS Renewal.Window.fixed_block includes [Renewal.Window.entropy_at_length,
+ Renewal.Window.collision_loss,
+ Renewal.residual_lower,
+ Renewal.excess_monotone] excludes [Renewal.collision_loss]
+PASS 105 routes checked.
+FlagRecovery.Barrier.Passage.all_directions.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [FiniteDimensional ℝ V] {p : FlagRecovery.Barrier.Passage.Law I} {T : I → V →L[ℝ] V} [Nontrivial V]
+  (hs : FlagRecovery.Barrier.Passage.StrongAction T) (inj : ∀ (i : I), Function.Injective ⇑(T i)) {α l : ℝ} (hα : 0 < α)
+  (hl : 0 < l) (live : ∀ (n : ℕ), α ≤ (FlagRecovery.Barrier.Passage.opChain p T).live (fun B => ‖B‖ - l) n 1) :
+  ∃ r > 0, ∀ (x : V), ‖x‖ = 1 → ∀ (n : ℕ), r ≤ FlagRecovery.Barrier.Passage.lasts p T x r n
+FlagRecovery.Barrier.Passage.positive_block.{u_1, u_2} {I : Type u_1} {S : Type u_2} [Fintype I]
+  {p : FlagRecovery.Barrier.Passage.Law I} {f : I → S → S} {H : S → ℝ} {A : S → Prop} {q B J : ℝ}
+  (h : FlagRecovery.Barrier.Passage.Sustained (p.run f) H A q B J) (up : FlagRecovery.Barrier.Passage.Rises p f H A) :
+  ∃ n, ∀ (s : S), A s → H s + 1 ≤ (p.run f).atTime H n s
+FlagRecovery.Barrier.Passage.first_passage.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V] {p : FlagRecovery.Barrier.Passage.Law I} {T : I → V →L[ℝ] V}
+  (inj : ∀ (i : I), Function.Injective ⇑(T i)) (hs : FlagRecovery.Barrier.Passage.StrongAction T)
+  (unb : FlagRecovery.Barrier.Passage.UnboundedProducts T) (slow : FlagRecovery.Barrier.Passage.NoGrowth p T) {l α : ℝ}
+  (hl : 0 < l) (hα : 0 < α) : ∃ n, (FlagRecovery.Barrier.Passage.opChain p T).live (fun B => ‖B‖ - l) n 1 < α
+FlagRecovery.Barrier.Passage.harmonic_form.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] {p : FlagRecovery.Barrier.Passage.Law I} {T : I → V →L[ℝ] V} [FiniteDimensional ℝ V] {K : ℝ}
+  (bound : ∀ (w : List I), ‖FlagRecovery.Barrier.Passage.prodOp T w‖ ≤ K) {r : ℝ} (hr : 0 < r)
+  (last : ∀ (x : V), ‖x‖ = 1 → ∀ (n : ℕ), r ≤ FlagRecovery.Barrier.Passage.lasts p T x r n) :
+  ∃ B a, 0 < a ∧ (∀ (x : V), a * ‖x‖ ^ 2 ≤ (B x) x) ∧ (FlagRecovery.Barrier.Passage.update p T) B = B
+FlagRecovery.Barrier.Passage.rigidity.{u_1, u_2} {I : Type u_1} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {T : I → V →L[ℝ] V} (inj : ∀ (i : I), Function.Injective ⇑(T i))
+  (hs : FlagRecovery.Barrier.Passage.StrongAction T) {K : ℝ}
+  (bound : ∀ (w : List I), ‖FlagRecovery.Barrier.Passage.prodOp T w‖ ≤ K) {Q : FlagRecovery.Barrier.Passage.Quad V}
+  {a : ℝ} (ha : 0 < a) (lo : ∀ (x : V), a * ‖x‖ ^ 2 ≤ (Q x) x) {y : V} {c : ℝ} (hc : 0 < c)
+  (orb :
+    ∀ (w : List I),
+      (Q ((FlagRecovery.Barrier.Passage.prodOp T w) y)) ((FlagRecovery.Barrier.Passage.prodOp T w) y) = c) :
+  FlagRecovery.Barrier.Passage.TwoSided T
+FlagRecovery.Barrier.Passage.noncompact_passage.{u_1, u_2} {I : Type u_1} {V : Type u_2} [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [FiniteDimensional ℝ V] {T : I → V →L[ℝ] V} [Fintype I] {p : FlagRecovery.Barrier.Passage.Law I}
+  (inj : ∀ (i : I), Function.Injective ⇑(T i)) (hs : FlagRecovery.Barrier.Passage.StrongAction T)
+  (nc : ¬FlagRecovery.Barrier.Passage.TwoSided T) (slow : FlagRecovery.Barrier.Passage.NoGrowth p T) {l α : ℝ}
+  (hl : 0 < l) (hα : 0 < α) : ∃ n, (FlagRecovery.Barrier.Passage.opChain p T).live (fun B => ‖B‖ - l) n 1 < α
+FlagRecovery.Barrier.Passage.twoSided_iff.{u_1, u_2} {I : Type u_1} {V : Type u_2} [NormedAddCommGroup V]
+  [NormedSpace ℝ V] {T : I → V →L[ℝ] V} [Fintype I] [FiniteDimensional ℝ V] (p : FlagRecovery.Barrier.Passage.Law I)
+  (inj : ∀ (i : I), Function.Injective ⇑(T i)) :
+  FlagRecovery.Barrier.Passage.TwoSided T ↔ FlagRecovery.Barrier.Passage.Elliptic T
+FlagRecovery.Barrier.Passage.elliptic_obstruction.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {T : I → V →L[ℝ] V} [Nontrivial V] (p : FlagRecovery.Barrier.Passage.Law I)
+  (h : FlagRecovery.Barrier.Passage.Elliptic T) :
+  ∃ l > 0, ∀ (n : ℕ), (FlagRecovery.Barrier.Passage.opChain p T).live (fun B => ‖B‖ - l) n 1 = 1
+FlagRecovery.Barrier.Passage.rate_rescale.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (p : FlagRecovery.Barrier.Passage.Law I) {T : I → V →L[ℝ] V} [Nontrivial V] [FiniteDimensional ℝ V]
+  (inj : ∀ (i : I), Function.Injective ⇑(T i)) :
+  FlagRecovery.Barrier.Passage.exponent p (FlagRecovery.Barrier.Passage.rescale p T) =
+    FlagRecovery.Barrier.Passage.exponent p T + p.entropy
+FlagRecovery.Barrier.Passage.exponential_passage.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {p : FlagRecovery.Barrier.Passage.Law I} {T : I → V →L[ℝ] V} [Nontrivial V]
+  (inj : ∀ (i : I), Function.Injective ⇑(T i)) {b : ℕ} (neg : FlagRecovery.Barrier.Passage.logmean p T b < 0) {l α : ℝ}
+  (hl : 0 < l) (hα : 0 < α) : ∃ n, (FlagRecovery.Barrier.Passage.opChain p T).live (fun B => ‖B‖ - l) n 1 < α
+FlagRecovery.Barrier.Passage.entropy_passage.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] {p : FlagRecovery.Barrier.Passage.Law I} {T : I → V →L[ℝ] V} [FiniteDimensional ℝ V]
+  (inj : ∀ (i : I), Function.Injective ⇑(T i)) (h : FlagRecovery.Barrier.Passage.BelowOrCritical p T) {l α : ℝ}
+  (hl : 0 < l) (hα : 0 < α) :
+  ∃ n,
+    (FlagRecovery.Barrier.Passage.opChain p (FlagRecovery.Barrier.Passage.rescale p T)).live (fun B => ‖B‖ - l) n 1 < α
+FlagRecovery.Barrier.Passage.cover_by_forms.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (r : ℕ)
+  {X : Set E} (comp : IsCompact X) (ne : X.Nonempty) {M : ℝ} (hm : 0 < M) (h : FlagRecovery.Barrier.Passage.Cap r X M) :
+  FlagRecovery.Barrier.Passage.Net r X (FlagRecovery.Barrier.Passage.factor r * M)
+FlagRecovery.Barrier.Passage.stopped_cover.{u_1, u_2} {I : Type u_1} {E : Type u_2} [Fintype I] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : MeasureTheory.Measure E}
+  [MeasureTheory.IsProbabilityMeasure μ] {r : ℕ} {p : FlagRecovery.Barrier.Passage.Law I} {A : I → E →L[ℝ] E}
+  {b : I → E} {D : E →L[ℝ] E} {R l z ε : ℝ}
+  {B : FlagRecovery.Barrier.Passage.Form E r →L[ℝ] FlagRecovery.Barrier.Passage.Form E r} {K : Set E}
+  (stat : FlagRecovery.Barrier.Passage.Stationary μ p A b) (comp : IsCompact K) (ne : K.Nonempty)
+  (rad : ∀ x ∈ K, ‖x‖ ≤ R) (tail : μ.real Kᶜ ≤ ε) (hr : 0 < R) (hl : 0 < l) (n : ℕ) (c : E) (hz : 0 < z)
+  (he : FlagRecovery.Barrier.Passage.pull r D = z • B) :
+  FlagRecovery.Barrier.Passage.Reached μ r D c (z * FlagRecovery.Barrier.Passage.tariff r l R)
+    (ε +
+      (FlagRecovery.Barrier.Passage.opChain p (FlagRecovery.Barrier.Passage.weighted p A r)).live (fun G => ‖G‖ - l) n
+        B)
+FlagRecovery.Barrier.Passage.Cheap.carrier.{u_1} {E : Type u_1} [MetricSpace E] [MeasurableSpace E] [BorelSpace E]
+  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {r : ℕ}
+  (h : FlagRecovery.Barrier.Passage.Cheap μ r) (hr : 0 < r) :
+  ∃ X, (∀ (j : ℕ), IsCompact (X j)) ∧ μ (⋃ j, X j)ᶜ = 0 ∧ (MeasureTheory.Measure.hausdorffMeasure ↑r) (⋃ j, X j) = 0
+FlagRecovery.Barrier.Passage.Stationary.cheap.{u_1, u_2} {I : Type u_1} {E : Type u_2} [Fintype I]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
+  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {r : ℕ} {p : FlagRecovery.Barrier.Passage.Law I}
+  {A : I → E →L[ℝ] E} {b : I → E} (stat : FlagRecovery.Barrier.Passage.Stationary μ p A b)
+  (exit :
+    ∀ (l α : ℝ),
+      0 < l →
+        0 < α →
+          ∃ n,
+            (FlagRecovery.Barrier.Passage.opChain p (FlagRecovery.Barrier.Passage.weighted p A r)).live
+                (fun B => ‖B‖ - l) n 1 <
+              α) :
+  FlagRecovery.Barrier.Passage.Cheap μ r
+FlagRecovery.Barrier.Passage.Stationary.null_carrier.{u_1, u_2} {I : Type u_1} {E : Type u_2} [Fintype I]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
+  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {r : ℕ} {p : FlagRecovery.Barrier.Passage.Law I}
+  {A : I → E →L[ℝ] E} {b : I → E} (stat : FlagRecovery.Barrier.Passage.Stationary μ p A b) (hr : 0 < r)
+  (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (test : FlagRecovery.Barrier.Passage.BelowOrCritical p fun i => FlagRecovery.Barrier.Passage.pull r (A i)) :
+  ∃ X, (∀ (j : ℕ), IsCompact (X j)) ∧ μ (⋃ j, X j)ᶜ = 0 ∧ (MeasureTheory.Measure.hausdorffMeasure ↑r) (⋃ j, X j) = 0
+FlagRecovery.Barrier.Passage.series_carrier.{u_1, u_2} {I : Type u_1} {E : Type u_2} [Fintype I] [MeasurableSpace I]
+  [MeasurableSingletonClass I] [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [FiniteDimensional ℝ E] (p : MeasureTheory.Measure I) [MeasureTheory.IsProbabilityMeasure p]
+  (hp : ∀ (i : I), 0 < p.real {i}) (A : I → E →L[ℝ] E) (b : I → E) {a : ℝ} (ha : 0 ≤ a) (ha' : a < 1)
+  (small : ∀ (i : I) (x : E), ‖(A i) x‖ ≤ a * ‖x‖) {r : ℕ} (hr : 0 < r) (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (test :
+    FlagRecovery.Barrier.Passage.BelowOrCritical (FlagRecovery.Barrier.Passage.law p hp) fun i =>
+      FlagRecovery.Barrier.Passage.pull r (A i)) :
+  ∃ X,
+    (∀ (j : ℕ), IsCompact (X j)) ∧
+      (MeasureTheory.Measure.map
+              (FlagRecovery.Barrier.Address.coded (FlagRecovery.Barrier.Address.affine (fun i => ↑(A i)) b))
+              (FlagRecovery.Barrier.Address.iid p))
+            (⋃ j, X j)ᶜ =
+          0 ∧
+        (MeasureTheory.Measure.hausdorffMeasure ↑r) (⋃ j, X j) = 0
+FlagRecovery.Barrier.Passage.holder_parts.{u_1, u_2} {E : Type u_1} {F : Type u_2} [MetricSpace E] [MeasurableSpace E]
+  [BorelSpace E] [MetricSpace F] [MeasurableSpace F] [BorelSpace F] {μ : MeasureTheory.Measure E} {X : Set E}
+  (full : μ Xᶜ = 0) {d : ℝ} (hd : 0 ≤ d) {a : NNReal} (ha : 0 < a)
+  (null : (MeasureTheory.Measure.hausdorffMeasure (↑a * d)) X = 0) {f : E → F} (hf : Measurable f) {U : ℕ → Set E}
+  (parts : μ (⋃ n, U n)ᶜ = 0) (h : ∀ (n : ℕ), ∃ C, HolderOnWith C a f (U n)) :
+  (MeasureTheory.Measure.map f μ).MutuallySingular (MeasureTheory.Measure.hausdorffMeasure d)
+FlagRecovery.Barrier.Passage.singular_observation.{u_1, u_2, u_3} {I : Type u_1} {E : Type u_2} [Fintype I]
+  [MeasurableSpace I] [MeasurableSingletonClass I] [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+  [BorelSpace E] [FiniteDimensional ℝ E] (p : MeasureTheory.Measure I) [MeasureTheory.IsProbabilityMeasure p]
+  (hp : ∀ (i : I), 0 < p.real {i}) {F : Type u_3} [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace F]
+  [BorelSpace F] [FiniteDimensional ℝ F] (A : I → E →L[ℝ] E) (b : I → E) {a : ℝ} (ha : 0 ≤ a) (ha' : a < 1)
+  (small : ∀ (i : I) (x : E), ‖(A i) x‖ ≤ a * ‖x‖) {r : ℕ} (hr : 0 < r) (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (test :
+    FlagRecovery.Barrier.Passage.BelowOrCritical (FlagRecovery.Barrier.Passage.law p hp) fun i =>
+      FlagRecovery.Barrier.Passage.pull r (A i))
+  (f : E → F) (hf : LocallyLipschitz f) (dim : Module.finrank ℝ F = r) (ν : MeasureTheory.Measure F)
+  [ν.IsAddHaarMeasure] :
+  (MeasureTheory.Measure.map f
+        (MeasureTheory.Measure.map
+          (FlagRecovery.Barrier.Address.coded (FlagRecovery.Barrier.Address.affine (fun i => ↑(A i)) b))
+          (FlagRecovery.Barrier.Address.iid p))).MutuallySingular
+    ν
+FlagRecovery.Barrier.Passage.singular_distance.{u_1, u_2} {I : Type u_1} {E : Type u_2} [Fintype I] [MeasurableSpace I]
+  [MeasurableSingletonClass I] [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [FiniteDimensional ℝ E] (p : MeasureTheory.Measure I) [MeasureTheory.IsProbabilityMeasure p]
+  (hp : ∀ (i : I), 0 < p.real {i}) (A : I → E →L[ℝ] E) (b : I → E) {a : ℝ} (ha : 0 ≤ a) (ha' : a < 1)
+  (small : ∀ (i : I) (x : E), ‖(A i) x‖ ≤ a * ‖x‖) (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (test :
+    FlagRecovery.Barrier.Passage.BelowOrCritical (FlagRecovery.Barrier.Passage.law p hp) fun i =>
+      FlagRecovery.Barrier.Passage.pull 1 (A i))
+  (y : E) :
+  (MeasureTheory.Measure.map (fun x => dist x y)
+        (MeasureTheory.Measure.map
+          (FlagRecovery.Barrier.Address.coded (FlagRecovery.Barrier.Address.affine (fun i => ↑(A i)) b))
+          (FlagRecovery.Barrier.Address.iid p))).MutuallySingular
+    MeasureTheory.volume
+FlagRecovery.Barrier.Passage.LeastOrbit.same_piece.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {T : I → V →L[ℝ] V} {W : Submodule ℝ V} [FiniteDimensional ℝ V]
+  (orbit : FlagRecovery.Barrier.Passage.LeastOrbit T W) (inj : ∀ (i : I), Function.Injective ⇑(T i))
+  (p : FlagRecovery.Barrier.Passage.Law I) (simple : FlagRecovery.Barrier.Passage.SimpleAction T) :
+  ∃ r > 0,
+    ∀ (x y : V), x ∈ W → y ∈ W → ‖x‖ = 1 → ‖y‖ = 1 → ∀ (n : ℕ), r ≤ FlagRecovery.Barrier.Passage.ratioLive p T x y r n
+FlagRecovery.Barrier.Passage.LeastOrbit.oscillation.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {T : I → V →L[ℝ] V} {W : Submodule ℝ V} [FiniteDimensional ℝ V]
+  (h : FlagRecovery.Barrier.Passage.LeastOrbit T W) (inj : ∀ (i : I), Function.Injective ⇑(T i))
+  (p : FlagRecovery.Barrier.Passage.Law I) (simple : FlagRecovery.Barrier.Passage.SimpleAction T) :
+  ∃ C ≥ 0,
+    ∀ (n : ℕ) (x y : V),
+      FlagRecovery.Barrier.Passage.piece T W x →
+        FlagRecovery.Barrier.Passage.piece T W y →
+          FlagRecovery.Barrier.Passage.gain p T n x - FlagRecovery.Barrier.Passage.gain p T n y ≤ C
+FlagRecovery.Barrier.Passage.simple_response.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] {T : I → V →L[ℝ] V} {p : FlagRecovery.Barrier.Passage.Law I} [Nontrivial V] [FiniteDimensional ℝ V]
+  (inj : ∀ (i : I), Function.Injective ⇑(T i)) (simple : FlagRecovery.Barrier.Passage.SimpleAction T)
+  (slow : FlagRecovery.Barrier.Passage.NoGrowth p T) : FlagRecovery.Barrier.Passage.Responsive p T
+FlagRecovery.Barrier.Passage.Extension.response.{u_1, u_2, u_3, u_4} {I : Type u_1} {V : Type u_2} {X : Type u_3}
+  {Y : Type u_4} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] {T : I → V →L[ℝ] V} {R : I → X →L[ℝ] X} {Q : I → Y →L[ℝ] Y} [Fintype I]
+  {p : FlagRecovery.Barrier.Passage.Law I} [Nontrivial V] [Nontrivial X] [Nontrivial Y] [FiniteDimensional ℝ V]
+  [FiniteDimensional ℝ Y] (e : FlagRecovery.Barrier.Passage.Extension T R Q)
+  (inj : ∀ (i : I), Function.Injective ⇑(T i)) (left : FlagRecovery.Barrier.Passage.Responsive p R)
+  (right : FlagRecovery.Barrier.Passage.Responsive p Q) : FlagRecovery.Barrier.Passage.Responsive p T
+FlagRecovery.Barrier.Passage.response.{u, u_1} {I : Type u_1} [Fintype I] {p : FlagRecovery.Barrier.Passage.Law I}
+  {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V] {T : I → V →L[ℝ] V}
+  (inj : ∀ (i : I), Function.Injective ⇑(T i)) (slow : FlagRecovery.Barrier.Passage.NoGrowth p T) :
+  FlagRecovery.Barrier.Passage.Responsive p T
+FlagRecovery.Barrier.Passage.UpperRate.op.{u_1, u_2} {I : Type u_1} [Fintype I] {V : Type u_2} [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [Nontrivial V] [FiniteDimensional ℝ V] {T : I → V →L[ℝ] V} (p : FlagRecovery.Barrier.Passage.Law I)
+  (inj : ∀ (i : I), Function.Injective ⇑(T i)) :
+  FlagRecovery.Barrier.Passage.UpperRate p (FlagRecovery.Barrier.Passage.logOp T)
+    (FlagRecovery.Barrier.Passage.exponent p T)
+FlagRecovery.Barrier.Passage.UpperRate.sup.{u_1} {I : Type u_1} [Fintype I] {p : FlagRecovery.Barrier.Passage.Law I}
+  {f g : List I → ℝ} {a b : ℝ} (h : FlagRecovery.Barrier.Passage.UpperRate p f a)
+  (k : FlagRecovery.Barrier.Passage.UpperRate p g b) :
+  FlagRecovery.Barrier.Passage.UpperRate p (fun w => max (f w) (g w)) (max a b)
+FlagRecovery.Barrier.Passage.Control.window.{u_1} {I : Type u_1} [Fintype I] {p : FlagRecovery.Barrier.Passage.Law I}
+  {f : List I → ℝ} (h : FlagRecovery.Barrier.Passage.Control p f) (neg : ∃ u, f u < 0) :
+  ∃ k,
+    0 < k ∧
+      ∃ B ≥ 1,
+        ∃ C > 0,
+          ∀ (n : ℕ) (z : ℝ),
+            B * √↑n ≤ z →
+              2 * z < ↑n → Real.exp (-(C * z ^ 2 / ↑n)) / 4 ≤ p.avg (n * k) (FlagRecovery.Barrier.Passage.event f (-z))
+FlagRecovery.Barrier.Passage.one_word.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] {T : I → V →L[ℝ] V} {p : FlagRecovery.Barrier.Passage.Law I} [FiniteDimensional ℝ V] [Nontrivial V]
+  (inj : ∀ (i : I), Function.Injective ⇑(T i)) (rate : FlagRecovery.Barrier.Passage.exponent p T ≤ 0) :
+  FlagRecovery.Barrier.Passage.Crosses p T ↔ ∃ w, ‖FlagRecovery.Barrier.Passage.prodOp T w‖ < 1
+FlagRecovery.Barrier.Passage.Stationary.saving_carrier.{u_1, u_2} {I : Type u_1} {E : Type u_2} [Fintype I]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {r : ℕ} {p : FlagRecovery.Barrier.Passage.Law I} {A : I → E →L[ℝ] E}
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : MeasureTheory.Measure E}
+  [MeasureTheory.IsProbabilityMeasure μ] {b : I → E} (stat : FlagRecovery.Barrier.Passage.Stationary μ p A b)
+  (hr : 0 < r) (onto : ∀ (i : I), Function.Surjective ⇑(A i)) (test : FlagRecovery.Barrier.Passage.Savings p A r) :
+  ∃ X, (∀ (j : ℕ), IsCompact (X j)) ∧ μ (⋃ j, X j)ᶜ = 0 ∧ (MeasureTheory.Measure.hausdorffMeasure ↑r) (⋃ j, X j) = 0
+FlagRecovery.Barrier.Passage.saving_distance.{u_1, u_2} {I : Type u_1} {E : Type u_2} [Fintype I] [MeasurableSpace I]
+  [MeasurableSingletonClass I] [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [FiniteDimensional ℝ E] (p : MeasureTheory.Measure I) [MeasureTheory.IsProbabilityMeasure p]
+  (hp : ∀ (i : I), 0 < p.real {i}) (A : I → E →L[ℝ] E) (b : I → E) {a : ℝ} (ha : 0 ≤ a) (ha' : a < 1)
+  (small : ∀ (i : I) (x : E), ‖(A i) x‖ ≤ a * ‖x‖) (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (test : FlagRecovery.Barrier.Passage.Savings (FlagRecovery.Barrier.Passage.law p hp) A 1) (y : E) :
+  (MeasureTheory.Measure.map (fun x => dist x y)
+        (MeasureTheory.Measure.map
+          (FlagRecovery.Barrier.Address.coded (FlagRecovery.Barrier.Address.affine (fun i => ↑(A i)) b))
+          (FlagRecovery.Barrier.Address.iid p))).MutuallySingular
+    MeasureTheory.volume
+FlagRecovery.Barrier.Passage.Control.deep.{u_1} {I : Type u_1} [Fintype I] {p : FlagRecovery.Barrier.Passage.Law I}
+  {f : List I → ℝ} (h : FlagRecovery.Barrier.Passage.Control p f) (neg : ∃ w, f w < 0) :
+  FlagRecovery.Barrier.Passage.Deep p f
+FlagRecovery.Barrier.Passage.op_excursions.{u_1, u_2} {I : Type u_1} [Fintype I] [MeasurableSpace I]
+  [MeasurableSingletonClass I] (p : MeasureTheory.Measure I) [MeasureTheory.IsProbabilityMeasure p]
+  (hp : ∀ (i : I), 0 < p.real {i}) {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] [Nontrivial V]
+  [FiniteDimensional ℝ V] {T : I → V →L[ℝ] V} (inj : ∀ (i : I), Function.Injective ⇑(T i))
+  (lo : FlagRecovery.Barrier.Passage.exponent (FlagRecovery.Barrier.Passage.law p hp) T ≤ 0) :
+  FlagRecovery.Barrier.Passage.Excursions p (FlagRecovery.Barrier.Passage.logOp T) ↔
+    ∃ w, ‖FlagRecovery.Barrier.Passage.prodOp T w‖ < 1
+FlagRecovery.Barrier.Passage.fractional_depth.{u_1, u_2} {I : Type u_1} {E : Type u_2} [Fintype I]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {r : ℕ} {A : I → E →L[ℝ] E} {t : ℝ} (p : FlagRecovery.Barrier.Passage.Law I)
+  (onto : ∀ (i : I), Function.Surjective ⇑(A i)) [Nontrivial (FlagRecovery.Barrier.Passage.Form E r)]
+  [Nontrivial (FlagRecovery.Barrier.Passage.Form E (r + 1))] [FiniteDimensional ℝ E] (ht : t ∈ Set.Icc 0 1)
+  (h : FlagRecovery.Barrier.Passage.FractionalSavings p A r t) :
+  FlagRecovery.Barrier.Passage.Deep p (FlagRecovery.Barrier.Passage.fraction p A r t)
+FlagRecovery.Barrier.Passage.adjacent_cover.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (r : ℕ)
+  {X : Set E} (comp : IsCompact X) (ne : X.Nonempty) {M N : ℝ} (hm : 0 < M) (hn : 0 < N)
+  (a : FlagRecovery.Barrier.Passage.Cap r X M) (b : FlagRecovery.Barrier.Passage.Cap (r + 1) X N) :
+  FlagRecovery.Barrier.Passage.Adjacent r X (FlagRecovery.Barrier.Passage.factor r * M)
+    (FlagRecovery.Barrier.Passage.factor (r + 1) * N)
+FlagRecovery.Barrier.Passage.FractionalSavings.uniform_carrier.{u_1, u_2} {I : Type u_1} {E : Type u_2} [Fintype I]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {r : ℕ} {p : FlagRecovery.Barrier.Passage.Law I} {A : I → E →L[ℝ] E}
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] {t : ℝ} (hr : r + 1 ≤ Module.finrank ℝ E)
+  (ht : t ∈ Set.Ioc 0 1) (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (h : FlagRecovery.Barrier.Passage.FractionalSavings p A r t) :
+  ∃ c > 0,
+    ∀ (b : I → E) (μ : MeasureTheory.Measure E) [MeasureTheory.IsProbabilityMeasure μ],
+      FlagRecovery.Barrier.Passage.Stationary μ p A b →
+        ∃ X,
+          (∀ (j : ℕ), IsCompact (X j)) ∧
+            μ (⋃ j, X j)ᶜ = 0 ∧
+              (MeasureTheory.Measure.mkMetric (FlagRecovery.Barrier.Passage.gauge (↑r + t) c)) (⋃ j, X j) = 0
+FlagRecovery.Barrier.Passage.strict_carrier.{u_1, u_2} {I : Type u_1} [Fintype I]
+  {p : FlagRecovery.Barrier.Passage.Law I} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+  [BorelSpace E] [FiniteDimensional ℝ E] {A : I → E →L[ℝ] E} {t : ℝ} {r : ℕ} (hr : r + 1 ≤ Module.finrank ℝ E)
+  (ht : t ∈ Set.Ioc 0 1) (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (h : FlagRecovery.Barrier.Passage.fractionalRate p A r t < 0) (c : ℝ) (pc : 0 < c) (b : I → E)
+  (μ : MeasureTheory.Measure E) [MeasureTheory.IsProbabilityMeasure μ]
+  (stat : FlagRecovery.Barrier.Passage.Stationary μ p A b) :
+  ∃ X,
+    (∀ (j : ℕ), IsCompact (X j)) ∧
+      μ (⋃ j, X j)ᶜ = 0 ∧
+        (MeasureTheory.Measure.mkMetric (FlagRecovery.Barrier.Passage.gauge (↑r + t) c)) (⋃ j, X j) = 0
+FlagRecovery.Barrier.Passage.ObservedSavings.deep.{u_1, u_2, u_3} {I : Type u_1} {J : Type u_2} {E : Type u_3}
+  [Fintype I] {p : FlagRecovery.Barrier.Passage.Law I} {v : I → J} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {A : I → E →L[ℝ] E} {r : ℕ} {t : ℝ} [Nontrivial (FlagRecovery.Barrier.Passage.Form E r)]
+  [Nontrivial (FlagRecovery.Barrier.Passage.Form E (r + 1))] [FiniteDimensional ℝ E]
+  (test : FlagRecovery.Barrier.Passage.ObservedSavings p v A r t) (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (ht : t ∈ Set.Icc 0 1) : FlagRecovery.Barrier.Passage.Deep p (FlagRecovery.Barrier.Passage.observedCost p v A r t)
+FlagRecovery.Barrier.Passage.ObservedSavings.common.{u_1, u_2, u_3} {I : Type u_1} {J : Type u_2} {E : Type u_3}
+  [Fintype I] {p : FlagRecovery.Barrier.Passage.Law I} {v : I → J} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {A : I → E →L[ℝ] E} {r : ℕ} {t : ℝ} [MeasurableSpace J] [MeasurableSingletonClass J] [MeasurableSpace E]
+  [BorelSpace E] [FiniteDimensional ℝ E] (hr : r + 1 ≤ Module.finrank ℝ E) (ht : t ∈ Set.Ioc 0 1)
+  (onto : ∀ (i : I), Function.Surjective ⇑(A i)) (h : FlagRecovery.Barrier.Passage.ObservedSavings p v A r t) :
+  ∃ c > 0,
+    ∀ (b : I → E) (μ : MeasureTheory.Measure ((ℕ → J) × E)) [MeasureTheory.IsProbabilityMeasure μ],
+      FlagRecovery.Barrier.Passage.JointStationary μ p v A b → FlagRecovery.Barrier.Passage.CommonNullSet μ (↑r + t) c
+FlagRecovery.Barrier.Passage.JointStationary.strict.{u_1, u_2, u_3} {I : Type u_1} {J : Type u_2} {E : Type u_3}
+  [Fintype I] {p : FlagRecovery.Barrier.Passage.Law I} {v : I → J} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {A : I → E →L[ℝ] E} {b : I → E} {r : ℕ} {t : ℝ} [MeasurableSpace J] [MeasurableSingletonClass J] [MeasurableSpace E]
+  [BorelSpace E] {μ : MeasureTheory.Measure ((ℕ → J) × E)} [MeasureTheory.IsProbabilityMeasure μ]
+  [FiniteDimensional ℝ E] (stat : FlagRecovery.Barrier.Passage.JointStationary μ p v A b)
+  (hr : r + 1 ≤ Module.finrank ℝ E) (ht : t ∈ Set.Ioc 0 1) (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (h : FlagRecovery.Barrier.Passage.observedRate p v A r t < 0) (c : ℝ) (pc : 0 < c) :
+  FlagRecovery.Barrier.Passage.CommonNullSet μ (↑r + t) c
+FlagRecovery.Barrier.Passage.conditional_series.{u_1, u_2, u_3} {I : Type u_1} {J : Type u_2} {E : Type u_3} [Fintype I]
+  [MeasurableSpace I] [MeasurableSingletonClass I] [MeasurableSpace J] [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (p : MeasureTheory.Measure I)
+  [MeasureTheory.IsProbabilityMeasure p] (hp : ∀ (i : I), 0 < p.real {i}) (v : I → J) (A : I → E →L[ℝ] E)
+  [MeasurableSingletonClass J] {a t : ℝ} {r : ℕ} [StandardBorelSpace E] (ha : 0 ≤ a) (ha' : a < 1)
+  (small : ∀ (i : I) (x : E), ‖(A i) x‖ ≤ a * ‖x‖) (hr : r + 1 ≤ Module.finrank ℝ E) (ht : t ∈ Set.Ioc 0 1)
+  (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (test : FlagRecovery.Barrier.Passage.ObservedSavings (FlagRecovery.Barrier.Passage.law p hp) v A r t) :
+  ∃ c > 0,
+    ∀ (b : I → E),
+      ∀ᵐ (ω : ℕ → J) ∂(FlagRecovery.Barrier.Passage.jointSeries p v A b).fst,
+        ∃ X,
+          (∀ (j : ℕ), IsCompact (X j)) ∧
+            ((FlagRecovery.Barrier.Passage.jointSeries p v A b).condKernel ω) (⋃ j, X j)ᶜ = 0 ∧
+              (MeasureTheory.Measure.mkMetric (FlagRecovery.Barrier.Passage.gauge (↑r + t) c)) (⋃ j, X j) = 0
+FlagRecovery.Barrier.Passage.average_limit.{u_1, u_2} {I : Type u_1} [Fintype I] [MeasurableSpace I]
+  [MeasurableSingletonClass I] (p : MeasureTheory.Measure I) [MeasureTheory.IsProbabilityMeasure p]
+  (hp : ∀ (i : I), 0 < p.real {i}) {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {A : I → E →L[ℝ] E} (b : I → E) [Nontrivial E] (inj : ∀ (i : I), Function.Injective ⇑(A i))
+  (negative : FlagRecovery.Barrier.Passage.exponent (FlagRecovery.Barrier.Passage.law p hp) A < 0) :
+  FlagRecovery.Barrier.Passage.Converges p A b
+FlagRecovery.Barrier.Passage.average_gauge.{u_1, u_3} {I : Type u_1} {E : Type u_3} [Fintype I] [MeasurableSpace I]
+  [MeasurableSingletonClass I] [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [FiniteDimensional ℝ E] (p : MeasureTheory.Measure I) [MeasureTheory.IsProbabilityMeasure p]
+  (hp : ∀ (i : I), 0 < p.real {i}) (A : I → E →L[ℝ] E) {t : ℝ} {r : ℕ} (hr : r + 1 ≤ Module.finrank ℝ E)
+  (ht : t ∈ Set.Ioc 0 1) (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (neg : FlagRecovery.Barrier.Passage.exponent (FlagRecovery.Barrier.Passage.law p hp) A < 0)
+  (test : FlagRecovery.Barrier.Passage.FractionalSavings (FlagRecovery.Barrier.Passage.law p hp) A r t) :
+  ∃ c > 0,
+    ∀ (b : I → E),
+      ∃ X,
+        (∀ (j : ℕ), IsCompact (X j)) ∧
+          (MeasureTheory.Measure.map
+                  (FlagRecovery.Barrier.Address.coded (FlagRecovery.Barrier.Address.affine (fun i => ↑(A i)) b))
+                  (FlagRecovery.Barrier.Address.iid p))
+                (⋃ j, X j)ᶜ =
+              0 ∧
+            (MeasureTheory.Measure.mkMetric (FlagRecovery.Barrier.Passage.gauge (↑r + t) c)) (⋃ j, X j) = 0
+FlagRecovery.Barrier.Passage.average_conditional.{u_1, u_2, u_3} {I : Type u_1} {J : Type u_2} {E : Type u_3}
+  [Fintype I] [MeasurableSpace I] [MeasurableSingletonClass I] [MeasurableSpace J] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (p : MeasureTheory.Measure I)
+  [MeasureTheory.IsProbabilityMeasure p] (hp : ∀ (i : I), 0 < p.real {i}) (v : I → J) (A : I → E →L[ℝ] E) {t : ℝ}
+  {r : ℕ} [MeasurableSingletonClass J] [StandardBorelSpace E] (hr : r + 1 ≤ Module.finrank ℝ E) (ht : t ∈ Set.Ioc 0 1)
+  (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (neg : FlagRecovery.Barrier.Passage.exponent (FlagRecovery.Barrier.Passage.law p hp) A < 0)
+  (test : FlagRecovery.Barrier.Passage.ObservedSavings (FlagRecovery.Barrier.Passage.law p hp) v A r t) :
+  ∃ c > 0,
+    ∀ (b : I → E),
+      ∀ᵐ (ω : ℕ → J) ∂(FlagRecovery.Barrier.Passage.jointSeries p v A b).fst,
+        ∃ X,
+          (∀ (j : ℕ), IsCompact (X j)) ∧
+            ((FlagRecovery.Barrier.Passage.jointSeries p v A b).condKernel ω) (⋃ j, X j)ᶜ = 0 ∧
+              (MeasureTheory.Measure.mkMetric (FlagRecovery.Barrier.Passage.gauge (↑r + t) c)) (⋃ j, X j) = 0
+FlagRecovery.Barrier.Passage.modulus_parts.{u_1, u_2} {E : Type u_1} {F : Type u_2} [MetricSpace E] [MeasurableSpace E]
+  [BorelSpace E] [MetricSpace F] [MeasurableSpace F] [BorelSpace F] {X : Set E} {μ : MeasureTheory.Measure E}
+  {a d c u : ℝ} {f : E → F} (ha : a ∈ Set.Ioc 0 1) (hu : 0 ≤ u) (hd : 0 < d) (hc : 0 < c) (full : μ Xᶜ = 0)
+  (null : (MeasureTheory.Measure.mkMetric (FlagRecovery.Barrier.Passage.gauge (a * d) (d * u + c * √a))) X = 0)
+  (hf : Measurable f) {U : ℕ → Set E} (parts : μ (⋃ n, U n)ᶜ = 0)
+  (m : ∀ (n : ℕ), FlagRecovery.Barrier.Passage.ModulusOn a u f (U n)) :
+  (MeasureTheory.Measure.map f μ).MutuallySingular
+    (MeasureTheory.Measure.mkMetric (FlagRecovery.Barrier.Passage.gauge d c))
+FlagRecovery.Barrier.Passage.average_observation.{u_1, u_3, u_4} {I : Type u_1} {E : Type u_3} [Fintype I]
+  [MeasurableSpace I] [MeasurableSingletonClass I] [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+  [BorelSpace E] [FiniteDimensional ℝ E] (p : MeasureTheory.Measure I) [MeasureTheory.IsProbabilityMeasure p]
+  (hp : ∀ (i : I), 0 < p.real {i}) (A : I → E →L[ℝ] E) {t : ℝ} {r : ℕ} {F : Type u_4} [MetricSpace F]
+  [MeasurableSpace F] [BorelSpace F] (hr : r + 1 ≤ Module.finrank ℝ E) (ht : t ∈ Set.Ioc 0 1)
+  (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (neg : FlagRecovery.Barrier.Passage.exponent (FlagRecovery.Barrier.Passage.law p hp) A < 0)
+  (test : FlagRecovery.Barrier.Passage.FractionalSavings (FlagRecovery.Barrier.Passage.law p hp) A r t) :
+  ∃ c > 0,
+    ∀ (b : I → E),
+      have μ :=
+        MeasureTheory.Measure.map
+          (FlagRecovery.Barrier.Address.coded (FlagRecovery.Barrier.Address.affine (fun i => ↑(A i)) b))
+          (FlagRecovery.Barrier.Address.iid p);
+      ∀ (a : NNReal) (d : ℝ),
+        ↑a ∈ Set.Ioc 0 1 →
+          0 < d →
+            ↑a * d = ↑r + t →
+              ∀ (f : E → F),
+                Measurable f →
+                  ∀ (U : ℕ → Set E),
+                    μ (⋃ n, U n)ᶜ = 0 →
+                      (∀ (n : ℕ), ∃ C, HolderOnWith C a f (U n)) →
+                        (MeasureTheory.Measure.map f μ).MutuallySingular
+                          (MeasureTheory.Measure.mkMetric (FlagRecovery.Barrier.Passage.gauge d (c / √↑a)))
+FlagRecovery.Barrier.Passage.conditional_observation.{u_1, u_2, u_3, u_4} {I : Type u_1} {J : Type u_2} {E : Type u_3}
+  [Fintype I] [MeasurableSpace I] [MeasurableSingletonClass I] [MeasurableSpace J] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (p : MeasureTheory.Measure I)
+  [MeasureTheory.IsProbabilityMeasure p] (hp : ∀ (i : I), 0 < p.real {i}) (v : I → J) (A : I → E →L[ℝ] E) {t : ℝ}
+  {r : ℕ} {F : Type u_4} [MetricSpace F] [MeasurableSpace F] [BorelSpace F] [MeasurableSingletonClass J]
+  [StandardBorelSpace E] (hr : r + 1 ≤ Module.finrank ℝ E) (ht : t ∈ Set.Ioc 0 1)
+  (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (neg : FlagRecovery.Barrier.Passage.exponent (FlagRecovery.Barrier.Passage.law p hp) A < 0)
+  (test : FlagRecovery.Barrier.Passage.ObservedSavings (FlagRecovery.Barrier.Passage.law p hp) v A r t) :
+  ∃ c > 0,
+    ∀ (b : I → E),
+      ∀ᵐ (ω : ℕ → J) ∂(FlagRecovery.Barrier.Passage.jointSeries p v A b).fst,
+        have μ := (FlagRecovery.Barrier.Passage.jointSeries p v A b).condKernel ω;
+        ∀ (a : NNReal) (d : ℝ),
+          ↑a ∈ Set.Ioc 0 1 →
+            0 < d →
+              ↑a * d = ↑r + t →
+                ∀ (f : E → F),
+                  Measurable f →
+                    ∀ (U : ℕ → Set E),
+                      μ (⋃ n, U n)ᶜ = 0 →
+                        (∀ (n : ℕ), ∃ C, HolderOnWith C a f (U n)) →
+                          (MeasureTheory.Measure.map f μ).MutuallySingular
+                            (MeasureTheory.Measure.mkMetric (FlagRecovery.Barrier.Passage.gauge d (c / √↑a)))
+FlagRecovery.Barrier.Passage.euclidean_volume.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {r : ℕ} {D : E →L[ℝ] E} (inj : Function.Injective ⇑D) (hr : r ≤ Module.finrank ℝ E) :
+  ‖FlagRecovery.Barrier.Passage.pull r D‖ = FlagRecovery.Barrier.Passage.singularProduct r D
+FlagRecovery.Barrier.Passage.singular_test.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {r : ℕ} {I : Type u_2} [Fintype I] {A : I → E →L[ℝ] E}
+  {p : FlagRecovery.Barrier.Passage.Law I} {t : ℝ} (hi : ∀ (i : I), Function.Injective ⇑(A i))
+  (h : r + 1 ≤ Module.finrank ℝ E) :
+  FlagRecovery.Barrier.Passage.SingularSavings p A r t ↔ FlagRecovery.Barrier.Passage.FractionalSavings p A r t
+FlagRecovery.Barrier.Passage.SingularSavings.carrier.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {r : ℕ} {I : Type u_2} [Fintype I] {A : I → E →L[ℝ] E}
+  {p : FlagRecovery.Barrier.Passage.Law I} {t : ℝ} [MeasurableSpace E] [BorelSpace E] (hr : r + 1 ≤ Module.finrank ℝ E)
+  (ht : t ∈ Set.Ioc 0 1) (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (h : FlagRecovery.Barrier.Passage.SingularSavings p A r t) :
+  ∃ c > 0,
+    ∀ (b : I → E) (μ : MeasureTheory.Measure E) [MeasureTheory.IsProbabilityMeasure μ],
+      FlagRecovery.Barrier.Passage.Stationary μ p A b →
+        ∃ X,
+          (∀ (j : ℕ), IsCompact (X j)) ∧
+            μ (⋃ j, X j)ᶜ = 0 ∧
+              (MeasureTheory.Measure.mkMetric (FlagRecovery.Barrier.Passage.gauge (↑r + t) c)) (⋃ j, X j) = 0
+FlagRecovery.Barrier.Passage.visible_series.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {r : ℕ} {I : Type u_2} {J : Type u_3} [Fintype I] {t : ℝ}
+  [MeasurableSpace E] [BorelSpace E] [MeasurableSpace J] [MeasurableSingletonClass J] [MeasurableSpace I]
+  [MeasurableSingletonClass I] (q : MeasureTheory.Measure I) [MeasureTheory.IsProbabilityMeasure q]
+  (hq : ∀ (i : I), 0 < q.real {i}) (v : I → J) (A : I → E →L[ℝ] E) [StandardBorelSpace E]
+  (hr : r + 1 ≤ Module.finrank ℝ E) (ht : t ∈ Set.Ioc 0 1) (onto : ∀ (i : I), Function.Surjective ⇑(A i))
+  (neg : FlagRecovery.Barrier.Passage.volumeRate (FlagRecovery.Barrier.Passage.law q hq) A 1 < 0)
+  (test : FlagRecovery.Barrier.Passage.VisibleSavings (FlagRecovery.Barrier.Passage.law q hq) v A r t) :
+  ∃ c > 0,
+    ∀ (b : I → E),
+      FlagRecovery.Barrier.Passage.CommonNullSet (FlagRecovery.Barrier.Passage.jointSeries q v A b) (↑r + t) c ∧
+        ∀ᵐ (ω : ℕ → J) ∂(FlagRecovery.Barrier.Passage.jointSeries q v A b).fst,
+          ∃ X,
+            (∀ (j : ℕ), IsCompact (X j)) ∧
+              ((FlagRecovery.Barrier.Passage.jointSeries q v A b).condKernel ω) (⋃ j, X j)ᶜ = 0 ∧
+                (MeasureTheory.Measure.mkMetric (FlagRecovery.Barrier.Passage.gauge (↑r + t) c)) (⋃ j, X j) = 0
+'FlagRecovery.Barrier.Passage.visible_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlagRecovery.Barrier.Passage.Control.interval_moment.{u_1} {I : Type u_1} [Fintype I]
+  {p : FlagRecovery.Barrier.Passage.Law I} {f : List I → ℝ} (h : FlagRecovery.Barrier.Passage.Control p f)
+  (pos : ∀ (n : ℕ), 0 ≤ p.avg n f) :
+  ∃ K ≥ 0, ∀ (j : ℕ), p.avg (4 ^ j) (FlagRecovery.Barrier.Passage.intervalError f) ≤ K * 2 ^ j
+FlagRecovery.Barrier.Passage.logarithm_window.{u_1, u_2} {I : Type u_1} [Fintype I] [MeasurableSpace I]
+  [MeasurableSingletonClass I] (p : MeasureTheory.Measure I) [MeasureTheory.IsProbabilityMeasure p]
+  (hp : ∀ (i : I), 0 < p.real {i}) {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] [Nontrivial V]
+  [FiniteDimensional ℝ V] {T : I → V →L[ℝ] V} (inj : ∀ (i : I), Function.Injective ⇑(T i)) :
+  ∀ᵐ (ω : ℕ → I) ∂FlagRecovery.Barrier.Address.iid p,
+    FlagRecovery.Barrier.Passage.WindowRate ω (FlagRecovery.Barrier.Passage.logOp T)
+      (FlagRecovery.Barrier.Passage.exponent (FlagRecovery.Barrier.Passage.law p hp) T)
+FlagRecovery.Barrier.Passage.singular_window.{u_1, u_2} {I : Type u_1} {E : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {r : ℕ} {A : I → E →L[ℝ] E} [Fintype I] [MeasurableSpace I]
+  [MeasurableSingletonClass I] (p : MeasureTheory.Measure I) [MeasureTheory.IsProbabilityMeasure p]
+  (hp : ∀ (i : I), 0 < p.real {i}) (hi : ∀ (i : I), Function.Injective ⇑(A i)) (hr : r < Module.finrank ℝ E) :
+  ∀ᵐ (ω : ℕ → I) ∂FlagRecovery.Barrier.Address.iid p,
+    FlagRecovery.Barrier.Passage.WindowRate ω
+      (fun w => Real.log ((↑(FlagRecovery.Barrier.Passage.cylinder A w)).singularValues r))
+      (FlagRecovery.Barrier.Passage.volumeRate (FlagRecovery.Barrier.Passage.law p hp) A (r + 1) -
+        FlagRecovery.Barrier.Passage.volumeRate (FlagRecovery.Barrier.Passage.law p hp) A r)
+FlagRecovery.Barrier.Passage.WindowRate.limit.{u_1} {I : Type u_1} {f : List I → ℝ} {a : ℝ} {ω : ℕ → I}
+  (h : FlagRecovery.Barrier.Passage.WindowRate ω f a) :
+  Filter.Tendsto (fun n => f (FlagRecovery.Barrier.Passage.readWord ω n) / ↑n) Filter.atTop (nhds a)
+FlagRecovery.Barrier.Passage.joint_excursions.{u_1, u_2, u_3, u_4} {I : Type u_1} {J : Type u_2} {K : Type u_3}
+  [Fintype I] [Fintype J] [Fintype K] [Nonempty K] {V : J → Type u_4} [(j : J) → NormedAddCommGroup (V j)]
+  [(j : J) → NormedSpace ℝ (V j)] [∀ (j : J), Nontrivial (V j)] [∀ (j : J), FiniteDimensional ℝ (V j)]
+  (T : (j : J) → I → V j →L[ℝ] V j) (a : K → J → ℝ) [MeasurableSpace I] [MeasurableSingletonClass I]
+  (q : MeasureTheory.Measure I) [MeasureTheory.IsProbabilityMeasure q] (hq : ∀ (i : I), 0 < q.real {i})
+  (inj : ∀ (j : J) (i : I), Function.Injective ⇑(T j i)) (pos : ∀ (k : K) (j : J), 0 ≤ a k j)
+  (lo : FlagRecovery.Barrier.Passage.jointRate T a (FlagRecovery.Barrier.Passage.law q hq) ≤ 0) :
+  FlagRecovery.Barrier.Passage.Excursions q (FlagRecovery.Barrier.Passage.jointCost T a) ↔
+    ∃ w, ∀ (k : K), ∑ j, a k j * FlagRecovery.Barrier.Passage.logOp (T j) w < 0
+FlagRecovery.Barrier.Passage.joint_window.{u_1, u_2, u_3, u_4} {I : Type u_1} {J : Type u_2} {K : Type u_3} [Fintype I]
+  [Fintype J] [Fintype K] [Nonempty K] {V : J → Type u_4} [(j : J) → NormedAddCommGroup (V j)]
+  [(j : J) → NormedSpace ℝ (V j)] [∀ (j : J), Nontrivial (V j)] [∀ (j : J), FiniteDimensional ℝ (V j)]
+  (T : (j : J) → I → V j →L[ℝ] V j) (a : K → J → ℝ) [MeasurableSpace I] [MeasurableSingletonClass I]
+  (q : MeasureTheory.Measure I) [MeasureTheory.IsProbabilityMeasure q] (hq : ∀ (i : I), 0 < q.real {i})
+  (inj : ∀ (j : J) (i : I), Function.Injective ⇑(T j i)) (pos : ∀ (k : K) (j : J), 0 ≤ a k j) :
+  ∀ᵐ (ω : ℕ → I) ∂FlagRecovery.Barrier.Address.iid q,
+    FlagRecovery.Barrier.Passage.WindowRate ω (FlagRecovery.Barrier.Passage.jointCost T a)
+      (FlagRecovery.Barrier.Passage.jointRate T a (FlagRecovery.Barrier.Passage.law q hq))
+structure FlagRecovery.Barrier.Passage.Law.{u_1} (I : Type u_1) [Fintype I] : Type u_1
+number of parameters: 2
+fields:
+  FlagRecovery.Barrier.Passage.Law.p : I → ℝ
+  FlagRecovery.Barrier.Passage.Law.pos : ∀ (i : I), 0 < self.p i
+  FlagRecovery.Barrier.Passage.Law.total : ∑ i, self.p i = 1
+constructor:
+  FlagRecovery.Barrier.Passage.Law.mk.{u_1} {I : Type u_1} [Fintype I] (p : I → ℝ) (pos : ∀ (i : I), 0 < p i)
+    (total : ∑ i, p i = 1) : FlagRecovery.Barrier.Passage.Law I
+def FlagRecovery.Barrier.Passage.Law.entropy.{u_1} : {I : Type u_1} →
+  [inst : Fintype I] → FlagRecovery.Barrier.Passage.Law I → ℝ :=
+fun {I} [Fintype I] p => ∑ i, p.p i * -Real.log (p.p i)
+def FlagRecovery.Barrier.Passage.prodOp.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → (I → V →L[ℝ] V) → List I → V →L[ℝ] V :=
+fun {I} {V} [NormedAddCommGroup V] [NormedSpace ℝ V] T x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List I) → List.below x → V →L[ℝ] V) x with
+      | [] => fun x => 1
+      | i :: w => fun x => x.1 * T i)
+      f
+@[reducible] def FlagRecovery.Barrier.Passage.opChain.{u_1, u_2} : {I : Type u_1} →
+  [inst : Fintype I] →
+    FlagRecovery.Barrier.Passage.Law I →
+      {V : Type u_2} →
+        [inst_1 : NormedAddCommGroup V] →
+          [inst_2 : NormedSpace ℝ V] → (I → V →L[ℝ] V) → FlagRecovery.Barrier.Chain (V →L[ℝ] V) I :=
+fun {I} [Fintype I] p {V} [NormedAddCommGroup V] [NormedSpace ℝ V] T => p.run fun i B => T i * B
+def FlagRecovery.Barrier.Passage.logmean.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} →
+    [inst : Fintype I] →
+      [inst_1 : NormedAddCommGroup V] →
+        [inst_2 : NormedSpace ℝ V] → FlagRecovery.Barrier.Passage.Law I → (I → V →L[ℝ] V) → ℕ → ℝ :=
+fun {I} {V} [Fintype I] [NormedAddCommGroup V] [NormedSpace ℝ V] p T n =>
+  (FlagRecovery.Barrier.Passage.opChain p T).atTime FlagRecovery.Barrier.Passage.height n 1
+def FlagRecovery.Barrier.Passage.exponent.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} →
+    [inst : Fintype I] →
+      [inst_1 : NormedAddCommGroup V] →
+        [inst_2 : NormedSpace ℝ V] → FlagRecovery.Barrier.Passage.Law I → (I → V →L[ℝ] V) → ℝ :=
+fun {I} {V} [Fintype I] [NormedAddCommGroup V] [NormedSpace ℝ V] p T =>
+  sInf ((fun n => FlagRecovery.Barrier.Passage.logmean p T n / ↑n) '' Set.Ici 1)
+def FlagRecovery.Barrier.Passage.rescale.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} →
+    [inst : Fintype I] →
+      [inst_1 : NormedAddCommGroup V] →
+        [inst_2 : NormedSpace ℝ V] → FlagRecovery.Barrier.Passage.Law I → (I → V →L[ℝ] V) → I → V →L[ℝ] V :=
+fun {I} {V} [Fintype I] [NormedAddCommGroup V] [NormedSpace ℝ V] p T i => (p.p i)⁻¹ • T i
+@[reducible] def FlagRecovery.Barrier.Passage.StrongAction.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → (I → V →L[ℝ] V) → Prop :=
+fun {I} {V} [NormedAddCommGroup V] [NormedSpace ℝ V] T => FlagRecovery.Barrier.Irreducible.Strong fun i => ↑(T i)
+def FlagRecovery.Barrier.Irreducible.Strong.{u_1, u_2} : {V : Type u_1} →
+  {I : Type u_2} → [inst : AddCommGroup V] → [inst_1 : _root_.Module ℝ V] → (I → V →ₗ[ℝ] V) → Prop :=
+fun {V} {I} [AddCommGroup V] [_root_.Module ℝ V] T =>
+  ∀ (F : Set (Submodule ℝ V)),
+    F.Finite →
+      (∀ W ∈ F, W ≠ ⊤) →
+        (∀ (i : I),
+            Set.MapsTo (⇑(T i)) (FlagRecovery.Barrier.Irreducible.covered F)
+              (FlagRecovery.Barrier.Irreducible.covered F)) →
+          ∀ v ∈ FlagRecovery.Barrier.Irreducible.covered F, v = 0
+def FlagRecovery.Barrier.Passage.Elliptic.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → (I → V →L[ℝ] V) → Prop :=
+fun {I} {V} [NormedAddCommGroup V] [NormedSpace ℝ V] T =>
+  ∃ B a, 0 < a ∧ (∀ (x : V), a * ‖x‖ ^ 2 ≤ (B x) x) ∧ ∀ (i : I) (x : V), (B ((T i) x)) ((T i) x) = (B x) x
+def FlagRecovery.Barrier.Passage.TwoSided.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → (I → V →L[ℝ] V) → Prop :=
+fun {I} {V} [NormedAddCommGroup V] [NormedSpace ℝ V] T =>
+  ∃ K,
+    0 < K ∧
+      ∀ (w : List I) (x : V),
+        ‖(FlagRecovery.Barrier.Passage.prodOp T w) x‖ ≤ K * ‖x‖ ∧
+          ‖x‖ ≤ K * ‖(FlagRecovery.Barrier.Passage.prodOp T w) x‖
+def FlagRecovery.Barrier.Passage.BelowOrCritical.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} →
+    [inst : Fintype I] →
+      [inst_1 : NormedAddCommGroup V] →
+        [inst_2 : NormedSpace ℝ V] → FlagRecovery.Barrier.Passage.Law I → (I → V →L[ℝ] V) → Prop :=
+fun {I} {V} [Fintype I] [NormedAddCommGroup V] [NormedSpace ℝ V] p T =>
+  FlagRecovery.Barrier.Passage.exponent p T + p.entropy < 0 ∨
+    FlagRecovery.Barrier.Passage.exponent p T + p.entropy = 0 ∧
+      FlagRecovery.Barrier.Passage.StrongAction T ∧
+        ¬FlagRecovery.Barrier.Passage.Elliptic (FlagRecovery.Barrier.Passage.rescale p T)
+@[reducible] def FlagRecovery.Barrier.Passage.Form.{u_2} : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → ℕ → Type (max u_2 0) :=
+fun E [NormedAddCommGroup E] [NormedSpace ℝ E] r => E [⋀^Fin r]→L[ℝ] ℝ
+def FlagRecovery.Barrier.Passage.pull.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      (r : ℕ) → (E →L[ℝ] E) → FlagRecovery.Barrier.Passage.Form E r →L[ℝ] FlagRecovery.Barrier.Passage.Form E r :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] r D => ContinuousAlternatingMap.compContinuousLinearMapCLM D
+def FlagRecovery.Barrier.Passage.Stationary.{u_1, u_2} : {I : Type u_1} →
+  {E : Type u_2} →
+    [inst : Fintype I] →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℝ E] →
+          [inst_3 : MeasurableSpace E] →
+            MeasureTheory.Measure E → FlagRecovery.Barrier.Passage.Law I → (I → E →L[ℝ] E) → (I → E) → Prop :=
+fun {I} {E} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] μ p A b =>
+  ∀ (S : Set E), MeasurableSet S → μ.real S = ∑ i, p.p i * μ.real ((fun x => (A i) x + b i) ⁻¹' S)
+def FlagRecovery.Barrier.Passage.law.{u_1} : {I : Type u_1} →
+  [inst : Fintype I] →
+    [inst_1 : MeasurableSpace I] →
+      [MeasurableSingletonClass I] →
+        (p : MeasureTheory.Measure I) →
+          [MeasureTheory.IsProbabilityMeasure p] → (∀ (i : I), 0 < p.real {i}) → FlagRecovery.Barrier.Passage.Law I :=
+fun {I} [Fintype I] [MeasurableSpace I] [MeasurableSingletonClass I] p [MeasureTheory.IsProbabilityMeasure p] hp =>
+  { p := fun i => p.real {i}, pos := hp, total := ⋯ }
+@[reducible] def FlagRecovery.Barrier.Address.iid.{u_1} : {I : Type u_1} →
+  [inst : MeasurableSpace I] → MeasureTheory.Measure I → MeasureTheory.Measure (ℕ → I) :=
+fun {I} [MeasurableSpace I] p => MeasureTheory.Measure.infinitePi fun x => p
+def FlagRecovery.Barrier.Address.coded.{u_1, u_2} : {I : Type u_1} →
+  {E : Type u_2} → [NormedAddCommGroup E] → (I → E → E) → (ℕ → I) → E :=
+fun {I} {E} [NormedAddCommGroup E] f ω => Filter.atTop.limUnder fun n => FlagRecovery.Barrier.Address.partialPoint f n ω
+def FlagRecovery.Barrier.Passage.SimpleAction.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → (I → V →L[ℝ] V) → Prop :=
+fun {I} {V} [NormedAddCommGroup V] [NormedSpace ℝ V] T =>
+  ∀ (W : Submodule ℝ V), (∀ (i : I), ∀ x ∈ W, (T i) x ∈ W) → W = ⊥ ∨ W = ⊤
+structure FlagRecovery.Barrier.Passage.LeastOrbit.{u_1, u_2} {I : Type u_1} {V : Type u_2} [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (T : I → V →L[ℝ] V) (W : Submodule ℝ V) : Prop
+number of parameters: 6
+fields:
+  FlagRecovery.Barrier.Passage.LeastOrbit.nz : W ≠ ⊥
+  FlagRecovery.Barrier.Passage.LeastOrbit.finite : (FlagRecovery.Barrier.Passage.trips T W).Finite
+  FlagRecovery.Barrier.Passage.LeastOrbit.small : ∀ (D : Submodule ℝ V),
+      D ≠ ⊥ → (FlagRecovery.Barrier.Passage.trips T D).Finite → Module.finrank ℝ ↥W ≤ Module.finrank ℝ ↥D
+constructor:
+  FlagRecovery.Barrier.Passage.LeastOrbit.mk.{u_1, u_2} {I : Type u_1} {V : Type u_2} [NormedAddCommGroup V]
+    [NormedSpace ℝ V] {T : I → V →L[ℝ] V} {W : Submodule ℝ V} (nz : W ≠ ⊥)
+    (finite : (FlagRecovery.Barrier.Passage.trips T W).Finite)
+    (small :
+      ∀ (D : Submodule ℝ V),
+        D ≠ ⊥ → (FlagRecovery.Barrier.Passage.trips T D).Finite → Module.finrank ℝ ↥W ≤ Module.finrank ℝ ↥D) :
+    FlagRecovery.Barrier.Passage.LeastOrbit T W
+def FlagRecovery.Barrier.Passage.logOp.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → (I → V →L[ℝ] V) → List I → ℝ :=
+fun {I} {V} [NormedAddCommGroup V] [NormedSpace ℝ V] T w =>
+  FlagRecovery.Barrier.Passage.height (FlagRecovery.Barrier.Passage.prodOp T w)
+def FlagRecovery.Barrier.Passage.Fourth.{u_1} : {I : Type u_1} →
+  [inst : Fintype I] → FlagRecovery.Barrier.Passage.Law I → (List I → ℝ) → ℝ → Prop :=
+fun {I} [Fintype I] p f K => ∀ (j : ℕ), p.avg (2 ^ j) (FlagRecovery.Barrier.Passage.cost4 f) ≤ K * ↑(2 ^ j) ^ 2
+structure FlagRecovery.Barrier.Passage.Control.{u_1} {I : Type u_1} [Fintype I] (p : FlagRecovery.Barrier.Passage.Law I)
+  (f : List I → ℝ) : Prop
+number of parameters: 4
+fields:
+  FlagRecovery.Barrier.Passage.Control.nil : f [] = 0
+  FlagRecovery.Barrier.Passage.Control.sub : ∀ (u v : List I), f (u ++ v) ≤ f u + f v
+  FlagRecovery.Barrier.Passage.Control.bias : ∃ L ≥ 0,
+      ∀ (w : List I),
+        0 < w.length →
+          ∀ (s : ℝ),
+            f w + s ≤ -L →
+              ∃ K ≥ 0,
+                ∀ (t : ℝ) (ht : t ∈ Set.Ioo 0 1),
+                  FlagRecovery.Barrier.Passage.Fourth (FlagRecovery.Barrier.Passage.replaceLaw p w ht)
+                    (FlagRecovery.Barrier.Passage.shifted f (t * s)) K
+constructor:
+  FlagRecovery.Barrier.Passage.Control.mk.{u_1} {I : Type u_1} [Fintype I] {p : FlagRecovery.Barrier.Passage.Law I}
+    {f : List I → ℝ} (nil : f [] = 0) (sub : ∀ (u v : List I), f (u ++ v) ≤ f u + f v)
+    (bias :
+      ∃ L ≥ 0,
+        ∀ (w : List I),
+          0 < w.length →
+            ∀ (s : ℝ),
+              f w + s ≤ -L →
+                ∃ K ≥ 0,
+                  ∀ (t : ℝ) (ht : t ∈ Set.Ioo 0 1),
+                    FlagRecovery.Barrier.Passage.Fourth (FlagRecovery.Barrier.Passage.replaceLaw p w ht)
+                      (FlagRecovery.Barrier.Passage.shifted f (t * s)) K) :
+    FlagRecovery.Barrier.Passage.Control p f
+def FlagRecovery.Barrier.Passage.UpperRate.{u_1} : {I : Type u_1} →
+  [inst : Fintype I] → FlagRecovery.Barrier.Passage.Law I → (List I → ℝ) → ℝ → Prop :=
+fun {I} [Fintype I] p f a => FlagRecovery.Barrier.Passage.Control p (FlagRecovery.Barrier.Passage.center f a)
+def FlagRecovery.Barrier.Passage.replaceLaw.{u_1} : {I : Type u_1} →
+  [inst : Fintype I] →
+    FlagRecovery.Barrier.Passage.Law I →
+      (w : List I) → {t : ℝ} → t ∈ Set.Ioo 0 1 → FlagRecovery.Barrier.Passage.Law (Fin w.length → I) :=
+fun {I} [Fintype I] p w {t} ht => (p.blocks w.length).insert w.get ht
+def FlagRecovery.Barrier.Passage.Crosses.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} →
+    [inst : Fintype I] →
+      [inst_1 : NormedAddCommGroup V] →
+        [inst_2 : NormedSpace ℝ V] → FlagRecovery.Barrier.Passage.Law I → (I → V →L[ℝ] V) → Prop :=
+fun {I} {V} [Fintype I] [NormedAddCommGroup V] [NormedSpace ℝ V] p T =>
+  ∀ (l ε : ℝ), 0 < l → 0 < ε → ∃ n, (FlagRecovery.Barrier.Passage.opChain p T).live (fun B => ‖B‖ - l) n 1 < ε
+def FlagRecovery.Barrier.Passage.Deep.{u_1} : {I : Type u_1} →
+  [inst : Fintype I] → FlagRecovery.Barrier.Passage.Law I → (List I → ℝ) → Prop :=
+fun {I} [Fintype I] p f =>
+  ∃ c > 0,
+    ∀ (A ε : ℝ),
+      0 < ε → ∃ n, (FlagRecovery.Barrier.Passage.history p).live (FlagRecovery.Barrier.Passage.barrier f c A) n [] < ε
+def FlagRecovery.Barrier.Passage.wave : ℝ → ℝ :=
+fun x => √x * √(FlagRecovery.Barrier.Passage.loglog x)
+def FlagRecovery.Barrier.Passage.Excursions.{u_1} : {I : Type u_1} →
+  [inst : MeasurableSpace I] → MeasureTheory.Measure I → (List I → ℝ) → Prop :=
+fun {I} [MeasurableSpace I] p f =>
+  ∃ c > 0,
+    ∀ᵐ (ω : ℕ → I) ∂FlagRecovery.Barrier.Address.iid p,
+      ∀ (A : ℝ) (m : ℕ),
+        ∃ n ≥ m, f (FlagRecovery.Barrier.Passage.readWord ω n) + c * FlagRecovery.Barrier.Passage.wave ↑n ≤ -A
+def FlagRecovery.Barrier.Passage.cylinder.{u_1, u_2} : {I : Type u_1} →
+  {E : Type u_2} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (I → E →L[ℝ] E) → List I → E →L[ℝ] E :=
+fun {I} {E} [NormedAddCommGroup E] [NormedSpace ℝ E] A w => (List.map A w).prod
+def FlagRecovery.Barrier.Passage.Savings.{u_1, u_2} : {I : Type u_1} →
+  {E : Type u_2} →
+    [inst : Fintype I] →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℝ E] → FlagRecovery.Barrier.Passage.Law I → (I → E →L[ℝ] E) → ℕ → Prop :=
+fun {I} {E} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E] p A r =>
+  FlagRecovery.Barrier.Passage.threshold p A r < 0 ∨
+    FlagRecovery.Barrier.Passage.threshold p A r = 0 ∧
+      ∃ w, ‖FlagRecovery.Barrier.Passage.pull r (FlagRecovery.Barrier.Passage.cylinder A w)‖ < p.weight w
+def FlagRecovery.Barrier.Passage.fractionalRate.{u_1, u_2} : {I : Type u_1} →
+  {E : Type u_2} →
+    [inst : Fintype I] →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℝ E] → FlagRecovery.Barrier.Passage.Law I → (I → E →L[ℝ] E) → ℕ → ℝ → ℝ :=
+fun {I} {E} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E] p A r t =>
+  FlagRecovery.Barrier.Passage.blend t
+      (FlagRecovery.Barrier.Passage.exponent p fun i => FlagRecovery.Barrier.Passage.pull r (A i))
+      (FlagRecovery.Barrier.Passage.exponent p fun i => FlagRecovery.Barrier.Passage.pull (r + 1) (A i)) +
+    p.entropy
+def FlagRecovery.Barrier.Passage.exteriorCost.{u_2} : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → ℕ → ℝ → (E →L[ℝ] E) → ℝ :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] r t D =>
+  Real.exp
+    (FlagRecovery.Barrier.Passage.blend t (Real.log ‖FlagRecovery.Barrier.Passage.pull r D‖)
+      (Real.log ‖FlagRecovery.Barrier.Passage.pull (r + 1) D‖))
+def FlagRecovery.Barrier.Passage.FractionalSavings.{u_1, u_2} : {I : Type u_1} →
+  {E : Type u_2} →
+    [inst : Fintype I] →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℝ E] → FlagRecovery.Barrier.Passage.Law I → (I → E →L[ℝ] E) → ℕ → ℝ → Prop :=
+fun {I} {E} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E] p A r t =>
+  FlagRecovery.Barrier.Passage.fractionalRate p A r t < 0 ∨
+    FlagRecovery.Barrier.Passage.fractionalRate p A r t = 0 ∧
+      ∃ w, FlagRecovery.Barrier.Passage.exteriorCost r t (FlagRecovery.Barrier.Passage.cylinder A w) < p.weight w
+def FlagRecovery.Barrier.Passage.gauge : ℝ → ℝ → ENNReal → ENNReal :=
+fun s c r => r ^ s * ENNReal.ofReal (Real.exp (c * FlagRecovery.Barrier.Passage.wave (-Real.log r.toReal)))
+def FlagRecovery.Barrier.Passage.rowMass.{u_1, u_2} : {I : Type u_1} →
+  {J : Type u_2} → [inst : Fintype I] → FlagRecovery.Barrier.Passage.Law I → (I → J) → J → ℝ :=
+fun {I} {J} [Fintype I] p v j => ∑ i, if v i = j then p.p i else 0
+def FlagRecovery.Barrier.Passage.conditionalWeight.{u_1, u_2} : {I : Type u_1} →
+  {J : Type u_2} → [inst : Fintype I] → FlagRecovery.Barrier.Passage.Law I → (I → J) → I → ℝ :=
+fun {I} {J} [Fintype I] p v i => p.p i / FlagRecovery.Barrier.Passage.rowMass p v (v i)
+def FlagRecovery.Barrier.Passage.conditionalWord.{u_1, u_2} : {I : Type u_1} →
+  {J : Type u_2} → [inst : Fintype I] → FlagRecovery.Barrier.Passage.Law I → (I → J) → List I → ℝ :=
+fun {I} {J} [Fintype I] p v x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List I) → List.below x → ℝ) x with
+      | [] => fun x => 1
+      | i :: w => fun x => FlagRecovery.Barrier.Passage.conditionalWeight p v i * x.1)
+      f
+def FlagRecovery.Barrier.Passage.conditionalEntropy.{u_1, u_2} : {I : Type u_1} →
+  {J : Type u_2} → [inst : Fintype I] → FlagRecovery.Barrier.Passage.Law I → (I → J) → ℝ :=
+fun {I} {J} [Fintype I] p v => ∑ i, p.p i * -Real.log (FlagRecovery.Barrier.Passage.conditionalWeight p v i)
+def FlagRecovery.Barrier.Passage.observedRate.{u_1, u_2, u_3} : {I : Type u_1} →
+  {J : Type u_2} →
+    {E : Type u_3} →
+      [inst : Fintype I] →
+        [inst_1 : NormedAddCommGroup E] →
+          [inst_2 : NormedSpace ℝ E] → FlagRecovery.Barrier.Passage.Law I → (I → J) → (I → E →L[ℝ] E) → ℕ → ℝ → ℝ :=
+fun {I} {J} {E} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E] p v A r t =>
+  FlagRecovery.Barrier.Passage.blend t
+      (FlagRecovery.Barrier.Passage.exponent p fun i => FlagRecovery.Barrier.Passage.pull r (A i))
+      (FlagRecovery.Barrier.Passage.exponent p fun i => FlagRecovery.Barrier.Passage.pull (r + 1) (A i)) +
+    FlagRecovery.Barrier.Passage.conditionalEntropy p v
+def FlagRecovery.Barrier.Passage.ObservedSavings.{u_1, u_2, u_3} : {I : Type u_1} →
+  {J : Type u_2} →
+    {E : Type u_3} →
+      [inst : Fintype I] →
+        [inst_1 : NormedAddCommGroup E] →
+          [inst_2 : NormedSpace ℝ E] → FlagRecovery.Barrier.Passage.Law I → (I → J) → (I → E →L[ℝ] E) → ℕ → ℝ → Prop :=
+fun {I} {J} {E} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E] p v A r t =>
+  FlagRecovery.Barrier.Passage.observedRate p v A r t < 0 ∨
+    FlagRecovery.Barrier.Passage.observedRate p v A r t = 0 ∧
+      ∃ w,
+        FlagRecovery.Barrier.Passage.exteriorCost r t (FlagRecovery.Barrier.Passage.cylinder A w) <
+          FlagRecovery.Barrier.Passage.conditionalWord p v w
+def FlagRecovery.Barrier.Passage.JointStationary.{u_1, u_2, u_3} : {I : Type u_1} →
+  {J : Type u_2} →
+    {E : Type u_3} →
+      [inst : Fintype I] →
+        [inst_1 : NormedAddCommGroup E] →
+          [inst_2 : NormedSpace ℝ E] →
+            [inst_3 : MeasurableSpace J] →
+              [inst_4 : MeasurableSpace E] →
+                MeasureTheory.Measure ((ℕ → J) × E) →
+                  FlagRecovery.Barrier.Passage.Law I → (I → J) → (I → E →L[ℝ] E) → (I → E) → Prop :=
+fun {I} {J} {E} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace J] [MeasurableSpace E] μ p v A
+    b =>
+  ∀ (S : Set ((ℕ → J) × E)),
+    MeasurableSet S → μ.real S = ∑ i, p.p i * μ.real (FlagRecovery.Barrier.Passage.letterPair v A b i ⁻¹' S)
+def FlagRecovery.Barrier.Passage.CommonNullSet.{u_1, u_2} : {J : Type u_1} →
+  {E : Type u_2} →
+    [inst : MeasurableSpace J] →
+      [inst_1 : MeasurableSpace E] →
+        [inst_2 : MetricSpace E] → [BorelSpace E] → MeasureTheory.Measure ((ℕ → J) × E) → ℝ → ℝ → Prop :=
+fun {J} {E} [MeasurableSpace J] [MeasurableSpace E] [MetricSpace E] [BorelSpace E] μ s c =>
+  ∃ S,
+    (∀ (n : ℕ), MeasurableSet (S n)) ∧
+      μ (⋃ n, S n)ᶜ = 0 ∧
+        ∀ (ω : ℕ → J) (n : ℕ),
+          IsCompact (FlagRecovery.Barrier.Passage.fiberAt (S n) ω) ∧
+            (MeasureTheory.Measure.mkMetric (FlagRecovery.Barrier.Passage.gauge s c))
+                (FlagRecovery.Barrier.Passage.fiberAt (S n) ω) =
+              0
+def FlagRecovery.Barrier.Passage.Converges.{u_1, u_2} : {I : Type u_1} →
+  [inst : MeasurableSpace I] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℝ E] →
+          (p : MeasureTheory.Measure I) → [MeasureTheory.IsProbabilityMeasure p] → (I → E →L[ℝ] E) → (I → E) → Prop :=
+fun {I} [MeasurableSpace I] {E} [NormedAddCommGroup E] [NormedSpace ℝ E] p [MeasureTheory.IsProbabilityMeasure p] A b =>
+  have f := FlagRecovery.Barrier.Address.affine (fun i => ↑(A i)) b;
+  ∀ᵐ (ω : ℕ → I) ∂FlagRecovery.Barrier.Address.iid p,
+    Filter.Tendsto (fun n => FlagRecovery.Barrier.Address.partialPoint f n ω) Filter.atTop
+      (nhds (FlagRecovery.Barrier.Address.coded f ω))
+def FlagRecovery.Barrier.Passage.jointSeries.{u_1, u_2, u_3} : {I : Type u_1} →
+  {J : Type u_2} →
+    {E : Type u_3} →
+      [inst : MeasurableSpace I] →
+        [inst_1 : MeasurableSpace J] →
+          [inst_2 : NormedAddCommGroup E] →
+            [inst_3 : NormedSpace ℝ E] →
+              [inst_4 : MeasurableSpace E] →
+                (p : MeasureTheory.Measure I) →
+                  [MeasureTheory.IsProbabilityMeasure p] →
+                    (I → J) → (I → E →L[ℝ] E) → (I → E) → MeasureTheory.Measure ((ℕ → J) × E) :=
+fun {I} {J} {E} [MeasurableSpace I] [MeasurableSpace J] [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] p
+    [MeasureTheory.IsProbabilityMeasure p] v A b =>
+  MeasureTheory.Measure.map (FlagRecovery.Barrier.Passage.readPair v A b) (FlagRecovery.Barrier.Address.iid p)
+def FlagRecovery.Barrier.Passage.ModulusOn.{u_1, u_2} : {E : Type u_1} →
+  {F : Type u_2} → [MetricSpace E] → [MetricSpace F] → ℝ → ℝ → (E → F) → Set E → Prop :=
+fun {E} {F} [MetricSpace E] [MetricSpace F] a u f X =>
+  ∃ L ≥ 0,
+    ∀ (T : Set E),
+      Metric.ediam T ≤ 1 →
+        Metric.ediam (f '' (T ∩ X)) ≤
+          ENNReal.ofReal (Real.exp L) * FlagRecovery.Barrier.Passage.gauge a u (Metric.ediam T)
+def FlagRecovery.Barrier.Passage.singularProduct.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℝ E] → [FiniteDimensional ℝ E] → ℕ → (E →L[ℝ] E) → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] r D =>
+  ∏ i ∈ Finset.range r, (↑D).singularValues i
+def FlagRecovery.Barrier.Passage.singularCost.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] → [FiniteDimensional ℝ E] → ℕ → ℝ → (E →L[ℝ] E) → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] r t D =>
+  FlagRecovery.Barrier.Passage.singularProduct r D * (↑D).singularValues r ^ t
+def FlagRecovery.Barrier.Passage.volumeRate.{u_1, u_2} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        {I : Type u_2} → [inst_3 : Fintype I] → FlagRecovery.Barrier.Passage.Law I → (I → E →L[ℝ] E) → ℕ → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {I} [Fintype I] p A r =>
+  sInf
+    ((fun n =>
+        (p.avg n fun w =>
+            Real.log (FlagRecovery.Barrier.Passage.singularProduct r (FlagRecovery.Barrier.Passage.cylinder A w))) /
+          ↑n) ''
+      Set.Ici 1)
+def FlagRecovery.Barrier.Passage.singularRate.{u_1, u_2} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        {I : Type u_2} → [inst_3 : Fintype I] → FlagRecovery.Barrier.Passage.Law I → (I → E →L[ℝ] E) → ℕ → ℝ → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {I} [Fintype I] p A r t =>
+  FlagRecovery.Barrier.Passage.blend t (FlagRecovery.Barrier.Passage.volumeRate p A r)
+    (FlagRecovery.Barrier.Passage.volumeRate p A (r + 1))
+def FlagRecovery.Barrier.Passage.SingularSavings.{u_1, u_2} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        {I : Type u_2} → [inst_3 : Fintype I] → FlagRecovery.Barrier.Passage.Law I → (I → E →L[ℝ] E) → ℕ → ℝ → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {I} [Fintype I] p A r t =>
+  have g := FlagRecovery.Barrier.Passage.singularRate p A r t + p.entropy;
+  g < 0 ∨
+    g = 0 ∧ ∃ w, FlagRecovery.Barrier.Passage.singularCost r t (FlagRecovery.Barrier.Passage.cylinder A w) < p.weight w
+def FlagRecovery.Barrier.Passage.VisibleSavings.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        {I : Type u_2} →
+          {J : Type u_3} →
+            [inst_3 : Fintype I] → FlagRecovery.Barrier.Passage.Law I → (I → J) → (I → E →L[ℝ] E) → ℕ → ℝ → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {I} {J} [Fintype I] p v A r t =>
+  have g := FlagRecovery.Barrier.Passage.singularRate p A r t + FlagRecovery.Barrier.Passage.conditionalEntropy p v;
+  g < 0 ∨
+    g = 0 ∧
+      ∃ w,
+        FlagRecovery.Barrier.Passage.singularCost r t (FlagRecovery.Barrier.Passage.cylinder A w) <
+          FlagRecovery.Barrier.Passage.conditionalWord p v w
+def FlagRecovery.Barrier.Passage.WindowRate.{u_1} : {I : Type u_1} → (ℕ → I) → (List I → ℝ) → ℝ → Prop :=
+fun {I} ω f a =>
+  ∀ ε > 0,
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∀ (u x v : List I),
+        u ++ x ++ v = FlagRecovery.Barrier.Passage.readWord ω n → |FlagRecovery.Barrier.Passage.center f a x| < ε * ↑n
+def FlagRecovery.Barrier.Passage.jointCost.{u_1, u_2, u_3, u_4} : {I : Type u_1} →
+  {J : Type u_2} →
+    {K : Type u_3} →
+      [Fintype J] →
+        [Fintype K] →
+          [Nonempty K] →
+            {V : J → Type u_4} →
+              [inst : (j : J) → NormedAddCommGroup (V j)] →
+                [inst_1 : (j : J) → NormedSpace ℝ (V j)] → ((j : J) → I → V j →L[ℝ] V j) → (K → J → ℝ) → List I → ℝ :=
+fun {I} {J} {K} [Fintype J] [Fintype K] [Nonempty K] {V} [(j : J) → NormedAddCommGroup (V j)]
+    [(j : J) → NormedSpace ℝ (V j)] T a w =>
+  Finset.univ.sup' ⋯ fun k => ∑ j, a k j * FlagRecovery.Barrier.Passage.logOp (T j) w
+def FlagRecovery.Barrier.Passage.jointRate.{u_1, u_2, u_3, u_4} : {I : Type u_1} →
+  {J : Type u_2} →
+    {K : Type u_3} →
+      [inst : Fintype I] →
+        [Fintype J] →
+          [Fintype K] →
+            [Nonempty K] →
+              {V : J → Type u_4} →
+                [inst_4 : (j : J) → NormedAddCommGroup (V j)] →
+                  [inst_5 : (j : J) → NormedSpace ℝ (V j)] →
+                    ((j : J) → I → V j →L[ℝ] V j) → (K → J → ℝ) → FlagRecovery.Barrier.Passage.Law I → ℝ :=
+fun {I} {J} {K} [Fintype I] [Fintype J] [Fintype K] [Nonempty K] {V} [(j : J) → NormedAddCommGroup (V j)]
+    [(j : J) → NormedSpace ℝ (V j)] T a p =>
+  Finset.univ.sup' ⋯ fun k => ∑ j, a k j * FlagRecovery.Barrier.Passage.exponent p (T j)
+def FlagRecovery.Barrier.Passage.complexMatrix.{u_1, u_2} : {ι : Type u_1} →
+  {V : Type u_2} →
+    [Fintype ι] →
+      [DecidableEq ι] →
+        [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → Module.Basis ι ℝ V → (V →L[ℝ] V) → Matrix ι ι ℂ :=
+fun {ι} {V} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup V] [NormedSpace ℝ V] b T =>
+  ((LinearMap.toMatrixAlgEquiv b) ↑T).map Complex.ofReal
+def FlagRecovery.Barrier.Passage.iteratedScale : ℕ → ℝ :=
+fun n => √(2 * ↑n * Real.log (Real.log ↑n))
+def FlagRecovery.Barrier.Passage.normLower.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → (I → V →L[ℝ] V) → (ℕ → I) → ENNReal :=
+fun {I} {V} [NormedAddCommGroup V] [NormedSpace ℝ V] T ω =>
+  Filter.liminf
+    (fun n => ENNReal.ofReal ‖FlagRecovery.Barrier.Passage.prodOp T (FlagRecovery.Barrier.Passage.readWord ω n)‖)
+    Filter.atTop
+def FlagRecovery.Barrier.Passage.logLower.{u_1, u_2} : {I : Type u_1} →
+  {V : Type u_2} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → (I → V →L[ℝ] V) → (ℕ → I) → EReal :=
+fun {I} {V} [NormedAddCommGroup V] [NormedSpace ℝ V] T ω =>
+  Filter.liminf
+    (fun n =>
+      ↑(Real.logb 2 ‖FlagRecovery.Barrier.Passage.prodOp T (FlagRecovery.Barrier.Passage.readWord ω n)‖ /
+          FlagRecovery.Barrier.Passage.iteratedScale n))
+    Filter.atTop
+def FlagRecovery.Barrier.Passage.logRadius.{u_1, u_2} : {ι : Type u_1} →
+  {V : Type u_2} →
+    [Fintype ι] →
+      [DecidableEq ι] →
+        [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → Module.Basis ι ℝ V → (V →L[ℝ] V) → ℝ :=
+fun {ι} {V} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup V] [NormedSpace ℝ V] b T =>
+  Real.log (spectralRadius ℂ (FlagRecovery.Barrier.Passage.complexMatrix b T)).toReal
+FlagRecovery.Barrier.Passage.complex_small_power.{u_1, u_2} {ι : Type u_1} {V : Type u_2} [Fintype ι] [DecidableEq ι]
+  [Nonempty ι] [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] (b : Module.Basis ι ℝ V)
+  (T : V →L[ℝ] V) : spectralRadius ℂ (FlagRecovery.Barrier.Passage.complexMatrix b T) < 1 ↔ ∃ n, 0 < n ∧ ‖T ^ n‖ < 1
+FlagRecovery.Barrier.Passage.contracting_spectral.{u_1, u_2, u_3} {I : Type u_1} {ι : Type u_2} {V : Type u_3}
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [Nontrivial V] [Fintype ι] [DecidableEq ι] [Nonempty ι]
+  [FiniteDimensional ℝ V] (b : Module.Basis ι ℝ V) (T : I → V →L[ℝ] V) :
+  (∃ w, w ≠ [] ∧ ‖FlagRecovery.Barrier.Passage.prodOp T w‖ < 1) ↔
+    ∃ w,
+      w ≠ [] ∧
+        spectralRadius ℂ (FlagRecovery.Barrier.Passage.complexMatrix b (FlagRecovery.Barrier.Passage.prodOp T w)) < 1
+FlagRecovery.Barrier.Passage.zero_growth_criterion.{u_1, u_2, u_3} {I : Type u_1} {V : Type u_2} [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [Fintype I] [MeasurableSpace I] [MeasurableSingletonClass I] (p : MeasureTheory.Measure I)
+  [MeasureTheory.IsProbabilityMeasure p] (hp : ∀ (i : I), 0 < p.real {i}) [Nontrivial V] [FiniteDimensional ℝ V]
+  {T : I → V →L[ℝ] V} {ι : Type u_3} [Fintype ι] [DecidableEq ι] [Nonempty ι] (b : Module.Basis ι ℝ V)
+  (inj : ∀ (i : I), Function.Injective ⇑(T i))
+  (zero :
+    ∀ᵐ (ω : ℕ → I) ∂FlagRecovery.Barrier.Address.iid p,
+      Filter.Tendsto
+        (fun n => Real.logb 2 ‖FlagRecovery.Barrier.Passage.prodOp T (FlagRecovery.Barrier.Passage.readWord ω n)‖ / ↑n)
+        Filter.atTop (nhds 0)) :
+  [∀ᵐ (ω : ℕ → I) ∂FlagRecovery.Barrier.Address.iid p, FlagRecovery.Barrier.Passage.logLower T ω < 0,
+      ∀ᵐ (ω : ℕ → I) ∂FlagRecovery.Barrier.Address.iid p, FlagRecovery.Barrier.Passage.normLower T ω = 0,
+      ∃ w, w ≠ [] ∧ ‖FlagRecovery.Barrier.Passage.prodOp T w‖ < 1,
+      ∃ w,
+        w ≠ [] ∧
+          spectralRadius ℂ (FlagRecovery.Barrier.Passage.complexMatrix b (FlagRecovery.Barrier.Passage.prodOp T w)) <
+            1].TFAE
+'FlagRecovery.Barrier.Passage.zero_growth_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlagRecovery.Barrier.Passage.recurrent_unit_iff.{u_1, u_2} {I : Type u_1} {V : Type u_2} [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [Fintype I] [MeasurableSpace I] [MeasurableSingletonClass I] (p : MeasureTheory.Measure I)
+  [MeasureTheory.IsProbabilityMeasure p] (hp : ∀ (i : I), 0 < p.real {i}) [Nontrivial V] [FiniteDimensional ℝ V]
+  {T : I → V →L[ℝ] V} (inj : ∀ (i : I), Function.Injective ⇑(T i)) :
+  [∃ᵐ (ω : ℕ → I) ∂FlagRecovery.Barrier.Address.iid p,
+        ∃ᶠ (n : ℕ) in Filter.atTop,
+          ‖FlagRecovery.Barrier.Passage.prodOp T (FlagRecovery.Barrier.Passage.readWord ω n)‖ < 1,
+      FlagRecovery.Barrier.Passage.exponent (FlagRecovery.Barrier.Passage.law p hp) T ≤ 0 ∧
+        ∃ w, w ≠ [] ∧ ‖FlagRecovery.Barrier.Passage.prodOp T w‖ < 1,
+      FlagRecovery.Barrier.Passage.Excursions p (FlagRecovery.Barrier.Passage.logOp T),
+      ∀ᵐ (ω : ℕ → I) ∂FlagRecovery.Barrier.Address.iid p, FlagRecovery.Barrier.Passage.normLower T ω = 0].TFAE
+FlagRecovery.Barrier.Passage.negative_drift.{u_1, u_2} {I : Type u_1} {V : Type u_2} [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [Fintype I] [MeasurableSpace I] [MeasurableSingletonClass I] (p : MeasureTheory.Measure I)
+  [MeasureTheory.IsProbabilityMeasure p] (hp : ∀ (i : I), 0 < p.real {i}) [Nontrivial V] [FiniteDimensional ℝ V]
+  {T : I → V →L[ℝ] V} (inj : ∀ (i : I), Function.Injective ⇑(T i))
+  (neg : FlagRecovery.Barrier.Passage.exponent (FlagRecovery.Barrier.Passage.law p hp) T < 0) :
+  ∀ᵐ (ω : ℕ → I) ∂FlagRecovery.Barrier.Address.iid p, FlagRecovery.Barrier.Passage.logLower T ω = ⊥
+FlagRecovery.Barrier.Passage.positive_drift.{u_1, u_2} {I : Type u_1} {V : Type u_2} [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [Fintype I] [MeasurableSpace I] [MeasurableSingletonClass I] (p : MeasureTheory.Measure I)
+  [MeasureTheory.IsProbabilityMeasure p] (hp : ∀ (i : I), 0 < p.real {i}) [Nontrivial V] [FiniteDimensional ℝ V]
+  {T : I → V →L[ℝ] V} (inj : ∀ (i : I), Function.Injective ⇑(T i))
+  (pos : 0 < FlagRecovery.Barrier.Passage.exponent (FlagRecovery.Barrier.Passage.law p hp) T) :
+  ∀ᵐ (ω : ℕ → I) ∂FlagRecovery.Barrier.Address.iid p, FlagRecovery.Barrier.Passage.logLower T ω = ⊤
+FlagRecovery.Barrier.Passage.joint_spectral_eventually.{u_1, u_2, u_3, u_4, u_5} {I : Type u_1} {J : Type u_2}
+  {K : Type u_3} [Fintype J] [Finite K] {V : J → Type u_4} [(j : J) → NormedAddCommGroup (V j)]
+  [(j : J) → NormedSpace ℝ (V j)] [∀ (j : J), FiniteDimensional ℝ (V j)] [∀ (j : J), Nontrivial (V j)]
+  {ι : J → Type u_5} [(j : J) → Fintype (ι j)] [(j : J) → DecidableEq (ι j)] [∀ (j : J), Nonempty (ι j)]
+  (b : (j : J) → Module.Basis (ι j) ℝ (V j)) (T : (j : J) → I → V j →L[ℝ] V j) (a : K → J → ℝ)
+  (inj : ∀ (j : J) (i : I), Function.Injective ⇑(T j i)) (w : List I) (r : K → ℝ)
+  (strict :
+    ∀ (k : K),
+      ∑ j, a k j * FlagRecovery.Barrier.Passage.logRadius (b j) (FlagRecovery.Barrier.Passage.prodOp (T j) w) < r k) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (k : K), ∑ j, a k j * FlagRecovery.Barrier.Passage.logOp (T j) (List.replicate n w).flatten < ↑n * r k
+FlagRecovery.Barrier.Passage.joint_spectral_words.{u_1, u_2, u_3, u_4, u_5} {I : Type u_1} {J : Type u_2} {K : Type u_3}
+  [Fintype J] [Finite K] {V : J → Type u_4} [(j : J) → NormedAddCommGroup (V j)] [(j : J) → NormedSpace ℝ (V j)]
+  [∀ (j : J), FiniteDimensional ℝ (V j)] [∀ (j : J), Nontrivial (V j)] {ι : J → Type u_5} [(j : J) → Fintype (ι j)]
+  [(j : J) → DecidableEq (ι j)] [∀ (j : J), Nonempty (ι j)] (b : (j : J) → Module.Basis (ι j) ℝ (V j))
+  (T : (j : J) → I → V j →L[ℝ] V j) (a : K → J → ℝ) (inj : ∀ (j : J) (i : I), Function.Injective ⇑(T j i))
+  (pos : ∀ (k : K) (j : J), 0 ≤ a k j) :
+  (∃ w, ∀ (k : K), ∑ j, a k j * FlagRecovery.Barrier.Passage.logOp (T j) w < 0) ↔
+    ∃ w,
+      ∀ (k : K),
+        ∑ j, a k j * FlagRecovery.Barrier.Passage.logRadius (b j) (FlagRecovery.Barrier.Passage.prodOp (T j) w) < 0
+FlagRecovery.Barrier.Passage.joint_spectral_excursions.{u_1, u_2, u_3, u_4, u_5} {I : Type u_1} {J : Type u_2}
+  {K : Type u_3} [Fintype I] [Fintype J] [Fintype K] [Nonempty K] {V : J → Type u_4}
+  [(j : J) → NormedAddCommGroup (V j)] [(j : J) → NormedSpace ℝ (V j)] [∀ (j : J), FiniteDimensional ℝ (V j)]
+  [∀ (j : J), Nontrivial (V j)] {ι : J → Type u_5} [(j : J) → Fintype (ι j)] [(j : J) → DecidableEq (ι j)]
+  [∀ (j : J), Nonempty (ι j)] (b : (j : J) → Module.Basis (ι j) ℝ (V j)) (T : (j : J) → I → V j →L[ℝ] V j)
+  (a : K → J → ℝ) [MeasurableSpace I] [MeasurableSingletonClass I] (q : MeasureTheory.Measure I)
+  [MeasureTheory.IsProbabilityMeasure q] (hq : ∀ (i : I), 0 < q.real {i})
+  (inj : ∀ (j : J) (i : I), Function.Injective ⇑(T j i)) (pos : ∀ (k : K) (j : J), 0 ≤ a k j)
+  (lo : FlagRecovery.Barrier.Passage.jointRate T a (FlagRecovery.Barrier.Passage.law q hq) ≤ 0) :
+  FlagRecovery.Barrier.Passage.Excursions q (FlagRecovery.Barrier.Passage.jointCost T a) ↔
+    ∃ w,
+      w ≠ [] ∧
+        ∀ (k : K),
+          ∑ j, a k j * FlagRecovery.Barrier.Passage.logRadius (b j) (FlagRecovery.Barrier.Passage.prodOp (T j) w) < 0
+'FlagRecovery.Barrier.Passage.joint_spectral_excursions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Renewal.Blocks.separator.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Finite A] (d : Renewal.Blocks A) (f : A → X → X)
+  (B : X → X) (bij : ∀ (i : A), Function.Bijective (f i)) (sep : Function.Bijective B) :
+  let L := d.returns f id B;
+  have g := Renewal.alphabet f id B;
+  have h := Renewal.rateBits d.raw g;
+  have r := Renewal.rateBits L Renewal.Merged.act;
+  Renewal.FiniteLetters L ∧
+    Filter.Tendsto (fun n => Renewal.positionBits d.raw g n / ↑n) Filter.atTop (nhds h) ∧
+      Filter.Tendsto (fun j => Renewal.positionBits L Renewal.Merged.act j / ↑j) Filter.atTop (nhds r) ∧
+        h = d.chance * r ∧
+          h ≤ d.chance * Renewal.letterH L ∧
+            (h = d.chance * Renewal.letterH L ↔ Renewal.FreeAtLengths Renewal.Merged.act) ∧
+              ∀ (u v : List (Renewal.Merged (Renewal.run f id B))),
+                u.length = v.length →
+                  Renewal.branch Renewal.Merged.act u = Renewal.branch Renewal.Merged.act v →
+                    u ≠ v →
+                      have δ := Renewal.charge (Renewal.probability L u) (Renewal.probability L v);
+                      0 < δ ∧ h ≤ d.chance * (Renewal.letterH L - δ)
+'Renewal.Blocks.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Renewal.Blocks.return_finite.{u_1, u_2, u_3} {A : Type u_1} {X : Type u_2} {Y : Type u_3} (d : Renewal.Blocks A)
+  (f : A → X → X) (b : X → Y) (c : Y → X) [Finite A] : Renewal.FiniteLetters (d.returns f b c)
+Renewal.Blocks.return_positive.{u_1, u_2, u_3} {A : Type u_1} {X : Type u_2} {Y : Type u_3} (d : Renewal.Blocks A)
+  (f : A → X → X) (b : X → Y) (c : Y → X) [Finite A] (s : Renewal.Merged (Renewal.run f b c)) :
+  0 < (d.returns f b c).real {s}
+Renewal.Blocks.return_atom.{u_1, u_2, u_3} {A : Type u_1} {X : Type u_2} {Y : Type u_3} (d : Renewal.Blocks A)
+  (f : A → X → X) (b : X → Y) (c : Y → X) [Finite A] (s : Renewal.Merged (Renewal.run f b c)) :
+  (d.returns f b c).real {s} = d.law.real {u | Renewal.run f b c u = s.act}
+Renewal.Blocks.return_clock.{u_1, u_2, u_3} {A : Type u_1} {X : Type u_2} {Y : Type u_3} (d : Renewal.Blocks A)
+  (f : A → X → X) (b : X → Y) (c : Y → X) [Finite A] (bij : ∀ (u : List A), Function.Bijective (Renewal.run f b c u))
+  (n j : ℕ) :
+  |Renewal.positionBits d.raw (Renewal.alphabet f b c) n -
+        Renewal.positionBits (d.returns f b c) Renewal.Merged.act j| ≤
+    3 + Renewal.unitCost (Option A) * d.radius n j
+Renewal.Blocks.raw_identity.{u_1, u_2, u_3} {A : Type u_1} {X : Type u_2} {Y : Type u_3} (d : Renewal.Blocks A)
+  (f : A → X → X) (b : X → Y) (c : Y → X) [Finite A] (bij : ∀ (u : List A), Function.Bijective (Renewal.run f b c u)) :
+  Renewal.rateBits d.raw (Renewal.alphabet f b c) = d.chance * Renewal.rateBits (d.returns f b c) Renewal.Merged.act
+Renewal.rate_limit.{u_1, u_2} {A : Type u_1} {X : Type u_2} [MeasurableSpace A] [MeasurableSingletonClass A]
+  [Countable A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p] (cost : Renewal.FiniteLetters p)
+  (f : A → X → X) : Filter.Tendsto (fun n => Renewal.positionBits p f n / ↑n) Filter.atTop (nhds (Renewal.rateBits p f))
+Renewal.merged_position.{u_1, u_2} {A : Type u_1} {X : Type u_2} (f : A → X → X) [MeasurableSpace A]
+  [MeasurableSingletonClass A] [Countable A] (p : MeasureTheory.Measure A) [MeasureTheory.IsProbabilityMeasure p]
+  (n : ℕ) : Renewal.positionBits (Renewal.mergeLaw p f) Renewal.Merged.act n = Renewal.positionBits p f n
+Renewal.Blocks.raw_eq_iff.{u_1, u_2, u_3} {A : Type u_1} {X : Type u_2} {Y : Type u_3} [Finite A] (d : Renewal.Blocks A)
+  (f : A → X → X) (b : X → Y) (c : Y → X) (bij : ∀ (u : List A), Function.Bijective (Renewal.run f b c u)) :
+  Renewal.rateBits d.raw (Renewal.alphabet f b c) = d.chance * Renewal.letterH (d.returns f b c) ↔
+    Renewal.FreeAtLengths Renewal.Merged.act
+Renewal.Blocks.raw_loss.{u_1, u_2, u_3} {A : Type u_1} {X : Type u_2} {Y : Type u_3} [Finite A] (d : Renewal.Blocks A)
+  (f : A → X → X) (b : X → Y) (c : Y → X) (bij : ∀ (u : List A), Function.Bijective (Renewal.run f b c u))
+  {u v : List (Renewal.Merged (Renewal.run f b c))} (len : u.length = v.length)
+  (eq : Renewal.branch Renewal.Merged.act u = Renewal.branch Renewal.Merged.act v) (ne : u ≠ v) :
+  have L := d.returns f b c;
+  have δ := Renewal.charge (Renewal.probability L u) (Renewal.probability L v);
+  0 < δ ∧ Renewal.rateBits d.raw (Renewal.alphabet f b c) ≤ d.chance * (Renewal.letterH L - δ)
+Renewal.collision_head.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p] {f : A → X → X}
+  (cost : Renewal.FiniteLetters p) (pos : ∀ (i : A), 0 < p.real {i}) (inj : ∀ (i : A), Function.Injective (f i))
+  {u v : List A} (len : u.length = v.length) (eq : Renewal.branch f u = Renewal.branch f v) (ne : u ≠ v) {n : ℕ}
+  (hn : u.length ≤ n + 1) :
+  Renewal.charge (Renewal.probability p u) (Renewal.probability p v) ≤ Renewal.headUncertainty p f n
+Renewal.slope_decreases.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p] {f : A → X → X}
+  (cost : Renewal.FiniteLetters p) (inj : ∀ (i : A), Function.Injective (f i)) (n k : ℕ) :
+  Renewal.positionBits p f (n + k + 1) - Renewal.positionBits p f (n + k) ≤
+    Renewal.positionBits p f (n + 1) - Renewal.positionBits p f n
+Renewal.uncertainty_limit.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p] {f : A → X → X}
+  (cost : Renewal.FiniteLetters p) (inj : ∀ (i : A), Function.Injective (f i)) :
+  Filter.Tendsto (Renewal.headUncertainty p f) Filter.atTop (nhds (Renewal.letterH p - Renewal.rateBits p f))
+Renewal.Blocks.return_window.{u_1, u_2, u_3} {A : Type u_1} {X : Type u_2} {Y : Type u_3} [Finite A]
+  (d : Renewal.Blocks A) (f : A → X → X) (b : X → Y) (c : Y → X)
+  (bij : ∀ (u : List A), Function.Bijective (Renewal.run f b c u)) {u v : List (Renewal.Merged (Renewal.run f b c))}
+  (len : u.length = v.length) (eq : Renewal.branch Renewal.Merged.act u = Renewal.branch Renewal.Merged.act v)
+  (ne : u ≠ v) (n : ℕ) :
+  have L := d.returns f b c;
+  have δ := Renewal.charge (Renewal.probability L u) (Renewal.probability L v);
+  ↑(n + 1 - u.length) * δ ≤ ↑n * Renewal.letterH L - Renewal.positionBits L Renewal.Merged.act n
+Renewal.Blocks.raw_regroup.{u_1, u_2, u_3} {A : Type u_1} {X : Type u_2} {Y : Type u_3} [Finite A]
+  (d : Renewal.Blocks A) (f : A → X → X) (b : X → Y) (c : Y → X)
+  (bij : ∀ (u : List A), Function.Bijective (Renewal.run f b c u)) {k : ℕ} (hk : 1 ≤ k) :
+  have L := d.returns f b c;
+  d.chance * Renewal.letterH L - Renewal.rateBits d.raw (Renewal.alphabet f b c) ≤
+    d.chance * Renewal.positionBits L Renewal.Merged.act k - ↑k * Renewal.rateBits d.raw (Renewal.alphabet f b c)
+Renewal.Blocks.raw_eq_injective.{u_2, u_3, u_4} {X : Type u_2} {I : Type u_3} {Y : Type u_4} [Finite I]
+  (d : Renewal.Blocks I) (g : I → X → X) (b : X → Y) (c : Y → X) [Nontrivial (Renewal.Merged (Renewal.run g b c))]
+  (bij : ∀ (w : List I), Function.Bijective (Renewal.run g b c w)) :
+  Renewal.rateBits d.raw (Renewal.alphabet g b c) = d.chance * Renewal.letterH (d.returns g b c) ↔
+    Function.Injective (Renewal.branch Renewal.Merged.act)
+Renewal.different_lengths_loss.{u_1, u_2} {A : Type u_1} {X : Type u_2} {f : A → X → X} {u v : List A} [Countable A]
+  [MeasurableSpace A] [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p]
+  (cost : Renewal.FiniteLetters p) (pos : ∀ (i : A), 0 < p.real {i}) (inj : ∀ (i : A), Function.Injective (f i))
+  (eq : Renewal.branch f u = Renewal.branch f v) (short : u.length < v.length) {z : A} (avoid : z ≠ v[u.length]) :
+  2 * Renewal.probability p u * Renewal.probability p v * p.real {z} ≤ Renewal.letterH p - Renewal.rateBits p f
+Renewal.commuting_loss.{u_1, u_2} {A : Type u_1} {X : Type u_2} {f : A → X → X} {u v : List A} [Countable A]
+  [MeasurableSpace A] [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p]
+  (cost : Renewal.FiniteLetters p) (pos : ∀ (i : A), 0 < p.real {i}) (inj : ∀ (i : A), Function.Injective (f i))
+  (commute : Renewal.branch f (u ++ v) = Renewal.branch f (v ++ u)) (ne : u ++ v ≠ v ++ u) :
+  2 * Renewal.probability p u * Renewal.probability p v ≤ Renewal.letterH p - Renewal.rateBits p f
+Renewal.Blocks.separator_mismatch.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Finite A] (d : Renewal.Blocks A)
+  (f : A → X → X) (B : X → X) (bij : ∀ (i : A), Function.Bijective (f i)) (sep : Function.Bijective B) (n j : ℕ) :
+  |Renewal.positionBits d.raw (Renewal.alphabet f id B) n -
+        Renewal.positionBits (d.returns f id B) Renewal.Merged.act j| ≤
+    2 + Renewal.unitCost (Option A) * ∫ (z : List (List A)), |Renewal.ticks z - ↑n| ∂Renewal.draw d.law j
+Renewal.Blocks.separator_clock.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Finite A] (d : Renewal.Blocks A)
+  (f : A → X → X) (B : X → X) (bij : ∀ (i : A), Function.Bijective (f i)) (sep : Function.Bijective B) (n j : ℕ) :
+  |Renewal.positionBits d.raw (Renewal.alphabet f id B) n -
+        Renewal.positionBits (d.returns f id B) Renewal.Merged.act j| ≤
+    2 + Renewal.unitCost (Option A) * ((√(↑j * d.miss) + |↑j - d.chance * ↑n|) / d.chance)
+Renewal.bijective_run_iff.{u_1, u_2} {A : Type u_1} {X : Type u_2} (f : A → X → X) (B : X → X) :
+  (∀ (u : List A), Function.Bijective (Renewal.run f id B u)) ↔
+    (∀ (i : A), Function.Bijective (f i)) ∧ Function.Bijective B
+structure Renewal.Blocks.{u_4} (A : Type u_4) : Type u_4
+number of parameters: 1
+fields:
+  Renewal.Blocks.t : ENNReal
+  Renewal.Blocks.p : A → ENNReal
+  Renewal.Blocks.mark : 0 < self.t
+  Renewal.Blocks.pos : ∀ (i : A), 0 < self.p i
+  Renewal.Blocks.total : self.t + ∑' (i : A), self.p i = 1
+constructor:
+  Renewal.Blocks.mk.{u_4} {A : Type u_4} (t : ENNReal) (p : A → ENNReal) (mark : 0 < t) (pos : ∀ (i : A), 0 < p i)
+    (total : t + ∑' (i : A), p i = 1) : Renewal.Blocks A
+def Renewal.Blocks.raw.{u_1} : {A : Type u_1} → Renewal.Blocks A → MeasureTheory.Measure (Option A) :=
+fun {A} d => MeasureTheory.Measure.sum fun a => d.prob a • MeasureTheory.Measure.dirac a
+def Renewal.Blocks.law.{u_1} : {A : Type u_1} →
+  Renewal.Blocks A → [inst : MeasurableSpace (List A)] → MeasureTheory.Measure (List A) :=
+fun {A} d [MeasurableSpace (List A)] => MeasureTheory.Measure.sum fun w => d.mass w • MeasureTheory.Measure.dirac w
+def Renewal.Blocks.mass.{u_1} : {A : Type u_1} → Renewal.Blocks A → List A → ENNReal :=
+fun {A} d w => Renewal.weight d.p w * d.t
+def Renewal.Blocks.chance.{u_1} : {A : Type u_1} → Renewal.Blocks A → ℝ :=
+fun {A} d => d.t.toReal
+def Renewal.alphabet.{u_1, u_2, u_3} : {A : Type u_1} →
+  {X : Type u_2} → {Y : Type u_3} → (A → X → X) → (X → Y) → (Y → X) → Option A → X → X :=
+fun {A} {X} {Y} f b c x =>
+  match (motive := Option A → X → X) x with
+  | none => c ∘ b
+  | some i => f i
+def Renewal.run.{u_1, u_2, u_3} : {A : Type u_1} →
+  {X : Type u_2} → {Y : Type u_3} → (A → X → X) → (X → Y) → (Y → X) → List A → Y → Y :=
+fun {A} {X} {Y} f b c u => b ∘ Renewal.branch f u ∘ c
+def Renewal.branch.{u_1, u_2} : {A : Type u_1} → {X : Type u_2} → (A → X → X) → List A → X → X :=
+fun {A} {X} f x =>
+  List.brecOn (motive := fun x => X → X) x fun x f_1 =>
+    (match (motive := (x : List A) → List.below (motive := fun x => X → X) x → X → X) x with
+      | [] => fun x => id
+      | i :: w => fun x => f i ∘ x.1)
+      f_1
+structure Renewal.Merged.{u_1, u_2} {A : Type u_1} {X : Type u_2} (f : A → X → X) : Type u_2
+number of parameters: 3
+fields:
+  Renewal.Merged.act : X → X
+  Renewal.Merged.realized : ∃ a, f a = self.act
+constructor:
+  Renewal.Merged.mk.{u_1, u_2} {A : Type u_1} {X : Type u_2} {f : A → X → X} (act : X → X) (realized : ∃ a, f a = act) :
+    Renewal.Merged f
+def Renewal.mergeLaw.{u_1, u_2} : {A : Type u_1} →
+  {X : Type u_2} →
+    [inst : MeasurableSpace A] → MeasureTheory.Measure A → (f : A → X → X) → MeasureTheory.Measure (Renewal.Merged f) :=
+fun {A} {X} [MeasurableSpace A] p f => MeasureTheory.Measure.map (Renewal.embed f) p
+@[reducible] def Renewal.Blocks.returns.{u_1, u_2, u_3} : {A : Type u_1} →
+  {X : Type u_2} →
+    {Y : Type u_3} →
+      Renewal.Blocks A →
+        (f : A → X → X) → (b : X → Y) → (c : Y → X) → MeasureTheory.Measure (Renewal.Merged (Renewal.run f b c)) :=
+fun {A} {X} {Y} d f b c => Renewal.mergeLaw d.law (Renewal.run f b c)
+def Renewal.draw.{u_1} : {A : Type u_1} →
+  [inst : MeasurableSpace A] → MeasureTheory.Measure A → ℕ → MeasureTheory.Measure (List A) :=
+fun {A} [MeasurableSpace A] p x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → MeasureTheory.Measure (List A)) x with
+      | 0 => fun x => MeasureTheory.Measure.dirac []
+      | n.succ => fun x => MeasureTheory.Measure.map (Function.uncurry List.cons) (p.prod x.1))
+      f
+def Renewal.probability.{u_1} : {A : Type u_1} → [inst : MeasurableSpace A] → MeasureTheory.Measure A → List A → ℝ :=
+fun {A} [MeasurableSpace A] p w => (Renewal.draw p w.length).real {w}
+def Renewal.positionBits.{u_2, u_3} : {A : Type u_2} →
+  {X : Type u_3} → [inst : MeasurableSpace A] → MeasureTheory.Measure A → (A → X → X) → ℕ → ℝ :=
+fun {A} {X} [MeasurableSpace A] p f n =>
+  ∫ (u : List A), Renewal.bits ((Renewal.draw p n).real {v | Renewal.branch f v = Renewal.branch f u}) ∂Renewal.draw p n
+def Renewal.rateBits.{u_1, u_2} : {A : Type u_1} →
+  {X : Type u_2} →
+    [inst : MeasurableSpace A] →
+      (p : MeasureTheory.Measure A) → [MeasureTheory.IsProbabilityMeasure p] → (A → X → X) → ℝ :=
+fun {A} {X} [MeasurableSpace A] p [MeasureTheory.IsProbabilityMeasure p] f =>
+  sInf ((fun n => Renewal.positionBits p f n / ↑n) '' Set.Ici 1)
+def Renewal.letterH.{u_1} : {A : Type u_1} →
+  [inst : MeasurableSpace A] → [MeasurableSingletonClass A] → MeasureTheory.Measure A → ℝ :=
+fun {A} [MeasurableSpace A] [MeasurableSingletonClass A] p => Renewal.Report.H p (Renewal.identityReport A)
+def Renewal.bits : ℝ → ℝ :=
+fun z => -Real.log z / Real.log 2
+def Renewal.binary : ℝ → ℝ :=
+fun p => p * Renewal.bits p + (1 - p) * Renewal.bits (1 - p)
+def Renewal.charge : ℝ → ℝ → ℝ :=
+fun a b => (a + b) * Renewal.binary (a / (a + b))
+def Renewal.FreeAtLengths.{u_1, u_2} : {A : Type u_1} → {X : Type u_2} → (A → X → X) → Prop :=
+fun {A} {X} f => ∀ (u v : List A), u.length = v.length → Renewal.branch f u = Renewal.branch f v → u = v
+def Renewal.headUncertainty.{u_1, u_2} : {A : Type u_1} →
+  {X : Type u_2} → [Countable A] → [inst : MeasurableSpace A] → MeasureTheory.Measure A → (A → X → X) → ℕ → ℝ :=
+fun {A} {X} [Countable A] [MeasurableSpace A] p f n =>
+  Renewal.Report.H (Renewal.draw p (n + 1)) (Renewal.markedProduct f) -
+    Renewal.Report.H (Renewal.draw p (n + 1)) (Renewal.readProduct f)
+Renewal.Report.compare_increments.{u_1, u_2, u_3, u_4, u_5} {Ω : Type u_1} {I : Type u_2} {J : Type u_3} {K : Type u_4}
+  {L : Type u_5} [MeasurableSpace Ω] [Nonempty Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+  [Countable I] [Countable J] [Countable K] [Countable L] {X : Renewal.Report Ω I} {Y : Renewal.Report Ω J}
+  {U : Renewal.Report Ω K} {V : Renewal.Report Ω L} (cx : Renewal.Report.FiniteCost μ X)
+  (cy : Renewal.Report.FiniteCost μ Y) (cu : Renewal.Report.FiniteCost μ U) (cv : Renewal.Report.FiniteCost μ V)
+  {S : Set Ω} (full : ∀ᵐ (x : Ω) ∂μ, x ∈ S) (coarse : ∀ x ∈ S, ∀ y ∈ S, Y.read x = Y.read y → U.read x = U.read y)
+  (refine : ∀ x ∈ S, ∀ y ∈ S, V.read x = V.read y → U.read x = U.read y)
+  (both : ∀ x ∈ S, ∀ y ∈ S, X.read x = X.read y ↔ Y.read x = Y.read y ∧ V.read x = V.read y) :
+  Renewal.Report.H μ X - Renewal.Report.H μ Y ≤ Renewal.Report.H μ V - Renewal.Report.H μ U
+Renewal.Window.translate.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p]
+  (cost : Renewal.FiniteLetters p) (f : A → X → X) {n i : ℕ} (hi : i < n) (t s : ℕ) :
+  Renewal.Window.d p f n i ≤ Renewal.Window.d p f (t + n + s) (t + i)
+Renewal.Window.chain.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p]
+  (cost : Renewal.FiniteLetters p) (f : A → X → X) (n : ℕ) :
+  ∑ i ∈ Finset.range n, Renewal.Window.d p f n i = ↑n * Renewal.letterH p - Renewal.positionBits p f n
+Renewal.Window.pack.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p]
+  (cost : Renewal.FiniteLetters p) (f : A → X → X) {j i : ℕ} (hi : i < j) (n : ℕ) :
+  ↑(n + 1 - j) * Renewal.Window.d p f j i ≤ ↑n * Renewal.letterH p - Renewal.positionBits p f n
+Renewal.Window.local_le.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p]
+  (cost : Renewal.FiniteLetters p) (f : A → X → X) {j i : ℕ} (hi : i < j) :
+  Renewal.Window.d p f j i ≤ Renewal.letterH p - Renewal.rateBits p f
+Renewal.Window.loss_sup.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p]
+  (cost : Renewal.FiniteLetters p) (f : A → X → X) :
+  Renewal.letterH p - Renewal.rateBits p f = sSup {x | ∃ j, ∃ i < j, x = Renewal.Window.d p f j i}
+Renewal.Window.collision_local.{u_1, u_2} {A : Type u_1} {X : Type u_2} {u v : List A} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p] {f : A → X → X}
+  (cost : Renewal.FiniteLetters p) (a : 0 < Renewal.probability p u) (b : 0 < Renewal.probability p v)
+  (len : u.length = v.length) (eq : Renewal.branch f u = Renewal.branch f v) (ne : u ≠ v) :
+  ∃ i < u.length, Renewal.charge (Renewal.probability p u) (Renewal.probability p v) ≤ Renewal.Window.d p f u.length i
+Renewal.Window.collision_window.{u_1, u_2} {A : Type u_1} {X : Type u_2} {u v : List A} [Countable A]
+  [MeasurableSpace A] [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p]
+  {f : A → X → X} (cost : Renewal.FiniteLetters p) (a : 0 < Renewal.probability p u) (b : 0 < Renewal.probability p v)
+  (len : u.length = v.length) (eq : Renewal.branch f u = Renewal.branch f v) (ne : u ≠ v) (n : ℕ) :
+  ↑(n + 1 - u.length) * Renewal.charge (Renewal.probability p u) (Renewal.probability p v) ≤
+    ↑n * Renewal.letterH p - Renewal.positionBits p f n
+Renewal.Window.collision_loss.{u_1, u_2} {A : Type u_1} {X : Type u_2} {u v : List A} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p] {f : A → X → X}
+  (cost : Renewal.FiniteLetters p) (a : 0 < Renewal.probability p u) (b : 0 < Renewal.probability p v)
+  (len : u.length = v.length) (eq : Renewal.branch f u = Renewal.branch f v) (ne : u ≠ v) :
+  Renewal.charge (Renewal.probability p u) (Renewal.probability p v) ≤ Renewal.letterH p - Renewal.rateBits p f
+Renewal.Window.free_rate_iff.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p]
+  (cost : Renewal.FiniteLetters p) (f : A → X → X) :
+  Renewal.rateBits p f = Renewal.letterH p ↔ Renewal.Window.FreeOnSupport p f
+Renewal.Window.semigroup.{u_1, u_2} {A : Type u_1} {S : Type u_2} [Semigroup S] (g : A → S) [Countable A]
+  [MeasurableSpace A] [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p]
+  (cost : Renewal.FiniteLetters p) :
+  have h := Renewal.rateBits p (Renewal.Window.left g);
+  Filter.Tendsto (fun n => Renewal.Window.productBits g p n / ↑n) Filter.atTop (nhds h) ∧
+    Renewal.letterH p - h = sSup {x | ∃ j, ∃ i < j, x = Renewal.Window.d p (Renewal.Window.left g) j i} ∧
+      (h = Renewal.letterH p ↔
+          ∀ (u v : List A),
+            0 < Renewal.probability p u →
+              0 < Renewal.probability p v →
+                u.length = v.length → Renewal.Window.value g u = Renewal.Window.value g v → u = v) ∧
+        ∀ (u v : List A),
+          0 < Renewal.probability p u →
+            0 < Renewal.probability p v →
+              u.length = v.length →
+                Renewal.Window.value g u = Renewal.Window.value g v →
+                  u ≠ v →
+                    have δ := Renewal.charge (Renewal.probability p u) (Renewal.probability p v);
+                    0 < δ ∧
+                      δ ≤ Renewal.letterH p - h ∧
+                        ∀ (n : ℕ), ↑(n + 1 - u.length) * δ ≤ ↑n * Renewal.letterH p - Renewal.Window.productBits g p n
+'Renewal.Window.semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Renewal.Window.view_value.{u_1, u_2} {A : Type u_1} {S : Type u_2} [Semigroup S] (g : A → S) [Countable A] (i : ℕ)
+  (u v : List A) :
+  (Renewal.Window.view (Renewal.Window.left g) i).read u = (Renewal.Window.view (Renewal.Window.left g) i).read v ↔
+    Renewal.Window.value g u = Renewal.Window.value g v ∧ List.take i u = List.take i v
+Renewal.Window.value_cons.{u_1, u_2} {A : Type u_1} {S : Type u_2} [Semigroup S] (g : A → S) (a : A) (u : List A) :
+  ∃ x, Renewal.Window.value g (a :: u) = ↑x
+Renewal.Window.injective_iff.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p] [Nontrivial A]
+  (cost : Renewal.FiniteLetters p) (pos : ∀ (i : A), 0 < p.real {i}) (f : A → X → X) :
+  Renewal.rateBits p f = Renewal.letterH p ↔ Function.Injective (Renewal.branch f)
+Renewal.Window.different_lengths_loss.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p] {f : A → X → X}
+  {u v : List A} (cost : Renewal.FiniteLetters p) (a : 0 < Renewal.probability p u) (b : 0 < Renewal.probability p v)
+  (eq : Renewal.branch f u = Renewal.branch f v) (short : u.length < v.length) {z : A} (hz : 0 < p.real {z})
+  (avoid : z ≠ v[u.length]) :
+  2 * Renewal.probability p u * Renewal.probability p v * p.real {z} ≤ Renewal.letterH p - Renewal.rateBits p f
+Renewal.Window.commuting_loss.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p] {f : A → X → X}
+  {u v : List A} (cost : Renewal.FiniteLetters p) (a : 0 < Renewal.probability p u) (b : 0 < Renewal.probability p v)
+  (commute : Renewal.branch f (u ++ v) = Renewal.branch f (v ++ u)) (ne : u ++ v ≠ v ++ u) :
+  2 * Renewal.probability p u * Renewal.probability p v ≤ Renewal.letterH p - Renewal.rateBits p f
+Renewal.Window.residual_prefix.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p] {f : A → X → X}
+  (cost : Renewal.FiniteLetters p) (inj : ∀ (i : A), Function.Injective (f i)) {m k : ℕ} (le : m ≤ k)
+  (free :
+    ∀ (w z : List A),
+      0 < Renewal.probability p w →
+        0 < Renewal.probability p z → w.length = m → z.length = m → Renewal.branch f w = Renewal.branch f z → w = z) :
+  ↑m * (Renewal.letterH p - Renewal.rateBits p f) ≤ Renewal.positionBits p f k - ↑k * Renewal.rateBits p f
+Renewal.Window.fixed_block.{u_1, u_2} {A : Type u_1} {X : Type u_2} [Countable A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] {p : MeasureTheory.Measure A} [MeasureTheory.IsProbabilityMeasure p] {f : A → X → X}
+  (cost : Renewal.FiniteLetters p) (inj : ∀ (i : A), Function.Injective (f i)) {u v : List A}
+  (a : 0 < Renewal.probability p u) (b : 0 < Renewal.probability p v) (len : u.length = v.length)
+  (eq : Renewal.branch f u = Renewal.branch f v) (ne : u ≠ v)
+  (first :
+    ∀ (w z : List A),
+      0 < Renewal.probability p w →
+        0 < Renewal.probability p z →
+          w.length < u.length → w.length = z.length → Renewal.branch f w = Renewal.branch f z → w = z)
+  (k : ℕ) :
+  have m := min k (u.length - 1);
+  ↑m * Renewal.charge (Renewal.probability p u) (Renewal.probability p v) ≤
+      ↑m * (Renewal.letterH p - Renewal.rateBits p f) ∧
+    ↑m * (Renewal.letterH p - Renewal.rateBits p f) ≤ Renewal.positionBits p f k - ↑k * Renewal.rateBits p f
+'Renewal.Window.fixed_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Renewal.Window.view.{u_1, u_2} : {A : Type u_1} →
+  {X : Type u_2} → [Countable A] → (f : A → X → X) → ℕ → Renewal.Report (List A) (↑(Renewal.Positions f) × List A) :=
+fun {A} {X} [Countable A] f i => (Renewal.readProduct f).pair (Renewal.Report.point ⋯)
+def Renewal.Window.d.{u_1, u_2} : {A : Type u_1} →
+  {X : Type u_2} → [Countable A] → [inst : MeasurableSpace A] → MeasureTheory.Measure A → (A → X → X) → ℕ → ℕ → ℝ :=
+fun {A} {X} [Countable A] [MeasurableSpace A] p f n i =>
+  Renewal.Report.H (Renewal.draw p n) (Renewal.Window.view f (i + 1)) -
+    Renewal.Report.H (Renewal.draw p n) (Renewal.Window.view f i)
+def Renewal.Window.FreeOnSupport.{u_1, u_2} : {A : Type u_1} →
+  {X : Type u_2} → [inst : MeasurableSpace A] → MeasureTheory.Measure A → (A → X → X) → Prop :=
+fun {A} {X} [MeasurableSpace A] p f =>
+  ∀ (u v : List A),
+    0 < Renewal.probability p u →
+      0 < Renewal.probability p v → u.length = v.length → Renewal.branch f u = Renewal.branch f v → u = v
+def Renewal.Window.value.{u_1, u_2} : {A : Type u_1} → {S : Type u_2} → [Semigroup S] → (A → S) → List A → WithOne S :=
+fun {A} {S} [Semigroup S] g u => (List.map (fun a => ↑(g a)) u).prod
+def Renewal.Window.left.{u_1, u_2} : {A : Type u_1} →
+  {S : Type u_2} → [Semigroup S] → (A → S) → A → WithOne S → WithOne S :=
+fun {A} {S} [Semigroup S] g a x => ↑(g a) * x
+def Renewal.Window.productBits.{u_1, u_2} : {A : Type u_1} →
+  {S : Type u_2} → [Semigroup S] → (A → S) → [inst : MeasurableSpace A] → MeasureTheory.Measure A → ℕ → ℝ :=
+fun {A} {S} [Semigroup S] g [MeasurableSpace A] p n =>
+  ∫ (u : List A),
+    Renewal.bits ((Renewal.draw p n).real {v | Renewal.Window.value g v = Renewal.Window.value g u}) ∂Renewal.draw p n
+REPLAY 55
+replaying RenewalWindowRelations
+replaying RenewalSemigroup
+replaying RenewalWindows
+replaying RenewalWindowRate
+replaying RenewalWindowShift
+replaying RenewalWindowData
+replaying RenewalSeparatorClock
+replaying RenewalRelations
+replaying RenewalApplications
+replaying RenewalReturnLaw
+replaying RenewalMerged
+replaying RenewalCollisions
+replaying RenewalSlopes
+replaying RenewalIncrements
+replaying RenewalDrift
+replaying RenewalPairs
+replaying RenewalConditioning
+replaying RenewalProducts
+replaying RenewalIndependent
+replaying RenewalLoss
+replaying RenewalPositions
+replaying RenewalClock
+replaying RenewalMoments
+replaying RenewalDraws
+replaying RenewalReading
+replaying RenewalWords
+replaying RenewalReports
+replaying JointSpectrum
+replaying FiniteCriterion
+replaying ComplexPowers
+replaying SimultaneousRates
+replaying EuclideanVolumes
+replaying ObservationModuli
+replaying AveragedSeries
+replaying VisibleLabels
+replaying RealDimension
+replaying GaugedCovers
+replaying ExteriorCosts
+replaying WordExcursions
+replaying IteratedGains
+replaying FirstHits
+replaying UpperControls
+replaying TriangularProducts
+replaying ReplacementDrift
+replaying RelativeGains
+replaying MinimalOrbit
+replaying IntegralCarrier
+replaying EllipticCase
+replaying OperatorGrowth
+replaying PersistentDirections
+replaying PositiveWords
+replaying IndependentCoding
+replaying BarrierEstimates
+replaying FiniteGeometry
+replaying PassageFoundations
+PASS sources, isolated proof audit, dependency routes, axioms and kernel replay

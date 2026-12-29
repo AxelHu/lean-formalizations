@@ -1,0 +1,6 @@
+4 letters 1 steps 0 strict savings 0 ties 4 larger
+4 letters 2 steps 0 strict savings 0 ties 16 larger
+4 letters 3 steps 3 strict savings 0 ties 61 larger
+8 letters 1 steps 0 strict savings 0 ties 8 larger
+8 letters 2 steps 6 strict savings 4 ties 54 larger
+PASS, contraction bound and opposite off-diagonal cancellation

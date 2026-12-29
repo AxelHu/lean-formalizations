@@ -1,0 +1,5 @@
+Strict bounds verified by the two-run series through 15
+First 21 decimal places, truncated
+Entropy loss 0.007468358576858854464
+Affine rate 1.166164628990828154403
+The two-letter charge accounts for more than 99.7% of the loss

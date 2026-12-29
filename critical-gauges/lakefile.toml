@@ -1,0 +1,70 @@
+name = "CriticalGauges"
+version = "1.0.0"
+defaultTargets = ["CriticalGauges"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.29.0"
+
+[[lean_lib]]
+name = "CriticalGauges"
+srcDir = "formal"
+roots = [
+  "PassageFoundations",
+  "FiniteGeometry",
+  "BarrierEstimates",
+  "IndependentCoding",
+  "PositiveWords",
+  "PersistentDirections",
+  "OperatorGrowth",
+  "EllipticCase",
+  "IntegralCarrier",
+  "MinimalOrbit",
+  "RelativeGains",
+  "ReplacementDrift",
+  "TriangularProducts",
+  "UpperControls",
+  "FirstHits",
+  "IteratedGains",
+  "WordExcursions",
+  "ExteriorCosts",
+  "GaugedCovers",
+  "RealDimension",
+  "VisibleLabels",
+  "AveragedSeries",
+  "ObservationModuli",
+  "EuclideanVolumes",
+  "SimultaneousRates",
+  "ComplexPowers",
+  "FiniteCriterion",
+  "JointSpectrum",
+  "RenewalReports",
+  "RenewalWords",
+  "RenewalReading",
+  "RenewalDraws",
+  "RenewalMoments",
+  "RenewalClock",
+  "RenewalPositions",
+  "RenewalLoss",
+  "RenewalIndependent",
+  "RenewalProducts",
+  "RenewalConditioning",
+  "RenewalPairs",
+  "RenewalDrift",
+  "RenewalIncrements",
+  "RenewalSlopes",
+  "RenewalCollisions",
+  "RenewalMerged",
+  "RenewalReturnLaw",
+  "RenewalApplications",
+  "RenewalRelations",
+  "RenewalSeparatorClock",
+  "RenewalWindowData",
+  "RenewalWindowShift",
+  "RenewalWindowRate",
+  "RenewalWindows",
+  "RenewalSemigroup",
+  "RenewalWindowRelations",
+  "Routes",
+]

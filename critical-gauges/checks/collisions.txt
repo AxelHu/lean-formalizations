@@ -1,0 +1,6 @@
+j=2, first loss 1/8 bit, loss at j+1 1/4 bit, checked through n=4
+j=3, first loss 1/108 bit, loss at j+1 1/54 bit, checked through n=6
+j=4, first loss 1/2048 bit, loss at j+1 1/1024 bit, checked through n=5
+j=5, first loss 1/50000 bit, loss at j+1 1/25000 bit, checked through n=6
+Binary example, 19607 distinct lists decoded
+PASS

@@ -1,0 +1,4 @@
+P 3611/25000 144441/1000000 strict sign margins in units of 1e-9: 887 1505
+J 185717/1000000 92859/500000 strict sign margins in units of 1e-9: 1079 829
+T 141231/500000 282463/1000000 strict sign margins in units of 1e-9: 137 755
+PASS two cones, three rational brackets and six entropy signs

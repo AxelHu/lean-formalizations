@@ -9,12 +9,18 @@ The **proof** connects the same claims to the development in that directory.
 | [The quadratic one-sided bound for arbitrary invariant subspace families](invariant-subspaces/) | [One theorem](invariant-subspaces/Challenge.lean) | [Solution](invariant-subspaces/Solution.lean) |
 | [Schur positivity of LLT and Macdonald cumulants](llt-cumulants/) | [Two theorems](llt-cumulants/Challenge.lean) | [Solution](llt-cumulants/Solution.lean) |
 
-## Standalone project
+## Standalone projects
 
 [Pairwise filtrations and Schur-positive cumulants from collisions of eigenvalues](llt-reconstruction/)
 comes with a [theorem guide](llt-reconstruction/CollisionsCoverage.md) and
 a [self-contained project archive](llt-reconstruction/paper-proof.zip?raw=true).
 Use its own Lake and kernel replay instructions. It has no Comparator target.
+
+[One contracting word and critical Hausdorff gauges](critical-gauges/)
+includes a [Lean proof guide](critical-gauges/formal/README.md), an
+[isolated verifier](critical-gauges/formal/verify.py) and
+[six numerical checks](critical-gauges/README.md#reproduce-the-examples).
+The proof guide distinguishes the formalized statements from the paper arguments.
 
 ## Reproduce a check
 

@@ -1,0 +1,8 @@
+1 letters, 5 words, 5 distinct products
+2 letters, 25 words, 24 distinct products
+3 letters, 125 words, 115 distinct products
+4 letters, 625 words, 551 distinct products
+5 letters, 3125 words, 2640 distinct products
+6 letters, 15625 words, 12649 distinct products
+7 letters, 78125 words, 60605 distinct products
+PASS normal forms, fibre sizes, biased masses and finite entropy losses
