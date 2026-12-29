@@ -53,6 +53,213 @@ import RenewalWindowRate
 import RenewalWindows
 import RenewalSemigroup
 import RenewalWindowRelations
+import CantorBranches
+import CantorReadings
+import CantorSlopes
+import CantorPins
+import CantorRows
+import CantorTarget
+import CantorLocal
+import CertifiedLog
+import CriticalCosts
+import GaugeEvents
+import ConditionalScreens
+import QuadTest
+import QuadSpace
+import QuadVariation
+import QuadUniform
+import QuadBuffer
+import QuadScales
+import QuadDistances
+import QuadFamily
+import BranchMass
+import BinaryCode
+import BinaryLaw
+import BoundaryBlocks
+import BoundaryPower
+import BoundaryTarget
+import CriticalWidth
+import ReadingMass
+import ReadingScales
+import ReadingDimension
+import ReadingScore
+import SharpExtension
+import SharpKernel
+import SharpFloor
+import SharpOrbit
+import SharpRepresentations
+import SharpDecomposition
+import SharpScales
+import SharpClock
+import SharpMoments
+import SharpCrossings
+import SharpGate
+import SharpLines
+import SharpTransverse
+import SharpRegularity
+import SharpWindows
+import SharpFlags
+import SharpBranches
+import SharpFamilies
+import SharpCylinders
+import SharpDynamics
+import SharpFactor
+import SharpStrict
+import SharpTransit
+import SharpJoint
+import SharpASIP
+import SharpExponent
+import SharpFresh
+import SharpBudget
+import SharpOne
+import SharpTicks
+import SharpSpan
+import SharpTour
+import SharpSurvival
+import SharpFirst
+import SharpRenew
+import SharpStream
+import SharpTree
+import SharpMain
+import SharpScalar
+import SharpVisits
+import SharpSpeed
+import SharpLoops
+import SharpCriteria
+import SharpKernelGroup
+import SharpPrimitive
+import SharpQuotient
+import SharpTrace
+import SharpValue
+import ShuffleDensity
+import SpecialPairs
+import SLPerfect
+import ShuffleTest
+import ExchangeLaw
+import BlockPlan
+import PlanTrace
+import TiedEnvelope
+import ActiveFaces
+import TiedFluctuations
+import ExactScale
+import FirstCut
+import ChartGrid
+import TreeAverage
+import CriticalCost
+import TreeEntropy
+import CriticalRoot
+import CriticalUnique
+import FutureScore
+import NarrowCone
+import CriticalDigits
+import SurvivalTree
+import RoundedLine
+import SurvivalLower
+import SurvivalUpper
+import SurvivalRate
+import HitProbability
+import FirstPassage
+import CarrierLength
+import NullImages
+import ReadingLaw
+import ReadingStop
+import ReadingLinear
+import JetGap
+import ProjectionOrbit
+import ProjectionRegular
+import ProjectionExterior
+import ReadingShift
+import ReadingTangent
+import ReadingTube
+import ReadingUniform
+import ReadingStep
+import ReadingTail
+import ReadingTransfer
+import ReadingQuadratic
+import JetAffine
+import JetBounds
+import JetTests
+import JetNonflat
+import JetAnalytic
+import JetExtension
+import JetHull
+import JetChord
+import JetClass
+import JetDegree
+import JetLimits
+import JetNormalize
+import JetDetect
+import JetCone
+import JetAccess
+import JetBuffer
+import JetPolynomial
+import JetWindows
+import ProjectionConcrete
+import ProjectionChart
+import NearbyOrdered
+import ProjectionEuclidean
+import ProjectionSeparation
+import ReadingSquare
+import TreeLaplace
+import TameScores
+import LevelTail
+import PathRates
+import TopExponent
+import WidthConcentration
+import CriticalFinal
+import ProjectionSymbolic
+import ReadingCentres
+import ProjectionBridge
+import DirectSavings
+import JetQuantitative
+import JetReading
+import JetMain
+import NearbyPositive
+import NearbyThin
+import NearbyDual
+import NearbyProduct
+import NearbyExpected
+import NearbyRate
+import NearbyContinuous
+import NearbyRoot
+import NearbyLyapunov
+import NearbySlab
+import NearbyCoding
+import NearbyLaw
+import NearbyTrials
+import NearbyLimits
+import NearbyDetector
+import NearbyChord
+import NearbyCone
+import NearbyForward
+import NearbyInterval
+import WordBills
+import FreshFrames
+import Threshold
+import MarkedWords
+import MarkedLaw
+import ConditionalLaw
+import FreshLetters
+import SelectedLimit
+import SortedCharges
+import TiedSingularity
+import BinaryGauge
+import Coordinates
+import DirectGauge
+import RationalExample
+import CantorGauges
+import TracePrice
+import ChartSource
+import KnownGains
+import PastTransfer
+import MarkedGauge
+import LinearPrices
+import StrassenPrices
+import ActionGauge
+import PriceModel
+import ScalarGauge
+import ObservableTrace
+import ExchangeGauge
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -121,7 +328,214 @@ run_cmd do
     `RenewalWindowRate,
     `RenewalWindows,
     `RenewalSemigroup,
-    `RenewalWindowRelations]
+    `RenewalWindowRelations,
+    `CantorBranches,
+    `CantorReadings,
+    `CantorSlopes,
+    `CantorPins,
+    `CantorRows,
+    `CantorTarget,
+    `CantorLocal,
+    `CertifiedLog,
+    `CriticalCosts,
+    `GaugeEvents,
+    `ConditionalScreens,
+    `QuadTest,
+    `QuadSpace,
+    `QuadVariation,
+    `QuadUniform,
+    `QuadBuffer,
+    `QuadScales,
+    `QuadDistances,
+    `QuadFamily,
+    `BranchMass,
+    `BinaryCode,
+    `BinaryLaw,
+    `BoundaryBlocks,
+    `BoundaryPower,
+    `BoundaryTarget,
+    `CriticalWidth,
+    `ReadingMass,
+    `ReadingScales,
+    `ReadingDimension,
+    `ReadingScore,
+    `SharpExtension,
+    `SharpKernel,
+    `SharpFloor,
+    `SharpOrbit,
+    `SharpRepresentations,
+    `SharpDecomposition,
+    `SharpScales,
+    `SharpClock,
+    `SharpMoments,
+    `SharpCrossings,
+    `SharpGate,
+    `SharpLines,
+    `SharpTransverse,
+    `SharpRegularity,
+    `SharpWindows,
+    `SharpFlags,
+    `SharpBranches,
+    `SharpFamilies,
+    `SharpCylinders,
+    `SharpDynamics,
+    `SharpFactor,
+    `SharpStrict,
+    `SharpTransit,
+    `SharpJoint,
+    `SharpASIP,
+    `SharpExponent,
+    `SharpFresh,
+    `SharpBudget,
+    `SharpOne,
+    `SharpTicks,
+    `SharpSpan,
+    `SharpTour,
+    `SharpSurvival,
+    `SharpFirst,
+    `SharpRenew,
+    `SharpStream,
+    `SharpTree,
+    `SharpMain,
+    `SharpScalar,
+    `SharpVisits,
+    `SharpSpeed,
+    `SharpLoops,
+    `SharpCriteria,
+    `SharpKernelGroup,
+    `SharpPrimitive,
+    `SharpQuotient,
+    `SharpTrace,
+    `SharpValue,
+    `ShuffleDensity,
+    `SpecialPairs,
+    `SLPerfect,
+    `ShuffleTest,
+    `ExchangeLaw,
+    `BlockPlan,
+    `PlanTrace,
+    `TiedEnvelope,
+    `ActiveFaces,
+    `TiedFluctuations,
+    `ExactScale,
+    `FirstCut,
+    `ChartGrid,
+    `TreeAverage,
+    `CriticalCost,
+    `TreeEntropy,
+    `CriticalRoot,
+    `CriticalUnique,
+    `FutureScore,
+    `NarrowCone,
+    `CriticalDigits,
+    `SurvivalTree,
+    `RoundedLine,
+    `SurvivalLower,
+    `SurvivalUpper,
+    `SurvivalRate,
+    `HitProbability,
+    `FirstPassage,
+    `CarrierLength,
+    `NullImages,
+    `ReadingLaw,
+    `ReadingStop,
+    `ReadingLinear,
+    `JetGap,
+    `ProjectionOrbit,
+    `ProjectionRegular,
+    `ProjectionExterior,
+    `ReadingShift,
+    `ReadingTangent,
+    `ReadingTube,
+    `ReadingUniform,
+    `ReadingStep,
+    `ReadingTail,
+    `ReadingTransfer,
+    `ReadingQuadratic,
+    `JetAffine,
+    `JetBounds,
+    `JetTests,
+    `JetNonflat,
+    `JetAnalytic,
+    `JetExtension,
+    `JetHull,
+    `JetChord,
+    `JetClass,
+    `JetDegree,
+    `JetLimits,
+    `JetNormalize,
+    `JetDetect,
+    `JetCone,
+    `JetAccess,
+    `JetBuffer,
+    `JetPolynomial,
+    `JetWindows,
+    `ProjectionConcrete,
+    `ProjectionChart,
+    `NearbyOrdered,
+    `ProjectionEuclidean,
+    `ProjectionSeparation,
+    `ReadingSquare,
+    `TreeLaplace,
+    `TameScores,
+    `LevelTail,
+    `PathRates,
+    `TopExponent,
+    `WidthConcentration,
+    `CriticalFinal,
+    `ProjectionSymbolic,
+    `ReadingCentres,
+    `ProjectionBridge,
+    `DirectSavings,
+    `JetQuantitative,
+    `JetReading,
+    `JetMain,
+    `NearbyPositive,
+    `NearbyThin,
+    `NearbyDual,
+    `NearbyProduct,
+    `NearbyExpected,
+    `NearbyRate,
+    `NearbyContinuous,
+    `NearbyRoot,
+    `NearbyLyapunov,
+    `NearbySlab,
+    `NearbyCoding,
+    `NearbyLaw,
+    `NearbyTrials,
+    `NearbyLimits,
+    `NearbyDetector,
+    `NearbyChord,
+    `NearbyCone,
+    `NearbyForward,
+    `NearbyInterval,
+    `WordBills,
+    `FreshFrames,
+    `Threshold,
+    `MarkedWords,
+    `MarkedLaw,
+    `ConditionalLaw,
+    `FreshLetters,
+    `SelectedLimit,
+    `SortedCharges,
+    `TiedSingularity,
+    `BinaryGauge,
+    `Coordinates,
+    `DirectGauge,
+    `RationalExample,
+    `CantorGauges,
+    `TracePrice,
+    `ChartSource,
+    `KnownGains,
+    `PastTransfer,
+    `MarkedGauge,
+    `LinearPrices,
+    `StrassenPrices,
+    `ActionGauge,
+    `PriceModel,
+    `ScalarGauge,
+    `ObservableTrace,
+    `ExchangeGauge]
   for mod in env.header.moduleNames, data in env.header.moduleData do
     let app := targets.contains mod
     if app then modules := modules + 1
@@ -353,7 +767,79 @@ run_cmd do
     (`Renewal.Window.residual_prefix,
       [`Renewal.Window.entropy_at_length, `Renewal.residual_lower], [`Renewal.collision_loss]),
     (`Renewal.Window.fixed_block,
-      [`Renewal.Window.entropy_at_length, `Renewal.Window.collision_loss, `Renewal.residual_lower, `Renewal.excess_monotone], [`Renewal.collision_loss])]
+      [`Renewal.Window.entropy_at_length, `Renewal.Window.collision_loss, `Renewal.residual_lower, `Renewal.excess_monotone], [`Renewal.collision_loss]),
+    (`FlagRecovery.Barrier.Passage.Sharp.joint,
+      [`FlagRecovery.Barrier.Passage.Sharp.joint_ticks, `FlagRecovery.Barrier.Passage.Sharp.ScalarTree.represented, `FlagRecovery.Barrier.Passage.Sharp.realize, `FlagRecovery.Barrier.Passage.Sharp.canonical_joint], []),
+    (`FlagRecovery.Barrier.Passage.Sharp.single,
+      [`FlagRecovery.Barrier.Passage.Sharp.joint, `FlagRecovery.Barrier.Passage.Sharp.one], []),
+    (`FlagRecovery.Barrier.Passage.Sharp.choose_quotient,
+      [`FlagRecovery.Barrier.Passage.Sharp.grouped_flags, `FlagRecovery.Barrier.Passage.Sharp.common_group, `FlagRecovery.Barrier.Passage.Sharp.flag_dimension, `FlagRecovery.Barrier.Passage.Sharp.cut_of_orbit, `FlagRecovery.Barrier.Passage.Sharp.finite_orbit, `FlagRecovery.Barrier.Passage.Sharp.loop_kernel], []),
+    (`FlagRecovery.Barrier.Passage.Sharp.Trace.strong_support,
+      [`FlagRecovery.Barrier.Passage.Sharp.Trace.in_support, `FlagRecovery.Barrier.Passage.Sharp.Concatenates.strong, `FlagRecovery.Barrier.Passage.Sharp.primitive_induction], []),
+    (`FlagRecovery.Barrier.Passage.Sharp.canonical_one,
+      [`FlagRecovery.Barrier.Passage.Sharp.sharp_one, `FlagRecovery.Barrier.Passage.Sharp.one], []),
+    (`FlagRecovery.Barrier.Passage.Sharp.canonical_joint,
+      [`FlagRecovery.Barrier.Passage.Sharp.sharp_joint, `FlagRecovery.Barrier.Passage.Sharp.simultaneous, `FlagRecovery.Barrier.Passage.Sharp.Second.clock, `FlagRecovery.Barrier.Passage.Sharp.return_square, `FlagRecovery.Barrier.Passage.Sharp.times_speed, `FlagRecovery.Barrier.Passage.Sharp.Tree.family, `FlagRecovery.Barrier.Passage.Sharp.Stationary.family, `FlagRecovery.Barrier.Passage.Sharp.Lines.uniform, `FlagRecovery.Barrier.Passage.Sharp.Forward.paths, `FlagRecovery.Barrier.Passage.Sharp.AtZero.lift], []),
+    (`FlagRecovery.Barrier.Passage.Sharp.Reading.law,
+      [`FlagRecovery.Barrier.Passage.Sharp.stream_law, `FlagRecovery.Barrier.Passage.Sharp.Reading.independent], []),
+    (`FlagRecovery.Barrier.Passage.Sharp.Strassen.rigid,
+      [`FlagRecovery.Barrier.Passage.Sharp.Energy.rigid], []),
+    (`FlagRecovery.Barrier.Passage.Sharp.one,
+      [`FlagRecovery.Barrier.Passage.Sharp.norm_zero, `FlagRecovery.Barrier.Passage.Sharp.support_powers], []),
+    (`FlagRecovery.Barrier.Passage.Sharp.simultaneous,
+      [`FlagRecovery.Barrier.Passage.Sharp.positive_of_strict, `FlagRecovery.Barrier.Passage.Sharp.Excursion.lower, `FlagRecovery.Barrier.Passage.Sharp.sharp_return], []),
+    (`FlagRecovery.Barrier.Passage.Sharp.sharp_return,
+      [`FlagRecovery.Barrier.Passage.Sharp.at_radius, `FlagRecovery.Barrier.Passage.Sharp.active_dominates, `FlagRecovery.Barrier.Passage.Sharp.active_upper], []),
+    (`FlagRecovery.Barrier.Passage.Sharp.positive_of_strict,
+      [`FlagRecovery.Barrier.Passage.Sharp.deep_prefix, `FlagRecovery.Barrier.Passage.Sharp.positive_of_cylinders], []),
+    (`Critical.Cantor.Fibre.all_centres,
+      [`Critical.Cantor.Walk.singular_critical, `Critical.Cantor.Fibre.exact_quad, `Critical.Cantor.Fibre.exact_distance, `Critical.Cantor.Fibre.exact_reading], []),
+    (`Critical.Cantor.Near.Patch.access,
+      [`Critical.Cantor.Near.Patch.detect, `Critical.Cantor.Near.Small.vanish], []),
+    (`Critical.Cantor.Near.cover_interval,
+      [`Critical.Cantor.Near.reach_values, `Critical.Cantor.Near.child], []),
+    (`Critical.Cantor.Near.Small.unique,
+      [`Critical.Cantor.Near.Small.strict, `Critical.Cantor.Near.Small.exponent_mono], []),
+    (`Critical.Cantor.Near.Small.root,
+      [`Critical.Cantor.Near.Small.parameter_cont, `Critical.Cantor.Near.exponent_cont], []),
+    (`Critical.Cantor.Near.projections,
+      [`Critical.Cantor.Near.verified, `Critical.Cantor.Near.Small.exponential, `Critical.Cantor.Near.Small.critical_iff, `Critical.Cantor.Near.Small.lyapunov], []),
+    (`Critical.Cantor.Projection.rational_example,
+      [`Critical.Cantor.Projection.common_gauge, `Critical.Cantor.Projection.all_distances, `Critical.Cantor.Projection.verified, `Critical.Cantor.Projection.linear_projections, `Critical.Cantor.Fibre.all_centres], []),
+    (`Critical.Cantor.Projection.common_gauge,
+      [`Critical.Cantor.Projection.direct_carrier, `Critical.Cantor.Projection.affine_source, `Critical.Cantor.Projection.rate_nonpos, `Critical.Cantor.Projection.direct_savings, `FlagRecovery.Barrier.Passage.FractionalSavings.uniform_carrier, `Critical.Selected.binary_comparison], []),
+    (`Critical.Cantor.Jets.fixed_gauges,
+      [`Critical.Cantor.Jets.gauge_family, `Critical.Cantor.Jets.analytic_reading, `Critical.Cantor.Jets.smooth_reading, `Critical.Cantor.Jets.polynomial_readings, `Critical.Cantor.Projection.rational_example], []),
+    (`Critical.Cantor.Jets.analytic_direction,
+      [`Critical.Cantor.Jets.nonflat_extension, `Critical.Cantor.Jets.analytic_nonflat, `Critical.Cantor.Jets.successful_test, `Critical.Cantor.Jets.flat_orbit, `Critical.Cantor.Jets.first_vanish, `Critical.Cantor.Jets.all_vanish, `Critical.Cantor.Jets.decay_test, `Critical.Cantor.Jets.linear_test, `Critical.Cantor.Jets.three_rates], []),
+    (`Critical.Cantor.Jets.critical_controlled,
+      [`Critical.Cantor.Jets.uniform_quantitative, `Critical.Cantor.Jets.child_cost, `Critical.Cantor.Jets.steep_panel, `Critical.Cantor.Jets.cone_access, `Critical.Cantor.Jets.detect, `Critical.Cantor.Jets.jets_small, `Critical.Cantor.Jets.higher_limit, `Critical.Cantor.Jets.first_limit, `Critical.Cantor.Jets.compact_test, `Critical.Cantor.Fibre.exact_reading], []),
+    (`Critical.Cantor.Jets.polynomial_readings,
+      [`Critical.Cantor.Jets.polynomial_controlled, `Critical.Cantor.Jets.bounded_degree], []),
+    (`Critical.Cantor.Jets.analytic_test,
+      [`Critical.Cantor.Jets.successful_test, `Critical.Cantor.Jets.analytic_nonflat], []),
+    (`Critical.Shuffle.plan_trace,
+      [`Critical.Shuffle.trace_by_exchange, `Critical.Shuffle.same_bill, `Critical.Shuffle.exchanged_law, `Critical.Shuffle.rearrange, `Critical.Shuffle.Plan.measurable_index, `Critical.Shuffle.Plan.stable], []),
+    (`Critical.Shuffle.trace_by_exchange,
+      [`Critical.Shuffle.coupling_test, `Critical.Shuffle.nonzero_limit, `Critical.Shuffle.shuffled_SL, `Critical.Shuffle.pair_dense, `Critical.Shuffle.sl_perfect], []),
+    (`Critical.Selected.scalar_gauge,
+      [`Critical.Selected.action_gauge, `Critical.Selected.model_ticks, `Critical.Selected.model_sum, `FlagRecovery.Barrier.Passage.Sharp.realize], []),
+    (`Critical.Selected.symmetric_track,
+      [`Critical.Selected.bounded_descend, `Critical.Selected.bill_measurable, `Critical.Selected.packed], []),
+    (`Critical.Selected.exchange_gauge,
+      [`Critical.Selected.symmetric_track, `Critical.Shuffle.plan_trace, `Critical.Selected.scalar_gauge], []),
+    (`Critical.Selected.action_gauge,
+      [`Critical.Selected.marked_gauge, `Critical.Selected.strassen_prices, `Critical.Selected.regular_prices, `Critical.Selected.trace_exclusion, `Critical.Selected.price_error, `FlagRecovery.Barrier.Passage.Sharp.Forward.paths], []),
+    (`Critical.Selected.marked_gauge,
+      [`Critical.Selected.descend_peak, `Critical.Selected.cut_statistics, `Critical.Selected.build_walk, `Critical.Selected.conditional_stream, `Critical.Selected.map_marks, `Critical.Selected.pair_streams, `Critical.Selected.fresh_indep, `Critical.Selected.cylinder_windows, `Critical.Selected.word_mass, `Critical.Selected.translate_budget, `Critical.Selected.selected_limit, `Critical.Ties.tied_fluctuation], []),
+    (`Critical.Selected.flag_chart,
+      [`Critical.Selected.plane_scale, `Critical.Selected.diagonal_chart, `Critical.Selected.coordinate_image], []),
+    (`Critical.Selected.tied_singularity,
+      [`Critical.Selected.sorted_speed, `Critical.Selected.dual_identity, `Critical.Selected.selected_limit, `Critical.Ties.tied_fluctuation, `Critical.Ties.active_selection, `Critical.Ties.peak_of_scalar], []),
+    (`Critical.Selected.selected_limit,
+      [`Critical.Selected.cut_carrier, `Critical.Selected.first_from, `Critical.Selected.first_bad, `Critical.Selected.first_budget, `Critical.Selected.frequent_saving, `Critical.Selected.scale_ratio, `Critical.Selected.fresh_tail, `Critical.Selected.uniform_frame, `Critical.Selected.word_bill, `Critical.Selected.chart_price, `Critical.Selected.chart_grid, `Critical.Selected.smaller_diameters], []),
+    (`Critical.Selected.point_exclusion,
+      [`Critical.Selected.cheaper_than_average, `Critical.Selected.trace_exclusion], [])]
   for (goal, required, excluded) in routes do
     let mut seen : NameSet := {}
     let mut stack := [goal]
@@ -575,3 +1061,76 @@ run_cmd do
 #print Renewal.Window.value
 #print Renewal.Window.left
 #print Renewal.Window.productBits
+
+#check FlagRecovery.Barrier.Passage.Sharp.joint
+#print axioms FlagRecovery.Barrier.Passage.Sharp.joint
+#check FlagRecovery.Barrier.Passage.Sharp.single
+#print axioms FlagRecovery.Barrier.Passage.Sharp.single
+#check FlagRecovery.Barrier.Passage.Sharp.choose_quotient
+#print axioms FlagRecovery.Barrier.Passage.Sharp.choose_quotient
+#check FlagRecovery.Barrier.Passage.Sharp.Trace.strong_support
+#print axioms FlagRecovery.Barrier.Passage.Sharp.Trace.strong_support
+#check FlagRecovery.Barrier.Passage.Sharp.canonical_one
+#print axioms FlagRecovery.Barrier.Passage.Sharp.canonical_one
+#check FlagRecovery.Barrier.Passage.Sharp.canonical_joint
+#print axioms FlagRecovery.Barrier.Passage.Sharp.canonical_joint
+#check FlagRecovery.Barrier.Passage.Sharp.Reading.law
+#print axioms FlagRecovery.Barrier.Passage.Sharp.Reading.law
+#check FlagRecovery.Barrier.Passage.Sharp.Strassen.rigid
+#print axioms FlagRecovery.Barrier.Passage.Sharp.Strassen.rigid
+#check FlagRecovery.Barrier.Passage.Sharp.one
+#print axioms FlagRecovery.Barrier.Passage.Sharp.one
+#check FlagRecovery.Barrier.Passage.Sharp.simultaneous
+#print axioms FlagRecovery.Barrier.Passage.Sharp.simultaneous
+#check FlagRecovery.Barrier.Passage.Sharp.sharp_return
+#print axioms FlagRecovery.Barrier.Passage.Sharp.sharp_return
+#check FlagRecovery.Barrier.Passage.Sharp.positive_of_strict
+#print axioms FlagRecovery.Barrier.Passage.Sharp.positive_of_strict
+#check Critical.Cantor.Fibre.all_centres
+#print axioms Critical.Cantor.Fibre.all_centres
+#check Critical.Cantor.Near.Patch.access
+#print axioms Critical.Cantor.Near.Patch.access
+#check Critical.Cantor.Near.cover_interval
+#print axioms Critical.Cantor.Near.cover_interval
+#check Critical.Cantor.Near.Small.unique
+#print axioms Critical.Cantor.Near.Small.unique
+#check Critical.Cantor.Near.Small.root
+#print axioms Critical.Cantor.Near.Small.root
+#check Critical.Cantor.Near.projections
+#print axioms Critical.Cantor.Near.projections
+#check Critical.Cantor.Projection.rational_example
+#print axioms Critical.Cantor.Projection.rational_example
+#check Critical.Cantor.Projection.common_gauge
+#print axioms Critical.Cantor.Projection.common_gauge
+#check Critical.Cantor.Jets.fixed_gauges
+#print axioms Critical.Cantor.Jets.fixed_gauges
+#check Critical.Cantor.Jets.analytic_direction
+#print axioms Critical.Cantor.Jets.analytic_direction
+#check Critical.Cantor.Jets.critical_controlled
+#print axioms Critical.Cantor.Jets.critical_controlled
+#check Critical.Cantor.Jets.polynomial_readings
+#print axioms Critical.Cantor.Jets.polynomial_readings
+#check Critical.Cantor.Jets.analytic_test
+#print axioms Critical.Cantor.Jets.analytic_test
+#check Critical.Shuffle.plan_trace
+#print axioms Critical.Shuffle.plan_trace
+#check Critical.Shuffle.trace_by_exchange
+#print axioms Critical.Shuffle.trace_by_exchange
+#check Critical.Selected.scalar_gauge
+#print axioms Critical.Selected.scalar_gauge
+#check Critical.Selected.symmetric_track
+#print axioms Critical.Selected.symmetric_track
+#check Critical.Selected.exchange_gauge
+#print axioms Critical.Selected.exchange_gauge
+#check Critical.Selected.action_gauge
+#print axioms Critical.Selected.action_gauge
+#check Critical.Selected.marked_gauge
+#print axioms Critical.Selected.marked_gauge
+#check Critical.Selected.flag_chart
+#print axioms Critical.Selected.flag_chart
+#check Critical.Selected.tied_singularity
+#print axioms Critical.Selected.tied_singularity
+#check Critical.Selected.selected_limit
+#print axioms Critical.Selected.selected_limit
+#check Critical.Selected.point_exclusion
+#print axioms Critical.Selected.point_exclusion

@@ -11,8 +11,11 @@ This companion contains Lean proofs and exact numerical checks. The [statement g
 | What about real dimensions and observed marks? | [EuclideanVolumes.lean](formal/EuclideanVolumes.lean) connects exterior powers to singular values and to the common carrier for the affine series. |
 | What survives merging return words with the same action? | [RenewalApplications.lean](formal/RenewalApplications.lean) and [RenewalSeparatorClock.lean](formal/RenewalSeparatorClock.lean) compare clocks, rates and the entropy of one merged symbol. |
 | How much information can one collision destroy? | [RenewalSemigroup.lean](formal/RenewalSemigroup.lean) covers arbitrary semigroups. [RenewalWindowRelations.lean](formal/RenewalWindowRelations.lean) gives the lower bound for every fixed regrouping of injective maps. |
+| What determines the exact fluctuation? | [SharpValue](formal/SharpValue.lean) handles the general moment case given the joint stationary model and explicit limit principles. |
+| How does the critical cover select prefixes? | [ScalarGauge](formal/ScalarGauge.lean) derives the conditional carrier under stated martingale, geometry and trace hypotheses. |
+| Which parts of the Cantor example require an external dimension theorem? | [CantorGauges](formal/CantorGauges.lean) separates the common gauge and distance estimates from the conditional dimension assertion. |
 
-The Lean results identify the sign of the gain and give a positive coefficient when the strict word exists. The sharp constants, the general second-moment law, pressure, determinant classification, geometric applications to flags and distances, sharpness examples and the two-run formula are paper arguments. The numerical certificates check specified consequences.
+Consult the [proof guide](formal/README.md) for all inputs. In particular the finite unconditional results, the reductions for arbitrary iid laws and the external projection premise have different scopes.
 
 ## Reproduce the proofs
 
@@ -26,7 +29,7 @@ python3 -uB formal/verify.py
 
 The verifier checks the nine dependency commits and their tracked sources. It copies the mathematical modules into a temporary directory, compiles them in order with warnings as errors, and runs [Routes.lean](formal/Routes.lean). The audit checks every local declaration for unsafe code, local axioms and transitive axioms beyond `propext`, `Classical.choice` and `Quot.sound`. It also checks selected paths through proof terms. Finally `leanchecker` replays every mathematical module. [Recorded audit](formal/replay.txt)
 
-The default builds all project modules from source. Pass `--packages /path/to/.lake/packages` to use existing compiled dependencies at these exact commits. As with downloaded binary caches, trust in the dependency objects is required. The recorded run used an explicitly trusted local build for a source-identical prefix. `REUSE` records identify those objects. `BUILD` records identify fresh compilations. Kernel replay covers both groups. The [guide](formal/README.md) explains the checks and their limits.
+The default builds all project modules from source. Pass `--packages /path/to/.lake/packages` to use existing compiled dependencies at these exact commits. As with downloaded binary caches, trust in the dependency objects is required. The recorded run used a source-identical local build and incremental kernel replay. Its summary identifies each object and replay batch. The [guide](formal/README.md) explains the checks and their limits.
 
 ## Reproduce the examples
 

@@ -1,4 +1,24 @@
-# Source concordance for the first 25 modules
+# Reading the proof alongside the paper
+
+See the [guide](README.md) for hypotheses and [Routes](Routes.lean) for proof dependencies.
+
+## Nonlinear readings
+
+For the fixed pair, [JetTests](JetTests.lean) and [JetNonflat](JetNonflat.lean) use the gap between the smallest diagonal rate and the square of the largest. The linear terms are detected successively above the quadratic error. If every first-direction test vanishes, the gradient vanishes on the finite orbit. Applying the argument to each derivative forces all positive-order derivatives at zero to vanish.
+
+Normalize a pullback by the sum of the norms of derivatives of orders 1 through N at zero. Inverting the linear part on a nonzero jet bounds this sum from below. The derivative of order N+1 then stays bounded on a fixed ball for large enough N. The mean value theorem gives lower-order bounds. If all tests in successively larger finite lists vanished in the limit, the three-rate argument for the limiting jets would force all the normalized derivatives to tend to zero. This contradicts the normalization. For fixed polynomial degree the derivative of order N+1 vanishes identically. Normalize a specified child and use the same Lipschitz bound on the preimage of the parent to compare oscillations. See [JetLimits](JetLimits.lean), [JetDetect](JetDetect.lean) and [JetQuantitative](JetQuantitative.lean).
+
+The small-ball argument stops when the first matrix entry crosses a geometric scale. Rescaled functions approach nonzero linear forms along subsequences. For a probability α carried on E, a finite measure ν and positive a,b,r, assume B(y,r) is contained in B for y in E. Then
+
+    α{y : ν(B(y,r)) > a} ≤ α{y : α(B(y,2r)) > b} + b ν(B) / a.
+
+Integrate over the first event outside the second and reverse the order of integration. Any radius-r ball meeting the remaining set is contained in a doubled ball centered at a point of that set. Light balls for the stopped law thereby control heavy balls for an arbitrary comparison law. Iteration on the coding tree gives summable bounds at every exponent strictly below one. Disjointness of projected cylinders is unnecessary. The source of the dimension input is [ProjectionBridge](ProjectionBridge.lean). The direct carrier in [DirectGauge](DirectGauge.lean) uses the single-letter saving independently.
+
+## Provenance
+
+The original 55 mathematical files are unchanged. The rational example reuses 47 files from a previous proof archive and the common CriticalCosts module. The archive SHA-256 was 5c61710804b6d86b34bf13cad16bd1a7a3c02cd44abc2fe3acb9c1ac8af988f0. All required project sources are included here. The manifest records their hashes.
+
+## Source concordance for the first 25 modules
 
 The spectral and renewal modules are supplied directly as individual files.
 See the [guide](README.md) for those later results.
