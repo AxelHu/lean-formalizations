@@ -33,6 +33,10 @@ scope and verification commands for each paper.
 - [Common inputs and exact dimension for stationary similarity systems](common-inputs/)
 - [Arithmetic products and the critical measure of planar projections](four-corner-projections/)
 
+## Lie modules and Lie powers
+
+- [Lie modules, affine flags and the Dynkin operator](lie-modules/) · [Proof guide](lie-modules/README.txt)
+
 ## Reproduce a check
 
 Install [Elan](https://lean-lang.org/install/) and Git. On Linux, make sure

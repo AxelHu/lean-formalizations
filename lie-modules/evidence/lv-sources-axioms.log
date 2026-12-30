@@ -1,0 +1,102 @@
+CommutingLifts.LieVertices.Actual.rank_one {K Y : Type} [Field K] [AddCommGroup Y] [Module K Y] {e : Module.End K Y}
+  (h : Primitive e) : ∃ v f, f v = 1 ∧ ∀ (x : Y), e x = f x • v
+'CommutingLifts.LieVertices.Actual.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.matrix_same {K Y : Type} [Field K] [AddCommGroup Y] [Module K Y]
+  {e f : Module.End K Y} (he : Primitive e) (hf : Primitive f) : Same e f
+'CommutingLifts.LieVertices.Actual.matrix_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.matrix_count {K Y : Type} [Field K] [AddCommGroup Y] [Module K Y] {ι : Type}
+  [Fintype ι] (d : Actual.Decomposition 1 ι) : Module.finrank K Y = Fintype.card ι
+'CommutingLifts.LieVertices.Actual.matrix_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.forgetTop (G A : Type) [Group G] [Fintype G] [Ring A] [MulSemiringAction G A] :
+  ↥(localRing ⊤ A) ≃+* Brauer ⊤ A
+'CommutingLifts.LieVertices.Actual.forgetTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.same_at_top {K Y : Type} [Field K] [AddCommGroup Y] [Module K Y] {G A : Type}
+  [Group G] [Fintype G] [Ring A] [MulSemiringAction G A] [StablePowers A] (θ : Brauer ⊤ A ≃+* Module.End K Y)
+  {e f : ↥(invariantRing G A)} (he : Primitive e) (hf : Primitive f) (hv : AtVertex ⊤ e) (hw : AtVertex ⊤ f) : Same e f
+'CommutingLifts.LieVertices.Actual.same_at_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.count_at_top {K Y : Type} [Field K] [AddCommGroup Y] [Module K Y] {G A : Type}
+  [Group G] [Fintype G] [Ring A] [MulSemiringAction G A] [StablePowers A] (θ : Brauer ⊤ A ≃+* Module.End K Y) {ι : Type}
+  [Fintype ι] (d : Actual.Decomposition 1 ι) : Module.finrank K Y = Fintype.card { i // AtVertex ⊤ (d.p i) }
+'CommutingLifts.LieVertices.Actual.count_at_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.extend_small {G A X : Type} [Group G] {P : Subgroup G} [Ring A] [MulSemiringAction G A]
+  {T : Type} [Fintype T] [MulAction G T] [Fintype X] [MulAction (↥P) X] (j : X → T) (hj : Function.Injective j)
+  (hg : ∀ (p : ↥P) (x : X), j (p • x) = p • j x) {f : X → A} (hf : Family (↥P) f)
+  (h0 : ∀ i ∈ MulAction.fixedPoints (↥P) X, f i = 0) : CommutingLifts.LieVertices.Small P (∑ x, f x)
+'CommutingLifts.LieVertices.extend_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ambient_small {G A X : Type} [Group G] [Fintype G] {P : Subgroup G} [Ring A]
+  [MulSemiringAction G A] [Fintype X] [MulAction (↥P) X] {f : X → A} (hf : Family (↥P) f)
+  (h0 : ∀ i ∈ MulAction.fixedPoints (↥P) X, f i = 0) : CommutingLifts.LieVertices.Small P (∑ x, f x)
+'CommutingLifts.LieVertices.ambient_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.move_small {G A B : Type} [Group G] [Fintype G] {P : Subgroup G} [Ring A]
+  [MulSemiringAction G A] [Ring B] [MulSemiringAction (↥P) B] (φ : B ≃+* A)
+  (hn : ∀ (p : ↥P) (b : B), φ (p • b) = ↑p • φ b) {b : B} (hb : CommutingLifts.LieVertices.Small ⊤ b) :
+  CommutingLifts.LieVertices.Small P (φ b)
+'CommutingLifts.LieVertices.move_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.select_source {G A B : Type} [Group G] [Fintype G] {P : Subgroup G} [Ring A]
+  [MulSemiringAction G A] [Ring B] [MulSemiringAction (↥P) B] [Fintype ↥P] [StablePowers A] (φ : B ≃+* A)
+  (hn : ∀ (p : ↥P) (b : B), φ (p • b) = ↑p • φ b) (h : Primitive 1) (hv : AtVertex P 1) {ι : Type} [Fintype ι]
+  (d : Actual.Decomposition 1 ι) : ∃ i, AtVertex ⊤ (d.p i) ∧ ∃ u, transfer P (u * (sendInvariant φ hn) (d.p i)) = 1
+'CommutingLifts.LieVertices.select_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.atCoset_mk {K G U W : Type} [Field K] [Group G] {P : Subgroup G} [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup W] [Module K W]
+  [Module (MonoidAlgebra K ↥P) W] [IsScalarTower K (MonoidAlgebra K ↥P) W] {i : W →ₗ[K] U}
+  (hi : ∀ (p : ↥P) (w : W), i ((MonoidAlgebra.of K ↥P) p • w) = (MonoidAlgebra.of K G) ↑p • i w) (g : G)
+  (f : ↥(Actual.indSpace K P W)) : (Actual.atCoset i ↑g) f = (MonoidAlgebra.of K G) g • i (↑f g)
+'CommutingLifts.LieVertices.Actual.atCoset_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.coind_split {K G U W : Type} [Field K] [Group G] {P : Subgroup G} [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup W] [Module K W]
+  [Module (MonoidAlgebra K ↥P) W] [IsScalarTower K (MonoidAlgebra K ↥P) W] [Fintype G] (i : W →ₗ[K] U) (r : U →ₗ[K] W)
+  (hi : ∀ (p : ↥P) (w : W), i ((MonoidAlgebra.of K ↥P) p • w) = (MonoidAlgebra.of K G) ↑p • i w)
+  (hr : ∀ (p : ↥P) (x : U), r ((MonoidAlgebra.of K G) ↑p • x) = (MonoidAlgebra.of K ↥P) p • r x)
+  (hs : ∑ q, rep q • i ∘ₗ r = 1) : Actual.InInduction K P U W
+'CommutingLifts.LieVertices.Actual.coind_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Restriction.end_action {K G U M : Type} [Field K] [Group G] {P : Subgroup G}
+  [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K ↥P) M] [IsScalarTower K (MonoidAlgebra K ↥P) M] (c : Actual.Restriction K P U M)
+  (p : ↥P) (f : Module.End K M) : c.iso.conjRingEquiv (p • f) = ↑p • c.iso.conjRingEquiv f
+'CommutingLifts.LieVertices.Actual.Restriction.end_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Restriction.induces {K G U M : Type} [Field K] [Group G] {P : Subgroup G}
+  [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K ↥P) M] [IsScalarTower K (MonoidAlgebra K ↥P) M] (c : Actual.Restriction K P U M)
+  [Fintype G] {W : Type} [AddCommGroup W] [Module K W] [Module (MonoidAlgebra K ↥P) W]
+  [IsScalarTower K (MonoidAlgebra K ↥P) W] (s : Actual.Retract (MonoidAlgebra K ↥P) M W)
+  (u : ↥(invariantRing (↥P) (Module.End K U)))
+  (h : transfer P (u * (sendInvariant c.iso.conjRingEquiv ⋯) s.projector) = 1) : Actual.InInduction K P U W
+'CommutingLifts.LieVertices.Actual.Restriction.induces' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Restriction.source {K G U M : Type} [Field K] [Group G] {P : Subgroup G}
+  [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K ↥P) M] [IsScalarTower K (MonoidAlgebra K ↥P) M] [Fintype G] [Fintype ↥P]
+  [FiniteDimensional K U] [FiniteDimensional K M] (hu : Actual.Indecomposable (MonoidAlgebra K G) U)
+  (hv : Actual.Vertex K P U) (c : Actual.Restriction K P U M) :
+  ∃ W,
+    Nonempty (Actual.Retract (MonoidAlgebra K ↥P) M ↥W) ∧
+      Actual.Indecomposable (MonoidAlgebra K ↥P) ↥W ∧ Actual.Vertex K ⊤ ↥W ∧ Actual.InInduction K P U ↥W
+'CommutingLifts.LieVertices.Actual.Restriction.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.common_cap {K G U Z Y V : Type} [Field K] [Group G] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [Fintype G] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K G) Z] [IsScalarTower K (MonoidAlgebra K G) Z] [AddCommGroup Y] [Module K Y] [AddCommGroup V]
+  [Module K V] [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] [FiniteDimensional K Z]
+  (θ : Brauer ⊤ (Module.End K Z) ≃+* Module.End K Y) (s : Actual.Retract (MonoidAlgebra K G) Z U)
+  (t : Actual.Retract (MonoidAlgebra K G) Z V) (hu : Actual.Indecomposable (MonoidAlgebra K G) U)
+  (hv : Actual.Indecomposable (MonoidAlgebra K G) V) (hs : Actual.Vertex K ⊤ U) (ht : Actual.Vertex K ⊤ V) :
+  Nonempty (U ≃ₗ[MonoidAlgebra K G] V)
+'CommutingLifts.LieVertices.Actual.common_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.count_caps {K G Z Y : Type} [Field K] [Group G] [Fintype G] [AddCommGroup Z]
+  [Module K Z] [Module (MonoidAlgebra K G) Z] [IsScalarTower K (MonoidAlgebra K G) Z] [AddCommGroup Y] [Module K Y]
+  [FiniteDimensional K Z] (θ : Brauer ⊤ (Module.End K Z) ≃+* Module.End K Y) {ι : Type} [Fintype ι]
+  (d : Actual.Parts K G Z ι) : Module.finrank K Y = Fintype.card { i // Actual.Vertex K ⊤ ↥(d.summand i) }
+'CommutingLifts.LieVertices.Actual.count_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.mixed_source {K G U M Y : Type} [Field K] [Group G] {P : Subgroup G} [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K ↥P) M] [IsScalarTower K (MonoidAlgebra K ↥P) M] [Fintype G] [AddCommGroup Y] [Module K Y]
+  [Fintype ↥P] [FiniteDimensional K U] [FiniteDimensional K M] {Z S : Type} [AddCommGroup Z] [Module K Z]
+  [FiniteDimensional K Z] [Module (MonoidAlgebra K ↥P) Z] [IsScalarTower K (MonoidAlgebra K ↥P) Z] [AddCommGroup S]
+  [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  (θ : Brauer ⊤ (Module.End K Z) ≃+* Module.End K Y) (c : Actual.Restriction K P U M)
+  (a : Actual.Retract (MonoidAlgebra K ↥P) Z M) (b : Actual.Retract (MonoidAlgebra K ↥P) Z S)
+  (hu : Actual.Indecomposable (MonoidAlgebra K G) U) (hv : Actual.Vertex K P U)
+  (hs : Actual.Indecomposable (MonoidAlgebra K ↥P) S) (ht : Actual.Vertex K ⊤ S) :
+  ∃ W,
+    Nonempty (Actual.Retract (MonoidAlgebra K ↥P) M ↥W) ∧
+      Nonempty (↥W ≃ₗ[MonoidAlgebra K ↥P] S) ∧ Actual.InInduction K P U ↥W
+'CommutingLifts.LieVertices.Actual.mixed_source' depends on axioms: [propext, Classical.choice, Quot.sound]

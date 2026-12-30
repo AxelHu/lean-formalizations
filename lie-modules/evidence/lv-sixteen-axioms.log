@@ -1,0 +1,74 @@
+CommutingLifts.LieVertices.idempotent_of_entry.{u_1, u_2, u_3} {A : Type u_1} {K : Type u_2} [Ring A] [Field K]
+  [Algebra K A] {V : Type u_3} [AddCommGroup V] [Module K V] [StablePowers A] (ρ : A →ₐ[K] Module.End K V) {w g : A}
+  {x : V} {c : K} (hx : x ≠ 0) (hc : c ≠ 0) (he : (ρ (g * w)) x = c • x) : ∃ e ∈ A ∙ w, IsIdempotentElem e ∧ e ≠ 0
+'CommutingLifts.LieVertices.idempotent_of_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.row_letter.{u_1} (K : Type u_1) [Field K] [CharP K 2] (i : ℕ)
+  (hi : i ∈ Finset.Icc 1 8) : (Dynkin.testRow K) (Finsupp.single i 1) = 1
+'CommutingLifts.LieVertices.Dynkin.row_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.row_invariant.{u_1} (K : Type u_1) [Field K] [CharP K 2] (g : Dynkin.Sn 8)
+  (v : ℕ →₀ K) : (Dynkin.testRow K) (((Dynkin.pointRep K 8) (Dynkin.monomial K g)) v) = (Dynkin.testRow K) v
+'CommutingLifts.LieVertices.Dynkin.row_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.no_right_unit.{u_1} (K : Type u_1) [Field K] [CharP K 2] {e : Dynkin.GroupRing K 8}
+  (he : e ∈ Dynkin.lie K 8) : Dynkin.omegaElement K 8 * e ≠ Dynkin.omegaElement K 8
+'CommutingLifts.LieVertices.Dynkin.no_right_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.proper_eight.{u_1} (K : Type u_1) [Field K] [CharP K 2] :
+  ∃ e ∈ Dynkin.lie K 8, IsIdempotentElem e ∧ e ≠ 0 ∧ Dynkin.omegaElement K 8 * e ≠ Dynkin.omegaElement K 8
+'CommutingLifts.LieVertices.Dynkin.proper_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.invariantEquiv (K G M : Type) [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] :
+  Module.End (MonoidAlgebra K G) M ≃+* ↥(invariantRing G (Module.End K M))
+'CommutingLifts.LieVertices.Actual.invariantEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.regular_norm {K G M : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype G]
+  (u : M →ₗ[MonoidAlgebra K G] MonoidAlgebra K G) (e y : M) : (∑ g, g • Actual.extractor u e) y = u y • e
+'CommutingLifts.LieVertices.Actual.regular_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.right_norm {K G : Type} [Field K] [Group G] [Fintype G]
+  {I : Submodule (MonoidAlgebra K G) (MonoidAlgebra K G)} (e : ↥I) :
+  ∑ g, g • Actual.extractor I.subtype e = ↑K (Actual.rightOp e)
+'CommutingLifts.LieVertices.Actual.right_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.right_proper {K G : Type} [Field K] [Group G]
+  {I : Submodule (MonoidAlgebra K G) (MonoidAlgebra K G)} (e : ↥I) (hi : IsIdempotentElem ↑e) (hn : ↑e ≠ 0)
+  {y : MonoidAlgebra K G} (hy : y ∈ I) (hp : y * ↑e ≠ y) :
+  have p := ↑K (Actual.rightOp e);
+  IsIdempotentElem p ∧ p ≠ 0 ∧ p ≠ 1
+'CommutingLifts.LieVertices.Actual.right_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.induced_projector {G : Type} [Group G] [Fintype G] (K : Type) [Field K] [CharP K 2]
+  (ι : Dynkin.Sn 8 →* G) (hι : Function.Injective ⇑ι) :
+  ∃ p d, (∀ (g : G), g • p = p) ∧ ∑ g, g • d = p ∧ IsIdempotentElem p ∧ p ≠ 0 ∧ p ≠ 1
+'CommutingLifts.LieVertices.Actual.induced_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.fixedEquiv {G : Type} [Group G] [Fintype G] (P : Subgroup G) :
+  FixedCosets P ≃ Actual.Weyl P
+'CommutingLifts.LieVertices.Actual.fixedEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.flip_free (x : Dynkin.Letter 16) : Actual.flip x ≠ x
+'CommutingLifts.LieVertices.Actual.flip_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.flip_square : Actual.flip * Actual.flip = 1
+'CommutingLifts.LieVertices.Actual.flip_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.pairs_ne_bot : Actual.pairs ≠ ⊥
+'CommutingLifts.LieVertices.Actual.pairs_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.inclusion_injective : Function.Injective ⇑Actual.inclusion
+'CommutingLifts.LieVertices.Actual.inclusion_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.pull_norm {G A B : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {P : Subgroup G} [Ring B] [MulSemiringAction (Actual.Weyl P) B] [Fintype (Actual.Weyl P)] (θ : Brauer P A ≃+* B)
+  (hθ : ∀ (g : ↥(NormGroup P)) (x : Brauer P A), θ ((normalAct g) x) = (Actual.toWeyl P) g • θ x) {p d : B}
+  (hf : ∀ (g : Actual.Weyl P), g • p = p) (ht : ∑ g, g • d = p) (hi : IsIdempotentElem p) (hn : p ≠ 0) (hp : p ≠ 1) :
+  ∃ z, InNorm z ∧ IsIdempotentElem z ∧ z ≠ 0 ∧ z ≠ 1
+'CommutingLifts.LieVertices.Actual.pull_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.norm_of_induction {G A : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {P : Subgroup G} (K : Type) [Field K] [CharP K 2] (ι : Dynkin.Sn 8 →* Actual.Weyl P) (hι : Function.Injective ⇑ι)
+  (θ : Brauer P A ≃+* Module.End K ↥(Actual.induced K ι))
+  (hθ : ∀ (g : ↥(NormGroup P)) (x : Brauer P A), θ ((normalAct g) x) = (Actual.toWeyl P) g • θ x) :
+  ∃ z, InNorm z ∧ IsIdempotentElem z ∧ z ≠ 0 ∧ z ≠ 1
+'CommutingLifts.LieVertices.Actual.norm_of_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.end_stable (K : Type) [Field K] : StablePowers (Actual.globalEnd K)
+'CommutingLifts.LieVertices.Actual.end_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.actual_norm (K : Type) [Field K] [CharP K 2] (c : Actual.FlagComparison K) :
+  ∃ z, InNorm z ∧ IsIdempotentElem z ∧ z ≠ 0 ∧ z ≠ 1
+'CommutingLifts.LieVertices.Actual.actual_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.sixteen (K : Type) [Field K] [CharP K 2] (c : Actual.FlagComparison K)
+  {e a : ↥(invariantRing (Dynkin.Sn 16) (Actual.globalEnd K))} (hsum : e + a = 1) (ha : Traced ⊥ a) :
+  e ≠ 0 ∧ ¬Primitive e
+'CommutingLifts.LieVertices.Actual.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.sixteen_visible.{u_1} (K : Type) [Field K] [CharP K 2] (c : Actual.FlagComparison K)
+  {ι : Type u_1} [Fintype ι] (e : ι → ↥(invariantRing (Dynkin.Sn 16) (Actual.globalEnd K)))
+  (hprim : ∀ (i : ι), Primitive (e i)) (hsum : ∑ i, e i = 1) : ∃ i j, i ≠ j ∧ ¬Traced ⊥ (e i) ∧ ¬Traced ⊥ (e j)
+'CommutingLifts.LieVertices.Actual.sixteen_visible' depends on axioms: [propext, Classical.choice, Quot.sound]

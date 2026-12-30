@@ -1,0 +1,181 @@
+CommutingLifts.LieVertices.Norms.fixed_twist {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (χ : G →* Rˣ) (x : M) : x ∈ Norms.fixed (Norms.twist ρ χ) ↔ ∀ (g : G), (ρ g) x = ↑(χ g) • x
+'CommutingLifts.LieVertices.Norms.fixed_twist' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Norms.norm_apply {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) [Fintype G] (x : M) : ρ.norm x = ∑ g, (ρ g) x
+'CommutingLifts.LieVertices.Norms.norm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.sum_cosets {G M : Type} [Group G] [AddCommGroup M] (P : Subgroup G) [Fintype G]
+  (f : G → M) : ∑ g, f g = ∑ q, ∑ h, f (rep q * ↑h)
+'CommutingLifts.LieVertices.Norms.sum_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.norm_cosets {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (P : Subgroup G) [Fintype G] (x : M) : ρ.norm x = ∑ q, (ρ (rep q)) ((Norms.sub ρ P).norm x)
+'CommutingLifts.LieVertices.Norms.norm_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.maps_to_norm {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (P : Subgroup G) [Fintype G] (x : M) : ρ.norm x ∈ LinearMap.range (Norms.sub ρ P).norm
+'CommutingLifts.LieVertices.Norms.maps_to_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.index_lifts {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (P : Subgroup G) [Fintype G] {x z : M} (hx : x ∈ Norms.fixed ρ)
+  (hz : (Norms.sub ρ P).norm z = x) : ρ.norm z = P.index • x
+'CommutingLifts.LieVertices.Norms.index_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.trace_incl {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (P : Subgroup G) [Fintype G] (x : ↥(Norms.fixed ρ)) :
+  (Norms.trace ρ P) ((Norms.incl ρ P) x) = P.index • x
+'CommutingLifts.LieVertices.Norms.trace_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.cor_res {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (P : Subgroup G) [Fintype G] (x : Norms.Tate ρ) :
+  (Norms.cor ρ P) ((Norms.res ρ P) x) = P.index • x
+'CommutingLifts.LieVertices.Norms.cor_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.retract {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (P : Subgroup G) [Fintype G] (h : IsUnit ↑P.index) :
+  ∃ r, Function.LeftInverse ⇑r ⇑(Norms.res ρ P)
+'CommutingLifts.LieVertices.Norms.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.killed {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (P : Subgroup G) [Fintype G] (χ : G →* Rˣ) (hχ : ∀ (h : ↥P), χ ↑h = 1)
+  (h : Norms.fixed (Norms.sub ρ P) ≤ LinearMap.range (Norms.sub ρ P).norm) (x : Norms.Tate (Norms.twist ρ χ)) :
+  P.index • x = 0
+'CommutingLifts.LieVertices.Norms.killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.clear {G M : Type} [Group G] [Fintype G] [AddCommGroup M] (ρ : Representation ℤ G M)
+  {S : Submonoid ℤ} {L : Type} [AddCommGroup L] (f : M →ₗ[ℤ] L) (σ : Representation ℤ G L) [IsLocalizedModule S f]
+  (he : ∀ (g : G) (v : M), f ((ρ g) v) = (σ g) (f v)) (hn : Norms.fixed σ ≤ LinearMap.range σ.norm) {x : M}
+  (hx : x ∈ Norms.fixed ρ) : ∃ s, ↑s • x ∈ LinearMap.range ρ.norm
+'CommutingLifts.LieVertices.Norms.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.local_lifts {G M : Type} [Group G] [Fintype G] [AddCommGroup M]
+  (ρ : Representation ℤ G M) {p : ℕ} {hp : Nat.Prime p} (h : Norms.Local ρ p hp) {x : M} (hx : x ∈ Norms.fixed ρ) :
+  ∃ d, ¬↑p ∣ d ∧ d • x ∈ LinearMap.range ρ.norm
+'CommutingLifts.LieVertices.Norms.local_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.integral {G M : Type} [Group G] [Fintype G] [AddCommGroup M] (ρ : Representation ℤ G M)
+  (h : ∀ (p : ℕ) (hp : Nat.Prime p), p ∣ Fintype.card G → Norms.Local ρ p hp) : Norms.fixed ρ ≤ LinearMap.range ρ.norm
+'CommutingLifts.LieVertices.Norms.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.sign_index {G : Type} [Group G] (χ : G →* ℤˣ) : χ.ker.index ∣ 2
+'CommutingLifts.LieVertices.Norms.sign_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.signed {G M : Type} [Group G] [Fintype G] [AddCommGroup M] (ρ : Representation ℤ G M)
+  (χ : G →* ℤˣ) (h : Norms.LocalAt ρ χ.ker) {x : M} (hx : ∀ (g : G), (ρ g) x = ↑(χ g) • x) :
+  2 • x ∈ LinearMap.range (Norms.twist ρ χ).norm
+'CommutingLifts.LieVertices.Norms.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.atOneFixed {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  {P : Subgroup G} (σ : Representation R (↥P) M) (χ : G →* Rˣ) :
+  ↥(Norms.fixed (Norms.globalTwist σ χ)) ≃ₗ[R] ↥(Norms.fixed (Norms.localTwist σ χ))
+'CommutingLifts.LieVertices.Norms.atOneFixed' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Norms.eval_norm {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  {P : Subgroup G} (σ : Representation R (↥P) M) (χ : G →* Rˣ) [Fintype G] (x : ↥(Norms.induced σ)) :
+  (Norms.atOne σ) ((Norms.globalTwist σ χ).norm x) = ∑ g, ↑(χ g)⁻¹ • ↑x g
+'CommutingLifts.LieVertices.Norms.eval_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.supported_norm {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  {P : Subgroup G} (σ : Representation R (↥P) M) (χ : G →* Rˣ) [Fintype G] (y : M) :
+  (Norms.atOne σ) ((Norms.globalTwist σ χ).norm (Norms.supported σ y)) = (Norms.localTwist σ χ).norm y
+'CommutingLifts.LieVertices.Norms.supported_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.eval_in_image {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  {P : Subgroup G} (σ : Representation R (↥P) M) (χ : G →* Rˣ) [Fintype G] (x : ↥(Norms.induced σ)) :
+  (Norms.atOne σ) ((Norms.globalTwist σ χ).norm x) ∈ LinearMap.range (Norms.localTwist σ χ).norm
+'CommutingLifts.LieVertices.Norms.eval_in_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.map_image {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  {P : Subgroup G} (σ : Representation R (↥P) M) (χ : G →* Rˣ) [Fintype G] :
+  Submodule.map (↑(Norms.atOneFixed σ χ)) (Norms.image (Norms.globalTwist σ χ)) = Norms.image (Norms.localTwist σ χ)
+'CommutingLifts.LieVertices.Norms.map_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.shapiro {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  {P : Subgroup G} (σ : Representation R (↥P) M) (χ : G →* Rˣ) [Fintype G] :
+  Norms.Tate (Norms.globalTwist σ χ) ≃ₗ[R] Norms.Tate (Norms.localTwist σ χ)
+'CommutingLifts.LieVertices.Norms.shapiro' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.induced_norm {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  {P : Subgroup G} (σ : Representation R (↥P) M) [Fintype G] (h : Norms.fixed σ ≤ LinearMap.range σ.norm) :
+  Norms.fixed (Norms.act σ) ≤ LinearMap.range (Norms.act σ).norm
+'CommutingLifts.LieVertices.Norms.induced_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.norm_difference {G R : Type} (M : Type) [Group G] [Fintype G] [CommRing R]
+  [AddCommGroup M] [Module R M] (χ : G →* Rˣ) (t : G) (m : M) :
+  (Norms.first M) ((Norms.weightedAug M χ).norm (Norms.differenceAt M t m)) = (1 - ↑(χ t)⁻¹) • m
+'CommutingLifts.LieVertices.Norms.norm_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.first_image {G R : Type} (M : Type) [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] (χ : G →* Rˣ) {d : R} (hd : ∀ (g : G), d ∣ 1 - ↑(χ g)⁻¹) (x : ↥(Norms.aug G R M)) :
+  ∃ m, (Norms.first M) ((Norms.weightedAug M χ).norm x) = d • m
+'CommutingLifts.LieVertices.Norms.first_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.char_zero_sum {G R : Type} (M : Type) [Group G] [Fintype G] [CommRing R]
+  [AddCommGroup M] [Module R M] (χ : G →* Rˣ) {d : R} {t : G} (he : d = 1 - ↑(χ t)⁻¹) (hr : IsSMulRegular M d) (v : M) :
+  ∑ g, ↑(χ g) • v = 0
+'CommutingLifts.LieVertices.Norms.char_zero_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.augFixed {G R : Type} (M : Type) [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] (χ : G →* Rˣ) {d : R} {t : G} (he : d = 1 - ↑(χ t)⁻¹) (hr : IsSMulRegular M d) :
+  ↥(Norms.fixed (Norms.weightedAug M χ)) ≃ₗ[R] M
+'CommutingLifts.LieVertices.Norms.augFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.aug_image {G R : Type} (M : Type) [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] (χ : G →* Rˣ) {d : R} {t : G} (he : d = 1 - ↑(χ t)⁻¹) (hd : ∀ (g : G), d ∣ 1 - ↑(χ g)⁻¹)
+  (hr : IsSMulRegular M d) :
+  Submodule.map (↑(Norms.augFixed M χ he hr)) (Norms.image (Norms.weightedAug M χ)) = (d • LinearMap.id).range
+'CommutingLifts.LieVertices.Norms.aug_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.augTate {G R : Type} (M : Type) [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] (χ : G →* Rˣ) {d : R} {t : G} (he : d = 1 - ↑(χ t)⁻¹) (hd : ∀ (g : G), d ∣ 1 - ↑(χ g)⁻¹)
+  (hr : IsSMulRegular M d) : Norms.Tate (Norms.weightedAug M χ) ≃ₗ[R] M ⧸ (d • LinearMap.id).range
+'CommutingLifts.LieVertices.Norms.augTate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.Model.fixed_iff {G R M L : Type} [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] [AddCommGroup L] [Module R L] {P : Subgroup G} [P.Normal] {ρ : Representation R G M}
+  {σ : Representation R (G ⧸ P) L} (χ : G ⧸ P →* Rˣ) (D : Norms.Model P ρ σ) (v : L) :
+  D.inc v ∈ Norms.fixed (Norms.Model.up χ) ↔ v ∈ Norms.fixed (Norms.twist σ χ)
+'CommutingLifts.LieVertices.Norms.Model.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.Model.norm_value {G R M L : Type} [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] [AddCommGroup L] [Module R L] {P : Subgroup G} [P.Normal] {ρ : Representation R G M}
+  {σ : Representation R (G ⧸ P) L} (χ : G ⧸ P →* Rˣ) (D : Norms.Model P ρ σ) {x : M} {v : L}
+  (hx : (Norms.sub ρ P).norm x = D.inc v) : (Norms.Model.up χ).norm x = D.inc ((Norms.twist σ χ).norm v)
+'CommutingLifts.LieVertices.Norms.Model.norm_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.Model.norm_map {G R M L : Type} [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] [AddCommGroup L] [Module R L] {P : Subgroup G} [P.Normal] {ρ : Representation R G M}
+  {σ : Representation R (G ⧸ P) L} (χ : G ⧸ P →* Rˣ) (D : Norms.Model P ρ σ) :
+  Submodule.map (↑(Norms.Model.equivalence χ D)) (Norms.image (Norms.twist σ χ)) = Norms.image (Norms.Model.up χ)
+'CommutingLifts.LieVertices.Norms.Model.norm_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.Model.quotient {G R M L : Type} [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] [AddCommGroup L] [Module R L] {P : Subgroup G} [P.Normal] {ρ : Representation R G M}
+  {σ : Representation R (G ⧸ P) L} (χ : G ⧸ P →* Rˣ) (D : Norms.Model P ρ σ) :
+  Norms.Tate (Norms.twist σ χ) ≃ₗ[R] Norms.Tate (Norms.Model.up χ)
+'CommutingLifts.LieVertices.Norms.Model.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Norms.quotient_augmentation {G R M L : Type} [Group G] [Fintype G] [CommRing R]
+  [AddCommGroup M] [Module R M] [AddCommGroup L] [Module R L] (P : Subgroup G) [P.Normal] (ρ : Representation R G M)
+  (χ : G ⧸ P →* Rˣ) (D : Norms.Model P ρ (Norms.regularAug (G ⧸ P) R L)) {d : R} {t : G ⧸ P} (he : d = 1 - ↑(χ t)⁻¹)
+  (hd : ∀ (g : G ⧸ P), d ∣ 1 - ↑(χ g)⁻¹) (hr : IsSMulRegular L d) :
+  Norms.Tate (Norms.twist ρ (χ.comp (QuotientGroup.mk' P))) ≃ₗ[R] L ⧸ (d • LinearMap.id).range
+'CommutingLifts.LieVertices.Norms.quotient_augmentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineCycles.total_zero {G I J R : Type} [Group G] [Fintype G] [CommRing R]
+  (B : I → Subgroup G) (δ : (I → R) →ₗ[R] J → R) (f : ↥(AffineCycles.cycles B δ)) (i : I) : ∑ x, ↑f x i = 0
+'CommutingLifts.LieVertices.AffineCycles.total_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineCycles.norm_zero {G I J R : Type} [Group G] [Fintype G] [CommRing R]
+  (B : I → Subgroup G) (δ : (I → R) →ₗ[R] J → R) : (AffineCycles.act B δ).norm = 0
+'CommutingLifts.LieVertices.AffineCycles.norm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineCycles.killed {G I J R : Type} [Group G] [Fintype G] [CommRing R] (B : I → Subgroup G)
+  (δ : (I → R) →ₗ[R] J → R) {p : ℕ} (hB : ∀ (i : I), Fintype.card ↥(B i) = p) {f : ↥(AffineCycles.cycles B δ)}
+  (h : f ∈ Norms.fixed (AffineCycles.act B δ)) (i : I) : ↑p * ↑f 1 i = 0
+'CommutingLifts.LieVertices.AffineCycles.killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineCycles.no_fixed {G I J R : Type} [Group G] [Fintype G] [CommRing R]
+  (B : I → Subgroup G) (δ : (I → R) →ₗ[R] J → R) {p : ℕ} (hB : ∀ (i : I), Fintype.card ↥(B i) = p)
+  (hp : IsSMulRegular R ↑p) : Norms.fixed (AffineCycles.act B δ) = ⊥
+'CommutingLifts.LieVertices.AffineCycles.no_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineCycles.modular {G I J R : Type} [Group G] [Fintype G] [CommRing R] (B : I → Subgroup G)
+  (δ : (I → R) →ₗ[R] J → R) {p : ℕ} (hB : ∀ (i : I), Fintype.card ↥(B i) = p) (hp : ↑p = 0) :
+  ↥(Norms.fixed (AffineCycles.act B δ)) ≃ₗ[R] ↥δ.ker
+'CommutingLifts.LieVertices.AffineCycles.modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cocycles.group_order {G M : Type} [Group G] [AddCommGroup M] (ρ : Representation ℤ G M)
+  [Fintype G] : Cocycles.Bound ρ ↑(Fintype.card G)
+'CommutingLifts.LieVertices.Cocycles.group_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineCycles.saturated {G I J : Type} [Group G] [Fintype G] (B : I → Subgroup G)
+  (δ : (I → ℤ) →ₗ[ℤ] J → ℤ) {m : ℤ} (hm : m ≠ 0) (x : ↥(AffineCycles.cycles B δ)) (h : ∀ (t : G) (i : I), m ∣ ↑x t i) :
+  ∃ y, x = m • y
+'CommutingLifts.LieVertices.AffineCycles.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineCycles.affine_bound {G I J : Type} [Group G] [Fintype G] (B : I → Subgroup G)
+  (δ : (I → ℤ) →ₗ[ℤ] J → ℤ) {p : ℕ} (hB : ∀ (i : I), Fintype.card ↥(B i) = p) : Cocycles.Bound (AffineCycles.act B δ) ↑p
+'CommutingLifts.LieVertices.AffineCycles.affine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cocycles.induced {G N : Type} [Group G] [AddCommGroup N] {P : Subgroup G}
+  (σ : Representation ℤ (↥P) N) {r : ℤ} (h : Cocycles.Bound σ r) : Cocycles.Bound (Norms.act σ) r
+'CommutingLifts.LieVertices.Cocycles.induced' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Cocycles.transfer {G M : Type} [Group G] [AddCommGroup M] (ρ : Representation ℤ G M)
+  {P : Subgroup G} {r : ℤ} [Fintype G] {c : G → M} (hc : Cocycles.Cocycle ρ c) (v : M)
+  (hv : ∀ (a : ↥P), (ρ ↑a) v - v = r • c ↑a) : ∃ y, ∀ (g : G), (ρ g) y - y = (↑P.index * r) • c g
+'CommutingLifts.LieVertices.Cocycles.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cocycles.clear {G M N : Type} [Group G] [AddCommGroup M] [AddCommGroup N]
+  (ρ : Representation ℤ G M) {P : Subgroup G} (σ : Representation ℤ (↥P) N) {r : ℤ} {p : ℕ} (S : Submonoid ℤ)
+  (hS : ∀ (s : ↥S), ¬↑p ∣ ↑s) (f : M →ₗ[ℤ] N) [IsLocalizedModule S f] (hi : Function.Injective ⇑f)
+  (he : ∀ (a : ↥P) (x : M), f ((ρ ↑a) x) = (σ a) (f x)) (hb : Cocycles.Bound σ r) {c : G → M}
+  (hc : Cocycles.Cocycle ρ c) : ∃ s, ¬↑p ∣ s ∧ ∃ x, ∀ (a : ↥P), (ρ ↑a) x - x = (s * r) • c ↑a
+'CommutingLifts.LieVertices.Cocycles.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cocycles.primary {G M N : Type} [Group G] [AddCommGroup M] [AddCommGroup N]
+  (ρ : Representation ℤ G M) {P : Subgroup G} (σ : Representation ℤ (↥P) N) [Fintype G] {p : ℕ} (hp : Nat.Prime p)
+  (hind : ¬p ∣ P.index) (S : Submonoid ℤ) (hS : ∀ (s : ↥S), ¬↑p ∣ ↑s) (f : M →ₗ[ℤ] N) [IsLocalizedModule S f]
+  (hi : Function.Injective ⇑f) (he : ∀ (a : ↥P) (x : M), f ((ρ ↑a) x) = (σ a) (f x)) (hb : Cocycles.Bound σ ↑p)
+  {c : G → M} (hc : Cocycles.Cocycle ρ c) (j : ℕ) (y : M) (hy : ∀ (g : G), (ρ g) y - y = ↑p ^ j • c g) :
+  ∃ z, ∀ (g : G), (ρ g) z - z = ↑p • c g
+'CommutingLifts.LieVertices.Cocycles.primary' depends on axioms: [propext, Classical.choice, Quot.sound]

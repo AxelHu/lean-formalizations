@@ -1,0 +1,162 @@
+CommutingLifts.LieVertices.Differential.small_map {R S : Type} [Ring R] [Ring S] {G : Type} [Group G]
+  [MulSemiringAction G R] [MulSemiringAction G S] {P : Subgroup G} {x : R} (hx : CommutingLifts.LieVertices.Small P x)
+  (f : R →+ S) (hf : ∀ (g : ↥P) (a : R), f (g • a) = g • f a) : CommutingLifts.LieVertices.Small P (f x)
+'CommutingLifts.LieVertices.Differential.small_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Differential.brauerMap_br {R S : Type} [Ring R] [Ring S] {G : Type} [Group G]
+  [MulSemiringAction G R] [MulSemiringAction G S] {P : Subgroup G} [Fintype G] (f : R →+ S)
+  (hf : ∀ (g : ↥P) (a : R), f (g • a) = g • f a) (x : ↥(invariantRing (↥P) R)) :
+  (Differential.brauerMap f hf) ((br P) x) = (br P) ((Differential.fixedMap f hf) x)
+'CommutingLifts.LieVertices.Differential.brauerMap_br' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Differential.Split.kernel {R A : Type} [Ring R] [Ring A] {d : R}
+  (c : Differential.Split d A) : Differential.nulls d = c.onCyclesAlg.ker
+'CommutingLifts.LieVertices.Differential.Split.kernel' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Differential.Split.comparison {R A : Type} [Ring R] [Ring A] {d : R}
+  (c : Differential.Split d A) : Differential.Homotopy d ≃+* A
+'CommutingLifts.LieVertices.Differential.Split.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Differential.Split.comparison_mk {R A : Type} [Ring R] [Ring A] {d : R}
+  (c : Differential.Split d A) (x : ↥(Differential.cycles d)) :
+  c.comparison ((Ideal.Quotient.mk (Differential.nulls d)) x) = c.proj ↑x
+'CommutingLifts.LieVertices.Differential.Split.comparison_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Differential.Split.corrected {R A : Type} [Ring R] [Ring A] {d : R}
+  (c : Differential.Split d A) (x : R) : d * (x - c.down (d * x - x * d)) = (x - c.down (d * x - x * d)) * d
+'CommutingLifts.LieVertices.Differential.Split.corrected' depends on axioms: [propext]
+CommutingLifts.LieVertices.Differential.Split.Equivariant.stable {G R A : Type} [Group G] [Fintype G] [Ring R] [Ring A]
+  [MulSemiringAction G R] [MulSemiringAction G A] {P : Subgroup G} {d : R} {c : Differential.Split d A}
+  (s : c.Equivariant P) (g : ↥(NormGroup P)) : (normalAct g) s.delta = s.delta
+'CommutingLifts.LieVertices.Differential.Split.Equivariant.stable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Differential.Split.Equivariant.representative {G R A : Type} [Group G] [Fintype G] [Ring R]
+  [Ring A] [MulSemiringAction G R] [MulSemiringAction G A] {P : Subgroup G} {d : R} {c : Differential.Split d A}
+  (s : c.Equivariant P) (x : Brauer P R) (hx : s.delta * x = x * s.delta) : ∃ y, d * ↑y = ↑y * d ∧ (br P) y = x
+'CommutingLifts.LieVertices.Differential.Split.Equivariant.representative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Differential.Split.Equivariant.descend {G R A : Type} [Group G] [Fintype G] [Ring R] [Ring A]
+  [MulSemiringAction G R] [MulSemiringAction G A] {P : Subgroup G} {d : R} {c : Differential.Split d A}
+  (s : c.Equivariant P) : Differential.Split s.delta (Brauer P A)
+'CommutingLifts.LieVertices.Differential.Split.Equivariant.descend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Differential.Split.Equivariant.natural_on_cycles {G R A : Type} [Group G] [Fintype G]
+  [Ring R] [Ring A] [MulSemiringAction G R] [MulSemiringAction G A] {P : Subgroup G} {d : R}
+  {c : Differential.Split d A} (s : c.Equivariant P) (g : ↥(NormGroup P)) (x : ↥(Differential.cycles s.delta)) :
+  s.descend.proj ((normalAct g) ↑x) = (normalAct g) (s.descend.proj ↑x)
+'CommutingLifts.LieVertices.Differential.Split.Equivariant.natural_on_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Differential.Split.Equivariant.normalizer {G R A : Type} [Group G] [Fintype G] [Ring R]
+  [Ring A] [MulSemiringAction G R] [MulSemiringAction G A] {P : Subgroup G} {d : R} {c : Differential.Split d A}
+  (s : c.Equivariant P) (g : ↥(NormGroup P)) (x : Differential.Homotopy s.delta) :
+  s.descend.comparison ((Differential.onHomotopy (normalAct g) ⋯) x) = (normalAct g) (s.descend.comparison x)
+'CommutingLifts.LieVertices.Differential.Split.Equivariant.normalizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Moving.no_fixed_sum {p : ℕ} [Fact (Nat.Prime p)] {H X K : Type} [Group H] [Fintype X]
+  [MulAction H X] [Ring K] [CharP K p] (hp : IsPGroup p H) (h0 : ∀ (x : X), x ∉ MulAction.fixedPoints H X) (f : X → K)
+  (hf : ∀ (g : H) (x : X), f (g • x) = f x) : ∑ x, f x = 0
+'CommutingLifts.LieVertices.Moving.no_fixed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Moving.sum_fixed {p : ℕ} [Fact (Nat.Prime p)] {H X K : Type} [Group H] [Fintype X]
+  [MulAction H X] [Ring K] [CharP K p] (hp : IsPGroup p H) (f : X → K) (hf : ∀ (g : H) (x : X), f (g • x) = f x) :
+  ∑ x, f x = ∑ x, f ↑x
+'CommutingLifts.LieVertices.Moving.sum_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.small_of_family {G A : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {P : Subgroup G} {X : Type} [Fintype X] [MulAction (↥P) X] {f : X → A} (hf : Family (↥P) f)
+  (h0 : ∀ x ∈ MulAction.fixedPoints (↥P) X, f x = 0) : CommutingLifts.LieVertices.Small P (∑ x, f x)
+'CommutingLifts.LieVertices.small_of_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FixedMatrix.multiply {p : ℕ} [Fact (Nat.Prime p)] {G X K : Type} [Group G] [Fintype X]
+  [DecidableEq X] [Ring K] [CharP K p] {P : Subgroup G} [MulAction (↥P) X] [MulSemiringAction G (Matrix X X K)]
+  (hp : IsPGroup p ↥P) (h : FixedMatrix.Permutes P X K) (m n : ↥(invariantRing (↥P) (Matrix X X K)))
+  (i j : ↑(MulAction.fixedPoints (↥P) X)) : (↑m * ↑n) ↑i ↑j = ∑ z, ↑m ↑i ↑z * ↑n ↑z ↑j
+'CommutingLifts.LieVertices.FixedMatrix.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FixedMatrix.kills {p : ℕ} [Fact (Nat.Prime p)] {G X K : Type} [Group G] [Fintype X]
+  [DecidableEq X] [Ring K] [CharP K p] {P : Subgroup G} [MulAction (↥P) X] [MulSemiringAction G (Matrix X X K)]
+  (hp : IsPGroup p ↥P) (h : FixedMatrix.Permutes P X K) {m : ↥(invariantRing (↥P) (Matrix X X K))}
+  (hm : CommutingLifts.LieVertices.Small P ↑m) : (FixedMatrix.cut hp h) m = 0
+'CommutingLifts.LieVertices.FixedMatrix.kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FixedMatrix.kernel {p : ℕ} [Fact (Nat.Prime p)] {G X K : Type} [Group G] [Fintype X]
+  [DecidableEq X] [Ring K] [CharP K p] {P : Subgroup G} [MulAction (↥P) X] [MulSemiringAction G (Matrix X X K)]
+  (hp : IsPGroup p ↥P) (h : FixedMatrix.Permutes P X K) [Fintype G] {m : ↥(invariantRing (↥P) (Matrix X X K))}
+  (hm : (FixedMatrix.cut hp h) m = 0) : CommutingLifts.LieVertices.Small P ↑m
+'CommutingLifts.LieVertices.FixedMatrix.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FixedMatrix.onto {p : ℕ} [Fact (Nat.Prime p)] {G X K : Type} [Group G] [Fintype X]
+  [DecidableEq X] [Ring K] [CharP K p] {P : Subgroup G} [MulAction (↥P) X] [MulSemiringAction G (Matrix X X K)]
+  (hp : IsPGroup p ↥P) (h : FixedMatrix.Permutes P X K) : Function.Surjective ⇑(FixedMatrix.cut hp h)
+'CommutingLifts.LieVertices.FixedMatrix.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FixedMatrix.trace_ideal {p : ℕ} [Fact (Nat.Prime p)] {G X K : Type} [Group G] [Fintype X]
+  [DecidableEq X] [Ring K] [CharP K p] {P : Subgroup G} [MulAction (↥P) X] [MulSemiringAction G (Matrix X X K)]
+  [Fintype G] (hp : IsPGroup p ↥P) (h : FixedMatrix.Permutes P X K) :
+  properTraces P (Matrix X X K) = (FixedMatrix.cut hp h).ker
+'CommutingLifts.LieVertices.FixedMatrix.trace_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FixedMatrix.comparison {p : ℕ} [Fact (Nat.Prime p)] {G X K : Type} [Group G] [Fintype X]
+  [DecidableEq X] [Ring K] [CharP K p] {P : Subgroup G} [MulAction (↥P) X] [MulSemiringAction G (Matrix X X K)]
+  [Fintype G] (hp : IsPGroup p ↥P) (h : FixedMatrix.Permutes P X K) :
+  Brauer P (Matrix X X K) ≃+* Matrix (↑(MulAction.fixedPoints (↥P) X)) (↑(MulAction.fixedPoints (↥P) X)) K
+'CommutingLifts.LieVertices.FixedMatrix.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FixedMatrix.comparison_br {p : ℕ} [Fact (Nat.Prime p)] {G X K : Type} [Group G] [Fintype X]
+  [DecidableEq X] [Ring K] [CharP K p] {P : Subgroup G} [MulAction (↥P) X] [MulSemiringAction G (Matrix X X K)]
+  [Fintype G] (hp : IsPGroup p ↥P) (h : FixedMatrix.Permutes P X K) (m : ↥(invariantRing (↥P) (Matrix X X K)))
+  (i j : ↑(MulAction.fixedPoints (↥P) X)) : (FixedMatrix.comparison hp h) ((br P) m) i j = ↑m ↑i ↑j
+'CommutingLifts.LieVertices.FixedMatrix.comparison_br' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Differential.Retraction.exists_retraction {K V : Type} [Field K] [AddCommGroup V]
+  [Module K V] {d : Module.End K V} (hd : d * d = 0) : Nonempty (Differential.Retraction d)
+'CommutingLifts.LieVertices.Differential.Retraction.exists_retraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Differential.Retraction.on_cycles {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+  {d : Module.End K V} (s : Differential.Retraction d) (x : ↥(Differential.cycles d)) (v : ↥(LinearMap.ker d)) :
+  (s.evaluate x) ((Differential.boundaries d).mkQ v) = (Differential.boundaries d).mkQ ⟨↑x ↑v, ⋯⟩
+'CommutingLifts.LieVertices.Differential.Retraction.on_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Differential.Retraction.onto_eval {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+  {d : Module.End K V} (s : Differential.Retraction d) : Function.Surjective ⇑s.evaluate
+'CommutingLifts.LieVertices.Differential.Retraction.onto_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Differential.Retraction.ker_eval {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+  {d : Module.End K V} (s : Differential.Retraction d) : Differential.nulls d = s.evaluate.ker
+'CommutingLifts.LieVertices.Differential.Retraction.ker_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Differential.Retraction.evaluation {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+  {d : Module.End K V} (s : Differential.Retraction d) :
+  Differential.Homotopy d ≃+* Module.End K (Differential.Homology d)
+'CommutingLifts.LieVertices.Differential.Retraction.evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Differential.Retraction.canonical {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+  {d : Module.End K V} (s : Differential.Retraction d) (x : ↥(Differential.cycles d)) (t : Differential.Retraction d) :
+  s.evaluate x = t.evaluate x
+'CommutingLifts.LieVertices.Differential.Retraction.canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Differential.onHomotopyEquiv {R S : Type} [Ring R] [Ring S] {r : R} {s : S} (f : R ≃+* S)
+  (hf : f r = s) : Differential.Homotopy r ≃+* Differential.Homotopy s
+'CommutingLifts.LieVertices.Differential.onHomotopyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FixedMatrix.fixed_sq {p : ℕ} [Fact (Nat.Prime p)] {G X K A : Type} [Group G] [Fintype G]
+  [Fintype X] [DecidableEq X] [Field K] [CharP K p] [Ring A] [MulSemiringAction G A] {P : Subgroup G} [MulAction (↥P) X]
+  [MulSemiringAction G (Matrix X X K)] {d : Matrix X X K} {c : Differential.Split d A} (hp : IsPGroup p ↥P)
+  (h : FixedMatrix.Permutes P X K) (s : c.Equivariant P) : FixedMatrix.fixedLinear P d * FixedMatrix.fixedLinear P d = 0
+'CommutingLifts.LieVertices.FixedMatrix.fixed_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FixedMatrix.localHomology {p : ℕ} [Fact (Nat.Prime p)] {G X K A : Type} [Group G] [Fintype G]
+  [Fintype X] [DecidableEq X] [Field K] [CharP K p] [Ring A] [MulSemiringAction G A] {P : Subgroup G} [MulAction (↥P) X]
+  [MulSemiringAction G (Matrix X X K)] {d : Matrix X X K} {c : Differential.Split d A} (hp : IsPGroup p ↥P)
+  (h : FixedMatrix.Permutes P X K) (s : c.Equivariant P) :
+  Brauer P A ≃+* Module.End K (Differential.Homology (FixedMatrix.fixedLinear P d))
+'CommutingLifts.LieVertices.FixedMatrix.localHomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FixedMatrix.fixed_commute {p : ℕ} [Fact (Nat.Prime p)] {G X K A : Type} [Group G] [Fintype G]
+  [Fintype X] [DecidableEq X] [Field K] [CharP K p] [Ring A] [MulSemiringAction G A] {P : Subgroup G} [MulAction (↥P) X]
+  [MulSemiringAction G (Matrix X X K)] {d : Matrix X X K} {c : Differential.Split d A} (hp : IsPGroup p ↥P)
+  (h : FixedMatrix.Permutes P X K) (s : c.Equivariant P) (x : ↥(invariantRing (↥P) (Matrix X X K)))
+  (hx : d * ↑x = ↑x * d) :
+  FixedMatrix.fixedLinear P d * FixedMatrix.fixedLinear P ↑x =
+    FixedMatrix.fixedLinear P ↑x * FixedMatrix.fixedLinear P d
+'CommutingLifts.LieVertices.FixedMatrix.fixed_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FixedMatrix.action_on_cycle {p : ℕ} [Fact (Nat.Prime p)] {G X K A : Type} [Group G]
+  [Fintype G] [Fintype X] [DecidableEq X] [Field K] [CharP K p] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [MulAction (↥P) X] [MulSemiringAction G (Matrix X X K)] {d : Matrix X X K} {c : Differential.Split d A}
+  (hp : IsPGroup p ↥P) (h : FixedMatrix.Permutes P X K) (s : c.Equivariant P) (x : ↥(invariantRing (↥P) (Matrix X X K)))
+  (hx : d * ↑x = ↑x * d) (v : ↥(LinearMap.ker (FixedMatrix.fixedLinear P d))) :
+  ((FixedMatrix.localHomology hp h s) ((br P) ((Differential.fixedMap c.proj ⋯) x)))
+      ((Differential.boundaries (FixedMatrix.fixedLinear P d)).mkQ v) =
+    (Differential.boundaries (FixedMatrix.fixedLinear P d)).mkQ ⟨(FixedMatrix.fixedLinear P ↑x) ↑v, ⋯⟩
+'CommutingLifts.LieVertices.FixedMatrix.action_on_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
