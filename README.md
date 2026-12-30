@@ -22,6 +22,17 @@ includes a [Lean proof guide](critical-gauges/formal/README.md), an
 [six numerical checks](critical-gauges/README.md#reproduce-the-examples).
 The proof guide distinguishes the formalized statements from the paper arguments.
 
+## Dimension, projection and recovery
+
+These are partial formalizations. The linked guides identify the hypotheses,
+scope and verification commands for each paper.
+
+- [Exact products, dimension and recovery for real flags and self-affine measures](exact-products/) · [Theorem guide](exact-products/Concordance.md)
+- [Self-affine projections and their fibres](self-affine-projections/)
+- [A countable rank formula for smooth images and sharp exceptional sets for Assouad projections](strict-projections/)
+- [Common inputs and exact dimension for stationary similarity systems](common-inputs/)
+- [Arithmetic products and the critical measure of planar projections](four-corner-projections/)
+
 ## Reproduce a check
 
 Install [Elan](https://lean-lang.org/install/) and Git. On Linux, make sure
