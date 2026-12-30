@@ -1,0 +1,49 @@
+CommutingLifts.LieProportions.Cocycle.Closed.submul.{u_1} {K : Type u_1} [Field K] {n : ℕ} {c d : ℕ → K}
+  (hc : Cocycle.Closed n c) (hd : Cocycle.Closed n d) (s : K) : Cocycle.Closed n fun i => c i - s * d i
+'CommutingLifts.LieProportions.Cocycle.Closed.submul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.pascal.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {n : ℕ} (hn : ∃ a, n = p ^ a) (i : ℕ) (hi : i < n) : ↑((n - 1).choose i) = (-1) ^ i
+'CommutingLifts.LieProportions.Cocycle.pascal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.Closed.first.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {n : ℕ} {c : ℕ → K} (hc : Cocycle.Closed n c) (hn : ∃ a, n = p ^ a) (i : ℕ) (hi : 0 < i) (hu : i < n) :
+  c i * ↑i = c 1 * (-1) ^ (i - 1)
+'CommutingLifts.LieProportions.Cocycle.Closed.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.Closed.first_zero.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {n : ℕ} {c : ℕ → K} (hc : Cocycle.Closed n c) (hn : ∃ a, n = p ^ a) (hp : p < n) : c 1 = 0
+'CommutingLifts.LieProportions.Cocycle.Closed.first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.Closed.descend.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {n : ℕ} {c : ℕ → K} (hc : Cocycle.Closed (p * n) c) : Cocycle.Closed n fun i => c (p * i)
+'CommutingLifts.LieProportions.Cocycle.Closed.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.Closed.unique.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {a : ℕ} {c : ℕ → K} (hc : Cocycle.Closed (p ^ (a + 1)) c) (hz : c (p ^ a) = 0) (i : ℕ) (hi : 0 < i)
+  (hu : i < p ^ (a + 1)) : c i = 0
+'CommutingLifts.LieProportions.Cocycle.Closed.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.divided_symm.{u_1} {K : Type u_1} [Field K] {p : ℕ} (a i : ℕ)
+  (hi : i ≤ p ^ (a + 1)) : Cocycle.divided K p a (p ^ (a + 1) - i) = Cocycle.divided K p a i
+'CommutingLifts.LieProportions.Cocycle.divided_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.divided_closed.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)]
+  (a : ℕ) : Cocycle.Closed (p ^ (a + 1)) (Cocycle.divided K p a)
+'CommutingLifts.LieProportions.Cocycle.divided_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.divided_at.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (a : ℕ) : Cocycle.divided K p a (p ^ a) = (-1) ^ (p ^ a - 1)
+'CommutingLifts.LieProportions.Cocycle.divided_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.divided_ne.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (a : ℕ) : Cocycle.divided K p a (p ^ a) ≠ 0
+'CommutingLifts.LieProportions.Cocycle.divided_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.Closed.multiple.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {a : ℕ} {c : ℕ → K} (hc : Cocycle.Closed (p ^ (a + 1)) c) :
+  ∃ s, ∀ (i : ℕ), 0 < i → i < p ^ (a + 1) → c i = s * Cocycle.divided K p a i
+'CommutingLifts.LieProportions.Cocycle.Closed.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.no_linear.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (a : ℕ) : Cocycle.divided K p (a + 1) 1 = 0
+'CommutingLifts.LieProportions.Cocycle.no_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.no_last.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (a : ℕ) : Cocycle.divided K p (a + 1) (p ^ (a + 1 + 1) - 1) = 0
+'CommutingLifts.LieProportions.Cocycle.no_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.characteristic_two.{u_1} {K : Type u_1} [Field K] [CharP K 2] {c : ℕ → K} {a : ℕ}
+  (hc : Cocycle.Closed (2 ^ (a + 1)) c) (hm : c (2 ^ (a + 1) / 2) = 0) (i : ℕ) (h₀ : 0 < i) (h₁ : i < 2 ^ (a + 1)) :
+  c i = 0
+'CommutingLifts.LieProportions.Cocycle.characteristic_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Cocycle.prime_case.{u_1} {K : Type u_1} [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {c : ℕ → K} (hc : Cocycle.Closed p c) (hc₁ : c 1 = 0) (i : ℕ) (h₀ : 0 < i) (h₁ : i < p) : c i = 0
+'CommutingLifts.LieProportions.Cocycle.prime_case' depends on axioms: [propext, Classical.choice, Quot.sound]

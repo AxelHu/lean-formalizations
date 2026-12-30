@@ -1,0 +1,37 @@
+CommutingLifts.LieProportions.TraceWords.concatenate (p n r m t : ℕ) :
+  TraceWords.count p n r * TraceWords.count p m t ≤ TraceWords.count p (n + m) (r + t)
+'CommutingLifts.LieProportions.TraceWords.concatenate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.TraceWords.independent (p n r b : ℕ) :
+  TraceWords.count p n r ^ b ≤ TraceWords.count p (b * n) (b * r)
+'CommutingLifts.LieProportions.TraceWords.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.TraceWords.four {p n r : ℕ} (hp : 2 ≤ p) (hr : 0 < r) (hn : r < n) :
+  4 ≤ TraceWords.count p n r
+'CommutingLifts.LieProportions.TraceWords.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.TraceWords.periodic {p n r b : ℕ} (hp : 2 ≤ p) (hr : 0 < r) (hn : r < n) (hb : 2 ≤ b)
+  (hd : b ∣ n) (he : b ∣ r) : ↑(TraceWords.count p (n / b) (r / b)) ≤ ↑(TraceWords.count p n r) * (1 / 4) ^ (b - 1)
+'CommutingLifts.LieProportions.TraceWords.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.TraceWords.fourths (s : Finset ℕ) (hs : ∀ b ∈ s, 2 ≤ b) :
+  ∑ b ∈ s, (1 / 4) ^ (b - 1) ≤ 1 / 3
+'CommutingLifts.LieProportions.TraceWords.fourths' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.TraceWords.correction {p n r : ℕ} (hp : 2 ≤ p) (hr : 0 < r) (hn : r < n) (s : Finset ℕ)
+  (hs : ∀ b ∈ s, 2 ≤ b ∧ b ∣ n ∧ b ∣ r) (u : ℕ → ℝ) (hu : ∀ b ∈ s, |u b| ≤ 1) :
+  |∑ b ∈ s, u b * ↑(TraceWords.count p (n / b) (r / b))| ≤ ↑(TraceWords.count p n r) / 3
+'CommutingLifts.LieProportions.TraceWords.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.TraceWords.choose_scale (q : ℝ) (hq : 1 ≤ q) (r n : ℕ) (h : q * ↑r ≤ ↑n) :
+  q ^ r ≤ ↑(n.choose r)
+'CommutingLifts.LieProportions.TraceWords.choose_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.TraceWords.choose_lower {r n : ℕ} (hr : 0 < r) (hn : r ≤ n) :
+  (↑n / ↑r) ^ r ≤ ↑(n.choose r)
+'CommutingLifts.LieProportions.TraceWords.choose_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.TraceWords.choose_upper {r n : ℕ} (hn : r ≤ n) :
+  ↑(n.choose r) ≤ (Real.exp 1 * (↑n / ↑r)) ^ r
+'CommutingLifts.LieProportions.TraceWords.choose_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.TraceWords.trace_lower {p n r : ℕ} (hp : 2 ≤ p) (hr : 0 < r) (hn : r < n) (s : Finset ℕ)
+  (hs : ∀ b ∈ s, 2 ≤ b ∧ b ∣ n ∧ b ∣ r) (u : ℕ → ℝ) (hu : ∀ b ∈ s, |u b| ≤ 1) :
+  (↑n / ↑r) ^ r ≤ |TraceWords.traceSum p n r s u|
+'CommutingLifts.LieProportions.TraceWords.trace_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.TraceWords.compare {p n r : ℕ} (hp : 2 ≤ p) (hr : 0 < r) (hn : r < n) (s : Finset ℕ)
+  (hs : ∀ b ∈ s, 2 ≤ b ∧ b ∣ n ∧ b ∣ r) (u : ℕ → ℝ) (hu : ∀ b ∈ s, |u b| ≤ 1) :
+  (↑r / ↑n) ^ (p * r - r) / (Real.exp 1 * ↑p) ^ (p * r) ≤
+    |TraceWords.traceSum p n r s u| / ↑(TraceWords.count p (p * n) (p * r))
+'CommutingLifts.LieProportions.TraceWords.compare' depends on axioms: [propext, Classical.choice, Quot.sound]

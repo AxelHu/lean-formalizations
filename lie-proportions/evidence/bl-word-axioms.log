@@ -1,0 +1,160 @@
+CommutingLifts.LieProportions.Radius.positive (m : ℕ) : 0 < Radius.point m
+'CommutingLifts.LieProportions.Radius.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.small (m : ℕ) : Radius.point m ≤ 101 / 200
+'CommutingLifts.LieProportions.Radius.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.bernoulli (m : ℕ) : (99 / 200) ^ 2 ≤ (1 - Radius.point m) ^ (m + 2)
+'CommutingLifts.LieProportions.Radius.bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.sym_next (m k : ℕ) :
+  Radius.sym m (k + 1) * (↑k + 1) = (Radius.size m + ↑k) * Radius.sym m k
+'CommutingLifts.LieProportions.Radius.sym_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.block_nn (m k : ℕ) : 0 ≤ Radius.block m k
+'CommutingLifts.LieProportions.Radius.block_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.block_series (m : ℕ) :
+  HasSum (Radius.block m) (1 + (Radius.R - 1) / (1 - Radius.point m) ^ (m + 2))
+'CommutingLifts.LieProportions.Radius.block_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.block_bound (m : ℕ) (s : Finset ℕ) : ∑ k ∈ s, Radius.block m k ≤ 25 / 24
+'CommutingLifts.LieProportions.Radius.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.small_blocks (m : ℕ) :
+  Radius.block m 1 = Radius.R ^ 2 * (Radius.size m - 1) / (2 * Radius.size m) ∧
+    Radius.block m 2 = Radius.R ^ 3 * (Radius.size m ^ 2 - 1) / (3 * Radius.size m ^ 2)
+'CommutingLifts.LieProportions.Radius.small_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.distinguished (m p : ℕ) (hp : 2 ≤ p) :
+  ∃ k, 1 ≤ k ∧ k ≤ 2 ∧ ¬p ∣ k + 1 ∧ 1 / 4 ≤ Radius.block m k ∧ Radius.block m k ≤ 3 / 5
+'CommutingLifts.LieProportions.Radius.distinguished' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.rej_bound (m p N : ℕ) (hp : 2 ≤ p) :
+  ∑ k ∈ Finset.range N, Radius.rejected m p k ≤ 19 / 24
+'CommutingLifts.LieProportions.Radius.rej_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.renewal (m p k : ℕ) :
+  Radius.letter m p k =
+    Radius.allowed m p k + ∑ j ∈ Finset.range k, Radius.rejected m p j * Radius.letter m p (k - 1 - j)
+'CommutingLifts.LieProportions.Radius.renewal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.letter_nn (m p k : ℕ) : 0 ≤ Radius.letter m p k
+'CommutingLifts.LieProportions.Radius.letter_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.convolution {u v : ℕ → ℝ} (hu : ∀ (i : ℕ), 0 ≤ u i) (hv : ∀ (j : ℕ), 0 ≤ v j)
+  (N : ℕ) :
+  ∑ k ∈ Finset.range N, ∑ j ∈ Finset.range k, u j * v (k - 1 - j) ≤
+    (∑ i ∈ Finset.range N, u i) * ∑ j ∈ Finset.range N, v j
+'CommutingLifts.LieProportions.Radius.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.letter_bound (m p N : ℕ) (hp : 2 ≤ p) :
+  ∑ k ∈ Finset.range N, Radius.letter m p k ≤ 6 / 5
+'CommutingLifts.LieProportions.Radius.letter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.concentration.{u_1} {ι : Type u_1} {s : Finset ι} {a : ι → ℝ}
+  (ha : ∀ (i : ι), 0 ≤ a i) (hs : ∑ i ∈ s, a i ≤ 6 / 5) {j : ι} (hj : j ∈ s) (hlo : 1 / 4 ≤ a j) (hhi : a j ≤ 3 / 5) :
+  ∑ i ∈ s, a i ^ 2 ≤ 193 / 200 ∧ ∀ i ∈ s, a i ≤ 19 / 20
+'CommutingLifts.LieProportions.Radius.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.square_bound (m p N : ℕ) (hp : 2 ≤ p) :
+  ∑ i ∈ Finset.range N, Radius.letter m p i ^ 2 ≤ 193 / 200 ∧ ∀ i ∈ Finset.range N, Radius.letter m p i ≤ 19 / 20
+'CommutingLifts.LieProportions.Radius.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.geometric_tail {x : ℝ} (hx : 0 ≤ x) (hy : x < 1) (N : ℕ) :
+  ∑ j ∈ Finset.range N, x ^ (j + 1) ≤ x / (1 - x)
+'CommutingLifts.LieProportions.Radius.geometric_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.single_bound (m N : ℕ) :
+  Radius.size m * ∑ j ∈ Finset.range N, Radius.point m ^ (j + 1) ≤ 3
+'CommutingLifts.LieProportions.Radius.single_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.rejected_bound (m p N : ℕ) (hp : 2 ≤ p) :
+  ∑ j ∈ Finset.range N, (∑ i ∈ Finset.range N, Radius.rejected m p i) ^ (j + 1) ≤ 4
+'CommutingLifts.LieProportions.Radius.rejected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.allWords_eq (m p N k l : ℕ) :
+  Radius.allWords m p N k l = (∑ i ∈ Finset.range N, Radius.letter m p i ^ (k + 2)) ^ (l + 1)
+'CommutingLifts.LieProportions.Radius.allWords_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.multiplicity (m p N k : ℕ) (hp : 2 ≤ p) :
+  ∑ i ∈ Finset.range N, Radius.letter m p i ^ (k + 2) ≤ (19 / 20) ^ k * (193 / 200)
+'CommutingLifts.LieProportions.Radius.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.repeats (m p N k : ℕ) (hp : 2 ≤ p) :
+  ∑ l ∈ Finset.range N, Radius.allWords m p N k l ≤ (19 / 20) ^ k * (193 / 7)
+'CommutingLifts.LieProportions.Radius.repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Radius.uniform (m p N : ℕ) (hp : 2 ≤ p) : Radius.envelope m p N ≤ 560
+'CommutingLifts.LieProportions.Radius.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.shifted_mul (u v : ℕ → ℝ) (k : ℕ) :
+  (PowerSeries.coeff (k + 1)) (Series.shifted u * Series.shifted v) = ∑ j ∈ Finset.range k, u j * v (k - 1 - j)
+'CommutingLifts.LieProportions.Series.shifted_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.factors (m p : ℕ) :
+  (1 - Series.shifted (Radius.rejected m p)) * (1 - Series.shifted (Radius.letter m p)) =
+    1 - Series.shifted (Radius.block m)
+'CommutingLifts.LieProportions.Series.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.sym_inverse (m : ℕ) :
+  Series.symSeries m * (1 - PowerSeries.C (Radius.point m) * PowerSeries.X) ^ (m + 2) = 1
+'CommutingLifts.LieProportions.Series.sym_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.sym_block (m : ℕ) :
+  (1 - PowerSeries.C Radius.R * PowerSeries.X) * Series.symSeries m = 1 - Series.shifted (Radius.block m)
+'CommutingLifts.LieProportions.Series.sym_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.product (m p : ℕ) :
+  (1 - Series.shifted (Radius.rejected m p)) * (1 - Series.shifted (Radius.letter m p)) *
+      (1 - PowerSeries.C (Radius.point m) * PowerSeries.X) ^ (m + 2) =
+    1 - PowerSeries.C Radius.R * PowerSeries.X
+'CommutingLifts.LieProportions.Series.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.log_diff (f : Series.PS) (hf : PowerSeries.constantCoeff f = 1) :
+  PowerSeries.derivative (PowerSeries.logOf f) * f = PowerSeries.derivative f
+'CommutingLifts.LieProportions.Series.log_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.log_product (f g : Series.PS) (hf : PowerSeries.constantCoeff f = 1)
+  (hg : PowerSeries.constantCoeff g = 1) : PowerSeries.logOf (f * g) = PowerSeries.logOf f + PowerSeries.logOf g
+'CommutingLifts.LieProportions.Series.log_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.log_power (f : Series.PS) (hf : PowerSeries.constantCoeff f = 1) (d : ℕ) :
+  PowerSeries.logOf (f ^ d) = d • PowerSeries.logOf f
+'CommutingLifts.LieProportions.Series.log_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.split_cost (m p n : ℕ) :
+  Series.cost (PowerSeries.C Radius.R * PowerSeries.X) n =
+    Series.cost (Series.shifted (Radius.rejected m p)) n + Series.cost (Series.shifted (Radius.letter m p)) n +
+      Radius.size m * Series.cost (PowerSeries.C (Radius.point m) * PowerSeries.X) n
+'CommutingLifts.LieProportions.Series.split_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.cost_level (f : Series.PS) (hf : PowerSeries.constantCoeff f = 0) (n : ℕ) :
+  Series.cost f n = ∑ j ∈ Finset.range n, (PowerSeries.coeff n) (f ^ (j + 1)) / (↑j + 1)
+'CommutingLifts.LieProportions.Series.cost_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.linear_cost (a : ℝ) {n : ℕ} (hn : n ≠ 0) :
+  Series.cost (PowerSeries.C a * PowerSeries.X) n = a ^ n / ↑n
+'CommutingLifts.LieProportions.Series.linear_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.initial_eq (u : ℕ → ℝ) (n : ℕ) :
+  PowerSeries.X ^ (n + 1) ∣ Series.shifted u - Series.initial u n
+'CommutingLifts.LieProportions.Series.initial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.coeff_words (u : ℕ → ℝ) (n k : ℕ) :
+  (PowerSeries.coeff n) (Series.shifted u ^ k) = ∑ w, if n = Series.indexSum w then Series.mass u w else 0
+'CommutingLifts.LieProportions.Series.coeff_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.word_upper {u : ℕ → ℝ} (hu : ∀ (i : ℕ), 0 ≤ u i) (n k : ℕ) :
+  (PowerSeries.coeff n) (Series.shifted u ^ (k + 1)) / (↑k + 1) ≤ (∑ i ∈ Finset.range n, u i) ^ (k + 1)
+'CommutingLifts.LieProportions.Series.word_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.cost_upper {u : ℕ → ℝ} (hu : ∀ (i : ℕ), 0 ≤ u i) (n : ℕ) :
+  Series.cost (Series.shifted u) n ≤ ∑ k ∈ Finset.range n, (∑ i ∈ Finset.range n, u i) ^ (k + 1)
+'CommutingLifts.LieProportions.Series.cost_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.cyclic_total (u : ℕ → ℝ) (n : ℕ) :
+  Series.cost (Series.shifted u) n = ∑ w, Series.cyclicMass u w
+'CommutingLifts.LieProportions.Series.cyclic_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.mass_expand {n : ℕ} (u : ℕ → ℝ) (w : Series.Word n) (b : Series.Root n)
+  (h : Series.string w = Series.expand b) : Series.mass u w.snd = Series.rootMass u b
+'CommutingLifts.LieProportions.Series.mass_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.proper_powers {u : ℕ → ℝ} (hu : ∀ (i : ℕ), 0 ≤ u i) (n : ℕ) :
+  ∑ w, Series.cyclicMass u ↑w ≤ ∑ b, Series.rootMass u b
+'CommutingLifts.LieProportions.Series.proper_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.kept_estimate (m p n : ℕ) :
+  Series.cost (Series.shifted (Radius.letter m p)) n ≤
+    Series.kept (Radius.letter m p) n + ∑ k ∈ Finset.range n, ∑ l ∈ Finset.range n, Radius.allWords m p n k l
+'CommutingLifts.LieProportions.Series.kept_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.charge (m p n : ℕ) (hp : 2 ≤ p) (hn : n ≠ 0) :
+  Radius.R ^ n / ↑n ≤ Series.kept (Radius.letter m p) n + 560
+'CommutingLifts.LieProportions.Series.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.generator_rule (m p k : ℕ) :
+  Series.generator m p k =
+    (if p ∣ k + 1 then 0 else Series.derived m k) +
+      ∑ j ∈ Finset.range k, (if p ∣ j + 1 then Series.derived m j else 0) * Series.generator m p (k - 1 - j)
+'CommutingLifts.LieProportions.Series.generator_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.rescale_mass {n k : ℕ} (w : Fin k → Fin n) (m p : ℕ) :
+  Series.mass (Radius.letter m p) w = Series.mass (Series.generator m p) w * Radius.point m ^ Series.indexSum w
+'CommutingLifts.LieProportions.Series.rescale_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.rescale_kept (m p n : ℕ) :
+  Series.kept (Radius.letter m p) n = Series.kept (Series.generator m p) n * Radius.point m ^ n
+'CommutingLifts.LieProportions.Series.rescale_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.normalized (m p n : ℕ) (hp : 2 ≤ p) (hn : n ≠ 0) :
+  1 - ↑n * Series.kept (Series.generator m p) n / Radius.size m ^ n ≤ 560 * (↑n * (100 / 101) ^ n)
+'CommutingLifts.LieProportions.Series.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.asymptotic {m p : ℕ → ℕ} (hp : ∀ (n : ℕ), 2 ≤ p n) {x : ℕ → ℝ}
+  (hu : ∀ (n : ℕ), x n ≤ 1)
+  (hl : ∀ (n : ℕ), n ≠ 0 → ↑n * Series.kept (Series.generator (m n) (p n)) n / Radius.size (m n) ^ n ≤ x n) :
+  Filter.Tendsto x Filter.atTop (nhds 1)
+'CommutingLifts.LieProportions.Series.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.multilinear {p n : ℕ} (hp : 2 ≤ p) (hn : n ≠ 0) {x : ℝ}
+  (h : ∀ (m : ℕ), ↑n * Series.kept (Series.generator m p) n / Radius.size m ^ n ≤ x + ↑n ^ 3 / Radius.size m) :
+  1 - x ≤ 560 * (↑n * (100 / 101) ^ n)
+'CommutingLifts.LieProportions.Series.multilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Series.lie_fraction {m p n : ℕ} (hp : 2 ≤ p) (hn : n ≠ 0) {full keptDim : ℝ}
+  (hpos : 0 < full) (hw : ↑n * full ≤ Radius.size m ^ n) (hlo : Series.kept (Series.generator m p) n ≤ keptDim)
+  (hproj : 0 ≤ keptDim) : 1 - keptDim / full ≤ 560 * (↑n * (100 / 101) ^ n)
+'CommutingLifts.LieProportions.Series.lie_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]

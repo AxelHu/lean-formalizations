@@ -1,0 +1,100 @@
+CommutingLifts.LieProportions.Place.on_word {K A : Type} [Field K] {n : ℕ} (w : Fin n → A) (a : Place.Regular K n) :
+  (Place.place A a) (Place.basisWord K w) = (Place.substitute w) a
+'CommutingLifts.LieProportions.Place.on_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.sub_left {K A : Type} [Field K] {n : ℕ} (w : Fin n → A) (g : Place.Perms n)
+  (a : Place.Regular K n) :
+  (Place.substitute w) ((MonoidAlgebra.of K (Place.Perms n)) g * a) = (Place.substitute (w ∘ ⇑g)) a
+'CommutingLifts.LieProportions.Place.sub_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.sub_place {K A : Type} [Field K] {n : ℕ} (w : Fin n → A) (a b : Place.Regular K n) :
+  (Place.place A b) ((Place.substitute w) a) = (Place.substitute w) (a * b)
+'CommutingLifts.LieProportions.Place.sub_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.place_mul {K : Type} [Field K] {n : ℕ} (A : Type) (a b : Place.Regular K n) :
+  Place.place A (a * b) = Place.place A b * Place.place A a
+'CommutingLifts.LieProportions.Place.place_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.place_idem {K : Type} [Field K] {n : ℕ} (A : Type) {e : Place.Regular K n}
+  (he : IsIdempotentElem e) : IsIdempotentElem (Place.place A e)
+'CommutingLifts.LieProportions.Place.place_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.sub_injective {K A : Type} [Field K] {n : ℕ} {w : Fin n → A}
+  (hw : Function.Injective w) : Function.Injective ⇑(Place.substitute w)
+'CommutingLifts.LieProportions.Place.sub_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.natural {K A B : Type} [Field K] {n : ℕ} (a : Place.Regular K n) (f : A → B) :
+  Place.inducedMap K f ∘ₗ Place.place A a = Place.place B a ∘ₗ Place.inducedMap K f
+'CommutingLifts.LieProportions.Place.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.lie_inclusion {K A : Type} [Field K] {n : ℕ} {a e : Place.Regular K n}
+  (he : e ∈ Place.Regular K n ∙ a) : LinearMap.range (Place.place A e) ≤ LinearMap.range (Place.place A a)
+'CommutingLifts.LieProportions.Place.lie_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.on_perm {K A : Type} [Field K] {n : ℕ} (g : Place.Perms n) (t : Place.Tensors K A n)
+  (w : Fin n → A) : ((Place.place A ((MonoidAlgebra.of K (Place.Perms n)) g)) t) w = t (w ∘ ⇑(Equiv.symm g))
+'CommutingLifts.LieProportions.Place.on_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.tensor_coeff {K A B : Type} [Field K] {n : ℕ} [Fintype B] (f : A → B → K)
+  (w : Fin n → A) (v : Fin n → B) : ((Place.tensor f) (Place.basisWord K w)) v = ∏ i, f (w i) (v i)
+'CommutingLifts.LieProportions.Place.tensor_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.natural_matrix {K A B : Type} [Field K] {n : ℕ} [Fintype B] (a : Place.Regular K n)
+  (f : A → B → K) : Place.tensor f ∘ₗ Place.place A a = Place.place B a ∘ₗ Place.tensor f
+'CommutingLifts.LieProportions.Place.natural_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.content_perm {A : Type} {n : ℕ} (w : Fin n → A) (g : Place.Perms n) :
+  Place.content (w ∘ ⇑g) = Place.content w
+'CommutingLifts.LieProportions.Place.content_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.letters_perm {A : Type} {n : ℕ} (w : Fin n → A) (g : Place.Perms n) :
+  Place.letters (w ∘ ⇑g) = Place.letters w
+'CommutingLifts.LieProportions.Place.letters_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.on_sector {K A : Type} [Field K] {n : ℕ} (a : Place.Regular K n)
+  (Q : (Fin n → A) → Prop) (h : ∀ (w : Fin n → A), Q w → ∀ (g : Place.Perms n), Q (w ∘ ⇑g)) {v : Place.Tensors K A n}
+  (hv : v ∈ Place.sector K Q) : (Place.place A a) v ∈ Place.sector K Q
+'CommutingLifts.LieProportions.Place.on_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.on_weight {K A : Type} [Field K] {n : ℕ} (a : Place.Regular K n) (α : A → ℕ)
+  {v : Place.Tensors K A n} (hv : v ∈ Place.weight K n α) : (Place.place A a) v ∈ Place.weight K n α
+'CommutingLifts.LieProportions.Place.on_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.list_covers {A : Type} {n : ℕ} [Fintype A] {w : Fin n → A}
+  (hw : Function.Injective w) : ∃ S g, w = Place.listOf S ∘ ⇑g
+'CommutingLifts.LieProportions.Place.list_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.sub_support {K A : Type} [Field K] {n : ℕ} (w u : Fin n → A)
+  (h : Place.letters w ≠ Place.letters u) (a : Place.Regular K n) : ((Place.substitute w) a) u = 0
+'CommutingLifts.LieProportions.Place.sub_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.assemble_at {K A : Type} [Field K] {n : ℕ} [Fintype A]
+  (r : Place.Supports A n → Place.Regular K n) (S : Place.Supports A n) (g : Place.Perms n) :
+  ((Place.assemble A) r) (Place.listOf S ∘ ⇑g) = (r S).coeff g
+'CommutingLifts.LieProportions.Place.assemble_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.assemble_injective {K A : Type} [Field K] {n : ℕ} [Fintype A] :
+  Function.Injective ⇑(Place.assemble A)
+'CommutingLifts.LieProportions.Place.assemble_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.assemble_place {K A : Type} [Field K] {n : ℕ} [Fintype A]
+  (r : Place.Supports A n → Place.Regular K n) (a : Place.Regular K n) :
+  (Place.place A a) ((Place.assemble A) r) = (Place.assemble A) fun S => r S * a
+'CommutingLifts.LieProportions.Place.assemble_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.distinct_image {K : Type} [Field K] {n : ℕ} (A : Type) [Fintype A]
+  (a : Place.Regular K n) : (Place.place A a ∘ₗ Place.assemble A).range = (Place.allDistinct A a).range
+'CommutingLifts.LieProportions.Place.distinct_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.distinct_rank {K : Type} [Field K] {n : ℕ} (A : Type) [Fintype A]
+  (a : Place.Regular K n) :
+  Module.finrank K ↥(Place.place A a ∘ₗ Place.assemble A).range = (Fintype.card A).choose n * Place.labelledRank a
+'CommutingLifts.LieProportions.Place.distinct_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.slots_card (n : ℕ) : Fintype.card (Place.Slots n) = n.choose 2
+'CommutingLifts.LieProportions.Place.slots_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.bad_le (A : Type) [Fintype A] (n : ℕ) :
+  Fintype.card (Place.Bad A n) ≤ n.choose 2 * Fintype.card A ^ (n - 1)
+'CommutingLifts.LieProportions.Place.bad_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.range_le {K : Type} [Field K] {n : ℕ} (A : Type) [Fintype A]
+  (a : Place.Regular K n) : LinearMap.range (Place.place A a) ≤ (Place.withCollisions A a).range
+'CommutingLifts.LieProportions.Place.range_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.tensor_rank_bounds {K : Type} [Field K] {n : ℕ} (A : Type) [Fintype A]
+  (a : Place.Regular K n) :
+  have d := Fintype.card A;
+  d.choose n * Place.labelledRank a ≤ Place.tensorRank A a ∧
+    Place.tensorRank A a ≤ d.choose n * Place.labelledRank a + n.choose 2 * d ^ (n - 1)
+'CommutingLifts.LieProportions.Place.tensor_rank_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.normalized_rank {K : Type} [Field K] {n : ℕ} (A : Type) [Fintype A]
+  (a : Place.Regular K n) (hd : 0 < Fintype.card A) (hn : n ≠ 0) :
+  have d := ↑(Fintype.card A);
+  ↑n * ↑(Place.tensorRank A a) / d ^ n ≤ ↑(Place.labelledRank a) / ↑(n - 1).factorial + ↑n * ↑(n.choose 2) / d
+'CommutingLifts.LieProportions.Place.normalized_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.normalized_bound {K : Type} [Field K] {n : ℕ} (a : Place.Regular K n) (hn : n ≠ 0)
+  (m : ℕ) :
+  ↑n * ↑(Place.tensorRank (Fin (m + 2)) a) / Radius.size m ^ n ≤
+    ↑(Place.labelledRank a) / ↑(n - 1).factorial + ↑n ^ 3 / Radius.size m
+'CommutingLifts.LieProportions.Place.normalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.labelled_fraction {K : Type} [Field K] {n p : ℕ} (a : Place.Regular K n)
+  (hp : 2 ≤ p) (hn : n ≠ 0)
+  (hl : ∀ (m : ℕ), Series.kept (Series.generator m p) n ≤ ↑(Place.tensorRank (Fin (m + 2)) a)) :
+  1 - ↑(Place.labelledRank a) / ↑(n - 1).factorial ≤ 560 * (↑n * (100 / 101) ^ n)
+'CommutingLifts.LieProportions.Place.labelled_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,43 @@
+CommutingLifts.LieProportions.Detection.Comparison.lift.{u_1, u_2} {M : Type u_1} {N : Type u_2} [AddCommGroup M]
+  [AddCommGroup N] {A : Detection.Reduced M} {B : Detection.Reduced N} (F : Detection.Comparison A B) (x : M)
+  (hx : A.low x = 0) (y : N) (hy : F.f x = B.low y) : ∃ u v, x = A.low u ∧ y = F.f u + B.low v
+'CommutingLifts.LieProportions.Detection.Comparison.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Detection.Comparison.lift_high.{u_1, u_2} {M : Type u_1} {N : Type u_2} [AddCommGroup M]
+  [AddCommGroup N] {A : Detection.Reduced M} {B : Detection.Reduced N} (F : Detection.Comparison A B) (i : ℤ) (x : M)
+  (hi : x ∈ A.deg i) (hx : A.high x = 0) (h : F.f x = 0) :
+  ∃ u ∈ A.deg (i - 1), ∃ v ∈ B.deg (i - 2), x = A.high u ∧ F.f u = B.high v
+'CommutingLifts.LieProportions.Detection.Comparison.lift_high' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieProportions.Detection.Comparison.descend.{u_1, u_2} {M : Type u_1} {N : Type u_2} [AddCommGroup M]
+  [AddCommGroup N] {A : Detection.Reduced M} {B : Detection.Reduced N} (F : Detection.Comparison A B) {i : ℤ}
+  (h : ∀ j < i, F.Sharp j) {j : ℤ} (hj : j ≤ i) (x : M) (hx : x ∈ A.deg j) (e : B.low (F.f x) = 0) : A.low x = 0
+'CommutingLifts.LieProportions.Detection.Comparison.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Detection.Comparison.lift_image.{u_1, u_2} {M : Type u_1} {N : Type u_2} [AddCommGroup M]
+  [AddCommGroup N] {A : Detection.Reduced M} {B : Detection.Reduced N} (F : Detection.Comparison A B) {i : ℤ}
+  (h : ∀ j < i, F.Sharp j) {j : ℤ} (hj : j ≤ i) (v : N) (hv : v ∈ B.deg j) : ∃ w, F.f (A.high w) = B.high v
+'CommutingLifts.LieProportions.Detection.Comparison.lift_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieProportions.Detection.Comparison.step.{u_1, u_2} {M : Type u_1} {N : Type u_2} [AddCommGroup M]
+  [AddCommGroup N] {A : Detection.Reduced M} {B : Detection.Reduced N} (F : Detection.Comparison A B) (i : ℤ)
+  (h : ∀ j < i, F.Sharp j) : F.Sharp i
+'CommutingLifts.LieProportions.Detection.Comparison.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Detection.Comparison.sharp.{u_1, u_2} {M : Type u_1} {N : Type u_2} [AddCommGroup M]
+  [AddCommGroup N] {A : Detection.Reduced M} {B : Detection.Reduced N} (F : Detection.Comparison A B) (i : ℤ) :
+  F.Sharp i
+'CommutingLifts.LieProportions.Detection.Comparison.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Detection.Comparison.kernel.{u_1, u_2} {M : Type u_1} {N : Type u_2} [AddCommGroup M]
+  [AddCommGroup N] {A : Detection.Reduced M} {B : Detection.Reduced N} (F : Detection.Comparison A B) (x : M)
+  (hx : Detection.Joint A x) (he : F.f x = 0) : x = 0
+'CommutingLifts.LieProportions.Detection.Comparison.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Detection.Comparison.image.{u_1, u_2} {M : Type u_1} {N : Type u_2} [AddCommGroup M]
+  [AddCommGroup N] {A : Detection.Reduced M} {B : Detection.Reduced N} (F : Detection.Comparison A B) (y : N)
+  (hy : Detection.Joint B y) : ∃ x, Detection.Joint A x ∧ y = F.f x
+'CommutingLifts.LieProportions.Detection.Comparison.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Detection.Comparison.bijective.{u_1, u_2} {M : Type u_1} {N : Type u_2} [AddCommGroup M]
+  [AddCommGroup N] {A : Detection.Reduced M} {B : Detection.Reduced N} (F : Detection.Comparison A B) :
+  Function.Bijective ⇑F.f
+'CommutingLifts.LieProportions.Detection.Comparison.bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

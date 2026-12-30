@@ -1,0 +1,62 @@
+CommutingLifts.LieProportions.Near.scale {q : ℝ} (hq : 1 ≤ q) : ∃ d, q ≤ 2 ^ d ∧ ↑d ≤ 1 + Real.log q / Real.log 2
+'CommutingLifts.LieProportions.Near.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Near.scale_exp {q : ℝ} {d : ℕ} (hq : 1 ≤ q) (hd : q ≤ 2 ^ d) :
+  Real.exp (-1 / q) ^ 2 ^ d ≤ 1 / 2
+'CommutingLifts.LieProportions.Near.scale_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Near.dyadic_sum {ρ : ℝ} (h₀ : 0 ≤ ρ) (h₁ : ρ ≤ 1) {d : ℕ} (hd : ρ ^ 2 ^ d ≤ 1 / 2)
+  (N : ℕ) : ∑ i ∈ Finset.range N, ρ ^ 2 ^ i ≤ ↑d + 1
+'CommutingLifts.LieProportions.Near.dyadic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Near.gap {p a b j : ℕ} (hp : 2 ≤ p) (hj : j < p ^ a) (hab : a ≤ b) :
+  2 ^ (b - a) ≤ p ^ b - j
+'CommutingLifts.LieProportions.Near.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Near.sparse_sum {ρ : ℝ} {p d : ℕ} (hp : 2 ≤ p) (h₀ : 0 ≤ ρ) (h₁ : ρ ≤ 1)
+  (hd : ρ ^ 2 ^ d ≤ 1 / 2) (N j : ℕ) : ∑ a ∈ Finset.range N with j < p ^ a, ρ ^ (p ^ a - j) ≤ ↑d + 1
+'CommutingLifts.LieProportions.Near.sparse_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Near.total_nonneg {ρ : ℝ} {N : ℕ} {g : ℕ → ℝ} (hρ : 0 ≤ ρ) (hg : ∀ (i : ℕ), 0 ≤ g i) :
+  0 ≤ Near.total ρ N g
+'CommutingLifts.LieProportions.Near.total_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Near.v_bound {ρ : ℝ} {p d : ℕ} (hp : 2 ≤ p) (h₀ : 0 ≤ ρ) (h₁ : ρ ≤ 1)
+  (hd : ρ ^ 2 ^ d ≤ 1 / 2) (M N : ℕ) {g : ℕ → ℝ} (hg : ∀ (i : ℕ), 0 ≤ g i) :
+  ∑ a ∈ Finset.range M, ρ ^ p ^ a * ∑ j ∈ Finset.range N with j < p ^ a, g j ≤ (↑d + 1) * Near.total ρ N g
+'CommutingLifts.LieProportions.Near.v_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Near.catalan_weight (n : ℕ) (B : ℝ) :
+  ↑(catalan (n + 1)) * B ^ (n + 1) = ∑ i, B * (↑(catalan ↑i) * B ^ ↑i) * (↑(catalan (n - ↑i)) * B ^ (n - ↑i))
+'CommutingLifts.LieProportions.Near.catalan_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Near.catalan_majorant {B : ℝ} (hB : 0 ≤ B) (s : ℕ → ℝ) (hs : ∀ (i : ℕ), 0 ≤ s i)
+  (h : s 0 ≤ 1) (hstep : ∀ (n : ℕ), s (n + 1) ≤ ∑ i, B * s ↑i * s (n - ↑i)) (n : ℕ) : s n ≤ (4 * B) ^ n
+'CommutingLifts.LieProportions.Near.catalan_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Near.shift_bound {N a : ℕ} {ρ t : ℝ} (hρ : 0 ≤ ρ) (ht : 0 ≤ t) {g : ℕ → ℝ}
+  (hg : ∀ (i : ℕ), 0 ≤ g i) :
+  (∑ i ∈ Finset.range N, ρ ^ i * if a ≤ i then t * g (i - a) else 0) ≤ ρ ^ a * t * Near.total ρ N g
+'CommutingLifts.LieProportions.Near.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Near.sparse_product {ρ : ℝ} {p d : ℕ} (hp : 2 ≤ p) (h₀ : 0 ≤ ρ) (h₁ : ρ ≤ 1)
+  (hd : ρ ^ 2 ^ d ≤ 1 / 2) (M N : ℕ) {g f : ℕ → ℝ} (hg : ∀ (i : ℕ), 0 ≤ g i) (hf : ∀ (i : ℕ), 0 ≤ f i) :
+  (∑ i ∈ Finset.range N,
+      ρ ^ i *
+        ∑ a ∈ Finset.range M, if p ^ a ≤ i then (∑ j ∈ Finset.range N with j < p ^ a, g j) * f (i - p ^ a) else 0) ≤
+    (↑d + 1) * Near.total ρ N g * Near.total ρ N f
+'CommutingLifts.LieProportions.Near.sparse_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Near.weighted {ρ : ℝ} {p d : ℕ} (hp : 2 ≤ p) (h₀ : 0 ≤ ρ) (h₁ : ρ ≤ 1)
+  (hd : ρ ^ 2 ^ d ≤ 1 / 2) (M N : ℕ) {g : ℕ → ℕ → ℝ} (hg : ∀ (b i : ℕ), 0 ≤ g b i) (hb : Near.total ρ N (g 0) ≤ 1)
+  (hrec :
+    ∀ (s i : ℕ),
+      i < N →
+        g (s + 1) i ≤
+          ∑ b,
+            ∑ a ∈ Finset.range M,
+              if p ^ a ≤ i then (∑ j ∈ Finset.range N with j < p ^ a, g (↑b) j) * g (s - ↑b) (i - p ^ a) else 0)
+  (s : ℕ) : Near.total ρ N (g s) ≤ (4 * (↑d + 1)) ^ s
+'CommutingLifts.LieProportions.Near.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Near.extreme {p : ℕ} (hp : 2 ≤ p) {q : ℝ} (hq : 1 ≤ q) (M N : ℕ) {g : ℕ → ℕ → ℝ}
+  (hg : ∀ (b i : ℕ), 0 ≤ g b i) (hb : Near.total (Real.exp (-1 / q)) N (g 0) ≤ 1)
+  (hrec :
+    ∀ (s i : ℕ),
+      i < N →
+        g (s + 1) i ≤
+          ∑ b,
+            ∑ a ∈ Finset.range M,
+              if p ^ a ≤ i then (∑ j ∈ Finset.range N with j < p ^ a, g (↑b) j) * g (s - ↑b) (i - p ^ a) else 0)
+  (s i : ℕ) :
+  Near.total (Real.exp (-1 / q)) N (g s) ≤ (4 * (2 + Real.log q / Real.log 2)) ^ s ∧
+    Real.exp (-1 / q) ^ i * ∑ j ∈ Finset.range N with j < i, g s j ≤ (4 * (2 + Real.log q / Real.log 2)) ^ s
+'CommutingLifts.LieProportions.Near.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]

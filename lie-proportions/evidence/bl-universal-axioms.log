@@ -1,0 +1,77 @@
+CommutingLifts.LieProportions.Place.extend_basis {K L A : Type} [Field K] [Field L] {n : ℕ} (φ : K →+* L)
+  (w : Fin n → A) : (Place.extendWord φ) (Place.basisWord K w) = Place.basisWord L w
+'CommutingLifts.LieProportions.Place.extend_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.extend_sub {K L A : Type} [Field K] [Field L] {n : ℕ} (φ : K →+* L)
+  (a : Place.Regular K n) (w : Fin n → A) :
+  (Place.extendWord φ) ((Place.substitute w) a) = (Place.substitute w) ((MonoidAlgebra.mapRingHom (Place.Perms n) φ) a)
+'CommutingLifts.LieProportions.Place.extend_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.extend_place {K L A : Type} [Field K] [Field L] {n : ℕ} (φ : K →+* L)
+  (a : Place.Regular K n) (x : Place.Tensors K A n) :
+  (Place.extendWord φ) ((Place.place A a) x) =
+    (Place.place A ((MonoidAlgebra.mapRingHom (Place.Perms n) φ) a)) ((Place.extendWord φ) x)
+'CommutingLifts.LieProportions.Place.extend_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.dual_pair {K L A : Type} [Field K] [Field L] {n : ℕ} (φ : K →+* L)
+  (f : Place.Tensors K A n →ₗ[K] K) (x : Place.Tensors K A n) :
+  (Place.extendDual φ f) ((Place.extendWord φ) x) = φ (f x)
+'CommutingLifts.LieProportions.Place.dual_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.extend_independent {K L A J : Type} [Field K] [Field L] {n : ℕ} (φ : K →+* L)
+  [Fintype J] {v : J → Place.Tensors K A n} (hv : LinearIndependent K v) :
+  LinearIndependent L fun i => (Place.extendWord φ) (v i)
+'CommutingLifts.LieProportions.Place.extend_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.extension_rank_le {K L : Type} [Field K] [Field L] {n : ℕ} (A : Type) [Fintype A]
+  (φ : K →+* L) (a : Place.Regular K n) :
+  Place.tensorRank A a ≤ Place.tensorRank A ((MonoidAlgebra.mapRingHom (Place.Perms n) φ) a)
+'CommutingLifts.LieProportions.Place.extension_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.extension_rank {K L : Type} [Field K] [Field L] {n : ℕ} (A : Type) [Fintype A]
+  (φ : K →+* L) (a : Place.Regular K n) :
+  Place.tensorRank A ((MonoidAlgebra.mapRingHom (Place.Perms n) φ) a) = Place.tensorRank A a
+'CommutingLifts.LieProportions.Place.extension_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.off_bracket (K : Type) [Field K] :
+  Place.off K * Place.diag K - Place.diag K * Place.off K = Place.off K
+'CommutingLifts.LieProportions.Place.off_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.witness (K : Type) [Field K] {A : Type} (s : A → Module.End K (K × K)) (a b : A)
+  (ha : s a = Place.off K) (hb : s b = Place.diag K) (n : ℕ) :
+  ∃ x ∈ Place.lie K A (n + 1), (Place.evaluate K s) x = Place.off K
+'CommutingLifts.LieProportions.Place.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.lie_positive (K : Type) [Field K] {A : Type} [Fintype A] {a b : A} (hab : a ≠ b)
+  {n : ℕ} (hn : n ≠ 0) : 0 < Module.finrank K ↥(Place.lie K A n)
+'CommutingLifts.LieProportions.Place.lie_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.lie_pos (K : Type) [Field K] (m : ℕ) {n : ℕ} (hn : n ≠ 0) :
+  0 < Module.finrank K ↥(Place.lie K (Fin (m + 2)) n)
+'CommutingLifts.LieProportions.Place.lie_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.Supply.retained_after {K L : Type} [Field K] [Field L] {p n : ℕ}
+  (s : Generators.Supply K p n) {e : Place.Regular K n} (h : Split.Cover (Place.dyn K n) e) (φ : K →+* L) (m : ℕ) :
+  Series.kept (Series.generator m p) n ≤
+    ↑(Place.tensorRank (Fin (m + 2)) ((MonoidAlgebra.mapRingHom (Place.Perms n) φ) e))
+'CommutingLifts.LieProportions.Generators.Supply.retained_after' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieProportions.Generators.maximal_lie {L : Type} [Field L] {n : ℕ} {e : Place.Regular L n}
+  (he : Split.Cover (Place.dyn L n) e) : Generators.MaximalLie e
+'CommutingLifts.LieProportions.Generators.maximal_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.lie_extension_rank {K L : Type} [Field K] [Field L] (φ : K →+* L) (A : Type)
+  [Fintype A] (n : ℕ) : Module.finrank L ↥(Place.lie L A n) = Module.finrank K ↥(Place.lie K A n)
+'CommutingLifts.LieProportions.Generators.lie_extension_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.Supply.after_field {K L : Type} [Field K] [Field L] {p n : ℕ}
+  (s : Generators.Supply K p n) {e : Place.Regular K n} (h : Split.Cover (Place.dyn K n) e) (hp : 2 ≤ p) (hn : n ≠ 0)
+  (hw : Generators.Witt K n) (φ : K →+* L) :
+  have t := (MonoidAlgebra.mapRingHom (Place.Perms n) φ) e;
+  Generators.MaximalLie t ∧
+    1 - ↑(Module.finrank L ↥(Split.principal t)) / ↑(n - 1).factorial ≤ 560 * (↑n * (100 / 101) ^ n) ∧
+      ∀ (m : ℕ),
+        1 - ↑(Module.finrank L ↥(Place.space (Fin (m + 2)) t)) / ↑(Module.finrank L ↥(Place.lie L (Fin (m + 2)) n)) ≤
+          560 * (↑n * (100 / 101) ^ n)
+'CommutingLifts.LieProportions.Generators.Supply.after_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.both_proportions (p n : ℕ) [Fact (Nat.Prime p)] (hn : n ≠ 0)
+  (s : Generators.Supply (ZMod p) p n) (hw : Generators.Witt (ZMod p) n) :
+  ∃ e,
+    ∀ (L : Type) [inst : Field L] [inst_1 : CharP L p],
+      have t := (MonoidAlgebra.mapRingHom (Place.Perms n) (ZMod.castHom ⋯ L)) e;
+      Generators.MaximalLie t ∧
+        1 - ↑(Module.finrank L ↥(Split.principal t)) / ↑(n - 1).factorial ≤ 560 * (↑n * (100 / 101) ^ n) ∧
+          ∀ (m : ℕ),
+            1 -
+                ↑(Module.finrank L ↥(Place.space (Fin (m + 2)) t)) /
+                  ↑(Module.finrank L ↥(Place.lie L (Fin (m + 2)) n)) ≤
+              560 * (↑n * (100 / 101) ^ n)
+'CommutingLifts.LieProportions.Generators.both_proportions' depends on axioms: [propext, Classical.choice, Quot.sound]

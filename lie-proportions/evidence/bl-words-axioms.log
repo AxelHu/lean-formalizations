@@ -1,0 +1,75 @@
+CommutingLifts.LieProportions.Necklaces.Tree.expression_mul {α C : Type} [Ring C] {B : α → Type}
+  (z : Necklaces.Tree.Tags B → C) (x y : List (Necklaces.Tree.Tags B)) :
+  Necklaces.Tree.expression z x * Necklaces.Tree.expression z y = Necklaces.Tree.expression z (x ++ y)
+'CommutingLifts.LieProportions.Necklaces.Tree.expression_mul' depends on axioms: [propext]
+CommutingLifts.LieProportions.Necklaces.Tree.word_product {α C K : Type} [Ring C] [Field K] [Algebra K C] {B : α → Type}
+  {z : Necklaces.Tree.Tags B → C} {P Q R : List α → Prop} (h : ∀ (i j : List α), P i → Q j → R (i ++ j)) {a b : C}
+  (ha : a ∈ Necklaces.Tree.words K z P) (hb : b ∈ Necklaces.Tree.words K z Q) : a * b ∈ Necklaces.Tree.words K z R
+'CommutingLifts.LieProportions.Necklaces.Tree.word_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.head_bound {α C : Type} [LinearOrder α] [Ring C] {B : α → Type} (K : Type)
+  [Field K] [Algebra K C] (z : Necklaces.Tree.Tags B → C) (t : Necklaces.Tree α) (x : Necklaces.Tree.Assign B t) :
+  Necklaces.Tree.expression z (t.spell x) ∈ Necklaces.Tree.words K z (Necklaces.Tree.bound t.word)
+'CommutingLifts.LieProportions.Necklaces.Tree.head_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.append_bound {α : Type} [LinearOrder α] {u v x y : List α}
+  (hx : Necklaces.Tree.bound u x) (hy : Necklaces.Tree.bound v y) : Necklaces.Tree.bound (u ++ v) (x ++ y)
+'CommutingLifts.LieProportions.Necklaces.Tree.append_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.leading {α C : Type} [LinearOrder α] [Ring C] {B : α → Type} (K : Type)
+  [Field K] [Algebra K C] (z : Necklaces.Tree.Tags B → C) (t : Necklaces.Tree α) (h : t.Good)
+  (x : Necklaces.Tree.Assign B t) :
+  Necklaces.Tree.brackets z t x - Necklaces.Tree.expression z (t.spell x) ∈
+    Necklaces.Tree.words K z (Necklaces.Tree.above t.word)
+'CommutingLifts.LieProportions.Necklaces.Tree.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.coordinates {K J : Type} [Field K] {C : Type} [AddCommGroup C] [Module K C]
+  {q : J → C} (h : LinearIndependent K q) (i : J) : ∃ f, ∀ (j : J), f (q j) = if j = i then 1 else 0
+'CommutingLifts.LieProportions.Necklaces.Tree.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.paint_injective {n : ℕ} {B : Fin n → Type} :
+  Function.Injective Necklaces.Tree.paint
+'CommutingLifts.LieProportions.Necklaces.Tree.paint_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.ordered_independent {C K : Type} [Ring C] [Field K] [Algebra K C] {n : ℕ}
+  {B : Fin n → Type} {z : Necklaces.Tree.Tags B → C} (hp : LinearIndependent K (Necklaces.Tree.expression z)) :
+  LinearIndependent K (Necklaces.Tree.ordered z)
+'CommutingLifts.LieProportions.Necklaces.Tree.ordered_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.select {C K : Type} [Ring C] [Field K] [Algebra K C] {n : ℕ}
+  {B : Fin n → Type} {z : Necklaces.Tree.Tags B → C} (hp : LinearIndependent K (Necklaces.Tree.expression z))
+  (i : Necklaces.Tree.Decoration B) :
+  ∃ f,
+    ∀ (j : Necklaces.Tree.Decoration B),
+      Necklaces.Tree.degrees i ≤ Necklaces.Tree.degrees j → f (Necklaces.Tree.commuted z j) = if j = i then 1 else 0
+'CommutingLifts.LieProportions.Necklaces.Tree.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.bracket_independent {C K : Type} [Ring C] [Field K] [Algebra K C] {n : ℕ}
+  {B : Fin n → Type} {z : Necklaces.Tree.Tags B → C} [(i : Fin n) → Fintype (B i)]
+  (hp : LinearIndependent K (Necklaces.Tree.expression z)) : LinearIndependent K (Necklaces.Tree.commuted z)
+'CommutingLifts.LieProportions.Necklaces.Tree.bracket_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieProportions.Generators.onto (m k : ℕ) : Function.Surjective (Generators.forget m k)
+'CommutingLifts.LieProportions.Generators.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.split_marks (m k : ℕ) :
+  Fintype.card (Sym (Fin (m + 2)) (k + 1)) + Fintype.card (Generators.Derived m k) =
+    Fintype.card (Generators.Markings m k)
+'CommutingLifts.LieProportions.Generators.split_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.sym_card (m k : ℕ) : ↑(Fintype.card (Sym (Fin (m + 2)) k)) = Radius.sym m k
+'CommutingLifts.LieProportions.Generators.sym_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.derived_card (m k : ℕ) :
+  ↑(Fintype.card (Generators.Derived m k)) = Series.derived m k
+'CommutingLifts.LieProportions.Generators.derived_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.yes_card (m p k : ℕ) :
+  ↑(Fintype.card (Generators.Yes m p k)) = if p ∣ k + 1 then 0 else Series.derived m k
+'CommutingLifts.LieProportions.Generators.yes_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.no_card (m p k : ℕ) :
+  ↑(Fintype.card (Generators.No m p k)) = if p ∣ k + 1 then Series.derived m k else 0
+'CommutingLifts.LieProportions.Generators.no_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.chain_card (m p k : ℕ) :
+  ↑(Fintype.card (Generators.Chain m p k)) = Series.generator m p k
+'CommutingLifts.LieProportions.Generators.chain_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.slot_mass (m p n : ℕ) (c : Necklaces.Neck n) :
+  ↑(Fintype.card (Necklaces.Tree.Assign (Generators.Slot m p n) (Necklaces.Tree.canonical c))) =
+    Series.mass (Series.generator m p) (↑↑c).snd
+'CommutingLifts.LieProportions.Generators.slot_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.count (m p n : ℕ) :
+  ↑(Fintype.card (Necklaces.Tree.Decoration (Generators.Slot m p n))) = Series.kept (Series.generator m p) n
+'CommutingLifts.LieProportions.Generators.count' depends on axioms: [propext, Classical.choice, Quot.sound]

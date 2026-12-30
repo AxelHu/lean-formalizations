@@ -1,0 +1,92 @@
+CommutingLifts.LieProportions.Place.by_entries {K : Type} [Field K] {n : ℕ} {ι κ : Type} [Fintype ι]
+  (u : Place.Rect K n ι κ) (r : ι → Place.Regular K n) (j : κ) : u r j = ∑ i, r i * Place.entry u i j
+'CommutingLifts.LieProportions.Place.by_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.lift_apply {K A : Type} [Field K] {n : ℕ} {ι κ : Type} [Fintype ι]
+  (u : Place.Rect K n ι κ) (v : ι → Place.Tensors K A n) (j : κ) :
+  (Place.liftMatrix A u) v j = ∑ i, (Place.place A (Place.entry u i j)) (v i)
+'CommutingLifts.LieProportions.Place.lift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.lift_sub {K A : Type} [Field K] {n : ℕ} {ι κ : Type} [Fintype ι]
+  (u : Place.Rect K n ι κ) (r : ι → Place.Regular K n) (w : Fin n → A) :
+  ((Place.liftMatrix A u) fun i => (Place.substitute w) (r i)) = fun j => (Place.substitute w) (u r j)
+'CommutingLifts.LieProportions.Place.lift_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.array_ext {K A : Type} [Field K] {n : ℕ} {ι : Type} [Fintype ι] {M : Type}
+  [AddCommGroup M] [Module K M] {f g : (ι → Place.Tensors K A n) →ₗ[K] M}
+  (h :
+    ∀ (r : ι → Place.Regular K n) (w : Fin n → A),
+      (f fun i => (Place.substitute w) (r i)) = g fun i => (Place.substitute w) (r i)) :
+  f = g
+'CommutingLifts.LieProportions.Place.array_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.lift_id {ι : Type} [Fintype ι] (K A : Type) [Field K] (n : ℕ) :
+  Place.liftMatrix A LinearMap.id = LinearMap.id
+'CommutingLifts.LieProportions.Place.lift_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.lift_comp {K : Type} [Field K] {n : ℕ} {ι κ τ : Type} [Fintype ι] [Fintype κ]
+  (A : Type) (u : Place.Rect K n ι κ) (v : Place.Rect K n κ τ) :
+  Place.liftMatrix A (v ∘ₗ u) = Place.liftMatrix A v ∘ₗ Place.liftMatrix A u
+'CommutingLifts.LieProportions.Place.lift_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.lift_idem {K : Type} [Field K] {n : ℕ} {ι : Type} [Fintype ι] (A : Type)
+  {u : Place.Rect K n ι ι} (hu : u ∘ₗ u = u) : Place.liftMatrix A u ∘ₗ Place.liftMatrix A u = Place.liftMatrix A u
+'CommutingLifts.LieProportions.Place.lift_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.lift_split {K : Type} [Field K] {n : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ]
+  (A : Type) {u : Place.Rect K n ι κ} {v : Place.Rect K n κ ι} {e : Place.Rect K n ι ι} (h : v ∘ₗ u = e) :
+  Place.liftMatrix A v ∘ₗ Place.liftMatrix A u = Place.liftMatrix A e
+'CommutingLifts.LieProportions.Place.lift_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.lift_weight {K A : Type} [Field K] {n : ℕ} {ι κ : Type} [Fintype ι]
+  (u : Place.Rect K n ι κ) (α : A → ℕ) {x : ι → Place.Tensors K A n} (hx : ∀ (i : ι), x i ∈ Place.weight K n α)
+  (j : κ) : (Place.liftMatrix A u) x j ∈ Place.weight K n α
+'CommutingLifts.LieProportions.Place.lift_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.labelled_inverse {K : Type} [Field K] {n : ℕ} {ι κ : Type} [Fintype ι]
+  (e : Place.Rect K n ι ι) (u : Place.Rect K n ι κ) (hu : Set.InjOn ⇑u ↑(LinearMap.range e)) : ∃ v, v ∘ₗ u ∘ₗ e = e
+'CommutingLifts.LieProportions.Place.labelled_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.tensor_inverse {K : Type} [Field K] {n : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ]
+  (e : Place.Rect K n ι ι) (u : Place.Rect K n ι κ) (hu : Set.InjOn ⇑u ↑(LinearMap.range e)) :
+  ∃ v, ∀ (A : Type), ∀ x ∈ (Place.liftMatrix A e).range, (Place.liftMatrix A v) ((Place.liftMatrix A u) x) = x
+'CommutingLifts.LieProportions.Place.tensor_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.order_lifts {K : Type} [Field K] {n : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ]
+  (A : Type) [Fintype A] (e : Place.Rect K n ι ι) (u : Place.Rect K n ι κ) (d : Place.Rect K n κ κ)
+  (hu : Set.InjOn ⇑u ↑(LinearMap.range e)) (hd : d ∘ₗ u ∘ₗ e = u ∘ₗ e) :
+  Module.finrank K ↥(Place.liftMatrix A e).range ≤ Module.finrank K ↥(Place.liftMatrix A d).range
+'CommutingLifts.LieProportions.Place.order_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.solve_on {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module (MonoidAlgebra K G) M] (u v : M →ₗ[MonoidAlgebra K G] MonoidAlgebra K G) (h : u.ker ≤ v.ker) :
+  ∃ s, ∀ (x : M), u x * s = v x
+'CommutingLifts.LieProportions.Split.solve_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.dual_exists {K G : Type} [Field K] [Group G] [Fintype G] {ι : Type} [Fintype ι]
+  {d b : ι → MonoidAlgebra K G} (h : Split.Separates d b) : ∃ s, Split.Dual d b s
+'CommutingLifts.LieProportions.Split.dual_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.Dual.idem {ι R : Type} [Ring R] {d b s : ι → R} (h : Split.Dual d b s)
+  (hl : ∀ (i : ι), d i * b i = b i) (i : ι) : IsIdempotentElem (d i)
+'CommutingLifts.LieProportions.Split.Dual.idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.Dual.fixes {ι : Type} [Fintype ι] {R : Type} [Ring R] {d b s : ι → R}
+  (h : Split.Dual d b s) (hl : ∀ (i : ι), d i * b i = b i) (i : ι) : b i * Split.projector s b = b i
+'CommutingLifts.LieProportions.Split.Dual.fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.Dual.assembled {ι : Type} [Fintype ι] {R : Type} [Ring R] {a : R} {d b s : ι → R}
+  (h : Split.Dual d b s) (hl : ∀ (i : ι), d i * b i = b i) (hm : ∀ (i : ι), b i ∈ Split.principal a) :
+  IsIdempotentElem (Split.projector s b) ∧ Split.projector s b ∈ Split.principal a
+'CommutingLifts.LieProportions.Split.Dual.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.place_sum {K ι : Type} [Field K] {n : ℕ} [Fintype ι] (A : Type)
+  (v : ι → Place.Regular K n) : Place.place A (∑ i, v i) = ∑ i, Place.place A (v i)
+'CommutingLifts.LieProportions.Place.place_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.combine_apply {K A ι : Type} [Field K] {n : ℕ} [Fintype ι]
+  {d b : ι → Place.Regular K n} (x : Place.Pieces A d) : (Place.combine A d b) x = ∑ i, (Place.place A (b i)) ↑(x i)
+'CommutingLifts.LieProportions.Place.combine_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.extract_piece {K A ι : Type} [Field K] {n : ℕ} [Fintype ι]
+  {d b s : ι → Place.Regular K n} (h : Split.Dual d b s) (hl : ∀ (i : ι), d i * b i = b i) (x : Place.Pieces A d)
+  (j : ι) : (Place.place A (s j)) ((Place.combine A d b) x) = ↑(x j)
+'CommutingLifts.LieProportions.Place.extract_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.combine_injective {K ι : Type} [Field K] {n : ℕ} [Fintype ι]
+  {d b s : ι → Place.Regular K n} (A : Type) (h : Split.Dual d b s) (hl : ∀ (i : ι), d i * b i = b i) :
+  Function.Injective ⇑(Place.combine A d b)
+'CommutingLifts.LieProportions.Place.combine_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.combine_range {K ι : Type} [Field K] {n : ℕ} [Fintype ι]
+  {d b s : ι → Place.Regular K n} (A : Type) (h : Split.Dual d b s) (hl : ∀ (i : ι), d i * b i = b i) :
+  (Place.combine A d b).range = LinearMap.range (Place.place A (Split.projector s b))
+'CommutingLifts.LieProportions.Place.combine_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.combine_rank {K ι : Type} [Field K] {n : ℕ} [Fintype ι]
+  {d b s : ι → Place.Regular K n} (A : Type) [Fintype A] (h : Split.Dual d b s) (hl : ∀ (i : ι), d i * b i = b i) :
+  Place.tensorRank A (Split.projector s b) = ∑ i, Place.tensorRank A (d i)
+'CommutingLifts.LieProportions.Place.combine_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.constructed_le {K ι : Type} [Field K] {n : ℕ} [Fintype ι]
+  {d b : ι → Place.Regular K n} (A : Type) [Fintype A] {a e : Place.Regular K n} (h : Split.Cover a e)
+  (hl : ∀ (i : ι), d i * b i = b i) (hm : ∀ (i : ι), b i ∈ Split.principal a) (hr : Split.Separates d b) :
+  ∑ i, Place.tensorRank A (d i) ≤ Place.tensorRank A e
+'CommutingLifts.LieProportions.Place.constructed_le' depends on axioms: [propext, Classical.choice, Quot.sound]

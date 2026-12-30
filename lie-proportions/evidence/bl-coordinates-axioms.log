@@ -1,0 +1,73 @@
+CommutingLifts.LieProportions.Gaps.points_succ.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) (b : ℕ → R) (x y : R) :
+  Gaps.points (n + 1) b x y = Gaps.points n b x y * y + b n * x ^ n
+'CommutingLifts.LieProportions.Gaps.points_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.gradient_succ.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) (b : ℕ → R) (x y z : R) :
+  Gaps.gradient (n + 1) b x y z =
+    Gaps.gradient n b x y z * z + b n * ∑ i ∈ Finset.range n, x ^ i * y ^ (n - 1 - i) - Gaps.points n b x y
+'CommutingLifts.LieProportions.Gaps.gradient_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.identity.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) (b : ℕ → R) (x y z : R) :
+  (x - y) * (y - z) * Gaps.gradient n b x y z =
+    (x - z) * Gaps.points n b x z - (x - y) * Gaps.points n b x y - (y - z) * Gaps.points n b y z
+'CommutingLifts.LieProportions.Gaps.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.from_gap.{u_1} {R : Type u_1} [CommRing R] {G K : R → R → R}
+  (h : ∀ (x y z : R), K (x - y) (y - z) = G x z - G x y - G y z) : Gaps.Additive K
+'CommutingLifts.LieProportions.Gaps.from_gap' depends on axioms: [propext]
+CommutingLifts.LieProportions.Gaps.Additive.to_gap.{u_1} {R : Type u_1} [CommRing R] {K : R → R → R}
+  (h : Gaps.Additive K) (x y z : R) : K (x - y) (y - z) = -K (x - z) z - -K (x - y) y - -K (y - z) z
+'CommutingLifts.LieProportions.Gaps.Additive.to_gap' depends on axioms: [propext]
+CommutingLifts.LieProportions.Gaps.obstruction.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} {b : ℕ → R} {K : R → R → R}
+  (h : ∀ (x y z : R), K (x - y) (y - z) = (x - y) * (y - z) * Gaps.gradient n b x y z) : Gaps.Additive K
+'CommutingLifts.LieProportions.Gaps.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.mem_indices {n i : ℕ} : i ∈ Gaps.indices n ↔ 0 < i ∧ i ≤ n
+'CommutingLifts.LieProportions.Gaps.mem_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.positive_part.{u_1} {R : Type u_1} [CommRing R] {m n : ℕ} (hm : m ≤ n) (u v : R) :
+  (u + v) ^ m - v ^ m = ∑ i ∈ Gaps.indices n, u ^ i * v ^ (m - i) * ↑(m.choose i)
+'CommutingLifts.LieProportions.Gaps.positive_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.mix_left.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) {c : ℕ → R} (hend : c n = 0)
+  (u v w : R) : Gaps.form n c (u + v) w - Gaps.form n c v w = Gaps.mix n (Gaps.left n c) u v w
+'CommutingLifts.LieProportions.Gaps.mix_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.mix_right.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) {c : ℕ → R} (hzero : c 0 = 0)
+  (u v w : R) : Gaps.form n c u (v + w) - Gaps.form n c u v = Gaps.mix n (Gaps.right n c) u v w
+'CommutingLifts.LieProportions.Gaps.mix_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.mix_coeff.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) (a : ℕ → ℕ → R) {i k : ℕ}
+  (hi : i ∈ Gaps.indices n) (hk : k ∈ Gaps.indices n) :
+  ((Gaps.mix n (fun i k => Polynomial.C (Polynomial.C (a i k))) Polynomial.X 1 (Polynomial.C Polynomial.X)).coeff
+          i).coeff
+      k =
+    a i k
+'CommutingLifts.LieProportions.Gaps.mix_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.to_closed.{u_2} {K : Type u_2} [Field K] {n : ℕ} {c : ℕ → K} (h₀ : c 0 = 0)
+  (hn : c n = 0) (h : Gaps.Additive (Gaps.form n fun i => Polynomial.C (Polynomial.C (c i)))) : Cocycle.Closed n c
+'CommutingLifts.LieProportions.Gaps.to_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.of_closed.{u_1, u_2} {R : Type u_1} [CommRing R] {K : Type u_2} [Field K] {n : ℕ}
+  {c : ℕ → K} (h₀ : c 0 = 0) (hn : c n = 0) (h : Cocycle.Closed n c) (φ : K →+* R) :
+  Gaps.Additive (Gaps.form n (⇑φ ∘ c))
+'CommutingLifts.LieProportions.Gaps.of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.recover_apply.{u_1, u_2} {R : Type u_1} [CommRing R] {K : Type u_2} [Field K] (n : ℕ)
+  (c : ℕ → K) (φ : K →+* R) : ⇑φ ∘ Gaps.recover n c = Gaps.recover n (⇑φ ∘ c)
+'CommutingLifts.LieProportions.Gaps.recover_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.points_recover.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) (c : ℕ → R) (x y : R) :
+  Gaps.points n (Gaps.recover n c) x y = ∑ i ∈ Finset.range n, -c (i + 1) * (x - y) ^ i * y ^ (n - 1 - i)
+'CommutingLifts.LieProportions.Gaps.points_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.recover_augmentation.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) (c : ℕ → R)
+  (h : c 1 = 0) : ∑ t ∈ Finset.range n, Gaps.recover n c t = 0
+'CommutingLifts.LieProportions.Gaps.recover_augmentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.recover_edge.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) (c : ℕ → R) (h : c 0 = 0)
+  (x y : R) : (x - y) * Gaps.points n (Gaps.recover n c) x y = -Gaps.form n c (x - y) y
+'CommutingLifts.LieProportions.Gaps.recover_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.Realized.closed.{u} {K : Type u} [Field K] {n : ℕ} {c : ℕ → K}
+  (hr : Gaps.Realized n c) (h₀ : c 0 = 0) (hn : c n = 0) : Cocycle.Closed n c
+'CommutingLifts.LieProportions.Gaps.Realized.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.realize.{u} {K : Type u} [Field K] {n : ℕ} {c : ℕ → K} (h₀ : c 0 = 0) (hn : c n = 0)
+  (h : Cocycle.Closed n c) (h₁ : c 1 = 0) : Gaps.Realized n c
+'CommutingLifts.LieProportions.Gaps.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.Fits.line.{u} {K : Type u} [Field K] {c : ℕ → K} {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {a : ℕ} (h : Gaps.Fits p (p ^ (a + 1)) c) :
+  ∃ t, ∀ (i : ℕ), 0 < i → i < p ^ (a + 1) → c i = t * Cocycle.divided K p a i
+'CommutingLifts.LieProportions.Gaps.Fits.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.generator_fits.{u} {K : Type u} [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : p ≠ 2) (a : ℕ) : Gaps.Fits p (p ^ (a + 1 + 1)) (Cocycle.divided K p (a + 1))
+'CommutingLifts.LieProportions.Gaps.generator_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Gaps.obstruction_iff.{u} {K : Type u} [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (a : ℕ) : (∃ c, Gaps.Fits p (p ^ (a + 1)) c ∧ ∃ i, 0 < i ∧ i < p ^ (a + 1) ∧ c i ≠ 0) ↔ p ≠ 2 ∧ 0 < a
+'CommutingLifts.LieProportions.Gaps.obstruction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

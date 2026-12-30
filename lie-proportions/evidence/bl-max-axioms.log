@@ -1,0 +1,98 @@
+CommutingLifts.LieProportions.Split.idempotent_power {R : Type} [Ring R] [Finite R] (x : R) :
+  ∃ k, 0 < k ∧ IsIdempotentElem (x ^ k)
+'CommutingLifts.LieProportions.Split.idempotent_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.radical_of_left_nil {R : Type} [Ring R] {x : R}
+  (h : ∀ (y : R), IsNilpotent (y * x)) : x ∈ Ring.jacobson R
+'CommutingLifts.LieProportions.Split.radical_of_left_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.choose_cover {R : Type} [Ring R] [Finite R] (a : R) : ∃ e, Split.Cover a e
+'CommutingLifts.LieProportions.Split.choose_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.change_coeff_nil {K L G : Type} [Field K] [Field L] [Group G] (φ : K →+* L)
+  {I : Ideal (MonoidAlgebra K G)} [I.IsTwoSided] (hnil : IsNilpotent I) {x : MonoidAlgebra K G} (hx : x ∈ I)
+  (y : MonoidAlgebra L G) : IsNilpotent (y * (MonoidAlgebra.mapRingHom G φ) x)
+'CommutingLifts.LieProportions.Split.change_coeff_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.cover_exists {K G : Type} [Field K] [Group G] [Fintype G] [Finite K]
+  (a : MonoidAlgebra K G) : ∃ e, Split.Cover a e
+'CommutingLifts.LieProportions.Split.cover_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.Cover.change {K L G : Type} [Field K] [Field L] [Group G] [Fintype G]
+  {a e : MonoidAlgebra K G} (h : Split.Cover a e) (φ : K →+* L) :
+  Split.Cover ((MonoidAlgebra.mapRingHom G φ) a) ((MonoidAlgebra.mapRingHom G φ) e)
+'CommutingLifts.LieProportions.Split.Cover.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.Cover.nil {K G : Type} [Field K] [Group G] [Fintype G] {a e : MonoidAlgebra K G}
+  (h : Split.Cover a e) {f : MonoidAlgebra K G} (hf : f ∈ MonoidAlgebra K G ∙ a) : IsNilpotent (f - f * e)
+'CommutingLifts.LieProportions.Split.Cover.nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.Cover.recover {K G : Type} [Field K] [Group G] [Fintype G]
+  {a e f : MonoidAlgebra K G} (h : Split.Cover a e) (hm : f ∈ MonoidAlgebra K G ∙ a) (hf : IsIdempotentElem f) :
+  ∃ b, f * e * b = f
+'CommutingLifts.LieProportions.Split.Cover.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.linear_of_generators {K G M : Type} [Field K] [Group G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {N : Type} [AddCommGroup N]
+  [Module K N] [Module (MonoidAlgebra K G) N] [IsScalarTower K (MonoidAlgebra K G) N] (f : M →ₗ[K] N)
+  (hf : ∀ (g : G) (x : M), f ((MonoidAlgebra.of K G) g • x) = (MonoidAlgebra.of K G) g • f x) (r : MonoidAlgebra K G)
+  (x : M) : f (r • x) = r • f x
+'CommutingLifts.LieProportions.Split.linear_of_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.average_apply {K G M : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {N : Type} [Fintype G] [AddCommGroup N]
+  [Module K N] [Module (MonoidAlgebra K G) N] [IsScalarTower K (MonoidAlgebra K G) N] (u : M →ₗ[K] N) (x : M) :
+  (Split.average G u) x = ∑ g, (MonoidAlgebra.of K G) g • u ((MonoidAlgebra.of K G) g⁻¹ • x)
+'CommutingLifts.LieProportions.Split.average_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.cut_identity {K G : Type} [Field K] [Group G] [Fintype G] {ι : Type}
+  (x : ι →₀ MonoidAlgebra K G) : (Split.average G (Split.cut K G ι)) x = x
+'CommutingLifts.LieProportions.Split.cut_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.extend {K G M : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {N : Type} [Fintype G] [AddCommGroup N]
+  [Module K N] [Module (MonoidAlgebra K G) N] [IsScalarTower K (MonoidAlgebra K G) N] {P : Type} [AddCommGroup P]
+  [Module (MonoidAlgebra K G) P] (i : M →ₗ[MonoidAlgebra K G] N) (hi : Function.Injective ⇑i)
+  (u : M →ₗ[MonoidAlgebra K G] P) (hp : Module.Projective (MonoidAlgebra K G) P) : ∃ v, ∀ (x : M), v (i x) = u x
+'CommutingLifts.LieProportions.Split.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.retract {K G M : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {N : Type} [Fintype G] [AddCommGroup N]
+  [Module K N] [Module (MonoidAlgebra K G) N] [IsScalarTower K (MonoidAlgebra K G) N] (i : M →ₗ[MonoidAlgebra K G] N)
+  (hi : Function.Injective ⇑i) (hp : Module.Projective (MonoidAlgebra K G) M) : ∃ v, ∀ (x : M), v (i x) = x
+'CommutingLifts.LieProportions.Split.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.mem_principal {R : Type} [Ring R] {x e : R} (he : IsIdempotentElem e) :
+  x ∈ R ∙ e ↔ x * e = x
+'CommutingLifts.LieProportions.Split.mem_principal' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieProportions.Split.principal_projective {R : Type} [Ring R] {e : R} (he : IsIdempotentElem e) :
+  Module.Projective R ↥(R ∙ e)
+'CommutingLifts.LieProportions.Split.principal_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.projective_ideal {K G : Type} [Field K] [Group G] [Fintype G]
+  (I : Ideal (MonoidAlgebra K G)) (hI : Module.Projective (MonoidAlgebra K G) ↥I) :
+  ∃ e, IsIdempotentElem e ∧ I = MonoidAlgebra K G ∙ e
+'CommutingLifts.LieProportions.Split.projective_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.Cover.decomposition {K G : Type} [Field K] [Group G] {a e : MonoidAlgebra K G}
+  (h : Split.Cover a e) :
+  Module.Projective (MonoidAlgebra K G) ↥(Split.principal e) ∧
+    Disjoint (Split.principal e) (Split.rest a e) ∧ Split.principal e ⊔ Split.rest a e = Split.principal a
+'CommutingLifts.LieProportions.Split.Cover.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.Cover.projective_free {K G : Type} [Field K] [Group G] [Fintype G]
+  {a e : MonoidAlgebra K G} (h : Split.Cover a e) (I : Ideal (MonoidAlgebra K G)) (hle : I ≤ Split.rest a e)
+  (hp : Module.Projective (MonoidAlgebra K G) ↥I) : I = ⊥
+'CommutingLifts.LieProportions.Split.Cover.projective_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Split.Cover.projective_rank {K G : Type} [Field K] [Group G] [Fintype G]
+  {a e : MonoidAlgebra K G} (h : Split.Cover a e) (I : Ideal (MonoidAlgebra K G)) (hle : I ≤ Split.principal a)
+  (hp : Module.Projective (MonoidAlgebra K G) ↥I) : Module.finrank K ↥I ≤ Module.finrank K ↥(Split.principal e)
+'CommutingLifts.LieProportions.Split.Cover.projective_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.labelled_principal {K : Type} [Field K] {n : ℕ} (a : Place.Regular K n) :
+  Place.labelledRank a = Module.finrank K ↥(Split.principal a)
+'CommutingLifts.LieProportions.Place.labelled_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.fixed_range {K : Type} [Field K] {n : ℕ} {f : Place.Regular K n} (A : Type)
+  (hf : IsIdempotentElem f) {x : Place.Tensors K A n} : x ∈ LinearMap.range (Place.place A f) ↔ (Place.place A f) x = x
+'CommutingLifts.LieProportions.Place.fixed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.return_on_image {K : Type} [Field K] {n : ℕ} {a e f : Place.Regular K n} (A : Type)
+  (h : Split.Cover a e) (hm : f ∈ Split.principal a) (hf : IsIdempotentElem f) :
+  ∃ b, ∀ x ∈ LinearMap.range (Place.place A f), (Place.place A b) ((Place.place A e) x) = x
+'CommutingLifts.LieProportions.Place.return_on_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.dominates_sector {K A : Type} [Field K] {n : ℕ} {a e f : Place.Regular K n}
+  [Fintype A] (h : Split.Cover a e) (hm : f ∈ Split.principal a) (hf : IsIdempotentElem f)
+  (S : Submodule K (Place.Tensors K A n)) (hS : ∀ x ∈ S, (Place.place A e) x ∈ S) :
+  Module.finrank K ↥(LinearMap.range (Place.place A f) ⊓ S) ≤ Module.finrank K ↥(LinearMap.range (Place.place A e) ⊓ S)
+'CommutingLifts.LieProportions.Place.dominates_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.dominates {K : Type} [Field K] {n : ℕ} {a e f : Place.Regular K n} (A : Type)
+  [Fintype A] (h : Split.Cover a e) (hm : f ∈ Split.principal a) (hf : IsIdempotentElem f) :
+  Place.tensorRank A f ≤ Place.tensorRank A e
+'CommutingLifts.LieProportions.Place.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.dominates_weight {K A : Type} [Field K] {n : ℕ} {a e f : Place.Regular K n}
+  [Fintype A] (h : Split.Cover a e) (hm : f ∈ Split.principal a) (hf : IsIdempotentElem f) (α : A → ℕ) :
+  Module.finrank K ↥(LinearMap.range (Place.place A f) ⊓ Place.weight K n α) ≤
+    Module.finrank K ↥(LinearMap.range (Place.place A e) ⊓ Place.weight K n α)
+'CommutingLifts.LieProportions.Place.dominates_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

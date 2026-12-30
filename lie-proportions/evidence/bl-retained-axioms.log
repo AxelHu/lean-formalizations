@@ -1,0 +1,107 @@
+CommutingLifts.LieProportions.Necklaces.Tree.deg_canon {n : ℕ} (c : Necklaces.Neck n) :
+  (Necklaces.Tree.canonical c).deg = n
+'CommutingLifts.LieProportions.Necklaces.Tree.deg_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.raw_br {K : Type} [Field K] {n : ℕ} {a : Necklaces.Tree.Generating K n}
+  (ha : ∀ (i : Fin n), IsIdempotentElem (a i)) (t : Necklaces.Tree (Fin n)) :
+  Necklaces.Tree.raw a t * Necklaces.Tree.br a t = Necklaces.Tree.br a t
+'CommutingLifts.LieProportions.Necklaces.Tree.raw_br' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.br_lie {K : Type} [Field K] {n : ℕ} {a : Necklaces.Tree.Generating K n}
+  (ha : ∀ (i : Fin n), a i ∈ Split.principal (Place.dyn K (↑i + 1))) (t : Necklaces.Tree (Fin n)) :
+  Necklaces.Tree.br a t ∈ Split.principal (Place.dyn K t.deg)
+'CommutingLifts.LieProportions.Necklaces.Tree.br_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.fixes {K : Type} [Field K] {n : ℕ} {a : Necklaces.Tree.Generating K n}
+  (ha : ∀ (i : Fin n), IsIdempotentElem (a i)) (c : Necklaces.Neck n) :
+  Necklaces.Tree.plainColumn a c * Necklaces.Tree.lieColumn a c = Necklaces.Tree.lieColumn a c
+'CommutingLifts.LieProportions.Necklaces.Tree.fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.belongs {K : Type} [Field K] {n : ℕ} {a : Necklaces.Tree.Generating K n}
+  (ha : ∀ (i : Fin n), a i ∈ Split.principal (Place.dyn K (↑i + 1))) (c : Necklaces.Neck n) :
+  Necklaces.Tree.lieColumn a c ∈ Split.principal (Place.dyn K n)
+'CommutingLifts.LieProportions.Necklaces.Tree.belongs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Place.multiply_spaces {K A : Type} [Field K] {m n : ℕ} {a : Place.Regular K m}
+  {b : Place.Regular K n} {x y : Place.Words K A} (hx : x ∈ Place.space A a) (hy : y ∈ Place.space A b) :
+  x * y ∈ Place.space A (Place.splice a b)
+'CommutingLifts.LieProportions.Place.multiply_spaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.realized {K A : Type} [Field K] {n : ℕ} {B : Fin n → Type}
+  {a : Necklaces.Tree.Generating K n} {z : Necklaces.Tree.Tags B → Place.Words K A} (h : Necklaces.Tree.Spans a z)
+  (t : Necklaces.Tree (Fin n)) (x : Necklaces.Tree.Assign B t) :
+  Necklaces.Tree.expression z (t.spell x) ∈ Place.space A (Necklaces.Tree.raw a t)
+'CommutingLifts.LieProportions.Necklaces.Tree.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.realized_cast {K A : Type} [Field K] {n : ℕ} {B : Fin n → Type}
+  {a : Necklaces.Tree.Generating K n} {z : Necklaces.Tree.Tags B → Place.Words K A} (h : Necklaces.Tree.Spans a z)
+  (t : Necklaces.Tree (Fin n)) {k : ℕ} (e : t.deg = k) (x : Necklaces.Tree.Assign B t) :
+  Necklaces.Tree.expression z (t.spell x) ∈ Place.space A (Necklaces.Tree.castOp (Necklaces.Tree.raw a) t e)
+'CommutingLifts.LieProportions.Necklaces.Tree.realized_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.rank_column {K A : Type} [Field K] {n : ℕ} {B : Fin n → Type}
+  {a : Necklaces.Tree.Generating K n} {z : Necklaces.Tree.Tags B → Place.Words K A} [Fintype A]
+  [(i : Fin n) → Fintype (B i)] (h : Necklaces.Tree.Spans a z) (hp : LinearIndependent K (Necklaces.Tree.expression z))
+  (c : Necklaces.Neck n) :
+  Fintype.card (Necklaces.Tree.Assign B (Necklaces.Tree.canonical c)) ≤
+    Place.tensorRank A (Necklaces.Tree.plainColumn a c)
+'CommutingLifts.LieProportions.Necklaces.Tree.rank_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.pair_join {K C : Type} [Field K] [Ring C] [Algebra K C] {n : ℕ}
+  {B : Fin n → Type} {z : Necklaces.Tree.Tags B → C} {s t : Necklaces.Tree (Fin n)} {x y : C × C}
+  (hx : x ∈ Necklaces.Tree.paired K z s) (hy : y ∈ Necklaces.Tree.paired K z t) :
+  Necklaces.Tree.join x y ∈ Necklaces.Tree.paired K z (s.node t)
+'CommutingLifts.LieProportions.Necklaces.Tree.pair_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.pair_leaf {K A : Type} [Field K] {n : ℕ} {B : Fin n → Type}
+  {a : Necklaces.Tree.Generating K n} {z : Necklaces.Tree.Tags B → Place.Words K A} (h : Necklaces.Tree.Spans a z)
+  (i : Fin n) (w : Fin (↑i + 1) → A) :
+  ((Place.put w) (a i), (Place.put w) (a i)) ∈ Necklaces.Tree.paired K z (Necklaces.Tree.leaf i)
+'CommutingLifts.LieProportions.Necklaces.Tree.pair_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.pair_member {K A : Type} [Field K] {n : ℕ} {B : Fin n → Type}
+  {a : Necklaces.Tree.Generating K n} {z : Necklaces.Tree.Tags B → Place.Words K A} (h : Necklaces.Tree.Spans a z)
+  (t : Necklaces.Tree (Fin n)) (w : Fin t.deg → A) :
+  ((Place.put w) (Necklaces.Tree.raw a t), (Place.put w) (Necklaces.Tree.br a t)) ∈ Necklaces.Tree.paired K z t
+'CommutingLifts.LieProportions.Necklaces.Tree.pair_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.pair_cast {K A : Type} [Field K] {n : ℕ} {B : Fin n → Type}
+  {a : Necklaces.Tree.Generating K n} {z : Necklaces.Tree.Tags B → Place.Words K A} (h : Necklaces.Tree.Spans a z)
+  (t : Necklaces.Tree (Fin n)) {k : ℕ} (e : t.deg = k) (w : Fin k → A) :
+  ((Place.put w) (Necklaces.Tree.castOp (Necklaces.Tree.raw a) t e),
+      (Place.put w) (Necklaces.Tree.castOp (Necklaces.Tree.br a) t e)) ∈
+    Necklaces.Tree.paired K z t
+'CommutingLifts.LieProportions.Necklaces.Tree.pair_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.paired_column {K A : Type} [Field K] {n : ℕ} {B : Fin n → Type}
+  {a : Necklaces.Tree.Generating K n} {z : Necklaces.Tree.Tags B → Place.Words K A} (h : Necklaces.Tree.Spans a z)
+  (c : Necklaces.Neck n) (w : Fin n → A) (r : Place.Regular K n) :
+  ((Place.put w) (r * Necklaces.Tree.plainColumn a c), (Place.put w) (r * Necklaces.Tree.lieColumn a c)) ∈
+    Necklaces.Tree.paired K z (Necklaces.Tree.canonical c)
+'CommutingLifts.LieProportions.Necklaces.Tree.paired_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.separate_pairs {K C : Type} [Field K] [Ring C] [Algebra K C] {n : ℕ}
+  {B : Fin n → Type} [(i : Fin n) → Fintype (B i)] {z : Necklaces.Tree.Tags B → C}
+  (hp : LinearIndependent K (Necklaces.Tree.expression z)) (u v : Necklaces.Neck n → C)
+  (h : ∀ (c : Necklaces.Neck n), (u c, v c) ∈ Necklaces.Tree.paired K z (Necklaces.Tree.canonical c))
+  (hv : ∑ c, v c = 0) (c : Necklaces.Neck n) : u c = 0
+'CommutingLifts.LieProportions.Necklaces.Tree.separate_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.label_relations {K A : Type} [Field K] {n : ℕ} {B : Fin n → Type}
+  [(i : Fin n) → Fintype (B i)] {a : Necklaces.Tree.Generating K n} {z : Necklaces.Tree.Tags B → Place.Words K A}
+  (h : Necklaces.Tree.Spans a z) (hp : LinearIndependent K (Necklaces.Tree.expression z)) (w : Fin n ↪ A) :
+  Split.Separates (Necklaces.Tree.plainColumn a) (Necklaces.Tree.lieColumn a)
+'CommutingLifts.LieProportions.Necklaces.Tree.label_relations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieProportions.Generators.Supply.relations {K : Type} [Field K] {n p : ℕ} (s : Generators.Supply K p n) :
+  Split.Separates (Necklaces.Tree.plainColumn s.a) (Necklaces.Tree.lieColumn s.a)
+'CommutingLifts.LieProportions.Generators.Supply.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.Supply.retained {K : Type} [Field K] {n p : ℕ} (s : Generators.Supply K p n)
+  {e : Place.Regular K n} (h : Split.Cover (Place.dyn K n) e) (m : ℕ) :
+  Series.kept (Series.generator m p) n ≤ ↑(Place.tensorRank (Fin (m + 2)) e)
+'CommutingLifts.LieProportions.Generators.Supply.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Generators.Supply.tensor_bound {K : Type} [Field K] {n p : ℕ}
+  (s : Generators.Supply K p n) {e : Place.Regular K n} (h : Split.Cover (Place.dyn K n) e) (hp : 2 ≤ p) (hn : n ≠ 0)
+  (m : ℕ) : 1 - ↑n * ↑(Place.tensorRank (Fin (m + 2)) e) / Radius.size m ^ n ≤ 560 * (↑n * (100 / 101) ^ n)
+'CommutingLifts.LieProportions.Generators.Supply.tensor_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieProportions.Generators.Supply.projective_bound {K : Type} [Field K] {n p : ℕ}
+  (s : Generators.Supply K p n) {e : Place.Regular K n} (h : Split.Cover (Place.dyn K n) e) (hp : 2 ≤ p) (hn : n ≠ 0) :
+  1 - ↑(Module.finrank K ↥(Split.principal e)) / ↑(n - 1).factorial ≤ 560 * (↑n * (100 / 101) ^ n)
+'CommutingLifts.LieProportions.Generators.Supply.projective_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieProportions.Generators.Supply.lie_bound {K : Type} [Field K] {n p : ℕ} (s : Generators.Supply K p n)
+  {e : Place.Regular K n} (h : Split.Cover (Place.dyn K n) e) (hp : 2 ≤ p) (hn : n ≠ 0) (m : ℕ)
+  (pos : 0 < Module.finrank K ↥(Place.lie K (Fin (m + 2)) n))
+  (witt : n * Module.finrank K ↥(Place.lie K (Fin (m + 2)) n) ≤ (m + 2) ^ n) :
+  1 - ↑(Module.finrank K ↥(Place.space (Fin (m + 2)) e)) / ↑(Module.finrank K ↥(Place.lie K (Fin (m + 2)) n)) ≤
+    560 * (↑n * (100 / 101) ^ n)
+'CommutingLifts.LieProportions.Generators.Supply.lie_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,80 @@
+CommutingLifts.LieProportions.Necklaces.as_word {n : ℕ} (x : List (Fin n)) (hp : 0 < x.length) (hl : x.length ≤ n) :
+  ∃ w, Series.string w = x
+'CommutingLifts.LieProportions.Necklaces.as_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.repeats {α : Type} {x w : List α} {m : ℕ} (h : w ++ x = x ++ w)
+  (hl : w.length = x.length * m) : w = (List.replicate m x).flatten
+'CommutingLifts.LieProportions.Necklaces.repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.least_shift {α : Type} {w : List α} {j : ℕ} (hj : 0 < j) (hr : w.rotate j = w) :
+  ∃ k, 0 < k ∧ k ≤ j ∧ w.rotate k = w ∧ k ∣ w.length
+'CommutingLifts.LieProportions.Necklaces.least_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.primitive_free {n : ℕ} {w : Series.Word n} (h : ¬Series.periodic w) :
+  Necklaces.FreeRotation (Series.string w)
+'CommutingLifts.LieProportions.Necklaces.primitive_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.free_primitive {n : ℕ} {w : Series.Word n}
+  (h : Necklaces.FreeRotation (Series.string w)) : ¬Series.periodic w
+'CommutingLifts.LieProportions.Necklaces.free_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.free_rotate {α : Type} {w : List α} (h : Necklaces.FreeRotation w) (j : ℕ) :
+  Necklaces.FreeRotation (w.rotate j)
+'CommutingLifts.LieProportions.Necklaces.free_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.shift_injective {α : Type} {w : List α} (h : Necklaces.FreeRotation w) :
+  Function.Injective fun i => w.rotate ↑i
+'CommutingLifts.LieProportions.Necklaces.shift_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.least_eq {α : Type} [LinearOrder α] {x y : List α} (hx : Necklaces.Least x)
+  (hy : Necklaces.Least y) (h : x ~r y) : x = y
+'CommutingLifts.LieProportions.Necklaces.least_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.least_exists {α : Type} [LinearOrder α] {x : List α} (hp : 0 < x.length) :
+  ∃ j, Necklaces.Least (x.rotate j)
+'CommutingLifts.LieProportions.Necklaces.least_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.mark_bijective (n : ℕ) : Function.Bijective Necklaces.mark
+'CommutingLifts.LieProportions.Necklaces.mark_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.mark_mass {n : ℕ} (u : ℕ → ℝ) (x : Necklaces.Pointed n) :
+  Series.cyclicMass u ↑(Necklaces.mark x) = Series.cyclicMass u ↑x.fst
+'CommutingLifts.LieProportions.Necklaces.mark_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.kept_neck (u : ℕ → ℝ) (n : ℕ) : Series.kept u n = ∑ c, Series.mass u (↑↑c).snd
+'CommutingLifts.LieProportions.Necklaces.kept_neck' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.cancel {α : Type} [LinearOrder α] {x y : List α} (u : List α) :
+  u ++ x < u ++ y ↔ x < y
+'CommutingLifts.LieProportions.Necklaces.cancel' depends on axioms: [propext]
+CommutingLifts.LieProportions.Necklaces.compare_heads {α : Type} [LinearOrder α] {x y : List α} (h : x < y)
+  (hl : x.length = y.length) (u v : List α) : x ++ u < y ++ v
+'CommutingLifts.LieProportions.Necklaces.compare_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.cut_compare {α : Type} [LinearOrder α] {x y z : List α} (h : x < y ++ z) :
+  x < y ∨ ∃ t, x = y ++ t
+'CommutingLifts.LieProportions.Necklaces.cut_compare' depends on axioms: [propext]
+CommutingLifts.LieProportions.Necklaces.suffix_rot {α : Type} [LinearOrder α] {x : List α} (h : Necklaces.SuffixMin x) :
+  Necklaces.RotMin x
+'CommutingLifts.LieProportions.Necklaces.suffix_rot' depends on axioms: [propext]
+CommutingLifts.LieProportions.Necklaces.rot_suffix {α : Type} [LinearOrder α] {x : List α} (h : Necklaces.RotMin x) :
+  Necklaces.SuffixMin x
+'CommutingLifts.LieProportions.Necklaces.rot_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.suffix_of_canon {n : ℕ} (c : Necklaces.Canon n) :
+  Necklaces.SuffixMin (Series.string ↑c)
+'CommutingLifts.LieProportions.Necklaces.suffix_of_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.split_suffix {α : Type} [LinearOrder α] {x : List α} (h : Necklaces.SuffixMin x)
+  (hlen : 1 < x.length) :
+  ∃ u v, x = u ++ v ∧ 0 < u.length ∧ 0 < v.length ∧ Necklaces.SuffixMin u ∧ Necklaces.SuffixMin v
+'CommutingLifts.LieProportions.Necklaces.split_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.bracket {α : Type} [LinearOrder α] (x : List α) (hp : 0 < x.length)
+  (h : Necklaces.SuffixMin x) : ∃ t, t.Good ∧ t.word = x
+'CommutingLifts.LieProportions.Necklaces.Tree.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.tree_exists {n : ℕ} (c : Necklaces.Neck n) :
+  ∃ t, t.Good ∧ t.word = Series.string ↑↑c
+'CommutingLifts.LieProportions.Necklaces.Tree.tree_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.good {n : ℕ} (c : Necklaces.Neck n) : (Necklaces.Tree.canonical c).Good
+'CommutingLifts.LieProportions.Necklaces.Tree.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.word_canon {n : ℕ} (c : Necklaces.Neck n) :
+  (Necklaces.Tree.canonical c).word = Series.string ↑↑c
+'CommutingLifts.LieProportions.Necklaces.Tree.word_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.distinct {n : ℕ} :
+  Function.Injective fun c => (Necklaces.Tree.canonical c).word
+'CommutingLifts.LieProportions.Necklaces.Tree.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieProportions.Necklaces.Tree.spell_word {α : Type} {B : α → Type} (t : Necklaces.Tree α)
+  (x : Necklaces.Tree.Assign B t) : List.map Sigma.fst (t.spell x) = t.word
+'CommutingLifts.LieProportions.Necklaces.Tree.spell_word' depends on axioms: [propext]
+CommutingLifts.LieProportions.Necklaces.Tree.spell_injective {α : Type} {B : α → Type} (t : Necklaces.Tree α) :
+  Function.Injective t.spell
+'CommutingLifts.LieProportions.Necklaces.Tree.spell_injective' depends on axioms: [propext]
+CommutingLifts.LieProportions.Necklaces.Tree.card_slots {α : Type} (B : α → Type) [(i : α) → Fintype (B i)]
+  (t : Necklaces.Tree α) :
+  Fintype.card (Necklaces.Tree.Assign B t) = (List.map (fun i => Fintype.card (B i)) t.word).prod
+'CommutingLifts.LieProportions.Necklaces.Tree.card_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
