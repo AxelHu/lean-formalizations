@@ -1,0 +1,74 @@
+CommutingLifts.LieVertices.Box.generalized {X K : Type} [Field K] [Fintype X] [DecidableEq X] {d : Matrix X X K}
+  (sq : d * d = 0) : ∃ h, d * h * d = d
+'CommutingLifts.LieVertices.Box.generalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.lifts {X K : Type} [Field K] [Fintype X] [DecidableEq X] {w : X → ℤ} {d : Matrix X X K}
+  (hd : Cancellation.Step w d) (sq : d * d = 0) : Nonempty (Box.Lift w d)
+'CommutingLifts.LieVertices.Box.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.Lift.q_same {X K : Type} [Field K] [Fintype X] [DecidableEq X] {w : X → ℤ}
+  {d : Matrix X X K} (a : Box.Lift w d) (hd : Cancellation.Step w d) (i j : X) (hne : w i ≠ w j) : a.q i j = 0
+'CommutingLifts.LieVertices.Box.Lift.q_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.Pin.concentrated {X K : Type} [Field K] [Fintype X] [DecidableEq X] {w : X → ℤ} {n : ℤ}
+  {d b : Matrix X X K} (c : Box.Pin w d n b) : Cancellation.Concentrated w d n
+'CommutingLifts.LieVertices.Box.Pin.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.Lift.qr {X K : Type} [Field K] [Fintype X] [DecidableEq X] {w : X → ℤ} {d : Matrix X X K}
+  (a : Box.Lift w d) (sq : d * d = 0) : a.q * a.r = a.r
+'CommutingLifts.LieVertices.Box.Lift.qr' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.Lift.pin {X K : Type} [Field K] [Fintype X] [DecidableEq X] {w : X → ℤ} {n : ℤ}
+  {d : Matrix X X K} (a : Box.Lift w d) (hd : Cancellation.Step w d) (sq : d * d = 0)
+  (hc : Cancellation.Concentrated w d n) : Box.Pin w d n a.r
+'CommutingLifts.LieVertices.Box.Lift.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.sign_sq {X : Type} [Fintype X] [DecidableEq X] (w : X → ℤ) (K : Type) [Field K] :
+  Box.sign w K * Box.sign w K = 1
+'CommutingLifts.LieVertices.Box.sign_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.normalized {X K : Type} [Field K] [Fintype X] [DecidableEq X] {w : X → ℤ} {n : ℤ}
+  {d : Matrix X X K} (hd : Cancellation.Step w d) (sq : d * d = 0) (hc : Cancellation.Concentrated w d n) :
+  ∃ b h, Box.Pin w d n b ∧ b + (d * h + h * d) = 1 ∧ h * Box.sign w K + Box.sign w K * h = 0
+'CommutingLifts.LieVertices.Box.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.step {X Y K : Type} [Field K] [DecidableEq X] [DecidableEq Y] {w : X → ℤ} {u : Y → ℤ}
+  {d : Matrix X X K} {e : Matrix Y Y K} (hd : Cancellation.Step w d) (he : Cancellation.Step u e) :
+  Cancellation.Step (Box.weight w u) (Box.total w d e)
+'CommutingLifts.LieVertices.Box.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.square {X Y K : Type} [Field K] [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y]
+  {w : X → ℤ} {d : Matrix X X K} {e : Matrix Y Y K} (hd : Cancellation.Step w d) (sq : d * d = 0) (sq' : e * e = 0) :
+  Box.total w d e * Box.total w d e = 0
+'CommutingLifts.LieVertices.Box.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.tensor {X Y K : Type} [Field K] [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y]
+  {w : X → ℤ} {u : Y → ℤ} {n m : ℤ} {d : Matrix X X K} {e : Matrix Y Y K} (hd : Cancellation.Step w d) (sd : d * d = 0)
+  (cd : Cancellation.Concentrated w d n) (he : Cancellation.Step u e) (se : e * e = 0)
+  (ce : Cancellation.Concentrated u e m) : Cancellation.Concentrated (Box.weight w u) (Box.total w d e) (n + m)
+'CommutingLifts.LieVertices.Box.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.together {X Y K : Type} [Field K] [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y]
+  {w : X → ℤ} {u : Y → ℤ} {n : ℤ} {d : Matrix X X K} {e : Matrix Y Y K} (hd : Cancellation.Step w d) (sd : d * d = 0)
+  (cd : Cancellation.Concentrated w d n) (he : Cancellation.Step u e) (se : e * e = 0)
+  (ce : Cancellation.Concentrated u e n) : Cancellation.Concentrated (Sum.elim w u) (Box.blocks d e) n
+'CommutingLifts.LieVertices.Box.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.relabel {X Y K : Type} [Field K] [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y]
+  {w : X → ℤ} {u : Y → ℤ} {n : ℤ} {d : Matrix X X K} {e : Matrix Y Y K} (f : X ≃ Y)
+  (eq : ∀ (i j : X), e (f i) (f j) = d i j) (hw : ∀ (i : X), u (f i) = w i) (hc : Cancellation.Concentrated w d n) :
+  Cancellation.Concentrated u e n
+'CommutingLifts.LieVertices.Box.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.pair_entries {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  (P : Subgroup G) [DecidableEq X] [DecidableEq Y] (w : X → ℤ) (d : Matrix X X K) (e : Matrix Y Y K)
+  (i j : ↑(MulAction.fixedPoints (↥P) X) × ↑(MulAction.fixedPoints (↥P) Y)) :
+  FlagAction.restriction P (Box.total w d e) ((Box.pair P) i) ((Box.pair P) j) =
+    Box.total (fun x => w ↑x) (FlagAction.restriction P d) (FlagAction.restriction P e) i j
+'CommutingLifts.LieVertices.Box.pair_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.pieces_entries {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  (P : Subgroup G) (d : Matrix X X K) (e : Matrix Y Y K)
+  (i j : ↑(MulAction.fixedPoints (↥P) X) ⊕ ↑(MulAction.fixedPoints (↥P) Y)) :
+  FlagAction.restriction P (Box.blocks d e) ((Box.pieces P) i) ((Box.pieces P) j) =
+    Box.blocks (FlagAction.restriction P d) (FlagAction.restriction P e) i j
+'CommutingLifts.LieVertices.Box.pieces_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.adjust {G X K : Type} [Group G] [MulAction G X] [Field K] [Fintype X]
+  (a : Box.System G K X) (k : ℤ) : Box.System G K X
+'CommutingLifts.LieVertices.Box.System.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.at_sum {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] (a : Box.System G K X) (b : Box.System G K Y) [DecidableEq X] [DecidableEq Y] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G} (grp : IsPGroup p ↥P) {n : ℤ} (c : a.At P n) (v : b.At P n) :
+  (a.sum b).At P n
+'CommutingLifts.LieVertices.Box.System.at_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.at_prod {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] (a : Box.System G K X) (b : Box.System G K Y) [DecidableEq X] [DecidableEq Y] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G} (grp : IsPGroup p ↥P) {n m : ℤ} (c : a.At P n) (v : b.At P m) :
+  (a.prod b).At P (n + m)
+'CommutingLifts.LieVertices.Box.System.at_prod' depends on axioms: [propext, Classical.choice, Quot.sound]

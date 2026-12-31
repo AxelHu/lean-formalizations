@@ -1,0 +1,38 @@
+CommutingLifts.LieVertices.FlagAction.read_scale {X K : Type} [Fintype X] [DecidableEq X] [Field K] {d : Matrix X X K}
+  {A : Type} [AddCommGroup A] [Module K A] (sq : d * d = 0) (b : Differential.Homology (FlagAction.lin d) ≃ₗ[K] A)
+  (a : K) (x : ↥(Differential.cycles d)) : (FlagAction.read sq b) (FlagAction.scale a x) = a • (FlagAction.read sq b) x
+'CommutingLifts.LieVertices.FlagAction.read_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.has_linear {G X K : Type} [Group G] [MulAction G X] [Fintype X] [DecidableEq X]
+  [Field K] {d : Matrix X X K} {A : Type} [AddCommGroup A] [Module K A] (sq : d * d = 0)
+  (b : Differential.Homology (FlagAction.lin d) ≃ₗ[K] A) {P : Subgroup G} [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p ↥P) (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) [Module (MonoidAlgebra K G) A]
+  [IsScalarTower K (MonoidAlgebra K G) A] {w : X → ℤ} (hw : ∀ (g : ↥P) (i : X), w (g • i) = w i)
+  (step : Cancellation.Step w d)
+  (loc : ∀ Q ≤ P, ∃ n, Cancellation.Concentrated (fun i => w ↑i) (FlagAction.restriction Q d) n)
+  (he :
+    ∀ (g : G),
+      ∃ c, c ≠ 0 ∧ (FlagAction.read sq b) (FlagAction.cyclePerm (MulAction.toPerm g) ⋯) = c • (Actual.act K G A) g) :
+  ∃ t,
+    t.Equivariant P ∧ FlagAction.LinearSplit t ∧ ∀ (x : ↥(Differential.cycles d)), t.proj ↑x = (FlagAction.read sq b) x
+'CommutingLifts.LieVertices.FlagAction.has_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.basis_of_split {G X K : Type} [Group G] [MulAction G X] [Fintype X]
+  [DecidableEq X] [Field K] {d : Matrix X X K} {A : Type} [AddCommGroup A] [Module K A] {P : Subgroup G} [Fintype G]
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [Module (MonoidAlgebra K G) A] [IsScalarTower K (MonoidAlgebra K G) A]
+  (hp : IsPGroup p ↥P) {t : Differential.Split d (Module.End K A)} (h : t.Equivariant P)
+  (l : FlagAction.LinearSplit t) : FlagAction.EndoPermutation K P A
+'CommutingLifts.LieVertices.FlagAction.basis_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.permuted_end {G X K : Type} [Group G] [MulAction G X] [Fintype X] [DecidableEq X]
+  [Field K] {d : Matrix X X K} {A : Type} [AddCommGroup A] [Module K A] {P : Subgroup G} [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] [Module (MonoidAlgebra K G) A] [IsScalarTower K (MonoidAlgebra K G) A]
+  (hp : IsPGroup p ↥P) (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) (sq : d * d = 0) {w : X → ℤ}
+  (hw : ∀ (g : ↥P) (i : X), w (g • i) = w i) (step : Cancellation.Step w d)
+  (loc : ∀ Q ≤ P, ∃ n, Cancellation.Concentrated (fun i => w ↑i) (FlagAction.restriction Q d) n)
+  (b : Differential.Homology (FlagAction.lin d) ≃ₗ[K] A)
+  (he :
+    ∀ (g : G),
+      ∃ c, c ≠ 0 ∧ (FlagAction.read sq b) (FlagAction.cyclePerm (MulAction.toPerm g) ⋯) = c • (Actual.act K G A) g) :
+  FlagAction.EndoPermutation K P A
+'CommutingLifts.LieVertices.FlagAction.permuted_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.endo (K : Type) [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {P : Subgroup (Dynkin.Sn n)} (hp : IsPGroup p ↥P) (hn : 1 ≤ n) : FlagAction.EndoPermutation K P ↥(Dynkin.lie K n)
+'CommutingLifts.LieVertices.Flags.Partition.endo' depends on axioms: [propext, Classical.choice, Quot.sound]

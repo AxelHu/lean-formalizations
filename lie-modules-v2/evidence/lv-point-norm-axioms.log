@@ -1,0 +1,65 @@
+CommutingLifts.LieVertices.Flags.Ranked.length_bound {D : Type} [Lattice D] [BoundedOrder D] {r : D → ℕ}
+  (hr : StrictMono r) (x : Flags.Full D) : (↑x).card ≤ r ⊤ + 1
+'CommutingLifts.LieVertices.Flags.Ranked.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Ranked.hit {D : Type} [Lattice D] [BoundedOrder D] {r : D → ℕ} (hr : StrictMono r)
+  {x : Flags.Full D} (hx : (↑x).card = r ⊤ + 1) (n : ℕ) (hn : n ≤ r ⊤) : ∃ i ∈ ↑x, r i = n
+'CommutingLifts.LieVertices.Flags.Ranked.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Ranked.unitCycle {D : Type} [Lattice D] [BoundedOrder D] {r : D → ℕ} [Fintype D]
+  (K : Type) [Field K] (hr : StrictMono r) (x : Flags.Full D) (hx : (↑x).card = r ⊤ + 1) : ↥(Flags.Cut.Z K ⊥ ⊤)
+'CommutingLifts.LieVertices.Flags.Ranked.unitCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Ranked.coord {D : Type} [Lattice D] [BoundedOrder D] {r : D → ℕ} (hr : StrictMono r)
+  [Fintype D] (K : Type) [Field K] (a : Flags.Rule ⊥ ⊤) (ha : a.Single ↑(r ⊤)) (x : a.cells) :
+  (a.coordinates K ha) ((Flags.Cut.q K) (Flags.Ranked.unitCycle K hr ↑x ⋯)) = Pi.single x 1
+'CommutingLifts.LieVertices.Flags.Ranked.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Ranked.test {D : Type} [Lattice D] [BoundedOrder D] {r : D → ℕ} (hr : StrictMono r)
+  [Fintype D] (K : Type) [Field K] (a : Flags.Rule ⊥ ⊤) (ha : a.Single ↑(r ⊤)) (f : Module.End K (Flags.Cut.H K ⊥ ⊤))
+  (hf : ∀ (x : Flags.Full D) (hx : (↑x).card = r ⊤ + 1), f ((Flags.Cut.q K) (Flags.Ranked.unitCycle K hr x hx)) = 0) :
+  f = 0
+'CommutingLifts.LieVertices.Flags.Ranked.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Ranked.act {D : Type} [Lattice D] [BoundedOrder D] {r : D → ℕ} [Fintype D] (K : Type)
+  [Field K] {G : Type} [Group G] [Flags.Symmetry G D] (hr : StrictMono r) (g : G) (x : Flags.Full D)
+  (hx : (↑x).card = r ⊤ + 1) :
+  ((FlagAction.outer ⋯ ⋯) g) ((Flags.Cut.q K) (Flags.Ranked.unitCycle K hr x hx)) =
+    (Flags.Cut.q K) (Flags.Ranked.unitCycle K hr (g • x) ⋯)
+'CommutingLifts.LieVertices.Flags.Ranked.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Ranked.PointAction.fills {D G : Type} [Lattice D] [BoundedOrder D] [Group G]
+  [Flags.Symmetry G D] {r : D → ℕ} {x y z : Flags.Full D} {i j : D} (t : Flags.Ranked.PointAction G r)
+  (a : Flags.Inserted i y x) (ri : r i = 1) (b : Flags.Inserted j y z) (rj : r j = 1) : ∃ g, g • x = z
+'CommutingLifts.LieVertices.Flags.Ranked.PointAction.fills' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Ranked.PointAction.happens {D G : Type} [Lattice D] [BoundedOrder D] [Group G]
+  [Flags.Symmetry G D] {r : D → ℕ} {x y z : Flags.Full D} (t : Flags.Ranked.PointAction G r) (hx : (↑x).card = r ⊤ + 1)
+  (hy : Flags.Ranked.PointAction.Face G r x y) (hz : Flags.Adds ↑y ↑z) :
+  (∃ g, g • x = z) ∧ ∃ j, r j = 1 ∧ Flags.Inserted j y z
+'CommutingLifts.LieVertices.Flags.Ranked.PointAction.happens' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Ranked.PointAction.face_d {D G : Type} [Lattice D] [BoundedOrder D] [Group G]
+  [Flags.Symmetry G D] {r : D → ℕ} {x : Flags.Full D} (t : Flags.Ranked.PointAction G r) (K : Type) [Field K]
+  [Fintype D] (hx : (↑x).card = r ⊤ + 1) (z : Flags.Full D) :
+  (Flags.Cut.d K ⊥ ⊤) (Flags.Ranked.PointAction.faceValue K G r x) z = if ∃ g, g • x = z then 1 else 0
+'CommutingLifts.LieVertices.Flags.Ranked.PointAction.face_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Ranked.PointAction.boundary {D G : Type} [Lattice D] [BoundedOrder D] [Group G]
+  [Flags.Symmetry G D] {r : D → ℕ} {x : Flags.Full D} (t : Flags.Ranked.PointAction G r) (K : Type) [Field K]
+  [Fintype D] [Fintype G] (hx : (↑x).card = r ⊤ + 1) :
+  (Flags.Cut.d K ⊥ ⊤) (Flags.Ranked.PointAction.faceValue K G r x) = ∑ g, Pi.single (g • x) 1
+'CommutingLifts.LieVertices.Flags.Ranked.PointAction.boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Ranked.PointAction.norm_zero {D G : Type} [Lattice D] [BoundedOrder D] [Group G]
+  [Flags.Symmetry G D] {r : D → ℕ} (t : Flags.Ranked.PointAction G r) [Fintype G] [Fintype D] (K : Type) [Field K]
+  (a : Flags.Rule ⊥ ⊤) (ha : a.Single ↑(r ⊤)) : ∑ g, (FlagAction.outer ⋯ ⋯) g = 0
+'CommutingLifts.LieVertices.Flags.Ranked.PointAction.norm_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.is_point {R V : Type} [Field R] [AddCommGroup V] [Module R V]
+  [FiniteDimensional R V] {A : AffineSubspace R V} (h : Flags.Flat.level A = 1) : ∃ x, A = {x}
+'CommutingLifts.LieVertices.Flags.Flat.is_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.unchanged {R V : Type} [Field R] [AddCommGroup V] [Module R V] {x v : V}
+  {A : AffineSubspace R V} (h : x ∈ A) (h' : v + x ∈ A) : (Flags.Flat.Shift.shift R v) A = A
+'CommutingLifts.LieVertices.Flags.Flat.Shift.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.regular {V : Type} [AddCommGroup V] {G : Type} [Group G]
+  (s : Flags.Flat.Shift G V) (R : Type) [Field R] [Module R V] [Finite V] [Nontrivial V]
+  (h : Function.Bijective s.move) : Flags.Ranked.PointAction G Flags.Flat.level
+'CommutingLifts.LieVertices.Flags.Flat.Shift.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.null {V : Type} [AddCommGroup V] {G : Type} [Group G]
+  (s : Flags.Flat.Shift G V) (R : Type) [Field R] [Module R V] [Finite V] [Nontrivial V] [Fintype G]
+  (h : Function.Bijective s.move) (K : Type) [Field K] : ∑ g, (s.rho R K) g = 0
+'CommutingLifts.LieVertices.Flags.Flat.Shift.null' depends on axioms: [propext, Classical.choice, Quot.sound]

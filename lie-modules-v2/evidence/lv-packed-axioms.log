@@ -1,0 +1,93 @@
+CommutingLifts.LieVertices.Packed.stripe (d : ℕ) : ℕ → ℕ
+'CommutingLifts.LieVertices.Packed.stripe' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.split_column (d n a : ℕ) (hd : 0 < d) :
+  a &&& Packed.stripe d (n + 1) = (a >>> d &&& Packed.stripe d n) <<< d + (a.testBit 0).toNat
+'CommutingLifts.LieVertices.Packed.split_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.product_bit {d n i j : ℕ} (hi : i < n) (hj : j < d) (a b : ℕ) (hb : b < 2 ^ d) :
+  ((a &&& Packed.stripe d n) * b).testBit (i * d + j) = (a.testBit (i * d) && b.testBit j)
+'CommutingLifts.LieVertices.Packed.product_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.outer (d k a b : ℕ) : ℕ
+'CommutingLifts.LieVertices.Packed.outer' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.outer_bit {d : ℕ} (i j : Fin d) (k a b : ℕ) :
+  (Packed.outer d k a b).testBit (↑i * d + ↑j) = (a.testBit (↑i * d + k) && b.testBit (k * d + ↑j))
+'CommutingLifts.LieVertices.Packed.outer_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.diag (d : ℕ) : ℕ
+'CommutingLifts.LieVertices.Packed.diag' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.stripe_bit {d n i j : ℕ} (hi : i < n) (hj : j < d) :
+  (Packed.stripe d n).testBit (i * d + j) = decide (j = 0)
+'CommutingLifts.LieVertices.Packed.stripe_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.stripe_stop (d n k : ℕ) (hd : 0 < d) (hk : n * d ≤ k) :
+  (Packed.stripe d n).testBit k = false
+'CommutingLifts.LieVertices.Packed.stripe_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Mat (K : Type) (d : ℕ) : Type
+'CommutingLifts.LieVertices.Packed.Mat' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.block (K : Type) [Field K] (d m : ℕ) : Packed.Mat K d
+'CommutingLifts.LieVertices.Packed.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.block_bits (K : Type) [Field K] (d m : ℕ) (i j : Fin d) :
+  (if (Packed.stripe (d + 1) m).testBit (↑i * d + ↑j) = true then 1 else 0) = Packed.block K d m i j
+'CommutingLifts.LieVertices.Packed.block_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Ops (α : Type) : Type
+'CommutingLifts.LieVertices.Packed.Ops' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Ops.part {α : Type} (o : Packed.Ops α) (d : ℕ) (a b : α) : ℕ → α
+'CommutingLifts.LieVertices.Packed.Ops.part' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Ops.mul {α : Type} (o : Packed.Ops α) (d : ℕ) (a b : α) : α
+'CommutingLifts.LieVertices.Packed.Ops.mul' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Realizes (K : Type) [Field K] {α : Type} (o : Packed.Ops α) (d : ℕ) : Type
+'CommutingLifts.LieVertices.Packed.Realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Realizes.mul {K : Type} [Field K] {α : Type} {o : Packed.Ops α} {d : ℕ}
+  (r : Packed.Realizes K o d) (a b : α) : r.read (o.mul d a b) = r.read a * r.read b
+'CommutingLifts.LieVertices.Packed.Realizes.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.binary : Packed.Ops ℕ
+'CommutingLifts.LieVertices.Packed.binary' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.digit (K : Type) [Field K] (b : Bool) : K
+'CommutingLifts.LieVertices.Packed.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.digit_sum (K : Type) [Field K] [CharP K 2] (a b : Bool) :
+  Packed.digit K (a ^^ b) = Packed.digit K a + Packed.digit K b
+'CommutingLifts.LieVertices.Packed.digit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.bits (K : Type) [Field K] [CharP K 2] (d : ℕ) : Packed.Realizes K Packed.binary d
+'CommutingLifts.LieVertices.Packed.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.block_rank {d m : ℕ} (K : Type) [Field K] (h : m ≤ d) :
+  Matrix.rank (Packed.block K d m) = m
+'CommutingLifts.LieVertices.Packed.block_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.sandwich {K : Type} [Field K] {d : ℕ} (a b c : Packed.Mat K d) :
+  (a * b * c).rank ≤ Matrix.rank b
+'CommutingLifts.LieVertices.Packed.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Factors (α : Type) : Type
+'CommutingLifts.LieVertices.Packed.Factors' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Factors.test {α : Type} [DecidableEq α] (q : Packed.Factors α) (o : Packed.Ops α)
+  (d m : ℕ) (a : α) : Bool
+'CommutingLifts.LieVertices.Packed.Factors.test' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Factors.correct {K : Type} [Field K] {d m : ℕ} {α : Type} {o : Packed.Ops α}
+  [DecidableEq α] (q : Packed.Factors α) (r : Packed.Realizes K o d) {a : α} (h : q.test o d m a = true) :
+  Matrix.rank (r.read a) = m
+'CommutingLifts.LieVertices.Packed.Factors.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Planes : Type
+'CommutingLifts.LieVertices.Packed.Planes' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.pos (a : Packed.Planes) : ℕ
+'CommutingLifts.LieVertices.Packed.pos' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.neg (a : Packed.Planes) : ℕ
+'CommutingLifts.LieVertices.Packed.neg' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.erase (a b : ℕ) : ℕ
+'CommutingLifts.LieVertices.Packed.erase' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.signedSum (a b : Packed.Planes) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.signedSum' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.signedTerm (d k : ℕ) (a b : Packed.Planes) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.signedTerm' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.ternary : Packed.Ops Packed.Planes
+'CommutingLifts.LieVertices.Packed.ternary' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.trit (K : Type) [Field K] (a : Packed.Planes) (k : ℕ) : K
+'CommutingLifts.LieVertices.Packed.trit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.trit_term (K : Type) [Field K] {d : ℕ} (i j k : Fin d) (a b : Packed.Planes) :
+  Packed.trit K (Packed.signedTerm d (↑k) a b) (↑i * d + ↑j) =
+    Packed.trit K a (↑i * d + ↑k) * Packed.trit K b (↑k * d + ↑j)
+'CommutingLifts.LieVertices.Packed.trit_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.trit_plus (K : Type) [Field K] [CharP K 3] (a b : Packed.Planes) (k : ℕ) :
+  Packed.trit K (Packed.signedSum a b) k = Packed.trit K a k + Packed.trit K b k
+'CommutingLifts.LieVertices.Packed.trit_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.trits (K : Type) [Field K] [CharP K 3] (d : ℕ) : Packed.Realizes K Packed.ternary d
+'CommutingLifts.LieVertices.Packed.trits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.modular (p d : ℕ) : Packed.Ops (Packed.Mat (ZMod p) d)
+'CommutingLifts.LieVertices.Packed.modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.tables (K : Type) [Field K] (p d : ℕ) [CharP K p] :
+  Packed.Realizes K (Packed.modular p d) d
+'CommutingLifts.LieVertices.Packed.tables' depends on axioms: [propext, Classical.choice, Quot.sound]

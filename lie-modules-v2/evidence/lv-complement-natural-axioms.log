@@ -1,0 +1,187 @@
+CommutingLifts.LieVertices.Flags.Integral.Split.idle {D : Type} [Lattice D] (l r : D) : Flags.Rule l r
+'CommutingLifts.LieVertices.Flags.Integral.Split.idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.Pair {D : Type} [Lattice D] (l z r : D) : Type
+'CommutingLifts.LieVertices.Flags.Integral.Split.Pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.join {D : Type} [Lattice D] {l z r : D}
+  (i : Flags.Integral.Split.Pair l z r) : Flags.Chain l r
+'CommutingLifts.LieVertices.Flags.Integral.Split.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.weight {D : Type} [Lattice D] {l z r : D}
+  (i : Flags.Integral.Split.Pair l z r) :
+  Flags.rank (Flags.Integral.Split.join i) = Flags.rank i.snd.1 + Flags.rank i.snd.2
+'CommutingLifts.LieVertices.Flags.Integral.Split.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.injective {D : Type} [Lattice D] {l z r : D}
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) : Function.Injective Flags.Integral.Split.join
+'CommutingLifts.LieVertices.Flags.Integral.Split.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.range_iff {D : Type} [Lattice D] {l z r : D} (x : Flags.Chain l r) :
+  x ∈ Set.range Flags.Integral.Split.join ↔ ∃ y, Flags.hits y x
+'CommutingLifts.LieVertices.Flags.Integral.Split.range_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.matching {D : Type} [Lattice D] {l z r : D} [Fintype D] (hl : l ≤ z)
+  (hr : z ≤ r) (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) : Flags.Rule l r
+'CommutingLifts.LieVertices.Flags.Integral.Split.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.hit_iff {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r)
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) [Fintype D] (x : Flags.Chain l r) :
+  (Flags.Integral.Split.matching hl hr anti).point x = none ↔ ∃ y, Flags.hits y x
+'CommutingLifts.LieVertices.Flags.Integral.Split.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.listing {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r)
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) [Fintype D] :
+  Flags.Integral.Listing (Flags.Integral.Split.matching hl hr anti) Flags.Integral.Split.join
+'CommutingLifts.LieVertices.Flags.Integral.Split.listing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.off {D : Type} [Lattice D] {l z r : D}
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) (i j : Flags.Integral.Split.Pair l z r)
+  (hne : i.fst ≠ j.fst) : Flags.Integral.coefficient (Flags.Integral.Split.join i) (Flags.Integral.Split.join j) = 0
+'CommutingLifts.LieVertices.Flags.Integral.Split.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.diagonal {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r)
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) [Fintype D] (R : Type) [CommRing R]
+  (u : Flags.Integral.Split.Pair l z r → R) (y : Flags.Complement l z r) (x : Flags.Chain l ↑y)
+  (v : Flags.Chain (↑y) r) :
+  (Flags.Integral.Listing.edge R ⋯) u ⟨y, (x, v)⟩ =
+    ∑ j, ↑(Flags.Integral.coefficient (Flags.Cut.concat x v) (Flags.Cut.concat j.1 j.2)) * u ⟨y, j⟩
+'CommutingLifts.LieVertices.Flags.Integral.Split.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.leibniz {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r)
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) [Fintype D] (R : Type) [CommRing R]
+  (u : Flags.Integral.Split.Pair l z r → R) (y : Flags.Complement l z r) (x : Flags.Chain l ↑y)
+  (v : Flags.Chain (↑y) r) :
+  (Flags.Integral.Listing.edge R ⋯) u ⟨y, (x, v)⟩ =
+    (Flags.Integral.d R l ↑y) (fun i => u ⟨y, (i, v)⟩) x +
+      (-1) ^ ((↑x).card - 1) * (Flags.Integral.d R (↑y) r) (fun j => u ⟨y, (x, j)⟩) v
+'CommutingLifts.LieVertices.Flags.Integral.Split.leibniz' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.relabel {D : Type} [Lattice D] {l r : D} (g : D ≃o D) (gl : g l = l)
+  (gr : g r = r) : Flags.Chain l r ≃ Flags.Chain l r
+'CommutingLifts.LieVertices.Flags.Integral.Split.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.mem {D : Type} [Lattice D] {l r : D} (g : D ≃o D) (gl : g l = l)
+  (gr : g r = r) (x : Flags.Chain l r) (i : D) : g i ∈ ↑((Flags.Integral.Split.relabel g gl gr) x) ↔ i ∈ ↑x
+'CommutingLifts.LieVertices.Flags.Integral.Split.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.rename {D : Type} [Lattice D] {l z r : D} (g : D ≃o D) (gl : g l = l)
+  (gz : g z = z) (gr : g r = r) (y : Flags.Complement l z r) : Flags.Complement l z r
+'CommutingLifts.LieVertices.Flags.Integral.Split.rename' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.turn {D : Type} [Lattice D] {l z r : D} (g : D ≃o D) (gl : g l = l)
+  (gz : g z = z) (gr : g r = r) (i : Flags.Integral.Split.Pair l z r) : Flags.Integral.Split.Pair l z r
+'CommutingLifts.LieVertices.Flags.Integral.Split.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.join_turn {D : Type} [Lattice D] {l z r : D} (g : D ≃o D) (gl : g l = l)
+  (gz : g z = z) (gr : g r = r) (i : Flags.Integral.Split.Pair l z r) :
+  Flags.Integral.Split.join (Flags.Integral.Split.turn g gl gz gr i) =
+    (Flags.Integral.Split.relabel g gl gr) (Flags.Integral.Split.join i)
+'CommutingLifts.LieVertices.Flags.Integral.Split.join_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.has {D : Type} [Lattice D] {l z r : D} (g : D ≃o D) (gl : g l = l)
+  (gz : g z = z) (gr : g r = r) (x : Flags.Chain l r) :
+  (∃ y, Flags.hits y ((Flags.Integral.Split.relabel g gl gr) x)) ↔ ∃ y, Flags.hits y x
+'CommutingLifts.LieVertices.Flags.Integral.Split.has' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.gap {D : Type} [Lattice D] {l z r : D} (g : D ≃o D) (gl : g l = l)
+  (gz : g z = z) (gr : g r = r) {x : Flags.Chain l r} {a b : D} (h : Flags.Gap z x a b) :
+  Flags.Gap z ((Flags.Integral.Split.relabel g gl gr) x) (g a) (g b)
+'CommutingLifts.LieVertices.Flags.Integral.Split.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.missing {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r)
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) [Fintype D] {x : Flags.Chain l r}
+  (h : Flags.EmptyPart l z r x) :
+  (Flags.Integral.Split.matching hl hr anti).point x =
+    some (Flags.Gap.pivot z (Flags.Gap.leftEnd hl hr x h) (Flags.Gap.rightEnd hl hr x h))
+'CommutingLifts.LieVertices.Flags.Integral.Split.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.point {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r)
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) (g : D ≃o D) (gl : g l = l) (gz : g z = z) (gr : g r = r)
+  [Fintype D] (x : Flags.Chain l r) :
+  (Flags.Integral.Split.matching hl hr anti).point ((Flags.Integral.Split.relabel g gl gr) x) =
+    Option.map (⇑g) ((Flags.Integral.Split.matching hl hr anti).point x)
+'CommutingLifts.LieVertices.Flags.Integral.Split.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.low {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r)
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) (g : D ≃o D) (gl : g l = l) (gz : g z = z) (gr : g r = r)
+  [Fintype D] (x : Flags.Chain l r) (hx : (Flags.Integral.Split.matching hl hr anti).Upper x) :
+  (Flags.Integral.Split.matching hl hr anti).Upper ((Flags.Integral.Split.relabel g gl gr) x)
+'CommutingLifts.LieVertices.Flags.Integral.Split.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.invariant {D : Type} [Lattice D] {l r : D} (g : D ≃o D) (gl : g l = l)
+  (gr : g r = r) (x y : Flags.Chain l r) :
+  Flags.Integral.coefficient ((Flags.Integral.Split.relabel g gl gr) x) ((Flags.Integral.Split.relabel g gl gr) y) =
+    Flags.Integral.coefficient x y
+'CommutingLifts.LieVertices.Flags.Integral.Split.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.boundary_move {D : Type} [Lattice D] {l r : D} (g : D ≃o D)
+  (gl : g l = l) (gr : g r = r) [Fintype D] (R : Type) [CommRing R] (u : Flags.Chain l r → R) :
+  (Flags.Integral.d R l r) (u ∘ ⇑(Flags.Integral.Split.relabel g gl gr)) =
+    (Flags.Integral.d R l r) u ∘ ⇑(Flags.Integral.Split.relabel g gl gr)
+'CommutingLifts.LieVertices.Flags.Integral.Split.boundary_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.high_move {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r)
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) (g : D ≃o D) (gl : g l = l) (gz : g z = z) (gr : g r = r)
+  [Fintype D] (R : Type) [CommRing R] {u : Flags.Chain l r → R}
+  (hu : Flags.Integral.High R (Flags.Integral.Split.matching hl hr anti) u) :
+  Flags.Integral.High R (Flags.Integral.Split.matching hl hr anti) (u ∘ ⇑(Flags.Integral.Split.relabel g gl gr))
+'CommutingLifts.LieVertices.Flags.Integral.Split.high_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.homotopy_move {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z)
+  (hr : z ≤ r) (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) (g : D ≃o D) (gl : g l = l) (gz : g z = z)
+  (gr : g r = r) [Fintype D] (R : Type) [CommRing R] (u : Flags.Chain l r → R) :
+  (Flags.Integral.homotopy R (Flags.Integral.Split.matching hl hr anti)) (u ∘ ⇑(Flags.Integral.Split.relabel g gl gr)) =
+    (Flags.Integral.homotopy R (Flags.Integral.Split.matching hl hr anti)) u ∘ ⇑(Flags.Integral.Split.relabel g gl gr)
+'CommutingLifts.LieVertices.Flags.Integral.Split.homotopy_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.reduce_move {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r)
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) (g : D ≃o D) (gl : g l = l) (gz : g z = z) (gr : g r = r)
+  [Fintype D] (R : Type) [CommRing R] (u : Flags.Chain l r → R) :
+  (Flags.Integral.reduce R l r (Flags.Integral.Split.matching hl hr anti))
+      (u ∘ ⇑(Flags.Integral.Split.relabel g gl gr)) =
+    (Flags.Integral.reduce R l r (Flags.Integral.Split.matching hl hr anti)) u ∘ ⇑(Flags.Integral.Split.relabel g gl gr)
+'CommutingLifts.LieVertices.Flags.Integral.Split.reduce_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.read_move {D : Type} [Lattice D] {l z r : D} (g : D ≃o D) (gl : g l = l)
+  (gz : g z = z) (gr : g r = r) (R : Type) [CommRing R] (u : Flags.Chain l r → R) :
+  (Flags.Integral.Listing.read R Flags.Integral.Split.join) (u ∘ ⇑(Flags.Integral.Split.relabel g gl gr)) =
+    (Flags.Integral.Listing.read R Flags.Integral.Split.join) u ∘ Flags.Integral.Split.turn g gl gz gr
+'CommutingLifts.LieVertices.Flags.Integral.Split.read_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.back_move {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r)
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) (g : D ≃o D) (gl : g l = l) (gz : g z = z) (gr : g r = r)
+  [Fintype D] (R : Type) [CommRing R] (v : Flags.Integral.Split.Pair l z r → R) :
+  (Flags.Integral.Listing.back R ⋯) (v ∘ Flags.Integral.Split.turn g gl gz gr) =
+    (Flags.Integral.Listing.back R ⋯) v ∘ ⇑(Flags.Integral.Split.relabel g gl gr)
+'CommutingLifts.LieVertices.Flags.Integral.Split.back_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Split.edge_move {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r)
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) (g : D ≃o D) (gl : g l = l) (gz : g z = z) (gr : g r = r)
+  [Fintype D] (R : Type) [CommRing R] (v : Flags.Integral.Split.Pair l z r → R) :
+  (Flags.Integral.Listing.edge R ⋯) (v ∘ Flags.Integral.Split.turn g gl gz gr) =
+    (Flags.Integral.Listing.edge R ⋯) v ∘ Flags.Integral.Split.turn g gl gz gr
+'CommutingLifts.LieVertices.Flags.Integral.Split.edge_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.read_degree {D : Type} [PartialOrder D] {l r : D} (R : Type)
+  [CommRing R] {I : Type} {f : I → Flags.Chain l r} {x : Flags.Chain l r → R} {n : ℤ}
+  (hx : Flags.Integral.Degree R Flags.rank n x) :
+  Flags.Integral.Degree R (Flags.rank ∘ f) n ((Flags.Integral.Listing.read R f) x)
+'CommutingLifts.LieVertices.Flags.Integral.Listing.read_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.lift_cycle {D : Type} [PartialOrder D] {l r : D} (R : Type)
+  [CommRing R] {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f)
+  {v : I → R} {n : ℤ} (hv : Flags.Integral.Degree R (Flags.rank ∘ f) n v)
+  (hz : (Flags.Integral.Listing.edge R b) v = 0) :
+  ∃ x, Flags.Integral.Degree R Flags.rank n x ∧ (Flags.Integral.d R l r) x = 0 ∧ (Flags.Integral.Listing.read R f) x = v
+'CommutingLifts.LieVertices.Flags.Integral.Listing.lift_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.reflects_boundaries {D : Type} [PartialOrder D] {l r : D} (R : Type)
+  [CommRing R] {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f)
+  {x : Flags.Chain l r → R} {n : ℤ} (hx : Flags.Integral.Degree R Flags.rank n x)
+  (hz : (Flags.Integral.d R l r) x = 0) :
+  (∃ y, Flags.Integral.Degree R Flags.rank (n + 1) y ∧ (Flags.Integral.d R l r) y = x) ↔
+    ∃ v,
+      Flags.Integral.Degree R (Flags.rank ∘ f) (n + 1) v ∧
+        (Flags.Integral.Listing.edge R b) v = (Flags.Integral.Listing.read R f) x
+'CommutingLifts.LieVertices.Flags.Integral.Listing.reflects_boundaries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.d_base {D : Type} [PartialOrder D] {l r : D} {R : Type} [CommRing R]
+  [Fintype D] {S : Type} [CommRing S] (φ : R →+* S) (x : Flags.Chain l r → R) :
+  (Flags.Integral.d S l r) (⇑φ ∘ x) = ⇑φ ∘ (Flags.Integral.d R l r) x
+'CommutingLifts.LieVertices.Flags.Integral.d_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.homotopy_base {D : Type} [PartialOrder D] {l r : D} {R : Type} [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] {S : Type} [CommRing S] (φ : R →+* S) (x : Flags.Chain l r → R) :
+  (Flags.Integral.homotopy S a) (⇑φ ∘ x) = ⇑φ ∘ (Flags.Integral.homotopy R a) x
+'CommutingLifts.LieVertices.Flags.Integral.homotopy_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.reduce_base {D : Type} [PartialOrder D] {l r : D} {R : Type} [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] {S : Type} [CommRing S] (φ : R →+* S) (x : Flags.Chain l r → R) :
+  (Flags.Integral.reduce S l r a) (⇑φ ∘ x) = ⇑φ ∘ (Flags.Integral.reduce R l r a) x
+'CommutingLifts.LieVertices.Flags.Integral.reduce_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.back_base {D : Type} [PartialOrder D] {l r : D} {R : Type}
+  [CommRing R] {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} {S : Type} [CommRing S]
+  (φ : R →+* S) (b : Flags.Integral.Listing a f) (x : I → R) :
+  (Flags.Integral.Listing.back S b) (⇑φ ∘ x) = ⇑φ ∘ (Flags.Integral.Listing.back R b) x
+'CommutingLifts.LieVertices.Flags.Integral.Listing.back_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.edge_base {D : Type} [PartialOrder D] {l r : D} {R : Type}
+  [CommRing R] {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} {S : Type} [CommRing S]
+  (φ : R →+* S) (b : Flags.Integral.Listing a f) (x : I → R) :
+  (Flags.Integral.Listing.edge S b) (⇑φ ∘ x) = ⇑φ ∘ (Flags.Integral.Listing.edge R b) x
+'CommutingLifts.LieVertices.Flags.Integral.Listing.edge_base' depends on axioms: [propext, Classical.choice, Quot.sound]

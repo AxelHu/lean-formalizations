@@ -1,0 +1,73 @@
+CommutingLifts.LieVertices.Flags.Flat.Shift.reduced_at {G V : Type} [Group G] [AddCommGroup V]
+  (s : Flags.Flat.Shift G V) (P : Subgroup G) (R : Type) [Field R] [Module R V] (g : ↥(NormGroup P)) :
+  (s.reduced P R).move ((Actual.toWeyl P) g) = (s.span R P).mkQ (s.move ↑g)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.reduced_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.contains_iff {G V : Type} [Group G] [AddCommGroup V]
+  (s : Flags.Flat.Shift G V) (P : Subgroup G) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V]
+  (h : Function.Injective s.move) (g : G) : s.move g ∈ s.span (ZMod p) P ↔ g ∈ P
+'CommutingLifts.LieVertices.Flags.Flat.Shift.contains_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.regular_quotient {G V : Type} [Group G] [AddCommGroup V]
+  (s : Flags.Flat.Shift G V) (P : Subgroup G) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V]
+  (h : Function.Bijective s.move) : Function.Bijective (s.reduced P (ZMod p)).move
+'CommutingLifts.LieVertices.Flags.Flat.Shift.regular_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.proper {G V : Type} [Group G] [AddCommGroup V] (s : Flags.Flat.Shift G V)
+  (P : Subgroup G) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] (h : Function.Injective s.move) (ne : P ≠ ⊤) :
+  Nontrivial (V ⧸ s.span (ZMod p) P)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.reduced_action {G V : Type} [Group G] [AddCommGroup V]
+  (s : Flags.Flat.Shift G V) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] [Finite V] {K : Type} [Field K]
+  [CharP K p] {P : Subgroup G} (grp : IsPGroup p ↥P) (g : Actual.Weyl P)
+  (v : Flags.Flat.Shift.coflags (ZMod p) (V ⧸ s.span (ZMod p) P) K) :
+  ((s.localRep (ZMod p) K grp) g) ((s.read (ZMod p) P K) v) =
+    (s.read (ZMod p) P K) ((((s.reduced P (ZMod p)).rho (ZMod p) K) g) v)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.reduced_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.local_null {G V : Type} [Group G] [AddCommGroup V]
+  (s : Flags.Flat.Shift G V) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] [Finite V] {P : Subgroup G}
+  (grp : IsPGroup p ↥P) [Fintype (Actual.Weyl P)] (h : Function.Bijective s.move) (ne : P ≠ ⊤) (K : Type) [Field K]
+  [CharP K p] : ∑ g, (s.localRep (ZMod p) K grp) g = 0
+'CommutingLifts.LieVertices.Flags.Flat.Shift.local_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cap.traced_zero {G K M : Type} [Group G] [Fintype G] [Field K] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (grp : IsPGroup p G) (h : ∀ (x : M), ∑ g, ((Actual.act K G M) g) x = 0) (e : ↥(invariantRing G (Module.End K M)))
+  (he : IsIdempotentElem e) (ht : Traced ⊥ e) : e = 0
+'CommutingLifts.LieVertices.Cap.traced_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cap.excludes {G K M Y : Type} [Group G] [Fintype G] [Field K] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (grp : IsPGroup p G) {P : Subgroup G} [AddCommGroup Y] [Module K Y] (ρ : Representation K (Actual.Weyl P) Y)
+  (c : Actual.Model K P M ρ.asModule) [Fintype (Actual.Weyl P)] (h : ∑ g, ρ g = 0)
+  {e : ↥(invariantRing G (Module.End K M))} (he : IsIdempotentElem e) (hv : AtVertex P e) : False
+'CommutingLifts.LieVertices.Cap.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cap.line {K Y : Type} [Field K] [AddCommGroup Y] [Module K Y] (h : Module.finrank K Y = 1) :
+  Primitive 1
+'CommutingLifts.LieVertices.Cap.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cap.single {G K M Y : Type} [Group G] [Fintype G] [Field K] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K (Actual.Weyl ⊤)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl ⊤)) Y]
+  (c : Actual.Model K ⊤ M Y) (h : Module.finrank K Y = 1) [FiniteDimensional K M]
+  (only : ∀ (e : ↥(invariantRing G (Module.End K M))), Primitive e → AtVertex ⊤ e) :
+  Actual.Indecomposable (MonoidAlgebra K G) M ∧ Actual.Vertex K ⊤ M
+'CommutingLifts.LieVertices.Cap.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.base {V : Type} [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)]
+  [Module (ZMod p) V] [Finite V] (K : Type) [Field K] [Subsingleton V] :
+  Module.finrank K (Flags.Flat.Shift.coflags (ZMod p) V K) = 1
+'CommutingLifts.LieVertices.Flags.Flat.Shift.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.flat_point {G V : Type} [Group G] [AddCommGroup V]
+  (s : Flags.Flat.Shift G V) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] (h : Function.Surjective s.move) :
+  Subsingleton (V ⧸ s.span (ZMod p) ⊤)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.flat_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.at_all {G V : Type} [Group G] [AddCommGroup V] (s : Flags.Flat.Shift G V)
+  {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] [Finite V] (K : Type) [Field K] [CharP K p] (grp : IsPGroup p G)
+  (h : Function.Bijective s.move) : Module.finrank K (s.localRep (ZMod p) K ⋯).asModule = 1
+'CommutingLifts.LieVertices.Flags.Flat.Shift.at_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.full_vertex {G V : Type} [Group G] [AddCommGroup V]
+  (s : Flags.Flat.Shift G V) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] [Finite V] (K : Type) [Field K]
+  [Fintype G] [CharP K p] (grp : IsPGroup p G) (h : Function.Bijective s.move)
+  (e : ↥(invariantRing G (Module.End K (s.rho (ZMod p) K).asModule))) (he : Primitive e) : AtVertex ⊤ e
+'CommutingLifts.LieVertices.Flags.Flat.Shift.full_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.dual_source {G V : Type} [Group G] [AddCommGroup V]
+  (s : Flags.Flat.Shift G V) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] [Finite V] (K : Type) [Field K]
+  [Fintype G] [CharP K p] (grp : IsPGroup p G) (h : Function.Bijective s.move) :
+  Actual.Indecomposable (MonoidAlgebra K G) (s.rho (ZMod p) K).asModule ∧ Actual.Vertex K ⊤ (s.rho (ZMod p) K).asModule
+'CommutingLifts.LieVertices.Flags.Flat.Shift.dual_source' depends on axioms: [propext, Classical.choice, Quot.sound]

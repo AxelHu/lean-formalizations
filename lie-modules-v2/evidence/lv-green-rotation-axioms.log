@@ -1,0 +1,115 @@
+CommutingLifts.LieVertices.Green.Cells.stays {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  (x : ↑(MulAction.fixedPoints (↥⊤) X)) (g : ↥P) : g • ↑x = ↑x
+'CommutingLifts.LieVertices.Green.Cells.stays' depends on axioms: [propext]
+CommutingLifts.LieVertices.Green.Cells.denote {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X] [Fintype G]
+  (w : Actual.Weyl P) (x : ↑(MulAction.fixedPoints (↥⊤) X)) : ↑(MulAction.fixedPoints (↥P) (Bundle.Cell P X))
+'CommutingLifts.LieVertices.Green.Cells.denote' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.recorded {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X] [Fintype G]
+  (v : ↑(MulAction.fixedPoints (↥P) (Bundle.Cell P X))) : ↑(MulAction.fixedPoints (↥⊤) X)
+'CommutingLifts.LieVertices.Green.Cells.recorded' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.marks {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X] [Fintype G] :
+  (_ : Actual.Weyl P) × ↑(MulAction.fixedPoints (↥⊤) X) ≃ ↑(MulAction.fixedPoints (↥P) (Bundle.Cell P X))
+'CommutingLifts.LieVertices.Green.Cells.marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.slot_mk {G : Type} [Group G] {P : Subgroup G} [Fintype G] (g : ↥(NormGroup P)) :
+  ↑((Actual.fixedEquiv P).symm ((Actual.toWeyl P) g)) = ↑↑g
+'CommutingLifts.LieVertices.Green.Cells.slot_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.denote_val {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X] [Fintype G]
+  (g : ↥(NormGroup P)) (x : ↑(MulAction.fixedPoints (↥⊤) X)) :
+  ↑(Green.Cells.denote ((Actual.toWeyl P) g) x) = Green.Cells.position P ↑g ↑x
+'CommutingLifts.LieVertices.Green.Cells.denote_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.denote_left {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] (g : ↥(NormGroup P)) (w : Actual.Weyl P) (x : ↑(MulAction.fixedPoints (↥⊤) X)) :
+  (FlagAction.localPerm (Bundle.Cell P X) g) (Green.Cells.denote w x) = Green.Cells.denote ((Actual.toWeyl P) g * w) x
+'CommutingLifts.LieVertices.Green.Cells.denote_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.onFibre {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) : Equiv.Perm ↑(MulAction.fixedPoints (↥⊤) X)
+'CommutingLifts.LieVertices.Green.Cells.Turn.onFibre' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.onCells {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) [Fintype G] [Fintype X] :
+  Equiv.Perm ↑(MulAction.fixedPoints (↥P) (Bundle.Cell P X))
+'CommutingLifts.LieVertices.Green.Cells.Turn.onCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.denote_right {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) [Fintype G] [Fintype X] (w : Actual.Weyl P)
+  (x : ↑(MulAction.fixedPoints (↥⊤) X)) :
+  b.onCells (Green.Cells.denote w x) = Green.Cells.denote (w * ((Actual.toWeyl P) h)⁻¹) (b.onFibre x)
+'CommutingLifts.LieVertices.Green.Cells.Turn.denote_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.fibre_entries {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) [Fintype X] [Field K] (a : Box.System (↥P) K X)
+  (hd : ∀ (x y : X), a.d (b.τ x) (b.τ y) = a.d x y) (x y : ↑(MulAction.fixedPoints (↥⊤) X)) :
+  FlagAction.restriction ⊤ a.d (b.onFibre x) (b.onFibre y) = FlagAction.restriction ⊤ a.d x y
+'CommutingLifts.LieVertices.Green.Cells.Turn.fibre_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.cells_entries {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) [Fintype G] [Fintype X] [Field K] (a : Box.System (↥P) K X)
+  (hd : ∀ (x y : X), a.d (b.τ x) (b.τ y) = a.d x y) (x y : ↑(MulAction.fixedPoints (↥P) (Bundle.Cell P X))) :
+  FlagAction.restriction P (Bundle.induced a).d (b.onCells x) (b.onCells y) =
+    FlagAction.restriction P (Bundle.induced a).d x y
+'CommutingLifts.LieVertices.Green.Cells.Turn.cells_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.localCycle {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) [Fintype G] [Fintype X] [Field K] (a : Box.System (↥P) K X)
+  (hd : ∀ (x y : X), a.d (b.τ x) (b.τ y) = a.d x y) :
+  ↥(Differential.cycles (FlagAction.restriction P (Bundle.induced a).d))
+'CommutingLifts.LieVertices.Green.Cells.Turn.localCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.local_entries_eq {G X K : Type} [Group G] {P : Subgroup G}
+  [MulAction (↥P) X] {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) [Fintype G] [Fintype X] [Field K]
+  (a : Box.System (↥P) K X) (hd : ∀ (x y : X), a.d (b.τ x) (b.τ y) = a.d x y) :
+  ↑(b.localCycle a hd) = FlagAction.restriction P ↑(Green.Cells.Turn.globalCycle a b hd)
+'CommutingLifts.LieVertices.Green.Cells.Turn.local_entries_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.fixedBlocks {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] (a : Box.System (↥P) K X) :
+  Bundle.Blocks (FlagAction.restriction P (Bundle.induced a).d) fun x => FlagAction.restriction ⊤ a.d
+'CommutingLifts.LieVertices.Green.Cells.fixedBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.localMap {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X] [Fintype G]
+  [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (gp : IsPGroup p ↥P) [Fintype (Actual.Weyl P)]
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction ⊤ a.d)) ≃ₗ[K] K) :
+  Differential.Homology (FlagAction.lin (FlagAction.restriction P (Bundle.induced a).d)) ≃ₗ[K] Actual.Weyl P → K
+'CommutingLifts.LieVertices.Green.Cells.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.local_conjugates {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (gp : IsPGroup p ↥P) [Fintype (Actual.Weyl P)]
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction ⊤ a.d)) ≃ₗ[K] K)
+  (z : ↥(Differential.cycles (FlagAction.restriction P (Bundle.induced a).d)))
+  (u : Differential.Homology (FlagAction.lin (FlagAction.restriction P (Bundle.induced a).d))) :
+  ((FlagAction.read ⋯ (Green.Cells.localMap a gp m)) z) ((Green.Cells.localMap a gp m) u) =
+    (Green.Cells.localMap a gp m)
+      (((FlagAction.read ⋯
+            (LinearEquiv.refl K
+              (Differential.Homology (FlagAction.lin (FlagAction.restriction P (Bundle.induced a).d)))))
+          z)
+        u)
+'CommutingLifts.LieVertices.Green.Cells.local_conjugates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.local_left {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (gp : IsPGroup p ↥P) [Fintype (Actual.Weyl P)]
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction ⊤ a.d)) ≃ₗ[K] K) (g : ↥(NormGroup P))
+  (v : Actual.Weyl P → K) :
+  ((FlagAction.read ⋯ (Green.Cells.localMap a gp m))
+        (FlagAction.cyclePerm (FlagAction.localPerm (Bundle.Cell P X) g) ⋯))
+      v =
+    fun w => v (((Actual.toWeyl P) g)⁻¹ * w)
+'CommutingLifts.LieVertices.Green.Cells.local_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.local_right {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (gp : IsPGroup p ↥P) [Fintype (Actual.Weyl P)]
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction ⊤ a.d)) ≃ₗ[K] K) {h : ↥(NormGroup P)}
+  (b : Green.Cells.Turn h X) (hd : ∀ (x y : X), a.d (b.τ x) (b.τ y) = a.d x y) (ε : K)
+  (hε : ∀ (x : K), ((FlagAction.read ⋯ m) (FlagAction.cyclePerm b.onFibre ⋯)) x = ε * x) (v : Actual.Weyl P → K)
+  (w : Actual.Weyl P) :
+  ((FlagAction.read ⋯ (Green.Cells.localMap a gp m)) (b.localCycle a hd)) v w = ε * v (w * (Actual.toWeyl P) h)
+'CommutingLifts.LieVertices.Green.Cells.local_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.rotation {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X] [Fintype G]
+  [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (gp : IsPGroup p ↥P) [Fintype (Actual.Weyl P)]
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction ⊤ a.d)) ≃ₗ[K] K) {h : ↥(NormGroup P)}
+  (b : Green.Cells.Turn h X) (hd : ∀ (x y : X), a.d (b.τ x) (b.τ y) = a.d x y) (ε : K)
+  (hε : ∀ (x : K), ((FlagAction.read ⋯ m) (FlagAction.cyclePerm b.onFibre ⋯)) x = ε * x) {S : Type} [AddCommGroup S]
+  [Module K S] (e : a.H ≃ₗ[K] S) [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] (χ : G →* K)
+  (hs : ∀ (u : G), χ u * χ u = 1)
+  (he :
+    ∀ (p : ↥P), (FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm p) ⋯) = χ ↑p • (Actual.act K (↥P) S) p)
+  (α : Module.End K S) (ha : (FlagAction.read ⋯ e) (FlagAction.cyclePerm b.τ hd) = χ ↑h • α) :
+  Green.Rotation gp (Bundle.induced a) (Green.Cells.globalMap a e χ hs he) (Green.Cells.localMap a gp m) (↑h) α
+    ((Actual.toWeyl P) h) ε
+'CommutingLifts.LieVertices.Green.Cells.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]

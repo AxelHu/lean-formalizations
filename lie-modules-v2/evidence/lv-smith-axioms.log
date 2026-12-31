@@ -1,0 +1,801 @@
+CommutingLifts.LieVertices.Smith.Bound {M : Type} [AddCommGroup M] (k : ℤ) (N : Submodule ℤ M) : Prop
+'CommutingLifts.LieVertices.Smith.Bound' depends on axioms: [propext]
+CommutingLifts.LieVertices.Smith.Saturated {M : Type} [AddCommGroup M] (N : Submodule ℤ M) : Prop
+'CommutingLifts.LieVertices.Smith.Saturated' depends on axioms: [propext]
+CommutingLifts.LieVertices.Smith.saturated_iff {M : Type} [AddCommGroup M] {N : Submodule ℤ M} :
+  Smith.Saturated N ↔ ∀ (x : M) (d : ℤ), d ≠ 0 → d • x ∈ N → x ∈ N
+'CommutingLifts.LieVertices.Smith.saturated_iff' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Smith.nonzero {M ι : Type} [AddCommGroup M] {N : Submodule ℤ M} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N ι r) (i : Fin r) : s.a i ≠ 0
+'CommutingLifts.LieVertices.Smith.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.diagonal_dvd {M ι : Type} [AddCommGroup M] {N : Submodule ℤ M} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N ι r) {k : ℤ} (hk : Smith.Bound k N) (i : Fin r) : s.a i ∣ k
+'CommutingLifts.LieVertices.Smith.diagonal_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.bound_of_diagonal {M ι : Type} [AddCommGroup M] {N : Submodule ℤ M} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N ι r) [Fintype ι] {k : ℤ} (hk : ∀ (i : Fin r), s.a i ∣ k) : Smith.Bound k N
+'CommutingLifts.LieVertices.Smith.bound_of_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.bound_iff {M ι : Type} [AddCommGroup M] {N : Submodule ℤ M} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N ι r) [Fintype ι] (k : ℤ) : Smith.Bound k N ↔ ∀ (i : Fin r), s.a i ∣ k
+'CommutingLifts.LieVertices.Smith.bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.one_iff {M ι : Type} [AddCommGroup M] {N : Submodule ℤ M} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N ι r) [Fintype ι] : Smith.Saturated N ↔ ∀ (i : Fin r), (s.a i).natAbs = 1
+'CommutingLifts.LieVertices.Smith.one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.two_iff {M ι : Type} [AddCommGroup M] {N : Submodule ℤ M} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N ι r) [Fintype ι] :
+  Smith.Bound 2 N ↔ ∀ (i : Fin r), (s.a i).natAbs = 1 ∨ (s.a i).natAbs = 2
+'CommutingLifts.LieVertices.Smith.two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Extension {M : Type} [AddCommGroup M] (K : Type) [Field K] {V : Type} [AddCommGroup V]
+  [Module K V] (f : M →ₗ[ℤ] V) : Prop
+'CommutingLifts.LieVertices.Smith.Extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.independent {M V K ι : Type} [AddCommGroup M] [Field K] [AddCommGroup V] [Module K V]
+  [Fintype ι] {f : M →ₗ[ℤ] V} (h : Smith.Extension K f) (b : Module.Basis ι ℤ M) : LinearIndependent K fun i => f (b i)
+'CommutingLifts.LieVertices.Smith.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.live {M ι : Type} [AddCommGroup M] {r : ℕ} {F : Module.End ℤ M} (K : Type) [Field K]
+  (s : Module.Basis.SmithNormalForm (LinearMap.range F) ι r) : Type
+'CommutingLifts.LieVertices.Smith.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.reduced_image {M V K ι : Type} [AddCommGroup M] [Field K] [AddCommGroup V] [Module K V]
+  {r : ℕ} {f : M →ₗ[ℤ] V} (h : Smith.Extension K f) {F : Module.End ℤ M} {T : Module.End K V}
+  (s : Module.Basis.SmithNormalForm (LinearMap.range F) ι r) (ht : ∀ (x : M), T (f x) = f (F x)) :
+  LinearMap.range T = Submodule.span K (Set.range fun i => f (s.bM (s.f ↑i)))
+'CommutingLifts.LieVertices.Smith.reduced_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.rank_reduced {M V K ι : Type} [AddCommGroup M] [Field K] [AddCommGroup V] [Module K V]
+  [Fintype ι] {r : ℕ} {f : M →ₗ[ℤ] V} (h : Smith.Extension K f) {F : Module.End ℤ M} {T : Module.End K V}
+  (s : Module.Basis.SmithNormalForm (LinearMap.range F) ι r) (ht : ∀ (x : M), T (f x) = f (F x)) :
+  Module.finrank K ↥(LinearMap.range T) = Fintype.card (Smith.live K s)
+'CommutingLifts.LieVertices.Smith.rank_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.full_count {M ι : Type} [AddCommGroup M] {r : ℕ} {F : Module.End ℤ M}
+  (s : Module.Basis.SmithNormalForm (LinearMap.range F) ι r) (K : Type) [Field K] :
+  Fintype.card (Smith.live K s) = r ↔ ∀ (i : Fin r), ↑(s.a i) ≠ 0
+'CommutingLifts.LieVertices.Smith.full_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.rank_char_zero {M V K ι : Type} [AddCommGroup M] [Field K] [AddCommGroup V]
+  [Module K V] [Fintype ι] {r : ℕ} {f : M →ₗ[ℤ] V} {F : Module.End ℤ M} {T : Module.End K V}
+  (s : Module.Basis.SmithNormalForm (LinearMap.range F) ι r) [CharZero K] (h : Smith.Extension K f)
+  (ht : ∀ (x : M), T (f x) = f (F x)) : Module.finrank K ↥(LinearMap.range T) = r
+'CommutingLifts.LieVertices.Smith.rank_char_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.rank_of_saturated {M V K ι : Type} [AddCommGroup M] [Field K] [AddCommGroup V]
+  [Module K V] [Fintype ι] {r : ℕ} {f : M →ₗ[ℤ] V} {F : Module.End ℤ M} {T : Module.End K V}
+  (s : Module.Basis.SmithNormalForm (LinearMap.range F) ι r) (hs : Smith.Saturated (LinearMap.range F))
+  (h : Smith.Extension K f) (ht : ∀ (x : M), T (f x) = f (F x)) : Module.finrank K ↥(LinearMap.range T) = r
+'CommutingLifts.LieVertices.Smith.rank_of_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.saturated_of_primes {M ι : Type} [AddCommGroup M] [Fintype ι] {r : ℕ}
+  {F : Module.End ℤ M} (s : Module.Basis.SmithNormalForm (LinearMap.range F) ι r)
+  (h : ∀ (K : Type) [inst : Field K], Fintype.card (Smith.live K s) = r) : Smith.Saturated (LinearMap.range F)
+'CommutingLifts.LieVertices.Smith.saturated_of_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.count_ones {M V K ι : Type} [AddCommGroup M] [Field K] [AddCommGroup V] [Module K V]
+  [Fintype ι] {r : ℕ} {f : M →ₗ[ℤ] V} {F : Module.End ℤ M} {T : Module.End K V}
+  (s : Module.Basis.SmithNormalForm (LinearMap.range F) ι r) [CharP K 2] (hs : Smith.Bound 2 (LinearMap.range F))
+  (h : Smith.Extension K f) (ht : ∀ (x : M), T (f x) = f (F x)) :
+  Module.finrank K ↥(LinearMap.range T) = Fintype.card { i // (s.a i).natAbs = 1 }
+'CommutingLifts.LieVertices.Smith.count_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.A (R G : Type) [CommRing R] [Group G] : Type
+'CommutingLifts.LieVertices.Smith.A' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.coeffMap (K : Type) [Field K] (G : Type) [Group G] : Smith.A ℤ G →+* Smith.A K G
+'CommutingLifts.LieVertices.Smith.coeffMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.cast (K : Type) [Field K] (G : Type) [Group G] : Smith.A ℤ G →ₗ[ℤ] Smith.A K G
+'CommutingLifts.LieVertices.Smith.cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.cast_basis {G : Type} [Group G] (K : Type) [Field K] (g : G) :
+  (Smith.cast K G) ((MonoidAlgebra.basis G ℤ) g) = (MonoidAlgebra.basis G K) g
+'CommutingLifts.LieVertices.Smith.cast_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.group_extension (K : Type) [Field K] (G : Type) [Group G] [Fintype G] :
+  Smith.Extension K (Smith.cast K G)
+'CommutingLifts.LieVertices.Smith.group_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.initialProduct (R : Type) [CommRing R] (n a✝ : ℕ) : Smith.A R (Dynkin.Sn n)
+'CommutingLifts.LieVertices.Smith.initialProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.element (R : Type) [CommRing R] (n : ℕ) : Smith.A R (Dynkin.Sn n)
+'CommutingLifts.LieVertices.Smith.element' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.agrees (K : Type) [Field K] (n m : ℕ) :
+  Smith.initialProduct K n m = Dynkin.omegaAux K n m
+'CommutingLifts.LieVertices.Smith.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.cast_initialProduct (K : Type) [Field K] (n m : ℕ) :
+  (Smith.coeffMap K (Dynkin.Sn n)) (Smith.initialProduct ℤ n m) = Smith.initialProduct K n m
+'CommutingLifts.LieVertices.Smith.cast_initialProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.cast_element (K : Type) [Field K] (n : ℕ) :
+  (Smith.coeffMap K (Dynkin.Sn n)) (Smith.element ℤ n) = Dynkin.omegaElement K n
+'CommutingLifts.LieVertices.Smith.cast_element' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.right {G : Type} [Group G] {R : Type} [CommRing R] (w : Smith.A R G) :
+  Smith.A R G →ₗ[R] Smith.A R G
+'CommutingLifts.LieVertices.Smith.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.cast_intertwines (K : Type) [Field K] (n : ℕ) (x : Smith.A ℤ (Dynkin.Sn n)) :
+  (Smith.right (Dynkin.omegaElement K n)) ((Smith.cast K (Dynkin.Sn n)) x) =
+    (Smith.cast K (Dynkin.Sn n)) ((Smith.right (Smith.element ℤ n)) x)
+'CommutingLifts.LieVertices.Smith.cast_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.right_image (K : Type) [Field K] (n : ℕ) :
+  (Smith.right (Dynkin.omegaElement K n)).range = Submodule.restrictScalars K (Dynkin.lie K n)
+'CommutingLifts.LieVertices.Smith.right_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.right_rank (K : Type) [Field K] {n : ℕ} (hn : 1 ≤ n) :
+  Module.finrank K ↥(Smith.right (Dynkin.omegaElement K n)).range = (n - 1).factorial
+'CommutingLifts.LieVertices.Smith.right_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.ideal {G : Type} [Group G] {R : Type} [CommRing R] (w : Smith.A R G) :
+  Submodule R (Smith.A R G)
+'CommutingLifts.LieVertices.Smith.ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.ideal_eq {G : Type} [Group G] {R : Type} [CommRing R] (w : Smith.A R G) :
+  Smith.ideal w = Submodule.restrictScalars R (Smith.A R G ∙ w)
+'CommutingLifts.LieVertices.Smith.ideal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.integralLie (n : ℕ) : Submodule ℤ (Smith.A ℤ (Dynkin.Sn n))
+'CommutingLifts.LieVertices.Smith.integralLie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.lattice_rank {n : ℕ} (hn : 1 ≤ n) :
+  Module.finrank ℤ ↥(Smith.integralLie n) = (n - 1).factorial
+'CommutingLifts.LieVertices.Smith.lattice_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.lattice_saturated {n : ℕ} (hn : 1 ≤ n) : Smith.Saturated (Smith.integralLie n)
+'CommutingLifts.LieVertices.Smith.lattice_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.lattice_factors {n : ℕ} (hn : 1 ≤ n) {ι : Type} [Fintype ι] {r : ℕ}
+  (s : Module.Basis.SmithNormalForm (Smith.integralLie n) ι r) :
+  r = (n - 1).factorial ∧ ∀ (i : Fin r), (s.a i).natAbs = 1
+'CommutingLifts.LieVertices.Smith.lattice_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.regular (R G : Type) [CommRing R] [Group G] : Representation R G (Smith.A R G)
+'CommutingLifts.LieVertices.Smith.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.regular_apply {G R : Type} [Group G] [CommRing R] (g : G) (x : Smith.A R G) :
+  ((Smith.regular R G) g) x = (MonoidAlgebra.of R G) g * x
+'CommutingLifts.LieVertices.Smith.regular_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.regular_coeff {G R : Type} [Group G] [CommRing R] (g : G) (x : Smith.A R G) (t : G) :
+  (((Smith.regular R G) g) x).coeff t = x.coeff (g⁻¹ * t)
+'CommutingLifts.LieVertices.Smith.regular_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.right_commutes {G R : Type} [Group G] [CommRing R] (w : Smith.A R G) (g : G)
+  (x : Smith.A R G) : (Smith.right w) (((Smith.regular R G) g) x) = ((Smith.regular R G) g) ((Smith.right w) x)
+'CommutingLifts.LieVertices.Smith.right_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.stable {G R : Type} [Group G] [CommRing R] (w : Smith.A R G) (g : G) {x : Smith.A R G}
+  (hx : x ∈ Smith.ideal w) : ((Smith.regular R G) g) x ∈ Smith.ideal w
+'CommutingLifts.LieVertices.Smith.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.action {G R : Type} [Group G] [CommRing R] (w : Smith.A R G) :
+  Representation R G ↥(Smith.ideal w)
+'CommutingLifts.LieVertices.Smith.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.action_val {G R : Type} [Group G] [CommRing R] (w : Smith.A R G) (g : G)
+  (x : ↥(Smith.ideal w)) : ↑(((Smith.action w) g) x) = ((Smith.regular R G) g) ↑x
+'CommutingLifts.LieVertices.Smith.action_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.lieRep (R : Type) [CommRing R] (n : ℕ) :
+  Representation R (Dynkin.Sn n) ↥(Smith.ideal (Smith.element R n))
+'CommutingLifts.LieVertices.Smith.lieRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Covered {G R : Type} [Group G] [CommRing R] {M : Type} [AddCommGroup M] [Module R M]
+  [Fintype G] (ρ : Representation R G M) : Prop
+'CommutingLifts.LieVertices.Smith.Covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.covers_localized {G : Type} [Group G] {M : Type} [AddCommGroup M] [Fintype G]
+  (ρ : Representation ℤ G M) (h : ∀ (H : Subgroup G), Norms.LocalAt ρ H) : Smith.Covered ρ
+'CommutingLifts.LieVertices.Smith.covers_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.nested_norm {G R M : Type} [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] (ρ : Representation R G M) (P : Subgroup G) (Q : Subgroup ↥P) (z : M) :
+  (Norms.sub ρ (Subgroup.map P.subtype Q)).norm z = (Norms.sub (Norms.sub ρ P) Q).norm z
+'CommutingLifts.LieVertices.Smith.nested_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.nested_fixed {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (P : Subgroup G) (Q : Subgroup ↥P) {x : M} :
+  x ∈ Norms.fixed (Norms.sub ρ (Subgroup.map P.subtype Q)) ↔ x ∈ Norms.fixed (Norms.sub (Norms.sub ρ P) Q)
+'CommutingLifts.LieVertices.Smith.nested_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.covered_sub {G R M : Type} [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] (ρ : Representation R G M) (P : Subgroup G) (h : Smith.Covered ρ) : Smith.Covered (Norms.sub ρ P)
+'CommutingLifts.LieVertices.Smith.covered_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.norm_fixed {G R M : Type} [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] (ρ : Representation R G M) (x : M) : ρ.norm x ∈ Norms.fixed ρ
+'CommutingLifts.LieVertices.Smith.norm_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.equality {G R M : Type} [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] (ρ : Representation R G M) (h : Smith.Covered ρ) (H : Subgroup G) :
+  Norms.fixed (Norms.sub ρ H) = LinearMap.range (Norms.sub ρ H).norm
+'CommutingLifts.LieVertices.Smith.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.LocalPowers {G M : Type} [Group G] [Fintype G] [AddCommGroup M]
+  (ρ : Representation ℤ G M) : Prop
+'CommutingLifts.LieVertices.Smith.LocalPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.local_multiple {G M : Type} [Group G] [Fintype G] [AddCommGroup M]
+  (ρ : Representation ℤ G M) (h : Smith.LocalPowers ρ) (H : Subgroup G) {p : ℕ} (hp : Nat.Prime p) {x : M}
+  (hx : x ∈ Norms.fixed (Norms.sub ρ H)) : ∃ d, ¬↑p ∣ d ∧ d • x ∈ LinearMap.range (Norms.sub ρ H).norm
+'CommutingLifts.LieVertices.Smith.local_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.covers {G M : Type} [Group G] [Fintype G] [AddCommGroup M] (ρ : Representation ℤ G M)
+  (h : Smith.LocalPowers ρ) : Smith.Covered ρ
+'CommutingLifts.LieVertices.Smith.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.integral_fixed {n : ℕ} (h : Smith.LocalPowers (Smith.lieRep ℤ n))
+  (H : Subgroup (Dynkin.Sn n)) :
+  Norms.fixed (Norms.sub (Smith.lieRep ℤ n) H) = LinearMap.range (Norms.sub (Smith.lieRep ℤ n) H).norm
+'CommutingLifts.LieVertices.Smith.integral_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.representative {X : Type} (G : Type) [Group G] [MulAction G X] (x : X) : X
+'CommutingLifts.LieVertices.Smith.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.rep_orbit {X : Type} (G : Type) [Group G] [MulAction G X] (x : X) :
+  ∃ g, g • x = Smith.representative G x
+'CommutingLifts.LieVertices.Smith.rep_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.rep_step {G X : Type} [Group G] [MulAction G X] (g : G) (x : X) :
+  Smith.representative G (g • x) = Smith.representative G x
+'CommutingLifts.LieVertices.Smith.rep_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.sparse {X M : Type} [AddCommGroup M] (G : Type) [Group G] [MulAction G X] (u : X → M)
+  (x : X) : M
+'CommutingLifts.LieVertices.Smith.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.familyTrace {G X R M : Type} [Group G] [MulAction G X] [CommRing R] [AddCommGroup M]
+  [Module R M] [Fintype G] (ρ : Representation R G M) (u : X → M) (x : X) : M
+'CommutingLifts.LieVertices.Smith.familyTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.family_move {G X R M : Type} [Group G] [MulAction G X] [CommRing R] [AddCommGroup M]
+  [Module R M] [Fintype G] (ρ : Representation R G M) (u : X → M) (g : G) (x : X) :
+  Smith.familyTrace ρ u (g • x) = (ρ g) (Smith.familyTrace ρ u x)
+'CommutingLifts.LieVertices.Smith.family_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.on_representative {G X R M : Type} [Group G] [MulAction G X] [CommRing R]
+  [AddCommGroup M] [Module R M] [Fintype G] (ρ : Representation R G M) (u : X → M) {x : X}
+  (hx : Smith.representative G x = x) :
+  Smith.familyTrace ρ (Smith.sparse G u) x = (Norms.sub ρ (MulAction.stabilizer G x)).norm (u x)
+'CommutingLifts.LieVertices.Smith.on_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.family_lift {G X R M : Type} [Group G] [MulAction G X] [CommRing R] [AddCommGroup M]
+  [Module R M] [Fintype G] (ρ : Representation R G M) (h : Smith.Covered ρ) (v : X → M)
+  (hv : ∀ (g : G) (x : X), v (g • x) = (ρ g) (v x)) : ∃ u, ∀ (x : X), Smith.familyTrace ρ u x = v x
+'CommutingLifts.LieVertices.Smith.family_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs (G X : Type) [Group G] [MulAction G X] : Type
+'CommutingLifts.LieVertices.Smith.Signs' depends on axioms: [propext]
+CommutingLifts.LieVertices.Smith.Signs.plain (G X : Type) [Group G] [MulAction G X] : Smith.Signs G X
+'CommutingLifts.LieVertices.Smith.Signs.plain' depends on axioms: [propext]
+CommutingLifts.LieVertices.Smith.Signs.alternatives {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X) (g : G)
+  (x : X) : s.sign g x = 1 ∨ s.sign g x = -1
+'CommutingLifts.LieVertices.Smith.Signs.alternatives' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Smith.Signs.inverse {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X) (g : G)
+  (x : X) : s.sign g⁻¹ (g • x) = s.sign g x
+'CommutingLifts.LieVertices.Smith.Signs.inverse' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Smith.Signs.step {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X) (R : Type)
+  [CommRing R] (g : G) : Module.End R (X → R)
+'CommutingLifts.LieVertices.Smith.Signs.step' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.step_apply {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X)
+  (R : Type) [CommRing R] (g : G) (v : X → R) (x : X) : (s.step R g) v x = ↑(s.sign g x) • v (g • x)
+'CommutingLifts.LieVertices.Smith.Signs.step_apply' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.step_one {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X) (R : Type)
+  [CommRing R] : s.step R 1 = 1
+'CommutingLifts.LieVertices.Smith.Signs.step_one' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.step_mul {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X) (R : Type)
+  [CommRing R] (g h : G) : s.step R (g * h) = s.step R h * s.step R g
+'CommutingLifts.LieVertices.Smith.Signs.step_mul' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.pull {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X) (R : Type)
+  [CommRing R] : Smith.A ℤ G →ₗ[ℤ] Module.End R (X → R)
+'CommutingLifts.LieVertices.Smith.Signs.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.push {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X) (R : Type)
+  [CommRing R] : Smith.A ℤ G →ₗ[ℤ] Module.End R (X → R)
+'CommutingLifts.LieVertices.Smith.Signs.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.pull_basis {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X)
+  (R : Type) [CommRing R] (g : G) : (s.pull R) ((MonoidAlgebra.of ℤ G) g) = s.step R g
+'CommutingLifts.LieVertices.Smith.Signs.pull_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.push_basis {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X)
+  (R : Type) [CommRing R] (g : G) : (s.push R) ((MonoidAlgebra.of ℤ G) g) = s.step R g⁻¹
+'CommutingLifts.LieVertices.Smith.Signs.push_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.plain_apply {G X : Type} [Group G] [MulAction G X] (R : Type) [CommRing R]
+  (g : G) (v : X → R) (x : X) : ((Smith.Signs.plain G X).step R g) v x = v (g • x)
+'CommutingLifts.LieVertices.Smith.Signs.plain_apply' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Smith.readAt (G : Type) [Group G] [Fintype G] {X : Type} [MulAction G X] (x : X) :
+  (X → ℤ) →ₗ[ℤ] Smith.A ℤ G
+'CommutingLifts.LieVertices.Smith.readAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.read_coeff (G : Type) [Group G] [Fintype G] {X : Type} [MulAction G X] (v : X → ℤ)
+  (x : X) (g : G) : ((Smith.readAt G x) v).coeff g = v (g⁻¹ • x)
+'CommutingLifts.LieVertices.Smith.read_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.read_move (G : Type) [Group G] [Fintype G] {X : Type} [MulAction G X] (v : X → ℤ)
+  (g : G) (x : X) : (Smith.readAt G (g • x)) v = ((Smith.regular ℤ G) g) ((Smith.readAt G x) v)
+'CommutingLifts.LieVertices.Smith.read_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.evaluate (G : Type) [Group G] [Fintype G] {X : Type} [MulAction G X]
+  (u : X → Smith.A ℤ G) (hu : ∀ (g : G) (x : X), u (g • x) = ((Smith.regular ℤ G) g) (u x)) (x : X) :
+  ((Smith.readAt G x) fun y => (u y).coeff 1) = u x
+'CommutingLifts.LieVertices.Smith.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.read_injective (G : Type) [Group G] [Fintype G] {X : Type} [MulAction G X]
+  {v w : X → ℤ} (h : ∀ (x : X), (Smith.readAt G x) v = (Smith.readAt G x) w) : v = w
+'CommutingLifts.LieVertices.Smith.read_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.read_pull (G : Type) [Group G] [Fintype G] {X : Type} [MulAction G X] (v : X → ℤ)
+  (x : X) (w : Smith.A ℤ G) : (Smith.readAt G x) ((((Smith.Signs.plain G X).pull ℤ) w) v) = (Smith.readAt G x) v * w
+'CommutingLifts.LieVertices.Smith.read_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.equivariant_lift {G X : Type} [Group G] [Fintype G] [MulAction G X] {w : Smith.A ℤ G}
+  (h : Smith.Covered (Smith.action w)) (v : X → ↥(Smith.ideal w))
+  (hv : ∀ (g : G) (x : X), v (g • x) = ((Smith.action w) g) (v x)) :
+  ∃ y, (∀ (g : G) (x : X), y (g • x) = ((Smith.regular ℤ G) g) (y x)) ∧ ∀ (x : X), y x * w = ↑(v x)
+'CommutingLifts.LieVertices.Smith.equivariant_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.permutation_image {G X : Type} [Group G] [Fintype G] [MulAction G X] {w : Smith.A ℤ G}
+  (h : Smith.Covered (Smith.action w)) (v : X → ℤ) :
+  v ∈ LinearMap.range (((Smith.Signs.plain G X).pull ℤ) w) ↔ ∀ (x : X), (Smith.readAt G x) v ∈ Smith.ideal w
+'CommutingLifts.LieVertices.Smith.permutation_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.permutation_saturated {G : Type} [Group G] [Fintype G] {w : Smith.A ℤ G} (X : Type)
+  [MulAction G X] (hs : Smith.Saturated (Smith.ideal w)) (h : Smith.Covered (Smith.action w)) :
+  Smith.Saturated (LinearMap.range (((Smith.Signs.plain G X).pull ℤ) w))
+'CommutingLifts.LieVertices.Smith.permutation_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.lie_permutation (X : Type) {n : ℕ} [MulAction (Dynkin.Sn n) X] (hn : 1 ≤ n)
+  (h : Smith.LocalPowers (Smith.lieRep ℤ n)) :
+  Smith.Saturated (LinearMap.range (((Smith.Signs.plain (Dynkin.Sn n) X).pull ℤ) (Smith.element ℤ n)))
+'CommutingLifts.LieVertices.Smith.lie_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.orbitRead {G : Type} [Group G] [Fintype G] (H : Subgroup G) :
+  (G ⧸ H → ℤ) →ₗ[ℤ] Smith.A ℤ G
+'CommutingLifts.LieVertices.Smith.orbitRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.orbit_coeff {G : Type} [Group G] [Fintype G] (H : Subgroup G) (v : G ⧸ H → ℤ) (g : G) :
+  ((Smith.orbitRead H) v).coeff g = v ↑g⁻¹
+'CommutingLifts.LieVertices.Smith.orbit_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.orbit_injective {G : Type} [Group G] [Fintype G] (H : Subgroup G) :
+  Function.Injective ⇑(Smith.orbitRead H)
+'CommutingLifts.LieVertices.Smith.orbit_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.orbit_onto {G : Type} [Group G] [Fintype G] (H : Subgroup G) {y : Smith.A ℤ G}
+  (hy : y ∈ Norms.fixed (Norms.sub (Smith.regular ℤ G) H)) : ∃ v, (Smith.orbitRead H) v = y
+'CommutingLifts.LieVertices.Smith.orbit_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.orbit_norm {G : Type} [Group G] [Fintype G] (H : Subgroup G) (v : G ⧸ H → ℤ) :
+  (Smith.orbitRead H) v ∈ LinearMap.range (Norms.sub (Smith.regular ℤ G) H).norm
+'CommutingLifts.LieVertices.Smith.orbit_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.regular_covered {G : Type} [Group G] [Fintype G] : Smith.Covered (Smith.regular ℤ G)
+'CommutingLifts.LieVertices.Smith.regular_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.norm_product {G : Type} [Group G] [Fintype G] (H : Subgroup G) (w z : Smith.A ℤ G)
+  (u : ↥(Smith.ideal w)) (hu : z * w = ↑u) :
+  (Norms.sub (Smith.regular ℤ G) H).norm z * w = ↑((Norms.sub (Smith.action w) H).norm u)
+'CommutingLifts.LieVertices.Smith.norm_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.orbit_image {G : Type} [Group G] [Fintype G] (H : Subgroup G) (w : Smith.A ℤ G)
+  (v : G ⧸ H → ℤ) :
+  v ∈ LinearMap.range (((Smith.Signs.plain G (G ⧸ H)).pull ℤ) w) ↔
+    ∃ z, ↑((Norms.sub (Smith.action w) H).norm z) = (Smith.orbitRead H) v
+'CommutingLifts.LieVertices.Smith.orbit_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.coset_iff {G : Type} [Group G] [Fintype G] (H : Subgroup G) (w : Smith.A ℤ G)
+  (hs : Smith.Saturated (Smith.ideal w)) :
+  Smith.Saturated (LinearMap.range (((Smith.Signs.plain G (G ⧸ H)).pull ℤ) w)) ↔
+    Norms.fixed (Norms.sub (Smith.action w) H) ≤ LinearMap.range (Norms.sub (Smith.action w) H).norm
+'CommutingLifts.LieVertices.Smith.coset_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.integral_iff_coset {n : ℕ} (hn : 1 ≤ n) (P : Subgroup (Dynkin.Sn n)) :
+  Norms.fixed (Norms.sub (Smith.lieRep ℤ n) P) = LinearMap.range (Norms.sub (Smith.lieRep ℤ n) P).norm ↔
+    Smith.Saturated (LinearMap.range (((Smith.Signs.plain (Dynkin.Sn n) (Dynkin.Sn n ⧸ P)).pull ℤ) (Smith.element ℤ n)))
+'CommutingLifts.LieVertices.Smith.integral_iff_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.orientation {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X) :
+  MulAction G (X × ℤˣ)
+'CommutingLifts.LieVertices.Smith.Signs.orientation' depends on axioms: [propext]
+CommutingLifts.LieVertices.Smith.Signs.embed (X : Type) : (X → ℤ) →ₗ[ℤ] X × ℤˣ → ℤ
+'CommutingLifts.LieVertices.Smith.Signs.embed' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.project (X : Type) : (X × ℤˣ → ℤ) →ₗ[ℤ] X → ℤ
+'CommutingLifts.LieVertices.Smith.Signs.project' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.double {X : Type} (v : X → ℤ) :
+  (Smith.Signs.project X) ((Smith.Signs.embed X) v) = 2 • v
+'CommutingLifts.LieVertices.Smith.Signs.double' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.embed_step {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X) (g : G)
+  (v : X → ℤ) :
+  have this := s.orientation;
+  (Smith.Signs.embed X) ((s.step ℤ g) v) = ((Smith.Signs.plain G (X × ℤˣ)).step ℤ g) ((Smith.Signs.embed X) v)
+'CommutingLifts.LieVertices.Smith.Signs.embed_step' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.project_step {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X) (g : G)
+  (v : X × ℤˣ → ℤ) :
+  have this := s.orientation;
+  (Smith.Signs.project X) (((Smith.Signs.plain G (X × ℤˣ)).step ℤ g) v) = (s.step ℤ g) ((Smith.Signs.project X) v)
+'CommutingLifts.LieVertices.Smith.Signs.project_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.pull_intertwines {G X Y : Type} [Group G] [MulAction G X] [MulAction G Y]
+  {s : Smith.Signs G X} {t : Smith.Signs G Y} (u : (X → ℤ) →ₗ[ℤ] Y → ℤ)
+  (hu : ∀ (g : G) (v : X → ℤ), u ((s.step ℤ g) v) = (t.step ℤ g) (u v)) (w : Smith.A ℤ G) (v : X → ℤ) :
+  u (((s.pull ℤ) w) v) = ((t.pull ℤ) w) (u v)
+'CommutingLifts.LieVertices.Smith.pull_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.signed_bound {G X : Type} [Group G] [MulAction G X] [Fintype G] (s : Smith.Signs G X)
+  {w : Smith.A ℤ G} (hs : Smith.Saturated (Smith.ideal w)) (h : Smith.Covered (Smith.action w)) :
+  Smith.Bound 2 (LinearMap.range ((s.pull ℤ) w))
+'CommutingLifts.LieVertices.Smith.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.lie_signed {X : Type} {n : ℕ} [MulAction (Dynkin.Sn n) X]
+  (s : Smith.Signs (Dynkin.Sn n) X) (hn : 1 ≤ n) (h : Smith.LocalPowers (Smith.lieRep ℤ n)) :
+  Smith.Bound 2 (LinearMap.range ((s.pull ℤ) (Smith.element ℤ n)))
+'CommutingLifts.LieVertices.Smith.lie_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.scaled_inverse {M R ι : Type} [CommRing R] [AddCommGroup M] [Module R M] [IsDomain R]
+  {F : Module.End R M} {k : R} [IsPrincipalIdealRing R] [Fintype ι] (b : Module.Basis ι R M)
+  (h : ∀ (x : M) (d : R), d ≠ 0 → d • x ∈ LinearMap.range F → k • x ∈ LinearMap.range F) : ∃ B, F * B * F = k • F
+'CommutingLifts.LieVertices.Smith.scaled_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.bound_of_inverse {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] [IsDomain R]
+  {F : Module.End R M} {k : R} [Module.IsTorsionFree R M] {B : Module.End R M} (h : F * B * F = k • F) (x : M) (d : R)
+  (hd : d ≠ 0) (hx : d • x ∈ LinearMap.range F) : k • x ∈ LinearMap.range F
+'CommutingLifts.LieVertices.Smith.bound_of_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.transpose_bound {X : Type} [Fintype X] {F T : Module.End ℤ (X → ℤ)} {k : ℤ}
+  (h : Smith.Bound k (LinearMap.range F)) (ht : LinearMap.toMatrix' T = (LinearMap.toMatrix' F).transpose) :
+  Smith.Bound k (LinearMap.range T)
+'CommutingLifts.LieVertices.Smith.transpose_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.step_transpose {G X : Type} [Group G] [MulAction G X] [Fintype X] (s : Smith.Signs G X)
+  (R : Type) [CommRing R] (g : G) : LinearMap.toMatrix' (s.step R g⁻¹) = (LinearMap.toMatrix' (s.step R g)).transpose
+'CommutingLifts.LieVertices.Smith.step_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.action_transpose {G X : Type} [Group G] [MulAction G X] [Fintype X]
+  (s : Smith.Signs G X) (R : Type) [CommRing R] (w : Smith.A ℤ G) :
+  LinearMap.toMatrix' ((s.push R) w) = (LinearMap.toMatrix' ((s.pull R) w)).transpose
+'CommutingLifts.LieVertices.Smith.action_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.push_bound {G X : Type} [Group G] [MulAction G X] [Fintype X] (s : Smith.Signs G X)
+  {w : Smith.A ℤ G} {k : ℤ} (h : Smith.Bound k (LinearMap.range ((s.pull ℤ) w))) :
+  Smith.Bound k (LinearMap.range ((s.push ℤ) w))
+'CommutingLifts.LieVertices.Smith.push_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Side : Type
+'CommutingLifts.LieVertices.Smith.Side' does not depend on any axioms
+CommutingLifts.LieVertices.Smith.Side.index {G : Type} [Group G] (u : Smith.Side) (g : G) : G
+'CommutingLifts.LieVertices.Smith.Side.index' depends on axioms: [propext]
+CommutingLifts.LieVertices.Smith.operator {G X : Type} [Group G] [MulAction G X] (u : Smith.Side) (s : Smith.Signs G X)
+  (R : Type) [CommRing R] : Smith.A ℤ G →ₗ[ℤ] Module.End R (X → R)
+'CommutingLifts.LieVertices.Smith.operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.operator_basis {G X : Type} [Group G] [MulAction G X] (u : Smith.Side)
+  (s : Smith.Signs G X) (R : Type) [CommRing R] (g : G) :
+  (Smith.operator u s R) ((MonoidAlgebra.of ℤ G) g) = s.step R (u.index g)
+'CommutingLifts.LieVertices.Smith.operator_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.vectorCast (K X : Type) [Field K] : (X → ℤ) →ₗ[ℤ] X → K
+'CommutingLifts.LieVertices.Smith.vectorCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.vectorCast_basis {X : Type} (K : Type) [Field K] [Fintype X] (x : X) :
+  (Smith.vectorCast K X) ((Pi.basisFun ℤ X) x) = (Pi.basisFun K X) x
+'CommutingLifts.LieVertices.Smith.vectorCast_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.vector_extension (K : Type) [Field K] (X : Type) [Fintype X] :
+  Smith.Extension K (Smith.vectorCast K X)
+'CommutingLifts.LieVertices.Smith.vector_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.operator_extension {G X : Type} [Group G] [MulAction G X] (u : Smith.Side)
+  (s : Smith.Signs G X) (K : Type) [Field K] (w : Smith.A ℤ G) (v : X → ℤ) :
+  ((Smith.operator u s K) w) ((Smith.vectorCast K X) v) = (Smith.vectorCast K X) (((Smith.operator u s ℤ) w) v)
+'CommutingLifts.LieVertices.Smith.operator_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.unsigned_mod_two {G X : Type} [Group G] [MulAction G X] (u : Smith.Side)
+  (s : Smith.Signs G X) (K : Type) [Field K] [CharP K 2] (w : Smith.A ℤ G) :
+  (Smith.operator u s K) w = (Smith.operator u (Smith.Signs.plain G X) K) w
+'CommutingLifts.LieVertices.Smith.unsigned_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.rationalRank {G X : Type} [Group G] [MulAction G X] (u : Smith.Side)
+  (s : Smith.Signs G X) (w : Smith.A ℤ G) : ℕ
+'CommutingLifts.LieVertices.Smith.rationalRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Profile {G X : Type} [Group G] [MulAction G X] (u : Smith.Side) (s : Smith.Signs G X)
+  (w : Smith.A ℤ G) {ι : Type} {r : ℕ}
+  (b : Module.Basis.SmithNormalForm (LinearMap.range ((Smith.operator u s ℤ) w)) ι r) : Prop
+'CommutingLifts.LieVertices.Smith.Profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.unsigned_rank {G X : Type} [Group G] [MulAction G X] [Fintype X] (u : Smith.Side)
+  (w : Smith.A ℤ G) (h : Smith.Saturated (LinearMap.range ((Smith.operator u (Smith.Signs.plain G X) ℤ) w))) (K : Type)
+  [Field K] :
+  Module.finrank K ↥(LinearMap.range ((Smith.operator u (Smith.Signs.plain G X) K) w)) =
+    Smith.rationalRank u (Smith.Signs.plain G X) w
+'CommutingLifts.LieVertices.Smith.unsigned_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.profile_of_bounds {G X : Type} [Group G] [MulAction G X] [Fintype X] (u : Smith.Side)
+  (s : Smith.Signs G X) (w : Smith.A ℤ G)
+  (h : Smith.Saturated (LinearMap.range ((Smith.operator u (Smith.Signs.plain G X) ℤ) w)))
+  (hs : Smith.Bound 2 (LinearMap.range ((Smith.operator u s ℤ) w))) {ι : Type} [Fintype ι] {r : ℕ}
+  (b : Module.Basis.SmithNormalForm (LinearMap.range ((Smith.operator u s ℤ) w)) ι r) : Smith.Profile u s w b
+'CommutingLifts.LieVertices.Smith.profile_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.unsigned_bound {G : Type} [Group G] [Fintype G] (u : Smith.Side) {w : Smith.A ℤ G}
+  (X : Type) [MulAction G X] [Fintype X] (hs : Smith.Saturated (Smith.ideal w)) (h : Smith.Covered (Smith.action w)) :
+  Smith.Saturated (LinearMap.range ((Smith.operator u (Smith.Signs.plain G X) ℤ) w))
+'CommutingLifts.LieVertices.Smith.unsigned_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.all_bounds {G X : Type} [Group G] [Fintype G] [MulAction G X] [Fintype X]
+  (u : Smith.Side) (s : Smith.Signs G X) {w : Smith.A ℤ G} (hs : Smith.Saturated (Smith.ideal w))
+  (h : Smith.Covered (Smith.action w)) : Smith.Bound 2 (LinearMap.range ((Smith.operator u s ℤ) w))
+'CommutingLifts.LieVertices.Smith.all_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.all_profiles {G X : Type} [Group G] [Fintype G] [MulAction G X] [Fintype X]
+  (u : Smith.Side) (s : Smith.Signs G X) {w : Smith.A ℤ G} (hs : Smith.Saturated (Smith.ideal w))
+  (h : Smith.Covered (Smith.action w)) {ι : Type} [Fintype ι] {r : ℕ}
+  (b : Module.Basis.SmithNormalForm (LinearMap.range ((Smith.operator u s ℤ) w)) ι r) : Smith.Profile u s w b
+'CommutingLifts.LieVertices.Smith.all_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.integral_iff_permutation {n : ℕ} (hn : 1 ≤ n) :
+  Smith.Covered (Smith.lieRep ℤ n) ↔
+    ∀ (X : Type) [Fintype X] [inst : MulAction (Dynkin.Sn n) X] (u : Smith.Side),
+      Smith.Saturated (LinearMap.range ((Smith.operator u (Smith.Signs.plain (Dynkin.Sn n) X) ℤ) (Smith.element ℤ n)))
+'CommutingLifts.LieVertices.Smith.integral_iff_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.smith_intro {n : ℕ} (hn : 1 ≤ n) (h : Smith.LocalPowers (Smith.lieRep ℤ n)) :
+  (∀ (H : Subgroup (Dynkin.Sn n)),
+      Norms.fixed (Norms.sub (Smith.lieRep ℤ n) H) = LinearMap.range (Norms.sub (Smith.lieRep ℤ n) H).norm) ∧
+    (∀ (X : Type) [Fintype X] [inst : MulAction (Dynkin.Sn n) X] (u : Smith.Side),
+        Smith.Saturated
+          (LinearMap.range ((Smith.operator u (Smith.Signs.plain (Dynkin.Sn n) X) ℤ) (Smith.element ℤ n)))) ∧
+      ∀ (X : Type) [Fintype X] [inst : MulAction (Dynkin.Sn n) X] (u : Smith.Side) (s : Smith.Signs (Dynkin.Sn n) X)
+        {ι : Type} [Fintype ι] {r : ℕ}
+        (b : Module.Basis.SmithNormalForm (LinearMap.range ((Smith.operator u s ℤ) (Smith.element ℤ n))) ι r),
+        Smith.Profile u s (Smith.element ℤ n) b
+'CommutingLifts.LieVertices.Smith.smith_intro' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.dynkin_profile {n : ℕ} (hn : 1 ≤ n) (h : Smith.LocalPowers (Smith.lieRep ℤ n))
+  {X : Type} [Fintype X] [MulAction (Dynkin.Sn n) X] (u : Smith.Side) (σ : Smith.Signs (Dynkin.Sn n) X) {ι : Type}
+  [Fintype ι] {r : ℕ}
+  (b : Module.Basis.SmithNormalForm (LinearMap.range ((Smith.operator u σ ℤ) (Smith.element ℤ n))) ι r) :
+  Smith.Profile u σ (Smith.element ℤ n) b
+'CommutingLifts.LieVertices.Smith.dynkin_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.representation {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X)
+  (R : Type) [CommRing R] : Representation R G (X → R)
+'CommutingLifts.LieVertices.Smith.Signs.representation' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.integer_action {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X)
+  (w : Smith.A ℤ G) : (s.representation ℤ).asAlgebraHom w = (s.push ℤ) w
+'CommutingLifts.LieVertices.Smith.Signs.integer_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.field_action {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X)
+  (K : Type) [Field K] (w : Smith.A ℤ G) : (s.representation K).asAlgebraHom ((Smith.coeffMap K G) w) = (s.push K) w
+'CommutingLifts.LieVertices.Smith.Signs.field_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.permutes {G X : Type} [Group G] [MulAction G X] (s : Smith.Signs G X) [Fintype X]
+  (R : Type) [CommRing R] (g : G) (x : X) :
+  ((s.representation R) g) ((Pi.basisFun R X) x) = ↑(s.sign g x) • (Pi.basisFun R X) (g • x)
+'CommutingLifts.LieVertices.Smith.Signs.permutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.to_basis {X V : Type} [Fintype X] [AddCommGroup V] (b : Module.Basis X ℤ V)
+  (x : X) : b.equivFun (b x) = (Pi.basisFun ℤ X) x
+'CommutingLifts.LieVertices.Smith.Signs.to_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Signs.matrix_in_basis {G X V : Type} [Group G] [MulAction G X] (s : Smith.Signs G X)
+  [Fintype X] [AddCommGroup V] (ρ : Representation ℤ G V) (b : Module.Basis X ℤ V)
+  (hs : ∀ (g : G) (x : X), (ρ g) (b x) = ↑(s.sign g x) • b (g • x)) (w : Smith.A ℤ G) :
+  ↑b.equivFun ∘ₗ ρ.asAlgebraHom w = (s.push ℤ) w ∘ₗ ↑b.equivFun
+'CommutingLifts.LieVertices.Smith.Signs.matrix_in_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.change_range {V W : Type} [AddCommGroup V] [AddCommGroup W] {F : Module.End ℤ V}
+  {T : Module.End ℤ W} (e : V ≃ₗ[ℤ] W) (h : ↑e ∘ₗ F = T ∘ₗ ↑e) :
+  Submodule.map (↑e) (LinearMap.range F) = LinearMap.range T
+'CommutingLifts.LieVertices.Smith.change_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.change_basis {V W ι : Type} [AddCommGroup V] [AddCommGroup W] {F : Module.End ℤ V}
+  {T : Module.End ℤ W} (e : V ≃ₗ[ℤ] W) {r : ℕ} (b : Module.Basis.SmithNormalForm (LinearMap.range F) ι r)
+  (he : ↑e ∘ₗ F = T ∘ₗ ↑e) : Module.Basis.SmithNormalForm (LinearMap.range T) ι r
+'CommutingLifts.LieVertices.Smith.change_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.change_saturated {V W : Type} [AddCommGroup V] [AddCommGroup W] {F : Module.End ℤ V}
+  {T : Module.End ℤ W} (e : V ≃ₗ[ℤ] W) (h : ↑e ∘ₗ F = T ∘ₗ ↑e) (hs : Smith.Saturated (LinearMap.range T)) :
+  Smith.Saturated (LinearMap.range F)
+'CommutingLifts.LieVertices.Smith.change_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.unsigned_in_basis {n : ℕ} {X V : Type} [MulAction (Dynkin.Sn n) X] [Fintype X]
+  [AddCommGroup V] (ρ : Representation ℤ (Dynkin.Sn n) V) (b : Module.Basis X ℤ V) (hn : 1 ≤ n)
+  (h : Smith.LocalPowers (Smith.lieRep ℤ n)) (hb : ∀ (g : Dynkin.Sn n) (x : X), (ρ g) (b x) = b (g • x)) :
+  Smith.Saturated (LinearMap.range (ρ.asAlgebraHom (Smith.element ℤ n)))
+'CommutingLifts.LieVertices.Smith.unsigned_in_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.signed_in_basis {n : ℕ} {X V : Type} [MulAction (Dynkin.Sn n) X] [Fintype X]
+  [AddCommGroup V] (ρ : Representation ℤ (Dynkin.Sn n) V) (b : Module.Basis X ℤ V) (s : Smith.Signs (Dynkin.Sn n) X)
+  (hn : 1 ≤ n) (h : Smith.LocalPowers (Smith.lieRep ℤ n))
+  (hb : ∀ (g : Dynkin.Sn n) (x : X), (ρ g) (b x) = ↑(s.sign g x) • b (g • x)) {ι : Type} [Fintype ι] {r : ℕ}
+  (c : Module.Basis.SmithNormalForm (LinearMap.range (ρ.asAlgebraHom (Smith.element ℤ n))) ι r) :
+  r = Smith.rationalRank Smith.Side.left s (Smith.element ℤ n) ∧
+    (∀ (i : Fin r), (c.a i).natAbs = 1 ∨ (c.a i).natAbs = 2) ∧
+      Fintype.card { i // (c.a i).natAbs = 1 } =
+          Smith.rationalRank Smith.Side.left (Smith.Signs.plain (Dynkin.Sn n) X) (Smith.element ℤ n) ∧
+        Fintype.card { i // (c.a i).natAbs = 2 } =
+          Smith.rationalRank Smith.Side.left s (Smith.element ℤ n) -
+            Smith.rationalRank Smith.Side.left (Smith.Signs.plain (Dynkin.Sn n) X) (Smith.element ℤ n)
+'CommutingLifts.LieVertices.Smith.signed_in_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.dual_norm {R G M : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup M]
+  [Module R M] (ρ : Representation R G M) (f : Module.Dual R M) (x : M) : (ρ.dual.norm f) x = f (ρ.norm x)
+'CommutingLifts.LieVertices.Smith.dual_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.norm_inverse {R G M : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup M]
+  [Module R M] (ρ : Representation R G M) [IsDomain R] [IsPrincipalIdealRing R] [Module.Free R M] [Module.Finite R M]
+  (h : Norms.fixed ρ ≤ LinearMap.range ρ.norm) : ∃ B, ρ.norm * B * ρ.norm = ρ.norm
+'CommutingLifts.LieVertices.Smith.norm_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.dual_surjective {R G M : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup M]
+  [Module R M] (ρ : Representation R G M) [IsDomain R] [IsPrincipalIdealRing R] [Module.Free R M] [Module.Finite R M]
+  [CharZero R] (h : Norms.fixed ρ ≤ LinearMap.range ρ.norm) : Norms.fixed ρ.dual ≤ LinearMap.range ρ.dual.norm
+'CommutingLifts.LieVertices.Smith.dual_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.covered_dual {R G M : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup M]
+  [Module R M] (ρ : Representation R G M) [IsDomain R] [IsPrincipalIdealRing R] [Module.Free R M] [Module.Finite R M]
+  [CharZero R] (h : Smith.Covered ρ) : Smith.Covered ρ.dual
+'CommutingLifts.LieVertices.Smith.covered_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.hom_fixed {R G M U : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [AddCommGroup U] [Module R U] (ρ : Representation R G M) (σ : Representation R G U) {f : M →ₗ[R] U} :
+  f ∈ Norms.fixed (ρ.linHom σ) ↔ ∀ (g : G) (x : M), f ((ρ g) x) = (σ g) (f x)
+'CommutingLifts.LieVertices.Smith.hom_fixed' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Smith.coordinate_move {R G U X : Type} [CommRing R] [Group G] [AddCommGroup U] [Module R U]
+  (σ : Representation R G U) [MulAction G X] [Fintype X] (b : Module.Basis X R U)
+  (hb : ∀ (g : G) (x : X), (σ g) (b x) = b (g • x)) (g : G) (x : X) (u : U) :
+  b.equivFun ((σ g) u) x = b.equivFun u (g⁻¹ • x)
+'CommutingLifts.LieVertices.Smith.coordinate_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.from_permutation_trace {R G M U X : Type} [CommRing R] [Group G] [AddCommGroup M]
+  [Module R M] [AddCommGroup U] [Module R U] (ρ : Representation R G M) (σ : Representation R G U) [MulAction G X]
+  (b : Module.Basis X R U) (hb : ∀ (g : G) (x : X), (σ g) (b x) = b (g • x)) [Fintype G] (h : Smith.Covered ρ) :
+  Norms.fixed (σ.linHom ρ) ≤ LinearMap.range (σ.linHom ρ).norm
+'CommutingLifts.LieVertices.Smith.from_permutation_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.to_permutation_trace {R G M U X : Type} [CommRing R] [Group G] [AddCommGroup M]
+  [Module R M] [AddCommGroup U] [Module R U] (ρ : Representation R G M) (σ : Representation R G U) [MulAction G X]
+  [Fintype X] (b : Module.Basis X R U) (hb : ∀ (g : G) (x : X), (σ g) (b x) = b (g • x)) [Fintype G]
+  (h : Smith.Covered ρ.dual) : Norms.fixed (ρ.linHom σ) ≤ LinearMap.range (ρ.linHom σ).norm
+'CommutingLifts.LieVertices.Smith.to_permutation_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.transfer_norm {R G M : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup M]
+  [Module R M] (ρ : Representation R G M) (P : Subgroup G) (hi : IsUnit ↑P.index)
+  (h : Norms.fixed (Norms.sub ρ P) ≤ LinearMap.range (Norms.sub ρ P).norm) : Norms.fixed ρ ≤ LinearMap.range ρ.norm
+'CommutingLifts.LieVertices.Smith.transfer_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.transfer_from {R G M U X : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup M]
+  [Module R M] [AddCommGroup U] [Module R U] (ρ : Representation R G M) (σ : Representation R G U) (P : Subgroup G)
+  [MulAction (↥P) X] (b : Module.Basis X R U) (hb : ∀ (g : ↥P) (x : X), (σ ↑g) (b x) = b (g • x)) (hi : IsUnit ↑P.index)
+  (h : Smith.Covered (Norms.sub ρ P)) : Norms.fixed (σ.linHom ρ) ≤ LinearMap.range (σ.linHom ρ).norm
+'CommutingLifts.LieVertices.Smith.transfer_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.transfer_to {R G M U X : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup M]
+  [Module R M] [AddCommGroup U] [Module R U] (ρ : Representation R G M) (σ : Representation R G U) (P : Subgroup G)
+  [MulAction (↥P) X] [Fintype X] (b : Module.Basis X R U) (hb : ∀ (g : ↥P) (x : X), (σ ↑g) (b x) = b (g • x))
+  [IsDomain R] [IsPrincipalIdealRing R] [CharZero R] [Module.Free R M] [Module.Finite R M] (hi : IsUnit ↑P.index)
+  (h : Smith.Covered (Norms.sub ρ P)) : Norms.fixed (ρ.linHom σ) ≤ LinearMap.range (ρ.linHom σ).norm
+'CommutingLifts.LieVertices.Smith.transfer_to' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.underlying {R G M U : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [AddCommGroup U] [Module R U] (ρ : Representation R G M) (σ : Representation R G U)
+  (f : ρ.asModule →ₗ[Smith.A R G] σ.asModule) : M →ₗ[R] U
+'CommutingLifts.LieVertices.Smith.underlying' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.underlying_fixed {R G M U : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [AddCommGroup U] [Module R U] (ρ : Representation R G M) (σ : Representation R G U)
+  (f : ρ.asModule →ₗ[Smith.A R G] σ.asModule) : Smith.underlying ρ σ f ∈ Norms.fixed (ρ.linHom σ)
+'CommutingLifts.LieVertices.Smith.underlying_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.sumMap {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) [Fintype G] {Y : Type} [AddCommGroup Y] [Module R Y] [Module (Smith.A R G) Y]
+  [IsScalarTower R (Smith.A R G) Y] (u : M →ₗ[R] Y) : M →ₗ[R] Y
+'CommutingLifts.LieVertices.Smith.sumMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.sumMap_move {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) [Fintype G] {Y : Type} [AddCommGroup Y] [Module R Y] [Module (Smith.A R G) Y]
+  [IsScalarTower R (Smith.A R G) Y] (u : M →ₗ[R] Y) (g : G) (x : M) :
+  (Smith.sumMap ρ u) ((ρ g) x) = (MonoidAlgebra.of R G) g • (Smith.sumMap ρ u) x
+'CommutingLifts.LieVertices.Smith.sumMap_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.average {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) [Fintype G] {Y : Type} [AddCommGroup Y] [Module R Y] [Module (Smith.A R G) Y]
+  [IsScalarTower R (Smith.A R G) Y] (u : M →ₗ[R] Y) : ρ.asModule →ₗ[Smith.A R G] Y
+'CommutingLifts.LieVertices.Smith.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.average_apply {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) [Fintype G] {Y : Type} [AddCommGroup Y] [Module R Y] [Module (Smith.A R G) Y]
+  [IsScalarTower R (Smith.A R G) Y] (u : M →ₗ[R] Y) (x : ρ.asModule) :
+  (Smith.average ρ u) x = ∑ g, (MonoidAlgebra.of R G) g • u ((ρ g⁻¹) (ρ.asModuleEquiv x))
+'CommutingLifts.LieVertices.Smith.average_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Factors {R G M U : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [AddCommGroup U] [Module R U] (ρ : Representation R G M) (σ : Representation R G U) : Prop
+'CommutingLifts.LieVertices.Smith.Factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.middle_projective {R G : Type} [CommRing R] [Group G] [Fintype G] (I : Type)
+  [Fintype I] :
+  Module.Projective (Smith.A R G) (I → Smith.A R G) ∧
+    Module.Finite (Smith.A R G) (I → Smith.A R G) ∧ Module.Free R (I → Smith.A R G) ∧ Module.Finite R (I → Smith.A R G)
+'CommutingLifts.LieVertices.Smith.middle_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.factors_of_trace {R G M U : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [AddCommGroup U] [Module R U] (ρ : Representation R G M) (σ : Representation R G U) [Fintype G] {I : Type} [Fintype I]
+  (b : Module.Basis I R U) (h : Norms.fixed (ρ.linHom σ) ≤ LinearMap.range (ρ.linHom σ).norm) : Smith.Factors ρ σ
+'CommutingLifts.LieVertices.Smith.factors_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.rankperm_of_basis {R G M U X : Type} [CommRing R] [Group G] [Fintype G]
+  [AddCommGroup M] [Module R M] [AddCommGroup U] [Module R U] (ρ : Representation R G M) (σ : Representation R G U)
+  (P : Subgroup G) [IsDomain R] [IsPrincipalIdealRing R] [CharZero R] [Module.Free R M] [Module.Finite R M]
+  [MulAction (↥P) X] [Fintype X] (b : Module.Basis X R U) (hb : ∀ (g : ↥P) (x : X), (σ ↑g) (b x) = b (g • x))
+  (hi : IsUnit ↑P.index) (h : Smith.Covered (Norms.sub ρ P)) : Smith.Factors ρ σ ∧ Smith.Factors σ ρ
+'CommutingLifts.LieVertices.Smith.rankperm_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.primeIdeal (p : ℕ) : Ideal ℤ
+'CommutingLifts.LieVertices.Smith.primeIdeal' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Smith.prime_ideal (p : ℕ) [hp : Fact (Nat.Prime p)] : (Smith.primeIdeal p).IsPrime
+'CommutingLifts.LieVertices.Smith.prime_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.Zp (p : ℕ) [hp : Fact (Nat.Prime p)] : Type
+'CommutingLifts.LieVertices.Smith.Zp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.zp_charZero (p : ℕ) [hp : Fact (Nat.Prime p)] : CharZero (Smith.Zp p)
+'CommutingLifts.LieVertices.Smith.zp_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.zp_pid (p : ℕ) [hp : Fact (Nat.Prime p)] : IsPrincipalIdealRing (Smith.Zp p)
+'CommutingLifts.LieVertices.Smith.zp_pid' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.zp_unit (p : ℕ) [hp : Fact (Nat.Prime p)] {d : ℤ} (hd : ¬↑p ∣ d) : IsUnit ↑d
+'CommutingLifts.LieVertices.Smith.zp_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.sylow_index_unit (p : ℕ) [hp : Fact (Nat.Prime p)] {G : Type} [Group G] [Fintype G]
+  (T : Sylow p G) : IsUnit ↑(↑T).index
+'CommutingLifts.LieVertices.Smith.sylow_index_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.PowersAt {G M R : Type} [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] (p : ℕ) (ρ : Representation R G M) : Prop
+'CommutingLifts.LieVertices.Smith.PowersAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.powers_at_sub {G M R : Type} [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] (p : ℕ) (ρ : Representation R G M) (h : Smith.PowersAt p ρ) (H : Subgroup G) :
+  Smith.PowersAt p (Norms.sub ρ H)
+'CommutingLifts.LieVertices.Smith.powers_at_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.covered_p_sub {G M R : Type} [Group G] [Fintype G] [CommRing R] [AddCommGroup M]
+  [Module R M] (p : ℕ) (ρ : Representation R G M) (h : Smith.PowersAt p ρ) (P : Subgroup G) (hP : IsPGroup p ↥P) :
+  Smith.Covered (Norms.sub ρ P)
+'CommutingLifts.LieVertices.Smith.covered_p_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.NormsAt (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ) : Prop
+'CommutingLifts.LieVertices.Smith.NormsAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.PPermutation (p : ℕ) [Fact (Nat.Prime p)] {G U : Type} [Group G] [AddCommGroup U]
+  [Module (Smith.Zp p) U] (σ : Representation (Smith.Zp p) G U) : Prop
+'CommutingLifts.LieVertices.Smith.PPermutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.rankperm (p : ℕ) [Fact (Nat.Prime p)] {U : Type} [AddCommGroup U]
+  [Module (Smith.Zp p) U] {n : ℕ} (h : Smith.NormsAt p n) (H : Subgroup (Dynkin.Sn n))
+  (σ : Representation (Smith.Zp p) (↥H) U) (hb : Smith.PPermutation p σ) :
+  Smith.Factors (Norms.sub (Smith.lieRep (Smith.Zp p) n) H) σ ∧
+    Smith.Factors σ (Norms.sub (Smith.lieRep (Smith.Zp p) n) H)
+'CommutingLifts.LieVertices.Smith.rankperm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.localMap (p : ℕ) [Fact (Nat.Prime p)] (G : Type) [Group G] :
+  Smith.A ℤ G →+* Smith.A (Smith.Zp p) G
+'CommutingLifts.LieVertices.Smith.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.localMap_injective (p : ℕ) [Fact (Nat.Prime p)] {G : Type} [Group G] :
+  Function.Injective ⇑(Smith.localMap p G)
+'CommutingLifts.LieVertices.Smith.localMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.localMap_of (p : ℕ) [Fact (Nat.Prime p)] {G : Type} [Group G] (g : G) :
+  (Smith.localMap p G) ((MonoidAlgebra.of ℤ G) g) = (MonoidAlgebra.of (Smith.Zp p) G) g
+'CommutingLifts.LieVertices.Smith.localMap_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.localMap_initialProduct (p : ℕ) [Fact (Nat.Prime p)] (n m : ℕ) :
+  (Smith.localMap p (Dynkin.Sn n)) (Smith.initialProduct ℤ n m) = Smith.initialProduct (Smith.Zp p) n m
+'CommutingLifts.LieVertices.Smith.localMap_initialProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.localMap_element (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ) :
+  (Smith.localMap p (Dynkin.Sn n)) (Smith.element ℤ n) = Smith.element (Smith.Zp p) n
+'CommutingLifts.LieVertices.Smith.localMap_element' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.localLie (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ) :
+  ↥(Smith.integralLie n) →ₗ[ℤ] ↥(Smith.ideal (Smith.element (Smith.Zp p) n))
+'CommutingLifts.LieVertices.Smith.localLie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.localLie_injective (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ) :
+  Function.Injective ⇑(Smith.localLie p n)
+'CommutingLifts.LieVertices.Smith.localLie_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.localLie_move (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ) (g : Dynkin.Sn n)
+  (x : ↥(Smith.integralLie n)) :
+  (Smith.localLie p n) (((Smith.lieRep ℤ n) g) x) = ((Smith.lieRep (Smith.Zp p) n) g) ((Smith.localLie p n) x)
+'CommutingLifts.LieVertices.Smith.localLie_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.clear_scalar (p : ℕ) [hp : Fact (Nat.Prime p)] (r : Smith.Zp p) :
+  ∃ d, ¬↑p ∣ d ∧ ∃ b, ↑d * r = ↑b
+'CommutingLifts.LieVertices.Smith.clear_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.clear_coefficients (p : ℕ) [hp : Fact (Nat.Prime p)] {G : Type} [Group G]
+  (x : Smith.A (Smith.Zp p) G) : ∃ d, ¬↑p ∣ d ∧ ∃ y, (Smith.localMap p G) y = ↑d • x
+'CommutingLifts.LieVertices.Smith.clear_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.clear_lie (p : ℕ) [hp : Fact (Nat.Prime p)] {n : ℕ}
+  (x : ↥(Smith.ideal (Smith.element (Smith.Zp p) n))) : ∃ d, ¬↑p ∣ d ∧ ∃ y, (Smith.localLie p n) y = ↑d • x
+'CommutingLifts.LieVertices.Smith.clear_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.localLie_smul (p : ℕ) [Fact (Nat.Prime p)] {n : ℕ} (d : ℤ)
+  (x : ↥(Smith.integralLie n)) : (Smith.localLie p n) (d • x) = ↑d • (Smith.localLie p n) x
+'CommutingLifts.LieVertices.Smith.localLie_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.localLie_fixed (p : ℕ) [Fact (Nat.Prime p)] {n : ℕ} (P : Subgroup (Dynkin.Sn n))
+  {x : ↥(Smith.integralLie n)} :
+  (Smith.localLie p n) x ∈ Norms.fixed (Norms.sub (Smith.lieRep (Smith.Zp p) n) P) ↔
+    x ∈ Norms.fixed (Norms.sub (Smith.lieRep ℤ n) P)
+'CommutingLifts.LieVertices.Smith.localLie_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.localLie_norm (p : ℕ) [Fact (Nat.Prime p)] {n : ℕ} (P : Subgroup (Dynkin.Sn n))
+  (x : ↥(Smith.integralLie n)) :
+  (Smith.localLie p n) ((Norms.sub (Smith.lieRep ℤ n) P).norm x) =
+    (Norms.sub (Smith.lieRep (Smith.Zp p) n) P).norm ((Smith.localLie p n) x)
+'CommutingLifts.LieVertices.Smith.localLie_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.local_norm_iff (p : ℕ) [Fact (Nat.Prime p)] {n : ℕ} (P : Subgroup (Dynkin.Sn n)) :
+  Norms.fixed (Norms.sub (Smith.lieRep (Smith.Zp p) n) P) ≤
+      LinearMap.range (Norms.sub (Smith.lieRep (Smith.Zp p) n) P).norm ↔
+    ∀ x ∈ Norms.fixed (Norms.sub (Smith.lieRep ℤ n) P),
+      ∃ d, ¬↑p ∣ d ∧ d • x ∈ LinearMap.range (Norms.sub (Smith.lieRep ℤ n) P).norm
+'CommutingLifts.LieVertices.Smith.local_norm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.LocalNorms (n : ℕ) : Prop
+'CommutingLifts.LieVertices.Smith.LocalNorms' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.local_iff {n : ℕ} : Smith.LocalNorms n ↔ Smith.LocalPowers (Smith.lieRep ℤ n)
+'CommutingLifts.LieVertices.Smith.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.smith_of_local {n : ℕ} (hn : 1 ≤ n) (h : Smith.LocalNorms n) :
+  (∀ (H : Subgroup (Dynkin.Sn n)),
+      Norms.fixed (Norms.sub (Smith.lieRep ℤ n) H) = LinearMap.range (Norms.sub (Smith.lieRep ℤ n) H).norm) ∧
+    (∀ (X : Type) [Fintype X] [inst : MulAction (Dynkin.Sn n) X] (u : Smith.Side),
+        Smith.Saturated
+          (LinearMap.range ((Smith.operator u (Smith.Signs.plain (Dynkin.Sn n) X) ℤ) (Smith.element ℤ n)))) ∧
+      ∀ (X : Type) [Fintype X] [inst : MulAction (Dynkin.Sn n) X] (u : Smith.Side) (s : Smith.Signs (Dynkin.Sn n) X)
+        {ι : Type} [Fintype ι] {r : ℕ}
+        (b : Module.Basis.SmithNormalForm (LinearMap.range ((Smith.operator u s ℤ) (Smith.element ℤ n))) ι r),
+        Smith.Profile u s (Smith.element ℤ n) b
+'CommutingLifts.LieVertices.Smith.smith_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.permutation_rank {n : ℕ} (hn : 1 ≤ n) (h : Smith.LocalNorms n) (X : Type) [Fintype X]
+  [MulAction (Dynkin.Sn n) X] (u : Smith.Side) (K : Type) [Field K] :
+  Module.finrank K ↥(LinearMap.range ((Smith.operator u (Smith.Signs.plain (Dynkin.Sn n) X) K) (Smith.element ℤ n))) =
+    Smith.rationalRank u (Smith.Signs.plain (Dynkin.Sn n) X) (Smith.element ℤ n)
+'CommutingLifts.LieVertices.Smith.permutation_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.rankperm_of_multiples {n : ℕ} (h : Smith.LocalPowers (Smith.lieRep ℤ n)) (p : ℕ)
+  [Fact (Nat.Prime p)] (H : Subgroup (Dynkin.Sn n)) {U : Type} [AddCommGroup U] [Module (Smith.Zp p) U]
+  (σ : Representation (Smith.Zp p) (↥H) U) (hb : Smith.PPermutation p σ) :
+  Smith.Factors (Norms.sub (Smith.lieRep (Smith.Zp p) n) H) σ ∧
+    Smith.Factors σ (Norms.sub (Smith.lieRep (Smith.Zp p) n) H)
+'CommutingLifts.LieVertices.Smith.rankperm_of_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.keep {K T : Type} [CommRing K] [Monoid T] (P : T → Prop) :
+  Module.End K (MonoidAlgebra K T)
+'CommutingLifts.LieVertices.Smith.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.keep_of {K T : Type} [CommRing K] [Monoid T] (P : T → Prop) (t : T) :
+  (Smith.keep P) ((MonoidAlgebra.of K T) t) = if P t then (MonoidAlgebra.of K T) t else 0
+'CommutingLifts.LieVertices.Smith.keep_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.firstPart {K B : Type} [CommRing K] (a : B) : Module.End K (Word.W K B)
+'CommutingLifts.LieVertices.Smith.firstPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.firstPart_word {K B : Type} [CommRing K] (a : B) (v : List B) :
+  (Smith.firstPart a) (Word.letterWord K v) = if v.head? = some a then Word.letterWord K v else 0
+'CommutingLifts.LieVertices.Smith.firstPart_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.firstPart_at {K B : Type} [CommRing K] (a : B) (x : Word.W K B) (v : List B) :
+  (Word.atWord v) ((Smith.firstPart a) x) = if v.head? = some a then (Word.atWord v) x else 0
+'CommutingLifts.LieVertices.Smith.firstPart_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.firstPart_comb {K B : Type} [CommRing K] (a : B) (x : List B) (hx : a ∉ x) :
+  (Smith.firstPart a) (Word.comb K (a :: x)) = Word.letterWord K (a :: x)
+'CommutingLifts.LieVertices.Smith.firstPart_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.bracket_firstPart {K B : Type} [CommRing K] {a : B} {s : List B} (hd : s.Nodup)
+  {x : Word.W K B} (hx : x ∈ Word.anchor K a s) : Small.bracketWords ((Smith.firstPart a) x) = x
+'CommutingLifts.LieVertices.Smith.bracket_firstPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.selectLetter {n : ℕ} (a : Dynkin.Letter n) : Module.End ℤ (Smith.A ℤ (Dynkin.Sn n))
+'CommutingLifts.LieVertices.Smith.selectLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.selectLetter_of {n : ℕ} (a : Dynkin.Letter n) (g : Dynkin.Sn n) :
+  (Smith.selectLetter a) ((MonoidAlgebra.of ℤ (Dynkin.Sn n)) g) =
+    if (List.map (⇑g) (Word.standard n)).head? = some a then (MonoidAlgebra.of ℤ (Dynkin.Sn n)) g else 0
+'CommutingLifts.LieVertices.Smith.selectLetter_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.coeffMap_injective {n : ℕ} : Function.Injective ⇑(Smith.coeffMap ℚ (Dynkin.Sn n))
+'CommutingLifts.LieVertices.Smith.coeffMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.read_select {n : ℕ} (a : Dynkin.Letter n) (x : Smith.A ℤ (Dynkin.Sn n)) :
+  (Word.spell (Word.standard n)) ((Smith.coeffMap ℚ (Dynkin.Sn n)) ((Smith.selectLetter a) x)) =
+    (Smith.firstPart a) ((Word.spell (Word.standard n)) ((Smith.coeffMap ℚ (Dynkin.Sn n)) x))
+'CommutingLifts.LieVertices.Smith.read_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.selected_inverse {n : ℕ} (a : Dynkin.Letter n) (hn : 1 ≤ n)
+  (x : ↥(Smith.integralLie n)) : (Smith.selectLetter a) ↑x * Smith.element ℤ n = ↑x
+'CommutingLifts.LieVertices.Smith.selected_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.select_move {n : ℕ} (g : Dynkin.Sn n) (a : Dynkin.Letter n)
+  (x : Smith.A ℤ (Dynkin.Sn n)) :
+  (Smith.selectLetter (g a)) (((Smith.regular ℤ (Dynkin.Sn n)) g) x) =
+    ((Smith.regular ℤ (Dynkin.Sn n)) g) ((Smith.selectLetter a) x)
+'CommutingLifts.LieVertices.Smith.select_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.selected_fixed {n : ℕ} (H : Subgroup (Dynkin.Sn n)) (S : Finset (Dynkin.Letter n))
+  (hs : ∀ (g : ↥H), ∀ a ∈ S, ↑g a ∈ S) {x : ↥(Smith.integralLie n)}
+  (hx : x ∈ Norms.fixed (Norms.sub (Smith.lieRep ℤ n) H)) :
+  ∑ a ∈ S, (Smith.selectLetter a) ↑x ∈ Norms.fixed (Norms.sub (Smith.regular ℤ (Dynkin.Sn n)) H)
+'CommutingLifts.LieVertices.Smith.selected_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.stable_norm {n : ℕ} (H : Subgroup (Dynkin.Sn n)) (S : Finset (Dynkin.Letter n))
+  (hs : ∀ (g : ↥H), ∀ a ∈ S, ↑g a ∈ S) (hn : 1 ≤ n) {x : ↥(Smith.integralLie n)}
+  (hx : x ∈ Norms.fixed (Norms.sub (Smith.lieRep ℤ n) H)) :
+  ↑S.card • x ∈ LinearMap.range (Norms.sub (Smith.lieRep ℤ n) H).norm
+'CommutingLifts.LieVertices.Smith.stable_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.fixed_letter {n : ℕ} (H : Subgroup (Dynkin.Sn n)) (hn : 1 ≤ n) (a : Dynkin.Letter n)
+  (ha : ∀ (g : ↥H), ↑g a = a) :
+  Norms.fixed (Norms.sub (Smith.lieRep ℤ n) H) ≤ LinearMap.range (Norms.sub (Smith.lieRep ℤ n) H).norm
+'CommutingLifts.LieVertices.Smith.fixed_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.n_norm {n : ℕ} (H : Subgroup (Dynkin.Sn n)) (hn : 1 ≤ n) {x : ↥(Smith.integralLie n)}
+  (hx : x ∈ Norms.fixed (Norms.sub (Smith.lieRep ℤ n) H)) :
+  ↑n • x ∈ LinearMap.range (Norms.sub (Smith.lieRep ℤ n) H).norm
+'CommutingLifts.LieVertices.Smith.n_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.ReducedAt (p : ℕ) [Fact (Nat.Prime p)] (n : ℕ) : Prop
+'CommutingLifts.LieVertices.Smith.ReducedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.reduced_at_iff {n : ℕ} (p : ℕ) [Fact (Nat.Prime p)] (hn : 1 ≤ n) :
+  Smith.ReducedAt p n ↔ Smith.NormsAt p n
+'CommutingLifts.LieVertices.Smith.reduced_at_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.ReducedNorms (n : ℕ) : Prop
+'CommutingLifts.LieVertices.Smith.ReducedNorms' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.reduced_iff {n : ℕ} (hn : 1 ≤ n) : Smith.ReducedNorms n ↔ Smith.LocalNorms n
+'CommutingLifts.LieVertices.Smith.reduced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.smith_reduced {n : ℕ} (hn : 1 ≤ n) (h : Smith.ReducedNorms n) :
+  (∀ (H : Subgroup (Dynkin.Sn n)),
+      Norms.fixed (Norms.sub (Smith.lieRep ℤ n) H) = LinearMap.range (Norms.sub (Smith.lieRep ℤ n) H).norm) ∧
+    (∀ (X : Type) [Fintype X] [inst : MulAction (Dynkin.Sn n) X] (u : Smith.Side),
+        Smith.Saturated
+          (LinearMap.range ((Smith.operator u (Smith.Signs.plain (Dynkin.Sn n) X) ℤ) (Smith.element ℤ n)))) ∧
+      ∀ (X : Type) [Fintype X] [inst : MulAction (Dynkin.Sn n) X] (u : Smith.Side) (s : Smith.Signs (Dynkin.Sn n) X)
+        {ι : Type} [Fintype ι] {r : ℕ}
+        (b : Module.Basis.SmithNormalForm (LinearMap.range ((Smith.operator u s ℤ) (Smith.element ℤ n))) ι r),
+        Smith.Profile u s (Smith.element ℤ n) b
+'CommutingLifts.LieVertices.Smith.smith_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Smith.rankperm_reduced {n p : ℕ} [Fact (Nat.Prime p)] (hn : 1 ≤ n) (h : Smith.ReducedAt p n)
+  (H : Subgroup (Dynkin.Sn n)) {U : Type} [AddCommGroup U] [Module (Smith.Zp p) U]
+  (σ : Representation (Smith.Zp p) (↥H) U) (hb : Smith.PPermutation p σ) :
+  Smith.Factors (Norms.sub (Smith.lieRep (Smith.Zp p) n) H) σ ∧
+    Smith.Factors σ (Norms.sub (Smith.lieRep (Smith.Zp p) n) H)
+'CommutingLifts.LieVertices.Smith.rankperm_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]

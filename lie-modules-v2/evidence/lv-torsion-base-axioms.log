@@ -1,0 +1,105 @@
+CommutingLifts.LieVertices.TorsionBase.principal.{u_1, u_2} {R : Type u_1} [CommRing R] (S : Type u_2) [CommRing S]
+  [Algebra R S] (a : R) : TensorProduct R S (R ⧸ Ideal.span {a}) ≃ₗ[S] S ⧸ Ideal.span {(algebraMap R S) a}
+'CommutingLifts.LieVertices.TorsionBase.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.principal_tmul.{u_1, u_2} {R : Type u_1} [CommRing R] (S : Type u_2) [CommRing S]
+  [Algebra R S] (a : R) (s : S) (r : R) :
+  (TorsionBase.principal S a) (s ⊗ₜ[R] (Ideal.Quotient.mk (Ideal.span {a})) r) =
+    (Ideal.Quotient.mk (Ideal.span {(algebraMap R S) a})) (r • s)
+'CommutingLifts.LieVertices.TorsionBase.principal_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.cokernel.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] (S : Type u_2)
+  [CommRing S] [Algebra R S] {M : Type u_3} {N : Type u_4} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+  (F : M →ₗ[R] N) : TensorProduct R S (N ⧸ F.range) ≃ₗ[S] TensorProduct R S N ⧸ (LinearMap.baseChange S F).range
+'CommutingLifts.LieVertices.TorsionBase.cokernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.cokernel_tmul.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] (S : Type u_2)
+  [CommRing S] [Algebra R S] {M : Type u_3} {N : Type u_4} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+  (F : M →ₗ[R] N) (s : S) (x : N) :
+  (TorsionBase.cokernel S F) (s ⊗ₜ[R] Submodule.Quotient.mk x) = Submodule.Quotient.mk (s ⊗ₜ[R] x)
+'CommutingLifts.LieVertices.TorsionBase.cokernel_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.extend.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] (S : Type u_2)
+  [CommRing S] [Algebra R S] {M : Type u_3} {N : Type u_4} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+  (F : M →ₗ[R] N) : N ⧸ F.range →ₗ[R] TensorProduct R S N ⧸ (LinearMap.baseChange S F).range
+'CommutingLifts.LieVertices.TorsionBase.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.extend_mk.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] (S : Type u_2)
+  [CommRing S] [Algebra R S] {M : Type u_3} {N : Type u_4} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+  (F : M →ₗ[R] N) (x : N) : (TorsionBase.extend S F) (Submodule.Quotient.mk x) = Submodule.Quotient.mk (1 ⊗ₜ[R] x)
+'CommutingLifts.LieVertices.TorsionBase.extend_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.extend_localized.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] (S : Type u_2)
+  [CommRing S] [Algebra R S] {M : Type u_3} {N : Type u_4} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+  (F : M →ₗ[R] N) (D : Submonoid R) [IsLocalization D S] : IsLocalizedModule D (TorsionBase.extend S F)
+'CommutingLifts.LieVertices.TorsionBase.extend_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.integer_torsion.{u_1, u_2} (R : Type u_1) (M : Type u_2) [CommRing R]
+  [AddCommGroup M] [Module R M] [Module.Finite ℤ R] : Module.IsTorsion ℤ ↥(Submodule.torsion R M)
+'CommutingLifts.LieVertices.TorsionBase.integer_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.finite_torsion.{u_1, u_2} (R : Type u_1) (M : Type u_2) [CommRing R]
+  [AddCommGroup M] [Module R M] [Module.Finite ℤ R] [Module.Finite R M] : Finite ↥(Submodule.torsion R M)
+'CommutingLifts.LieVertices.TorsionBase.finite_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.finite_cokernel.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommRing R]
+  [AddCommGroup M] [Module R M] [Module.Finite ℤ R] {N : Type u_3} [AddCommGroup N] [Module R N] [Module.Finite R N]
+  (F : M →ₗ[R] N) : Finite ↥(Submodule.torsion R (N ⧸ F.range))
+'CommutingLifts.LieVertices.TorsionBase.finite_cokernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.torsion_map.{u_1, u_2, u_3, u_4} {R : Type u_1} {M : Type u_2} {N : Type u_3}
+  [CommRing R] (D : Submonoid R) (S : Type u_4) [CommRing S] [Algebra R S] [IsLocalization D S] [AddCommGroup M]
+  [Module R M] [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N] (f : M →ₗ[R] N) (x : M)
+  (hx : x ∈ Submodule.torsion R M) : f x ∈ Submodule.torsion S N
+'CommutingLifts.LieVertices.TorsionBase.torsion_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.torsion_iff.{u_1, u_2, u_3, u_4} {R : Type u_1} {M : Type u_2} {N : Type u_3}
+  [CommRing R] (D : Submonoid R) (S : Type u_4) [CommRing S] [Algebra R S] [IsLocalization D S] [AddCommGroup M]
+  [Module R M] [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N] (f : M →ₗ[R] N) [IsDomain R]
+  [IsDomain S] [IsLocalizedModule D f] (x : M) : f x ∈ Submodule.torsion S N ↔ x ∈ Submodule.torsion R M
+'CommutingLifts.LieVertices.TorsionBase.torsion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.restrict.{u_1, u_2, u_3, u_4} {R : Type u_1} {M : Type u_2} {N : Type u_3}
+  [CommRing R] (D : Submonoid R) (S : Type u_4) [CommRing S] [Algebra R S] [IsLocalization D S] [AddCommGroup M]
+  [Module R M] [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N] (f : M →ₗ[R] N) :
+  ↥(Submodule.torsion R M) →ₗ[R] ↥(Submodule.torsion S N)
+'CommutingLifts.LieVertices.TorsionBase.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.restrict_val.{u_1, u_2, u_3, u_4} {R : Type u_1} {M : Type u_2} {N : Type u_3}
+  [CommRing R] (D : Submonoid R) (S : Type u_4) [CommRing S] [Algebra R S] [IsLocalization D S] [AddCommGroup M]
+  [Module R M] [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N] (f : M →ₗ[R] N)
+  (x : ↥(Submodule.torsion R M)) : ↑((TorsionBase.restrict D S f) x) = f ↑x
+'CommutingLifts.LieVertices.TorsionBase.restrict_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.restrict_localized.{u_1, u_2, u_3, u_4} {R : Type u_1} {M : Type u_2}
+  {N : Type u_3} [CommRing R] (D : Submonoid R) (S : Type u_4) [CommRing S] [Algebra R S] [IsLocalization D S]
+  [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N] (f : M →ₗ[R] N)
+  [IsDomain R] [IsDomain S] [IsLocalizedModule D f] : IsLocalizedModule D (TorsionBase.restrict D S f)
+'CommutingLifts.LieVertices.TorsionBase.restrict_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.torsionEquiv.{u_1, u_2, u_3, u_4} {R : Type u_1} {M : Type u_2} {N : Type u_3}
+  [CommRing R] (D : Submonoid R) (S : Type u_4) [CommRing S] [Algebra R S] [IsLocalization D S] [AddCommGroup M]
+  [Module R M] [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N] (f : M →ₗ[R] N) [IsDomain R]
+  [IsDomain S] [IsLocalizedModule D f] : TensorProduct R S ↥(Submodule.torsion R M) ≃ₗ[S] ↥(Submodule.torsion S N)
+'CommutingLifts.LieVertices.TorsionBase.torsionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.torsionEquiv_tmul.{u_1, u_2, u_3, u_4} {R : Type u_1} {M : Type u_2}
+  {N : Type u_3} [CommRing R] (D : Submonoid R) (S : Type u_4) [CommRing S] [Algebra R S] [IsLocalization D S]
+  [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N] (f : M →ₗ[R] N)
+  [IsDomain R] [IsDomain S] [IsLocalizedModule D f] (s : S) (x : ↥(Submodule.torsion R M)) :
+  ↑((TorsionBase.torsionEquiv D S f) (s ⊗ₜ[R] x)) = s • f ↑x
+'CommutingLifts.LieVertices.TorsionBase.torsionEquiv_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.cokernelTorsion.{u_1, u_2, u_3, u_4} {R : Type u_1} {M : Type u_2} {N : Type u_3}
+  [CommRing R] [IsDomain R] (D : Submonoid R) (S : Type u_4) [CommRing S] [IsDomain S] [Algebra R S]
+  [IsLocalization D S] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (F : M →ₗ[R] N) :
+  TensorProduct R S ↥(Submodule.torsion R (N ⧸ F.range)) ≃ₗ[S]
+    ↥(Submodule.torsion S (TensorProduct R S N ⧸ (LinearMap.baseChange S F).range))
+'CommutingLifts.LieVertices.TorsionBase.cokernelTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.cokernelTorsion_tmul.{u_1, u_2, u_3, u_4} {R : Type u_1} {M : Type u_2}
+  {N : Type u_3} [CommRing R] [IsDomain R] (D : Submonoid R) (S : Type u_4) [CommRing S] [IsDomain S] [Algebra R S]
+  [IsLocalization D S] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (F : M →ₗ[R] N) (s : S)
+  (x : ↥(Submodule.torsion R (N ⧸ F.range))) :
+  ↑((TorsionBase.cokernelTorsion D S F) (s ⊗ₜ[R] x)) = s • (TorsionBase.extend S F) ↑x
+'CommutingLifts.LieVertices.TorsionBase.cokernelTorsion_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.cokernelTorsion_mk.{u_1, u_2, u_3, u_4} {R : Type u_1} {M : Type u_2}
+  {N : Type u_3} [CommRing R] [IsDomain R] (D : Submonoid R) (S : Type u_4) [CommRing S] [IsDomain S] [Algebra R S]
+  [IsLocalization D S] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (F : M →ₗ[R] N) (s : S) (x : N)
+  (hx : Submodule.Quotient.mk x ∈ Submodule.torsion R (N ⧸ F.range)) :
+  ↑((TorsionBase.cokernelTorsion D S F) (s ⊗ₜ[R] ⟨Submodule.Quotient.mk x, hx⟩)) = Submodule.Quotient.mk (s ⊗ₜ[R] x)
+'CommutingLifts.LieVertices.TorsionBase.cokernelTorsion_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.atPrime.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {N : Type u_3} [CommRing R]
+  [IsDomain R] (Q : Ideal R) [Q.IsPrime] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (F : M →ₗ[R] N) :
+  TensorProduct R (Localization.AtPrime Q) ↥(Submodule.torsion R (N ⧸ F.range)) ≃ₗ[Localization.AtPrime Q]
+    ↥(Submodule.torsion (Localization.AtPrime Q)
+        (TensorProduct R (Localization.AtPrime Q) N ⧸ (LinearMap.baseChange (Localization.AtPrime Q) F).range))
+'CommutingLifts.LieVertices.TorsionBase.atPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TorsionBase.atPrime_mk.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {N : Type u_3}
+  [CommRing R] [IsDomain R] (Q : Ideal R) [Q.IsPrime] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+  (F : M →ₗ[R] N) (s : Localization.AtPrime Q) (x : N)
+  (hx : Submodule.Quotient.mk x ∈ Submodule.torsion R (N ⧸ F.range)) :
+  ↑((TorsionBase.atPrime Q F) (s ⊗ₜ[R] ⟨Submodule.Quotient.mk x, hx⟩)) = Submodule.Quotient.mk (s ⊗ₜ[R] x)
+'CommutingLifts.LieVertices.TorsionBase.atPrime_mk' depends on axioms: [propext, Classical.choice, Quot.sound]

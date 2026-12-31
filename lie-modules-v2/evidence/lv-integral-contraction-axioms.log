@@ -1,0 +1,283 @@
+CommutingLifts.LieVertices.Flags.Integral.coefficient {D : Type} [PartialOrder D] {l r : D} (x y : Flags.Chain l r) : ℤ
+'CommutingLifts.LieVertices.Flags.Integral.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.rat {D : Type} [PartialOrder D] {l r : D} (x y : Flags.Chain l r) :
+  ↑(Flags.Integral.coefficient x y) = Flags.incidence ℚ ↑y ↑x
+'CommutingLifts.LieVertices.Flags.Integral.rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.nonzero {D : Type} [PartialOrder D] {l r : D} {x y : Flags.Chain l r}
+  (h : Flags.Integral.coefficient x y ≠ 0) : Flags.Adds ↑x ↑y
+'CommutingLifts.LieVertices.Flags.Integral.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.unit {D : Type} [PartialOrder D] {l r : D} {x y : Flags.Chain l r}
+  (h : Flags.Adds ↑x ↑y) : IsUnit (Flags.Integral.coefficient x y)
+'CommutingLifts.LieVertices.Flags.Integral.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.tensor {D : Type} [PartialOrder D] {l m r : D} (x u : Flags.Chain l m)
+  (y v : Flags.Chain m r) :
+  Flags.Integral.coefficient (Flags.Cut.concat x y) (Flags.Cut.concat u v) =
+    (if y = v then Flags.Integral.coefficient x u else 0) +
+      if x = u then (-1) ^ ((↑x).card - 1) * Flags.Integral.coefficient y v else 0
+'CommutingLifts.LieVertices.Flags.Integral.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.cancel {D : Type} [PartialOrder D] {l r : D} [Fintype D]
+  (x y : Flags.Chain l r) : ∑ z, Flags.Integral.coefficient x z * Flags.Integral.coefficient z y = 0
+'CommutingLifts.LieVertices.Flags.Integral.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.boundary {D : Type} [PartialOrder D] (R : Type) [CommRing R] (l r : D) :
+  Matrix (Flags.Chain l r) (Flags.Chain l r) R
+'CommutingLifts.LieVertices.Flags.Integral.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.d {D : Type} [PartialOrder D] [Fintype D] (R : Type) [CommRing R] (l r : D) :
+  Module.End R (Flags.Chain l r → R)
+'CommutingLifts.LieVertices.Flags.Integral.d' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.d_apply {D : Type} [PartialOrder D] {l r : D} [Fintype D] (R : Type)
+  [CommRing R] (v : Flags.Chain l r → R) (x : Flags.Chain l r) :
+  (Flags.Integral.d R l r) v x = ∑ y, ↑(Flags.Integral.coefficient x y) * v y
+'CommutingLifts.LieVertices.Flags.Integral.d_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.boundary_sq {D : Type} [PartialOrder D] [Fintype D] (R : Type) [CommRing R]
+  (l r : D) : Flags.Integral.boundary R l r * Flags.Integral.boundary R l r = 0
+'CommutingLifts.LieVertices.Flags.Integral.boundary_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.d_sq {D : Type} [PartialOrder D] {l r : D} [Fintype D] (R : Type) [CommRing R]
+  (v : Flags.Chain l r → R) : (Flags.Integral.d R l r) ((Flags.Integral.d R l r) v) = 0
+'CommutingLifts.LieVertices.Flags.Integral.d_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.triangular (R : Type) [CommRing R] {I : Type} [Fintype I] [DecidableEq I]
+  (M : Matrix I I R) (w : I → ℕ) (diagonal : ∀ (i : I), IsUnit (M i i))
+  (lower : ∀ (i j : I), M i j ≠ 0 → i = j ∨ w i < w j) : IsUnit M.det
+'CommutingLifts.LieVertices.Flags.Integral.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Low {D : Type} [PartialOrder D] {l r : D} (a : Flags.Rule l r) : Type
+'CommutingLifts.LieVertices.Flags.Integral.Low' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.minor {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) : Matrix (Flags.Integral.Low a) (Flags.Integral.Low a) R
+'CommutingLifts.LieVertices.Flags.Integral.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.minor_det {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] : IsUnit (Flags.Integral.minor R a).det
+'CommutingLifts.LieVertices.Flags.Integral.minor_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.place (R : Type) [CommRing R] {I J : Type} (f : I → J)
+  (hf : Function.Injective f) : (I → R) →ₗ[R] J → R
+'CommutingLifts.LieVertices.Flags.Integral.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.place_at (R : Type) [CommRing R] {I J : Type} (f : I → J)
+  (hf : Function.Injective f) (x : I → R) (i : I) : (Flags.Integral.place R f hf) x (f i) = x i
+'CommutingLifts.LieVertices.Flags.Integral.place_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.place_else (R : Type) [CommRing R] {I J : Type} (f : I → J)
+  (hf : Function.Injective f) (x : I → R) {j : J} (hj : j ∉ Set.range f) : (Flags.Integral.place R f hf) x j = 0
+'CommutingLifts.LieVertices.Flags.Integral.place_else' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.place_eq (R : Type) [CommRing R] {I J : Type} (f : I → J)
+  (hf : Function.Injective f) (x : J → R) (hx : ∀ j ∉ Set.range f, x j = 0) : (Flags.Integral.place R f hf) (x ∘ f) = x
+'CommutingLifts.LieVertices.Flags.Integral.place_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.lows {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) : (Flags.Chain l r → R) →ₗ[R] Flags.Integral.Low a → R
+'CommutingLifts.LieVertices.Flags.Integral.lows' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.high {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) : (Flags.Integral.Low a → R) →ₗ[R] Flags.Chain l r → R
+'CommutingLifts.LieVertices.Flags.Integral.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.high_at {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) (x : Flags.Integral.Low a → R) (i : Flags.Integral.Low a) :
+  (Flags.Integral.high R a) x (a.mate i) = x i
+'CommutingLifts.LieVertices.Flags.Integral.high_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.high_else {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) (x : Flags.Integral.Low a → R) {y : Flags.Chain l r} (h : y ∉ Set.range a.mate) :
+  (Flags.Integral.high R a) x y = 0
+'CommutingLifts.LieVertices.Flags.Integral.high_else' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.high_boundary {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] (x : Flags.Integral.Low a → R) :
+  (Flags.Integral.lows R a) ((Flags.Integral.d R l r) ((Flags.Integral.high R a) x)) =
+    (Flags.Integral.minor R a).mulVecLin x
+'CommutingLifts.LieVertices.Flags.Integral.high_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.homotopy {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] : Module.End R (Flags.Chain l r → R)
+'CommutingLifts.LieVertices.Flags.Integral.homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.clear {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] (x : Flags.Chain l r → R) :
+  (Flags.Integral.lows R a) ((Flags.Integral.d R l r) ((Flags.Integral.homotopy R a) x)) = (Flags.Integral.lows R a) x
+'CommutingLifts.LieVertices.Flags.Integral.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.high_unique {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] (x : Flags.Chain l r → R) (h : ∀ i ∉ Set.range a.mate, x i = 0) :
+  (Flags.Integral.homotopy R a) ((Flags.Integral.d R l r) x) = x
+'CommutingLifts.LieVertices.Flags.Integral.high_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.High {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) (x : Flags.Chain l r → R) : Prop
+'CommutingLifts.LieVertices.Flags.Integral.High' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Vanishes {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) (x : Flags.Chain l r → R) : Prop
+'CommutingLifts.LieVertices.Flags.Integral.Vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.ClosedUp {D : Type} [PartialOrder D] {l r : D} (a : Flags.Rule l r) : Prop
+'CommutingLifts.LieVertices.Flags.Integral.ClosedUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.High.vanishes {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) {x : Flags.Chain l r → R} (hx : Flags.Integral.High R a x) : Flags.Integral.Vanishes R a x
+'CommutingLifts.LieVertices.Flags.Integral.High.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.High.lows_zero {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) {x : Flags.Chain l r → R} (hx : Flags.Integral.High R a x) : (Flags.Integral.lows R a) x = 0
+'CommutingLifts.LieVertices.Flags.Integral.High.lows_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.high_of_zero {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) {x : Flags.Chain l r → R} (hx : Flags.Integral.Vanishes R a x)
+  (hz : (Flags.Integral.lows R a) x = 0) : Flags.Integral.High R a x
+'CommutingLifts.LieVertices.Flags.Integral.high_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.homotopy_high {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] (x : Flags.Chain l r → R) : Flags.Integral.High R a ((Flags.Integral.homotopy R a) x)
+'CommutingLifts.LieVertices.Flags.Integral.homotopy_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.homotopy_zero {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] {x : Flags.Chain l r → R} (h : (Flags.Integral.lows R a) x = 0) :
+  (Flags.Integral.homotopy R a) x = 0
+'CommutingLifts.LieVertices.Flags.Integral.homotopy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.homotopy_sq {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] (x : Flags.Chain l r → R) :
+  (Flags.Integral.homotopy R a) ((Flags.Integral.homotopy R a) x) = 0
+'CommutingLifts.LieVertices.Flags.Integral.homotopy_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.vanishes_d {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] (up : Flags.Integral.ClosedUp a) {x : Flags.Chain l r → R}
+  (hx : Flags.Integral.Vanishes R a x) : Flags.Integral.Vanishes R a ((Flags.Integral.d R l r) x)
+'CommutingLifts.LieVertices.Flags.Integral.vanishes_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.reduce {D : Type} [PartialOrder D] (R : Type) [CommRing R] [Fintype D]
+  (l r : D) (a : Flags.Rule l r) : Module.End R (Flags.Chain l r → R)
+'CommutingLifts.LieVertices.Flags.Integral.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.reduce_apply {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] (x : Flags.Chain l r → R) :
+  (Flags.Integral.reduce R l r a) x =
+    x - (Flags.Integral.d R l r) ((Flags.Integral.homotopy R a) x) -
+      (Flags.Integral.homotopy R a) ((Flags.Integral.d R l r) x)
+'CommutingLifts.LieVertices.Flags.Integral.reduce_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.reduce_low {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] (x : Flags.Chain l r → R) :
+  (Flags.Integral.lows R a) ((Flags.Integral.reduce R l r a) x) = 0
+'CommutingLifts.LieVertices.Flags.Integral.reduce_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.reduce_cell {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] (up : Flags.Integral.ClosedUp a) (x : Flags.Chain l r → R) (i : Flags.Chain l r)
+  (hi : a.point i = none) : (Flags.Integral.reduce R l r a) x i = x i
+'CommutingLifts.LieVertices.Flags.Integral.reduce_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.reduce_boundary {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] (x : Flags.Chain l r → R) :
+  (Flags.Integral.d R l r) ((Flags.Integral.reduce R l r a) x) =
+    (Flags.Integral.reduce R l r a) ((Flags.Integral.d R l r) x)
+'CommutingLifts.LieVertices.Flags.Integral.reduce_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.reduce_zero {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] (up : Flags.Integral.ClosedUp a) {x : Flags.Chain l r → R}
+  (hx : Flags.Integral.Vanishes R a x) : (Flags.Integral.reduce R l r a) x = 0
+'CommutingLifts.LieVertices.Flags.Integral.reduce_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.contraction {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] (up : Flags.Integral.ClosedUp a) {x : Flags.Chain l r → R}
+  (hx : Flags.Integral.Vanishes R a x) :
+  (Flags.Integral.d R l r) ((Flags.Integral.homotopy R a) x) +
+      (Flags.Integral.homotopy R a) ((Flags.Integral.d R l r) x) =
+    x
+'CommutingLifts.LieVertices.Flags.Integral.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing {D : Type} [PartialOrder D] {l r : D} {I : Type} (a : Flags.Rule l r)
+  (f : I → Flags.Chain l r) : Prop
+'CommutingLifts.LieVertices.Flags.Integral.Listing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.read {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  {I : Type} (f : I → Flags.Chain l r) : (Flags.Chain l r → R) →ₗ[R] I → R
+'CommutingLifts.LieVertices.Flags.Integral.Listing.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.back {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f) :
+  (I → R) →ₗ[R] Flags.Chain l r → R
+'CommutingLifts.LieVertices.Flags.Integral.Listing.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.edge {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f) :
+  Module.End R (I → R)
+'CommutingLifts.LieVertices.Flags.Integral.Listing.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.identity {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f) (x : I → R) :
+  (Flags.Integral.Listing.read R f) ((Flags.Integral.Listing.back R b) x) = x
+'CommutingLifts.LieVertices.Flags.Integral.Listing.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.vanish {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  {a : Flags.Rule l r} {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f) (x : Flags.Chain l r → R) :
+  Flags.Integral.Vanishes R a (x - (Flags.Integral.place R f ⋯) ((Flags.Integral.Listing.read R f) x))
+'CommutingLifts.LieVertices.Flags.Integral.Listing.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.reconstruct {D : Type} [PartialOrder D] {l r : D} (R : Type)
+  [CommRing R] {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f)
+  (x : Flags.Chain l r → R) :
+  (Flags.Integral.Listing.back R b) ((Flags.Integral.Listing.read R f) x) = (Flags.Integral.reduce R l r a) x
+'CommutingLifts.LieVertices.Flags.Integral.Listing.reconstruct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.read_edge {D : Type} [PartialOrder D] {l r : D} (R : Type)
+  [CommRing R] {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f)
+  (x : Flags.Chain l r → R) :
+  (Flags.Integral.Listing.read R f) ((Flags.Integral.d R l r) x) =
+    (Flags.Integral.Listing.edge R b) ((Flags.Integral.Listing.read R f) x)
+'CommutingLifts.LieVertices.Flags.Integral.Listing.read_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.back_edge {D : Type} [PartialOrder D] {l r : D} (R : Type)
+  [CommRing R] {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f)
+  (x : I → R) :
+  (Flags.Integral.d R l r) ((Flags.Integral.Listing.back R b) x) =
+    (Flags.Integral.Listing.back R b) ((Flags.Integral.Listing.edge R b) x)
+'CommutingLifts.LieVertices.Flags.Integral.Listing.back_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.square {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f) (x : I → R) :
+  (Flags.Integral.Listing.edge R b) ((Flags.Integral.Listing.edge R b) x) = 0
+'CommutingLifts.LieVertices.Flags.Integral.Listing.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.retract {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f)
+  (x : Flags.Chain l r → R) :
+  (Flags.Integral.Listing.back R b) ((Flags.Integral.Listing.read R f) x) +
+      ((Flags.Integral.d R l r) ((Flags.Integral.homotopy R a) x) +
+        (Flags.Integral.homotopy R a) ((Flags.Integral.d R l r) x)) =
+    x
+'CommutingLifts.LieVertices.Flags.Integral.Listing.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.read_homotopy {D : Type} [PartialOrder D] {l r : D} (R : Type)
+  [CommRing R] {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f)
+  (x : Flags.Chain l r → R) : (Flags.Integral.Listing.read R f) ((Flags.Integral.homotopy R a) x) = 0
+'CommutingLifts.LieVertices.Flags.Integral.Listing.read_homotopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.homotopy_back {D : Type} [PartialOrder D] {l r : D} (R : Type)
+  [CommRing R] {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f)
+  (x : I → R) : (Flags.Integral.homotopy R a) ((Flags.Integral.Listing.back R b) x) = 0
+'CommutingLifts.LieVertices.Flags.Integral.Listing.homotopy_back' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.edge_matrix {D : Type} [PartialOrder D] {l r : D} (R : Type)
+  [CommRing R] {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f)
+  [Fintype I] (x : I → R) (i : I) :
+  (Flags.Integral.Listing.edge R b) x i = ∑ j, ↑(Flags.Integral.coefficient (f i) (f j)) * x j
+'CommutingLifts.LieVertices.Flags.Integral.Listing.edge_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Degree (R : Type) [CommRing R] {J : Type} (w : J → ℤ) (n : ℤ) (x : J → R) :
+  Prop
+'CommutingLifts.LieVertices.Flags.Integral.Degree' does not depend on any axioms
+CommutingLifts.LieVertices.Flags.Integral.grade {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R] (n : ℤ)
+  (x : Flags.Chain l r → R) (i : Flags.Chain l r) : R
+'CommutingLifts.LieVertices.Flags.Integral.grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.d_grade {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  [Fintype D] (n : ℤ) (x : Flags.Chain l r → R) :
+  (Flags.Integral.d R l r) (Flags.Integral.grade R n x) = Flags.Integral.grade R (n - 1) ((Flags.Integral.d R l r) x)
+'CommutingLifts.LieVertices.Flags.Integral.d_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.fixed_grade {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (n : ℤ) (x : Flags.Chain l r → R) : Flags.Integral.grade R n x = x ↔ Flags.Integral.Degree R Flags.rank n x
+'CommutingLifts.LieVertices.Flags.Integral.fixed_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.d_degree {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  [Fintype D] {x : Flags.Chain l r → R} {n : ℤ} (hx : Flags.Integral.Degree R Flags.rank n x) :
+  Flags.Integral.Degree R Flags.rank (n - 1) ((Flags.Integral.d R l r) x)
+'CommutingLifts.LieVertices.Flags.Integral.d_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.identify {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] {x y : Flags.Chain l r → R} (hi : Flags.Integral.High R a y)
+  (he : ∀ (i : Flags.Chain l r), a.Upper i → (Flags.Integral.d R l r) y i = x i) : (Flags.Integral.homotopy R a) x = y
+'CommutingLifts.LieVertices.Flags.Integral.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.homotopy_grade {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] (n : ℤ) (x : Flags.Chain l r → R) :
+  (Flags.Integral.homotopy R a) (Flags.Integral.grade R n x) =
+    Flags.Integral.grade R (n + 1) ((Flags.Integral.homotopy R a) x)
+'CommutingLifts.LieVertices.Flags.Integral.homotopy_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.homotopy_degree {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] {x : Flags.Chain l r → R} {n : ℤ} (hx : Flags.Integral.Degree R Flags.rank n x) :
+  Flags.Integral.Degree R Flags.rank (n + 1) ((Flags.Integral.homotopy R a) x)
+'CommutingLifts.LieVertices.Flags.Integral.homotopy_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.reduce_degree {D : Type} [PartialOrder D] {l r : D} (R : Type) [CommRing R]
+  (a : Flags.Rule l r) [Fintype D] {x : Flags.Chain l r → R} {n : ℤ} (hx : Flags.Integral.Degree R Flags.rank n x) :
+  Flags.Integral.Degree R Flags.rank n ((Flags.Integral.reduce R l r a) x)
+'CommutingLifts.LieVertices.Flags.Integral.reduce_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.place_degree {D : Type} [PartialOrder D] {l r : D} (R : Type)
+  [CommRing R] {a : Flags.Rule l r} {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f) {x : I → R}
+  {n : ℤ} (hx : Flags.Integral.Degree R (Flags.rank ∘ f) n x) :
+  Flags.Integral.Degree R Flags.rank n ((Flags.Integral.place R f ⋯) x)
+'CommutingLifts.LieVertices.Flags.Integral.Listing.place_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.back_degree {D : Type} [PartialOrder D] {l r : D} (R : Type)
+  [CommRing R] {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f)
+  {x : I → R} {n : ℤ} (hx : Flags.Integral.Degree R (Flags.rank ∘ f) n x) :
+  Flags.Integral.Degree R Flags.rank n ((Flags.Integral.Listing.back R b) x)
+'CommutingLifts.LieVertices.Flags.Integral.Listing.back_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Integral.Listing.edge_degree {D : Type} [PartialOrder D] {l r : D} (R : Type)
+  [CommRing R] {a : Flags.Rule l r} [Fintype D] {I : Type} {f : I → Flags.Chain l r} (b : Flags.Integral.Listing a f)
+  {x : I → R} {n : ℤ} (hx : Flags.Integral.Degree R (Flags.rank ∘ f) n x) :
+  Flags.Integral.Degree R (Flags.rank ∘ f) (n - 1) ((Flags.Integral.Listing.edge R b) x)
+'CommutingLifts.LieVertices.Flags.Integral.Listing.edge_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

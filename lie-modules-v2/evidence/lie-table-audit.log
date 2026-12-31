@@ -1,0 +1,16 @@
+Degree 8 in characteristic 2. All 6 rows match.
+  Multiplicities [0, 0, 2, 1, 8, 4]
+  Copies and types in this stratum 15 4
+Degree 5 in characteristic 5. All 6 rows match.
+  (5) and (2,1,1,1) share (1, 0). The later column test vanishes on the earlier module.
+  (3,2) and (2,2,1) share (5, 1). The later column test vanishes on the earlier module.
+  Multiplicities [0, 0, 1, 1, 1, 0]
+  Copies and types in this stratum 3 3
+Degree 9 in characteristic 3. All 16 rows match.
+  (9) and (5,4) share (1, 0). The later column test vanishes on the earlier module.
+  (7,2) and (4,3,1,1) share (27, 3). The later column test vanishes on the earlier module.
+  (7,1,1) and (4,3,2) share (21, 2). The later column test vanishes on the earlier module.
+  (5,3,1) and (3,2,2,1,1) share (162, 18). The later column test vanishes on the earlier module.
+  (5,2,1,1) and (4,2,2,1) share (189, 21). The later column test vanishes on the earlier module.
+  Multiplicities [0, 0, 3, 2, 5, 3, 0, 18, 4, 21, 1, 2, 3, 21, 4, 18]
+  Copies and types in this stratum 105 13

@@ -1,0 +1,78 @@
+CommutingLifts.LieVertices.Adjacent.cap (e : ℕ → ℕ) (k : ℕ) : ℕ → ℕ
+'CommutingLifts.LieVertices.Adjacent.cap' does not depend on any axioms
+CommutingLifts.LieVertices.Adjacent.cap_sum (e : ℕ → ℕ) (k n : ℕ) :
+  Adjacent.cap e k n = ∑ i ∈ Finset.range n, if e i < k then 1 else 0
+'CommutingLifts.LieVertices.Adjacent.cap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Slots (e : ℕ → ℕ) (k n : ℕ) : Type
+'CommutingLifts.LieVertices.Adjacent.Slots' does not depend on any axioms
+CommutingLifts.LieVertices.Adjacent.cap_slots (e : ℕ → ℕ) (k n : ℕ) :
+  Fintype.card (Adjacent.Slots e k n) = Adjacent.cap e k n
+'CommutingLifts.LieVertices.Adjacent.cap_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.colour {e : ℕ → ℕ} {k n : ℕ} {X : Type} [Fintype X] (h : Adjacent.Depth e n)
+  (pos : X → ℕ) (bound : ∀ (x : X), pos x < n) (hp : Function.Injective pos) (row : X → ℕ) (hi : ∀ (x : X), row x < k)
+  (cross : ∀ (x y : X), Adjacent.start e (pos x) = Adjacent.start e (pos y) → row x = row y → x = y) :
+  Fintype.card X ≤ Adjacent.cap e k n
+'CommutingLifts.LieVertices.Adjacent.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Cross {n : ℕ} (t : Polytabloid.Tableau n) (e : Packed.Profile) (g : Dynkin.Sn n) :
+  Prop
+'CommutingLifts.LieVertices.Packed.Cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.kill_row {n : ℕ} {e : Packed.Profile} (t : Polytabloid.Tableau n) (K : Type) [Field K]
+  (he : Adjacent.Depth (Packed.depth e) n) (g : Dynkin.Sn n) (hg : ¬Packed.Cross t e g) :
+  Packed.alternatingElt K n e • t.delta K (t.tab g) = 0
+'CommutingLifts.LieVertices.Packed.kill_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.kill_all {n : ℕ} {e : Packed.Profile} (t : Polytabloid.Tableau n) (K : Type) [Field K]
+  (he : Adjacent.Depth (Packed.depth e) n) (h : ∀ (g : Dynkin.Sn n), ¬Packed.Cross t e g) (v : t.Space K) :
+  Packed.alternatingElt K n e • v = 0
+'CommutingLifts.LieVertices.Packed.kill_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.kill_quot {R M : Type} [Ring R] [AddCommGroup M] [Module R M] (S : Submodule R M)
+  (T : Submodule R ↥S) (a : R) (ha : ∀ (x : M), a • x = 0) (v : ↥S ⧸ T) : a • v = 0
+'CommutingLifts.LieVertices.Packed.kill_quot' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.crossed {K : Type} [Field K] {n : ℕ} {e : Packed.Profile} (t : Polytabloid.Tableau n)
+  (he : Adjacent.Depth (Packed.depth e) n) {v : t.SimpleQuot K} (hv : Packed.alternatingElt K n e • v ≠ 0) :
+  ∃ g, Packed.Cross t e g
+'CommutingLifts.LieVertices.Packed.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.nonzero {K : Type} [Field K] {n d : ℕ} (f : Dynkin.GroupRing K n →ₐ[K] Packed.Mat K d)
+  {a : Dynkin.GroupRing K n} (h : Matrix.rank (f a) = 1) : ∃ v, a • v ≠ 0
+'CommutingLifts.LieVertices.Packed.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.vanish {K : Type} [Field K] {n d : ℕ} {f : Dynkin.GroupRing K n →ₐ[K] Packed.Mat K d}
+  {a : Dynkin.GroupRing K n} (h : f a = 0) (x : Packed.Space f) : a • x = 0
+'CommutingLifts.LieVertices.Packed.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.prefixSum (w : List ℕ) : ℕ → ℕ
+'CommutingLifts.LieVertices.Packed.prefixSum' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.possible (n : ℕ) (e : Packed.Profile) (w : List ℕ) : Bool
+'CommutingLifts.LieVertices.Packed.possible' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.prefix_card {n : ℕ} {w : List ℕ} (hw : w.sum = n) (k : ℕ) :
+  Fintype.card ((Polytabloid.Tableau.ofList w hw).TopRows k) = Packed.prefixSum w k
+'CommutingLifts.LieVertices.Packed.prefix_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.idx_inj {n : ℕ} : Function.Injective Packed.idx
+'CommutingLifts.LieVertices.Packed.idx_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.cross_cap {n : ℕ} (t : Polytabloid.Tableau n) {e : Packed.Profile} {g : Dynkin.Sn n}
+  (h : Adjacent.Depth (Packed.depth e) n) (hc : Packed.Cross t e g) (k : ℕ) :
+  Fintype.card (t.TopRows k) ≤ Adjacent.cap (Packed.depth e) k n
+'CommutingLifts.LieVertices.Packed.cross_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.possible_of_marker {K : Type} [Field K] {n : ℕ} {e : Packed.Profile} {w : List ℕ}
+  (hw : w.sum = n) (h : Adjacent.Depth (Packed.depth e) n) {v : (Polytabloid.Tableau.ofList w hw).SimpleQuot K}
+  (hv : Packed.alternatingElt K n e • v ≠ 0) : Packed.possible n e w = true
+'CommutingLifts.LieVertices.Packed.possible_of_marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.mul_congr {A U V : Type} [Ring A] [AddCommGroup U] [AddCommGroup V] [Module A U]
+  [Module A V] (K : Type) [Field K] [Algebra K A] [Module K U] [Module K V] [IsScalarTower K A U] [IsScalarTower K A V]
+  (f : U ≃ₗ[A] V) (a : A) :
+  Module.finrank K ↥(LinearMap.range ((Algebra.lsmul K K U) a)) =
+    Module.finrank K ↥(LinearMap.range ((Algebra.lsmul K K V) a))
+'CommutingLifts.LieVertices.Packed.mul_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.count {n p : ℕ} (K : Type) [Field K] (μ : Labels.Shapes n p) : ℕ
+'CommutingLifts.LieVertices.Packed.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.marked {n p : ℕ} (K : Type) [Field K] (μ : Labels.Shapes n p) (e : Packed.Profile) :
+  Prop
+'CommutingLifts.LieVertices.Packed.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Known {n p : ℕ} (K : Type) [Field K] (u : Packed.Entry) (μ : Labels.Shapes n p) : Prop
+'CommutingLifts.LieVertices.Packed.Known' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Entry.labels {K : Type} [Field K] {n : ℕ} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  {u : Packed.Entry} (h : Packed.Entry.Correct K n u) : ∃ μ, Packed.Known K u μ
+'CommutingLifts.LieVertices.Packed.Entry.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.distinct (u v : Packed.Entry) : Bool
+'CommutingLifts.LieVertices.Packed.distinct' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Packed.Known.separate {K : Type} [Field K] {n p : ℕ} {μ ν : Labels.Shapes n p}
+  {u v : Packed.Entry} (hu : Packed.Known K u μ) (hv : Packed.Known K v ν) (h : Packed.distinct u v = true) :
+  Labels.rows μ ≠ Labels.rows ν
+'CommutingLifts.LieVertices.Packed.Known.separate' depends on axioms: [propext, Classical.choice, Quot.sound]

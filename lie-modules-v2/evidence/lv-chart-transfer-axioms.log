@@ -1,0 +1,321 @@
+CommutingLifts.LieVertices.ChartTransfer.tensor {R A U : Type} [CommRing R] [AddCommGroup A] [Module R A] (S M : Type)
+  [CommRing S] [Algebra R S] [AddCommGroup M] [Module R M] [AddCommGroup U] [Module R U] [Module S U]
+  [IsScalarTower R S U] (f : A →ₗ[R] U) : TensorProduct R A M →ₗ[R] TensorProduct S U (TensorProduct R S M)
+'CommutingLifts.LieVertices.ChartTransfer.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.tensor_tmul {R A U : Type} [CommRing R] [AddCommGroup A] [Module R A]
+  (S M : Type) [CommRing S] [Algebra R S] [AddCommGroup M] [Module R M] [AddCommGroup U] [Module R U] [Module S U]
+  [IsScalarTower R S U] (f : A →ₗ[R] U) (x : A) (y : M) :
+  (ChartTransfer.tensor S M f) (x ⊗ₜ[R] y) = f x ⊗ₜ[S] (1 ⊗ₜ[R] y)
+'CommutingLifts.LieVertices.ChartTransfer.tensor_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.tensor_localized {R A U : Type} [CommRing R] [AddCommGroup A] [Module R A]
+  (S M : Type) [CommRing S] [Algebra R S] [AddCommGroup M] [Module R M] [AddCommGroup U] [Module R U] [Module S U]
+  [IsScalarTower R S U] (f : A →ₗ[R] U) (D : Submonoid R) [IsLocalizedModule D f] :
+  IsLocalizedModule D (ChartTransfer.tensor S M f)
+'CommutingLifts.LieVertices.ChartTransfer.tensor_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.tensor_move {R S G A M U : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [AddCommGroup A] [Module R A] [AddCommGroup M] [Module R M] [AddCommGroup U] [Module R U] [Module S U]
+  [IsScalarTower R S U] {ρ : Higher.Rep R G A} (τ : Higher.Rep R G M) {σ : Higher.Rep S G U} (f : A →ₗ[R] U)
+  (move : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x)) (g : G) (z : TensorProduct R A M) :
+  (ChartTransfer.tensor S M f) (((Representation.tprod ρ τ) g) z) =
+    ((Representation.tprod σ (CycleCount.baseRep S τ)) g) ((ChartTransfer.tensor S M f) z)
+'CommutingLifts.LieVertices.ChartTransfer.tensor_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.base_power {R G M X : Type} [CommRing R] [Group G] [AddCommGroup M]
+  [Module R M] [MulAction G X] {τ : Higher.Rep R G M} (b : Higher.Monomial τ X) (S : Type) [CommRing S] [Algebra R S]
+  {m : ℕ} (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1) (g : G) (x : X) : (CycleCount.base b S).c g x ^ m = 1
+'CommutingLifts.LieVertices.ChartTransfer.base_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.restrict {S G M X : Type} [CommRing S] [Group G] [AddCommGroup M] [Module S M]
+  [MulAction G X] {τ : Higher.Rep S G M} (b : Higher.Monomial τ X) (P : Subgroup G) : Higher.Monomial (Norms.sub τ P) X
+'CommutingLifts.LieVertices.ChartTransfer.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.restrict_power {S G M X : Type} [CommRing S] [Group G] [AddCommGroup M]
+  [Module S M] [MulAction G X] {τ : Higher.Rep S G M} (b : Higher.Monomial τ X) (P : Subgroup G) {m : ℕ}
+  (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1) (g : ↥P) (x : X) : (ChartTransfer.restrict b P).c g x ^ m = 1
+'CommutingLifts.LieVertices.ChartTransfer.restrict_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.sylow_subgroup {S G U : Type} [CommRing S] [Group G] [Fintype G]
+  [AddCommGroup U] [Module S U] {p : ℕ} [Fact (Nat.Prime p)] (σ : Higher.Rep S G U)
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* G),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i))
+  (P : Sylow p G) (J : Subgroup ↥↑P) : Higher.ByRestriction (Higher.PrimeLine.B p) (Norms.sub (Norms.sub σ ↑P) J)
+'CommutingLifts.LieVertices.ChartTransfer.sylow_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.stabilizer_restriction {S G U : Type} [CommRing S] [Group G] [Fintype G]
+  [AddCommGroup U] [Module S U] {p : ℕ} [Fact (Nat.Prime p)] (σ : Higher.Rep S G U)
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* G),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i))
+  {X : Type} [MulAction G X] (P : Sylow p G) (x : X) :
+  Higher.ByRestriction (Higher.PrimeLine.B p) (Norms.sub (Norms.sub σ ↑P) (MulAction.stabilizer (↥↑P) x))
+'CommutingLifts.LieVertices.ChartTransfer.stabilizer_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.index_unit {S G : Type} [CommRing S] [IsLocalRing S] [Group G] [Finite G]
+  {p : ℕ} [Fact (Nat.Prime p)] (hp : ¬IsUnit ↑p) (P : Sylow p G) : IsUnit ↑(↑P).index
+'CommutingLifts.LieVertices.ChartTransfer.index_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.factors {S G U V X : Type} [CommRing S] [IsDomain S] [IsPrincipalIdealRing S]
+  [IsLocalRing S] [Group G] [Fintype G] [AddCommGroup U] [Module S U] [AddCommGroup V] [Module S V] [Fintype X]
+  [MulAction G X] {p m : ℕ} [Fact (Nat.Prime p)] (hp : ¬IsUnit ↑p) (hne : ↑p ≠ 0) (σ : Higher.Rep S G U)
+  {τ : Higher.Rep S G V} (b : Higher.Monomial τ X) (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1)
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* G),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i))
+  (n : ℕ) :
+  Higher.HasFactors (↑p) (Higher.Character.extra S (Higher.PrimeLine.s p) m)
+    (Higher.GroupH (Representation.tprod σ τ) (n + 1))
+'CommutingLifts.LieVertices.ChartTransfer.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.killed {S G U V X : Type} [CommRing S] [IsDomain S] [IsPrincipalIdealRing S]
+  [IsLocalRing S] [Group G] [Fintype G] [AddCommGroup U] [Module S U] [AddCommGroup V] [Module S V] [Fintype X]
+  [MulAction G X] {p m : ℕ} [Fact (Nat.Prime p)] (hp : ¬IsUnit ↑p) (hne : ↑p ≠ 0) (σ : Higher.Rep S G U)
+  {τ : Higher.Rep S G V} (b : Higher.Monomial τ X) (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1)
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* G),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i))
+  (n : ℕ) (x : Higher.GroupH (Representation.tprod σ τ) (n + 1)) : ↑p • x = 0
+'CommutingLifts.LieVertices.ChartTransfer.killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.chart_local {R S G A M U X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Fintype G] [AddCommGroup A] [Module R A] [AddCommGroup M] [Module R M] [AddCommGroup U] [Module R U]
+  [Module S U] [IsScalarTower R S U] [Fintype X] [MulAction G X] {p m : ℕ} [Fact (Nat.Prime p)] [IsDomain S]
+  [IsPrincipalIdealRing S] [IsLocalRing S] (D : Submonoid R) (hp : ¬IsUnit ↑p) (hne : ↑p ≠ 0) (ρ : Higher.Rep R G A)
+  {τ : Higher.Rep R G M} (b : Higher.Monomial τ X) (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1) (σ : Higher.Rep S G U)
+  (f : A →ₗ[R] U) [IsLocalizedModule D f] (move : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x))
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* G),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i)) :
+  Higher.Chart D (Representation.tprod ρ τ) p m
+'CommutingLifts.LieVertices.ChartTransfer.chart_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.prime_nonunit {R : Type} [CommRing R] (S : Type) [CommRing S] [Algebra R S]
+  (Q : Ideal R) [Q.IsPrime] [IsLocalization.AtPrime S Q] {p : ℕ} (hQ : ↑p ∈ Q) : ¬IsUnit ↑p
+'CommutingLifts.LieVertices.ChartTransfer.prime_nonunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.prime_nonzero {R : Type} [CommRing R] (S : Type) [CommRing S] [Algebra R S]
+  (Q : Ideal R) [Q.IsPrime] [IsLocalization.AtPrime S Q] {p : ℕ} [IsDomain R] [CharZero R] [Fact (Nat.Prime p)] : ↑p ≠ 0
+'CommutingLifts.LieVertices.ChartTransfer.prime_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.point_nonzero {R : Type} [CommRing R] [CharZero R] (Q : Ideal R) {p : ℕ}
+  [Fact (Nat.Prime p)] (hQ : ↑p ∈ Q) : Q ≠ ⊥
+'CommutingLifts.LieVertices.ChartTransfer.point_nonzero' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.atPrime_dvr {R : Type} [CommRing R] [IsDedekindDomain R] [CharZero R]
+  (S : Type) [CommRing S] [IsDomain S] [Algebra R S] (Q : Ideal R) [Q.IsPrime] [IsLocalization.AtPrime S Q] {p : ℕ}
+  [Fact (Nat.Prime p)] (hQ : ↑p ∈ Q) : IsDiscreteValuationRing S
+'CommutingLifts.LieVertices.ChartTransfer.atPrime_dvr' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.chart {R S G A M U X : Type} [CommRing R] [CommRing S] [Algebra R S] [Group G]
+  [Fintype G] [AddCommGroup A] [Module R A] [AddCommGroup M] [Module R M] [AddCommGroup U] [Module R U] [Module S U]
+  [IsScalarTower R S U] [Fintype X] [MulAction G X] {p m : ℕ} [Fact (Nat.Prime p)] [IsDedekindDomain R] [CharZero R]
+  (Q : Ideal R) [Q.IsPrime] [IsLocalization.AtPrime S Q] (hQ : ↑p ∈ Q) (ρ : Higher.Rep R G A) {τ : Higher.Rep R G M}
+  (b : Higher.Monomial τ X) (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1) (σ : Higher.Rep S G U) (f : A →ₗ[R] U)
+  [IsLocalizedModule Q.primeCompl f] (move : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x))
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* G),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i)) :
+  Higher.Chart Q.primeCompl (Representation.tprod ρ τ) p m
+'CommutingLifts.LieVertices.ChartTransfer.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.chart_killed {R S G A M U X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Fintype G] [AddCommGroup A] [Module R A] [AddCommGroup M] [Module R M] [AddCommGroup U] [Module R U]
+  [Module S U] [IsScalarTower R S U] [Fintype X] [MulAction G X] {p m : ℕ} [Fact (Nat.Prime p)] [IsDedekindDomain R]
+  [CharZero R] (Q : Ideal R) [Q.IsPrime] [IsLocalization.AtPrime S Q] (hQ : ↑p ∈ Q) (ρ : Higher.Rep R G A)
+  {τ : Higher.Rep R G M} (b : Higher.Monomial τ X) (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1) (σ : Higher.Rep S G U)
+  (f : A →ₗ[R] U) [IsLocalizedModule Q.primeCompl f] (move : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x))
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* G),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i))
+  (n : ℕ) (x : Higher.GroupH (Representation.tprod ρ τ) (n + 1)) : ∃ d, ↑d • p • x = 0
+'CommutingLifts.LieVertices.ChartTransfer.chart_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.local_torsion {R S G M U X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Fintype G] [AddCommGroup M] [Module R M] [AddCommGroup U] [Module S U] [Fintype X] [MulAction G X]
+  {p m : ℕ} [Fact (Nat.Prime p)] [IsDedekindDomain R] [CharZero R] (Q : Ideal R) [Q.IsPrime]
+  [IsLocalization.AtPrime S Q] (hQ : ↑p ∈ Q) {τ : Higher.Rep R G M} (b : Higher.Monomial τ X)
+  (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1) (σ : Higher.Rep S G U)
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* G),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i))
+  (n : ℕ) :
+  Higher.HasFactors (↑p) (Higher.Character.extra S (Higher.PrimeLine.s p) m)
+    (Higher.GroupH (Representation.tprod σ (CycleCount.baseRep S τ)) (n + 1))
+'CommutingLifts.LieVertices.ChartTransfer.local_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.local_killed {R S G M U X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Fintype G] [AddCommGroup M] [Module R M] [AddCommGroup U] [Module S U] [Fintype X] [MulAction G X]
+  {p m : ℕ} [Fact (Nat.Prime p)] [IsDedekindDomain R] [CharZero R] (Q : Ideal R) [Q.IsPrime]
+  [IsLocalization.AtPrime S Q] (hQ : ↑p ∈ Q) {τ : Higher.Rep R G M} (b : Higher.Monomial τ X)
+  (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1) (σ : Higher.Rep S G U)
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* G),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i))
+  (n : ℕ) (x : Higher.GroupH (Representation.tprod σ (CycleCount.baseRep S τ)) (n + 1)) : ↑p • x = 0
+'CommutingLifts.LieVertices.ChartTransfer.local_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.cycle {R S G A M : Type} [CommRing R] [CommRing S] [Group G] [AddCommGroup A]
+  [Module R A] [AddCommGroup M] [Module S M] [Module R M] (ρ : Higher.Rep R G A) (σ : Higher.Rep S G M) (f : A →ₗ[R] M)
+  (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x)) (n : ℕ) (x : ↥((Higher.Standard.model R G).window ρ n).cycles) :
+  ↥((Higher.Standard.model S G).window σ n).cycles
+'CommutingLifts.LieVertices.ChartTransfer.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.cycle_value {R S G A M : Type} [CommRing R] [CommRing S] [Group G]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module S M] [Module R M] (ρ : Higher.Rep R G A) (σ : Higher.Rep S G M)
+  (f : A →ₗ[R] M) (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x)) (n : ℕ)
+  (x : ↥((Higher.Standard.model R G).window ρ n).cycles) (i : Higher.Standard.ix G (n + 1)) :
+  ↑(ChartTransfer.cycle ρ σ f hf n x) i = f (↑x i)
+'CommutingLifts.LieVertices.ChartTransfer.cycle_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.cycle_add {R S G A M : Type} [CommRing R] [CommRing S] [Group G]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module S M] [Module R M] (ρ : Higher.Rep R G A) (σ : Higher.Rep S G M)
+  (f : A →ₗ[R] M) (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x)) (n : ℕ)
+  (x y : ↥((Higher.Standard.model R G).window ρ n).cycles) :
+  ChartTransfer.cycle ρ σ f hf n (x + y) = ChartTransfer.cycle ρ σ f hf n x + ChartTransfer.cycle ρ σ f hf n y
+'CommutingLifts.LieVertices.ChartTransfer.cycle_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.cycle_smul {R S G A M : Type} [CommRing R] [CommRing S] [Group G]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module S M] [Module R M] [Algebra R S] [IsScalarTower R S M]
+  (ρ : Higher.Rep R G A) (σ : Higher.Rep S G M) (f : A →ₗ[R] M) (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x))
+  (n : ℕ) (r : R) (x : ↥((Higher.Standard.model R G).window ρ n).cycles) :
+  ChartTransfer.cycle ρ σ f hf n (r • x) = (algebraMap R S) r • ChartTransfer.cycle ρ σ f hf n x
+'CommutingLifts.LieVertices.ChartTransfer.cycle_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.cycleClass {R S G A M : Type} [CommRing R] [CommRing S] [Group G]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module S M] [Module R M] [Algebra R S] [IsScalarTower R S M]
+  (ρ : Higher.Rep R G A) (σ : Higher.Rep S G M) (f : A →ₗ[R] M) (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x))
+  (n : ℕ) [Module R (Higher.GroupH σ n)] [IsScalarTower R S (Higher.GroupH σ n)] :
+  ↥((Higher.Standard.model R G).window ρ n).cycles →ₗ[R] Higher.GroupH σ n
+'CommutingLifts.LieVertices.ChartTransfer.cycleClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.push {R S G A M : Type} [CommRing R] [CommRing S] [Group G] [AddCommGroup A]
+  [Module R A] [AddCommGroup M] [Module S M] [Module R M] [Algebra R S] [IsScalarTower R S M] (ρ : Higher.Rep R G A)
+  (σ : Higher.Rep S G M) (f : A →ₗ[R] M) (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x)) (n : ℕ)
+  [Module R (Higher.GroupH σ n)] [IsScalarTower R S (Higher.GroupH σ n)] : Higher.GroupH ρ n →ₗ[R] Higher.GroupH σ n
+'CommutingLifts.LieVertices.ChartTransfer.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.push_proj {R S G A M : Type} [CommRing R] [CommRing S] [Group G]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module S M] [Module R M] [Algebra R S] [IsScalarTower R S M]
+  (ρ : Higher.Rep R G A) (σ : Higher.Rep S G M) (f : A →ₗ[R] M) (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x))
+  (n : ℕ) [Module R (Higher.GroupH σ n)] [IsScalarTower R S (Higher.GroupH σ n)]
+  (x : ↥((Higher.Standard.model R G).window ρ n).cycles) :
+  (ChartTransfer.push ρ σ f hf n) (((Higher.Standard.model R G).window ρ n).proj x) =
+    ((Higher.Standard.model S G).window σ n).proj (ChartTransfer.cycle ρ σ f hf n x)
+'CommutingLifts.LieVertices.ChartTransfer.push_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.multiple_cycle {R S G A M : Type} [CommRing R] [CommRing S] [Group G]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module S M] [Module R M] [Algebra R S] [IsScalarTower R S M]
+  [Finite G] (D : Submonoid R) (ρ : Higher.Rep R G A) (σ : Higher.Rep S G M) (f : A →ₗ[R] M) [IsLocalizedModule D f]
+  (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x)) (n : ℕ) (y : ↥((Higher.Standard.model S G).window σ n).cycles) :
+  ∃ s x, ChartTransfer.cycle ρ σ f hf n x = (algebraMap R S) ↑s • y
+'CommutingLifts.LieVertices.ChartTransfer.multiple_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.multiple_class {R S G A M : Type} [CommRing R] [CommRing S] [Group G]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module S M] [Module R M] [Algebra R S] [IsScalarTower R S M]
+  [Finite G] (D : Submonoid R) (ρ : Higher.Rep R G A) (σ : Higher.Rep S G M) (f : A →ₗ[R] M) [IsLocalizedModule D f]
+  (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x)) (n : ℕ) [Module R (Higher.GroupH σ n)]
+  [IsScalarTower R S (Higher.GroupH σ n)] (y : Higher.GroupH σ n) : ∃ s x, (ChartTransfer.push ρ σ f hf n) x = ↑s • y
+'CommutingLifts.LieVertices.ChartTransfer.multiple_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.vanishing_class {R S G A M : Type} [CommRing R] [CommRing S] [Group G]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module S M] [Module R M] [Algebra R S] [IsScalarTower R S M]
+  [Finite G] (D : Submonoid R) (ρ : Higher.Rep R G A) (σ : Higher.Rep S G M) (f : A →ₗ[R] M) [IsLocalizedModule D f]
+  (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x)) (n : ℕ) [Module R (Higher.GroupH σ n)]
+  [IsScalarTower R S (Higher.GroupH σ n)] (x : Higher.GroupH ρ n) (hx : (ChartTransfer.push ρ σ f hf n) x = 0) :
+  ∃ s, ↑s • x = 0
+'CommutingLifts.LieVertices.ChartTransfer.vanishing_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.push_localized {R S G A M : Type} [CommRing R] [CommRing S] [Group G]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module S M] [Module R M] [Algebra R S] [IsScalarTower R S M]
+  [Finite G] (D : Submonoid R) (ρ : Higher.Rep R G A) (σ : Higher.Rep S G M) (f : A →ₗ[R] M) [IsLocalizedModule D f]
+  (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x)) (n : ℕ) [Module R (Higher.GroupH σ n)]
+  [IsScalarTower R S (Higher.GroupH σ n)] [IsLocalization D S] : IsLocalizedModule D (ChartTransfer.push ρ σ f hf n)
+'CommutingLifts.LieVertices.ChartTransfer.push_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.cohomology {R S G A M : Type} [CommRing R] [CommRing S] [Group G]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module S M] [Module R M] [Algebra R S] [IsScalarTower R S M]
+  [Finite G] (D : Submonoid R) (ρ : Higher.Rep R G A) (σ : Higher.Rep S G M) (f : A →ₗ[R] M) [IsLocalizedModule D f]
+  (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x)) (n : ℕ) [IsLocalization D S] :
+  TensorProduct R S (Higher.GroupH ρ n) ≃ₗ[S] Higher.GroupH σ n
+'CommutingLifts.LieVertices.ChartTransfer.cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.cohomology_proj {R S G A M : Type} [CommRing R] [CommRing S] [Group G]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module S M] [Module R M] [Algebra R S] [IsScalarTower R S M]
+  [Finite G] (D : Submonoid R) (ρ : Higher.Rep R G A) (σ : Higher.Rep S G M) (f : A →ₗ[R] M) [IsLocalizedModule D f]
+  (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x)) (n : ℕ) [IsLocalization D S] (s : S)
+  (x : ↥((Higher.Standard.model R G).window ρ n).cycles) :
+  (ChartTransfer.cohomology D ρ σ f hf n) (s ⊗ₜ[R] ((Higher.Standard.model R G).window ρ n).proj x) =
+    s • ((Higher.Standard.model S G).window σ n).proj (ChartTransfer.cycle ρ σ f hf n x)
+'CommutingLifts.LieVertices.ChartTransfer.cohomology_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.transfer_factors {R S G A M : Type} [CommRing R] [CommRing S] [Group G]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module S M] [Module R M] [Algebra R S] [IsScalarTower R S M]
+  [Finite G] (D : Submonoid R) (ρ : Higher.Rep R G A) (σ : Higher.Rep S G M) (f : A →ₗ[R] M) [IsLocalizedModule D f]
+  (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x)) (n : ℕ) [IsLocalization D S] {r t : S}
+  (h : Higher.HasFactors r t (Higher.GroupH σ n)) : Higher.HasFactors r t (TensorProduct R S (Higher.GroupH ρ n))
+'CommutingLifts.LieVertices.ChartTransfer.transfer_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.tensor_cohomology {R S G A M U : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [AddCommGroup A] [Module R A] [AddCommGroup M] [Module R M] [AddCommGroup U] [Module R U] [Module S U]
+  [IsScalarTower R S U] [Finite G] (D : Submonoid R) [IsLocalization D S] {ρ : Higher.Rep R G A} (τ : Higher.Rep R G M)
+  {σ : Higher.Rep S G U} (f : A →ₗ[R] U) [IsLocalizedModule D f] (move : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x))
+  (n : ℕ) :
+  TensorProduct R S (Higher.GroupH (Representation.tprod ρ τ) n) ≃ₗ[S]
+    Higher.GroupH (Representation.tprod σ (CycleCount.baseRep S τ)) n
+'CommutingLifts.LieVertices.ChartTransfer.tensor_cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.localized_torsion {R S G A M U X : Type} [CommRing R] [CommRing S]
+  [Algebra R S] [Group G] [Fintype G] [AddCommGroup A] [Module R A] [AddCommGroup M] [Module R M] [AddCommGroup U]
+  [Module R U] [Module S U] [IsScalarTower R S U] [Fintype X] [MulAction G X] {p m : ℕ} [Fact (Nat.Prime p)]
+  [IsDedekindDomain R] [CharZero R] (Q : Ideal R) [Q.IsPrime] [IsLocalization.AtPrime S Q] (hQ : ↑p ∈ Q)
+  (ρ : Higher.Rep R G A) {τ : Higher.Rep R G M} (b : Higher.Monomial τ X) (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1)
+  (σ : Higher.Rep S G U) (f : A →ₗ[R] U) [IsLocalizedModule Q.primeCompl f]
+  (move : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x))
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* G),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i))
+  (n : ℕ) :
+  Higher.HasFactors (↑p) (Higher.Character.extra S (Higher.PrimeLine.s p) m)
+    (TensorProduct R S (Higher.GroupH (Representation.tprod ρ τ) (n + 1)))
+'CommutingLifts.LieVertices.ChartTransfer.localized_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.localized_model {R S G A M U X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Fintype G] [AddCommGroup A] [Module R A] [AddCommGroup M] [Module R M] [AddCommGroup U] [Module R U]
+  [Module S U] [IsScalarTower R S U] [Fintype X] [MulAction G X] {p m : ℕ} [Fact (Nat.Prime p)] [IsDedekindDomain R]
+  [CharZero R] (Q : Ideal R) [Q.IsPrime] [IsLocalization.AtPrime S Q] (hQ : ↑p ∈ Q) (ρ : Higher.Rep R G A)
+  {τ : Higher.Rep R G M} (b : Higher.Monomial τ X) (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1) (σ : Higher.Rep S G U)
+  (f : A →ₗ[R] U) [IsLocalizedModule Q.primeCompl f] (move : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x))
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* G),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i))
+  {H : Type} [AddCommGroup H] [Module R H] [Module S H] [IsScalarTower R S H] (n : ℕ)
+  (j : Higher.GroupH (Representation.tprod ρ τ) (n + 1) →ₗ[R] H) [IsLocalizedModule Q.primeCompl j] :
+  Higher.HasFactors (↑p) (Higher.Character.extra S (Higher.PrimeLine.s p) m) H
+'CommutingLifts.LieVertices.ChartTransfer.localized_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.principal {S : Type} [CommRing S] (q : S) :
+  Higher.Reduction q S ≃ₗ[S] S ⧸ Ideal.span {q}
+'CommutingLifts.LieVertices.ChartTransfer.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.principalCopies {S : Type} [CommRing S] (q : S) (d : ℕ) :
+  (Fin d → Higher.Reduction q S) ≃ₗ[S] Fin d → S ⧸ Ideal.span {q}
+'CommutingLifts.LieVertices.ChartTransfer.principalCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.prime_only {S : Type} [CommRing S] {W : Type} [AddCommGroup W] [Module S W]
+  {r : S} (h : Higher.HasFactors r r W) : ∃ d, Nonempty (W ≃ₗ[S] Fin d → S ⧸ Ideal.span {r})
+'CommutingLifts.LieVertices.ChartTransfer.prime_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.alternatives {S W : Type} [CommRing S] [IsDomain S] [AddCommGroup W]
+  [Module S W] {p m : ℕ} [Fact (Nat.Prime p)]
+  (h : Higher.HasFactors (↑p) (Higher.Character.extra S (Higher.PrimeLine.s p) m) W) :
+  (∃ d, Nonempty (W ≃ₗ[S] Fin d → S ⧸ Ideal.span {↑p})) ∨
+    p ∣ m ∧
+      p ≠ 2 ∧
+        ∃ u,
+          orderOf u = p ∧
+            ∃ d e, 0 < e ∧ Nonempty (W ≃ₗ[S] (Fin d → S ⧸ Ideal.span {↑p}) × (Fin e → S ⧸ Ideal.span {1 - ↑u}))
+'CommutingLifts.LieVertices.ChartTransfer.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.elementary_divisors {R S G A M U X : Type} [CommRing R] [CommRing S]
+  [Algebra R S] [Group G] [Fintype G] [AddCommGroup A] [Module R A] [AddCommGroup M] [Module R M] [AddCommGroup U]
+  [Module R U] [Module S U] [IsScalarTower R S U] [Fintype X] [MulAction G X] {p m : ℕ} [Fact (Nat.Prime p)]
+  [IsDedekindDomain R] [CharZero R] (Q : Ideal R) [Q.IsPrime] [IsLocalization.AtPrime S Q] (hQ : ↑p ∈ Q)
+  (ρ : Higher.Rep R G A) {τ : Higher.Rep R G M} (b : Higher.Monomial τ X) (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1)
+  (σ : Higher.Rep S G U) (f : A →ₗ[R] U) [IsLocalizedModule Q.primeCompl f]
+  (move : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x))
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* G),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i))
+  (n : ℕ) :
+  (∃ d,
+      Nonempty
+        (TensorProduct R S (Higher.GroupH (Representation.tprod ρ τ) (n + 1)) ≃ₗ[S] Fin d → S ⧸ Ideal.span {↑p})) ∨
+    p ∣ m ∧
+      p ≠ 2 ∧
+        ∃ u,
+          orderOf u = p ∧
+            ∃ d e,
+              0 < e ∧
+                Nonempty
+                  (TensorProduct R S (Higher.GroupH (Representation.tprod ρ τ) (n + 1)) ≃ₗ[S]
+                    (Fin d → S ⧸ Ideal.span {↑p}) × (Fin e → S ⧸ Ideal.span {1 - ↑u}))
+'CommutingLifts.LieVertices.ChartTransfer.elementary_divisors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.ChartTransfer.atPrime_factors {R G A M U X : Type} [CommRing R] [Group G] [Fintype G]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module R M] [AddCommGroup U] [Module R U] [Fintype X] [MulAction G X]
+  {p m : ℕ} [Fact (Nat.Prime p)] [IsDedekindDomain R] [CharZero R] (Q : Ideal R) [Q.IsPrime] (hQ : ↑p ∈ Q)
+  [Module (Localization.AtPrime Q) U] [IsScalarTower R (Localization.AtPrime Q) U] (ρ : Higher.Rep R G A)
+  {τ : Higher.Rep R G M} (b : Higher.Monomial τ X) (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1)
+  (σ : Higher.Rep (Localization.AtPrime Q) G U) (f : A →ₗ[R] U) [IsLocalizedModule Q.primeCompl f]
+  (move : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x))
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* G),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i))
+  (n : ℕ) :
+  Higher.HasFactors (↑p) (Higher.Character.extra (Localization.AtPrime Q) (Higher.PrimeLine.s p) m)
+    (LocalizedModule Q.primeCompl (Higher.GroupH (Representation.tprod ρ τ) (n + 1)))
+'CommutingLifts.LieVertices.ChartTransfer.atPrime_factors' depends on axioms: [propext, Classical.choice, Quot.sound]

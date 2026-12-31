@@ -1,0 +1,63 @@
+CommutingLifts.LieVertices.Dynkin.cycle_apply {n j : ℕ} (h : 1 ≤ j ∧ j ≤ n) (i : ℕ) :
+  (Equiv.Perm.ofSubtype (Dynkin.cycle n j)) i = Dynkin.turn j i
+'CommutingLifts.LieVertices.Dynkin.cycle_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.swap_apply {n : ℕ} (i j : ℕ) (hi : i ∈ Finset.Icc 1 n) (hj : j ∈ Finset.Icc 1 n) :
+  Equiv.Perm.ofSubtype (Dynkin.letterSwap n i j) = Equiv.swap i j
+'CommutingLifts.LieVertices.Dynkin.swap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.represent_word.{u_1} {n : ℕ} {K : Type u_1} [Field K] {X : Type}
+  (ρ : Dynkin.GroupRing K n →ₐ[K] Module.End K (X →₀ K)) (r : ℕ → X → X)
+  (ht :
+    ∀ (j : ℕ), 2 ≤ j → j ≤ n → ∀ (v : X →₀ K), (ρ (Dynkin.monomial K (Dynkin.cycle n j))) v = Finsupp.mapDomain (r j) v)
+  (m : ℕ) (hm : m < n) (v : X →₀ K) : (ρ (Dynkin.omegaAux K n m)) v = (Dynkin.word r m) v
+'CommutingLifts.LieVertices.Dynkin.represent_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.group_ring_regular.{u_2} (K : Type u_2) [Field K] (n : ℕ) :
+  StablePowers (Dynkin.GroupRing K n)
+'CommutingLifts.LieVertices.Dynkin.group_ring_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.omega_point.{u_1} {n : ℕ} (K : Type u_1) [Field K] (hn : 0 < n) (v : ℕ →₀ K) :
+  ((Dynkin.pointRep K n) (Dynkin.omegaElement K n)) v = (Dynkin.word Dynkin.turn (n - 1)) v
+'CommutingLifts.LieVertices.Dynkin.omega_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.omega_pair.{u_1} {n : ℕ} (K : Type u_1) [Field K] (hn : 0 < n) (v : Dynkin.Pairs K) :
+  ((Dynkin.pairRep K n) (Dynkin.omegaElement K n)) v = (Dynkin.word Dynkin.rowTurn (n - 1)) v
+'CommutingLifts.LieVertices.Dynkin.omega_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.anti_all.{u_1} {n : ℕ} (K : Type u_1) [Field K] (hn : 5 ≤ n) (x : Dynkin.Pairs K) :
+  ((Dynkin.pairRep K n) (Dynkin.anti K n)) x = (Dynkin.readPairs K 1 5 4 3) x • Dynkin.columnPairs K 1 5 4 3
+'CommutingLifts.LieVertices.Dynkin.anti_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.moved.{u_1} {n : ℕ} (K : Type u_1) [Field K] {b : ℕ} (hn : 5 ≤ n) (hb : b ≤ n)
+  (ht : b = 4 ∨ b = 8) :
+  ((Dynkin.pairRep K n) (Dynkin.monomial K (Dynkin.mover n b))) (Dynkin.columnPairs K 1 5 4 3) =
+    Dynkin.columnPairs K 1 2 3 b
+'CommutingLifts.LieVertices.Dynkin.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.pair_operator.{u_1} {n : ℕ} (K : Type u_1) [Field K] {b : ℕ} (hn : 5 ≤ n) (hb : b ≤ n)
+  (ht : b = 4 ∨ b = 8) :
+  ((Dynkin.pairRep K n) (Dynkin.monomial K (Dynkin.mover n b) * Dynkin.anti K n * Dynkin.omegaElement K n))
+      (Dynkin.columnPairs K 1 2 3 b) =
+    Dynkin.entry K n b • Dynkin.columnPairs K 1 2 3 b
+'CommutingLifts.LieVertices.Dynkin.pair_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.hook_all.{u_1} {n : ℕ} (K : Type u_1) [Field K] (hn : 4 ≤ n) (x : ℕ →₀ K) :
+  ((Dynkin.pointRep K n) (Dynkin.hookAnti n K)) x = (Dynkin.hookTest K) x • (Finsupp.single 1 1 - Finsupp.single 3 1)
+'CommutingLifts.LieVertices.Dynkin.hook_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.hook_operator.{u_1} {n : ℕ} (K : Type u_1) [Field K] (hn : 4 ≤ n) :
+  ((Dynkin.pointRep K n) (Dynkin.hookAnti n K * Dynkin.omegaElement K n)) (Finsupp.single 1 1 - Finsupp.single 3 1) =
+    Dynkin.hookEntry K n • (Finsupp.single 1 1 - Finsupp.single 3 1)
+'CommutingLifts.LieVertices.Dynkin.hook_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.retract_idempotent.{u_1} {A : Type u_1} [Ring A] {I : Submodule A A} {e : A} (he : e ∈ I)
+  (hi : IsIdempotentElem e) (hn : e ≠ 0) : HasProjective I
+'CommutingLifts.LieVertices.retract_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.projective_of_entry.{u_1, u_2, u_3} {A : Type u_1} {K : Type u_2} [Ring A] [Field K]
+  [Algebra K A] {V : Type u_3} [AddCommGroup V] [Module K V] [StablePowers A] (ρ : A →ₐ[K] Module.End K V) {w g : A}
+  {x : V} {c : K} (hx : x ≠ 0) (hc : c ≠ 0) (he : (ρ (g * w)) x = c • x) : HasProjective (A ∙ w)
+'CommutingLifts.LieVertices.projective_of_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.pair_projective.{u_2} {K : Type u_2} [Field K] {n b : ℕ} (hn : 5 ≤ n) (hb : b ≤ n)
+  (ht : b = 4 ∨ b = 8) (hc : Dynkin.entry K n b ≠ 0) : HasProjective (Dynkin.lie K n)
+'CommutingLifts.LieVertices.Dynkin.pair_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.hook_projective.{u_2} {K : Type u_2} [Field K] {n : ℕ} (hn : 4 ≤ n)
+  (hc : Dynkin.hookEntry K n ≠ 0) : HasProjective (Dynkin.lie K n)
+'CommutingLifts.LieVertices.Dynkin.hook_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.from_eight.{u_4} {n : ℕ} (K : Type u_4) [Field K] (hn : 8 ≤ n) :
+  HasProjective (Dynkin.lie K n)
+'CommutingLifts.LieVertices.Dynkin.from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.eight : HasProjective (Dynkin.lie (ZMod 2) 8)
+'CommutingLifts.LieVertices.Dynkin.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.projective_at_prime.{u_4} {n : ℕ} (p : ℕ) [Fact (Nat.Prime p)] (hn : 5 ≤ n)
+  (hd : p ∣ n) (K : Type u_4) [Field K] [CharP K p] : HasProjective (Dynkin.lie K n)
+'CommutingLifts.LieVertices.Dynkin.projective_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]

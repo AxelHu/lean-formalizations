@@ -1,0 +1,35 @@
+Degree 8, characteristic 2. Columns start at the displayed shape.
+  8 1 0 0 0 0 0
+  7.1 1 0 0 0 0
+  6.2 1 0 0 0
+  5.3 1 0 0
+  5.2.1 1 0
+  4.3.1 1
+6 diagonal ranks one and 15 later ranks zero
+Degree 5, characteristic 5. Columns start at the displayed shape.
+  5 1 0 0 0 0 0
+  4.1 1 0 0 0 0
+  3.2 1 0 0 0
+  3.1.1 1 0 0
+  2.2.1 1 0
+  2.1.1.1 1
+6 diagonal ranks one and 15 later ranks zero
+Degree 9, characteristic 3. Columns start at the displayed shape.
+  9 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  8.1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  7.2 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+  7.1.1 1 0 0 0 0 0 0 0 0 0 0 0 0
+  6.3 1 0 0 0 0 0 0 0 0 0 0 0
+  6.2.1 1 0 0 0 0 0 0 0 0 0 0
+  5.4 1 0 0 0 0 0 0 0 0 0
+  5.3.1 1 0 0 0 0 0 0 0 0
+  5.2.2 1 0 0 0 0 0 0 0
+  5.2.1.1 1 0 0 0 0 0 0
+  4.4.1 1 0 0 0 0 0
+  4.3.2 1 0 0 0 0
+  4.3.1.1 1 0 0 0
+  4.2.2.1 1 0 0
+  3.3.2.1 1 0
+  3.2.2.1.1 1
+16 diagonal ranks one and 120 later ranks zero
+178 signed block tests passed

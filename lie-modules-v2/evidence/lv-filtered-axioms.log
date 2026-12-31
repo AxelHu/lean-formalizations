@@ -1,0 +1,76 @@
+CommutingLifts.LieVertices.Cancellation.Step.low_diff {X K : Type} [Field K] {w : X → ℤ} {d : Matrix X X K} [Fintype X]
+  (hd : Cancellation.Step w d) (k : ℤ) (s : K) (x : Matrix X X K) :
+  (Cancellation.Low w k) ((Cancellation.diff d s) x) = (Cancellation.diff d s) ((Cancellation.Low w (k + 1)) x)
+'CommutingLifts.LieVertices.Cancellation.Step.low_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.Step.lower {X K : Type} [Field K] {w : X → ℤ} {k : ℤ} {d x : Matrix X X K}
+  [Fintype X] (hd : Cancellation.Step w d) (s : K) (hx : Cancellation.Bounded w k x) :
+  Cancellation.Bounded w (k - 1) ((Cancellation.diff d s) x)
+'CommutingLifts.LieVertices.Cancellation.Step.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.diff_zero {X K : Type} [Field K] {d : Matrix X X K} [Fintype X] (hd : d * d = 0)
+  (s : K) (x : Matrix X X K) : (Cancellation.diff d s) ((Cancellation.diff d (-s)) x) = 0
+'CommutingLifts.LieVertices.Cancellation.diff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.cut_diff {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction G X] [MulSemiringAction G (Matrix X X K)] (h : FixedMatrix.Permutes P X K) {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) (D x : ↥(invariantRing (↥P) (Matrix X X K))) (s : K) :
+  ((Cancellation.diff (↑D) s) ↑x).submatrix Subtype.val Subtype.val =
+    (Cancellation.diff ((FixedMatrix.cut hp h) D) s) ((FixedMatrix.cut hp h) x)
+'CommutingLifts.LieVertices.Cancellation.cut_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.approx_here {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction G X] [MulSemiringAction G (Matrix X X K)] (h : FixedMatrix.Permutes P X K)
+  {d : Matrix X X K} {w : X → ℤ} (hw : ∀ (g : ↥P) (i : X), w (g • i) = w i) (hd : ∀ (g : ↥P), g • d = d) {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) [Fintype G] {k : ℤ} (hk : k < 0) (step : Cancellation.Step w d)
+  (loc : Cancellation.ExactBelow (fun i => w ↑i) (d.submatrix Subtype.val Subtype.val)) {s : K} (hs : s * s = 1)
+  (x : ↥(invariantRing (↥P) (Matrix X X K))) (hb : Cancellation.Bounded w k ↑x) (hc : (Cancellation.diff d s) ↑x = 0) :
+  ∃ y, CommutingLifts.LieVertices.Small P (↑x - (Cancellation.diff d (-s)) ((Cancellation.Low w (k + 1)) ↑y))
+'CommutingLifts.LieVertices.Cancellation.approx_here' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.next_cut {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction G X] [MulSemiringAction G (Matrix X X K)] (h : FixedMatrix.Permutes P X K)
+  {d : Matrix X X K} {w : X → ℤ} (hw : ∀ (g : ↥P) (i : X), w (g • i) = w i) (hd : ∀ (g : ↥P), g • d = d) {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] [Fintype G] (hp : IsPGroup p ↥P) (sq : d * d = 0) (step : Cancellation.Step w d)
+  (loc : Cancellation.FixedBelow P w d) {k : ℤ} (hk : k < 0) {s : K} (hs : s * s = 1)
+  (prev : Cancellation.Fills P w d (-s) (k - 1)) : Cancellation.Fills P w d s k
+'CommutingLifts.LieVertices.Cancellation.next_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.fills_negative {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction G X] [MulSemiringAction G (Matrix X X K)] (h : FixedMatrix.Permutes P X K)
+  {d : Matrix X X K} {w : X → ℤ} (hw : ∀ (g : ↥P) (i : X), w (g • i) = w i) (hd : ∀ (g : ↥P), g • d = d) {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] [Fintype G] (hp : IsPGroup p ↥P) (sq : d * d = 0) (step : Cancellation.Step w d)
+  (loc : Cancellation.FixedBelow P w d) {k : ℤ} (hk : k < 0) {s : K} (hs : s * s = 1) : Cancellation.Fills P w d s k
+'CommutingLifts.LieVertices.Cancellation.fills_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.half_inverse {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction G X] [MulSemiringAction G (Matrix X X K)] (h : FixedMatrix.Permutes P X K)
+  {d : Matrix X X K} {w : X → ℤ} (hw : ∀ (g : ↥P) (i : X), w (g • i) = w i) (hd : ∀ (g : ↥P), g • d = d) {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] [Fintype G] (hp : IsPGroup p ↥P) (sq : d * d = 0) (step : Cancellation.Step w d)
+  (loc : Cancellation.FixedBelow P w d) {s : K} (hs : s * s = 1) :
+  ∃ t,
+    Cancellation.Commutes P (LinearMap.toAddMonoidHom t) ∧
+      ∀ (x : Matrix X X K),
+        (Cancellation.diff d s) (t ((Cancellation.diff d s) x)) = (Cancellation.Low w (-1)) ((Cancellation.diff d s) x)
+'CommutingLifts.LieVertices.Cancellation.half_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.duality {X K : Type} [Fintype X] [Field K] [DecidableEq X]
+  (T : Module.End K (Matrix X X K)) (x y : Matrix X X K) : (x * (Cancellation.dual T) y).trace = (T x * y).trace
+'CommutingLifts.LieVertices.Cancellation.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.low_pairing {X K : Type} [Fintype X] [Field K] (w : X → ℤ)
+  (x y : Matrix X X K) : ((Cancellation.Low w (-1)) x * y).trace + (x * (Cancellation.Low w 0) y).trace = (x * y).trace
+'CommutingLifts.LieVertices.Cancellation.low_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.dual_inverse {X K : Type} [Fintype X] [Field K] [DecidableEq X] {w : X → ℤ}
+  {d : Matrix X X K} (step : Cancellation.Step w d) {s : K} (hs : s * s = 1) {T : Module.End K (Matrix X X K)}
+  (hh :
+    ∀ (x : Matrix X X K),
+      (Cancellation.diff d s) (T ((Cancellation.diff d s) x)) = (Cancellation.Low w (-1)) ((Cancellation.diff d s) x))
+  (x : Matrix X X K) :
+  (Cancellation.diff d s) ((T + s • Cancellation.dual T) ((Cancellation.diff d s) x)) = (Cancellation.diff d s) x
+'CommutingLifts.LieVertices.Cancellation.dual_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.dual_commutes {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction G X] [MulSemiringAction G (Matrix X X K)] (h : FixedMatrix.Permutes P X K)
+  {t : Module.End K (Matrix X X K)} (ht : Cancellation.Commutes P (LinearMap.toAddMonoidHom t)) :
+  Cancellation.Commutes P (LinearMap.toAddMonoidHom (Cancellation.dual t))
+'CommutingLifts.LieVertices.Cancellation.dual_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.inverse {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction G X] [MulSemiringAction G (Matrix X X K)] (h : FixedMatrix.Permutes P X K)
+  {d : Matrix X X K} {w : X → ℤ} (hw : ∀ (g : ↥P) (i : X), w (g • i) = w i) (hd : ∀ (g : ↥P), g • d = d) {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] [Fintype G] (hp : IsPGroup p ↥P) (sq : d * d = 0) (step : Cancellation.Step w d)
+  (loc : Cancellation.FixedBelow P w d) {s : K} (hs : s * s = 1) :
+  ∃ t,
+    Cancellation.Commutes P (LinearMap.toAddMonoidHom t) ∧
+      ∀ (x : Matrix X X K), (Cancellation.diff d s) (t ((Cancellation.diff d s) x)) = (Cancellation.diff d s) x
+'CommutingLifts.LieVertices.Cancellation.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]

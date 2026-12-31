@@ -1,0 +1,56 @@
+CommutingLifts.LieVertices.Bundle.twist_mul {G : Type} [Group G] {P : Subgroup G} (g h : G) (i : G ⧸ P) :
+  Bundle.twist (g * h) i = Bundle.twist g (h • i) * Bundle.twist h i
+'CommutingLifts.LieVertices.Bundle.twist_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.change_injective {G : Type} [Group G] {P V : Subgroup G}
+  (i : ↑(MulAction.fixedPoints (↥V) (G ⧸ P))) : Function.Injective ⇑(Bundle.change i)
+'CommutingLifts.LieVertices.Bundle.change_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.seen_card {G : Type} [Group G] {P V : Subgroup G}
+  (i : ↑(MulAction.fixedPoints (↥V) (G ⧸ P))) : Nat.card ↥(Bundle.seen i) = Nat.card ↥V
+'CommutingLifts.LieVertices.Bundle.seen_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.cells {G X : Type} [Group G] {P V : Subgroup G} [MulAction (↥P) X] :
+  (j : ↑(MulAction.fixedPoints (↥V) (G ⧸ P))) × ↑(MulAction.fixedPoints (↥(Bundle.seen j)) X) ≃
+    ↑(MulAction.fixedPoints (↥V) (Bundle.Cell P X))
+'CommutingLifts.LieVertices.Bundle.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.Blocks.differential {I Z K : Type} {Y : I → Type} [Field K] {D : Matrix Z Z K}
+  {d : (i : I) → Matrix (Y i) (Y i) K} (a : Bundle.Blocks D d) [Fintype I] [Fintype Z] [(i : I) → Fintype (Y i)]
+  [DecidableEq Z] [(i : I) → DecidableEq (Y i)] (i : I) (v : Z → K) :
+  (a.get i) ((FlagAction.lin D) v) = (FlagAction.lin (d i)) ((a.get i) v)
+'CommutingLifts.LieVertices.Bundle.Blocks.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.Blocks.concentrated {I Z K : Type} {Y : I → Type} [Field K] {D : Matrix Z Z K}
+  {d : (i : I) → Matrix (Y i) (Y i) K} (a : Bundle.Blocks D d) [Fintype I] [Fintype Z] [(i : I) → Fintype (Y i)]
+  [DecidableEq Z] [(i : I) → DecidableEq (Y i)] {w : Z → ℤ} {n : ℤ}
+  (h : ∀ (i : I), Cancellation.Concentrated (fun x => w (a.e ⟨i, x⟩)) (d i) n) : Cancellation.Concentrated w D n
+'CommutingLifts.LieVertices.Bundle.Blocks.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.Blocks.decompose {I Z K : Type} {Y : I → Type} [Field K] [Fintype I] [Fintype Z]
+  [(i : I) → Fintype (Y i)] {D : Matrix Z Z K} {d : (i : I) → Matrix (Y i) (Y i) K} [DecidableEq Z]
+  [(i : I) → DecidableEq (Y i)] (a : Bundle.Blocks D d) (r : Differential.Retraction (FlagAction.lin D))
+  (s : (i : I) → Differential.Retraction (FlagAction.lin (d i))) :
+  Differential.Homology (FlagAction.lin D) ≃ₗ[K] (i : I) → Differential.Homology (FlagAction.lin (d i))
+'CommutingLifts.LieVertices.Bundle.Blocks.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.induced {G X K : Type} [Group G] {P : Subgroup G} [Field K] [Fintype G] [Fintype X]
+  [MulAction (↥P) X] (a : Box.System (↥P) K X) : Box.System G K (Bundle.Cell P X)
+'CommutingLifts.LieVertices.Bundle.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.at_induced {G X K : Type} [Group G] {P V : Subgroup G} [Field K] [Fintype G]
+  [Fintype X] [MulAction (↥P) X] (a : Box.System (↥P) K X) [DecidableEq X] (n : ℤ)
+  (h : ∀ (i : ↑(MulAction.fixedPoints (↥V) (G ⧸ P))), a.At (Bundle.seen i) n) : (Bundle.induced a).At V n
+'CommutingLifts.LieVertices.Bundle.at_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.read_module {G X K : Type} [Group G] {P : Subgroup G} [Field K] [Fintype G]
+  [Fintype X] [MulAction (↥P) X] (a : Box.System (↥P) K X) [DecidableEq X] :
+  ∃ e,
+    ∀ (g : G) (i : G ⧸ P) (x : (Bundle.induced a).space),
+      e ((MonoidAlgebra.of K G) g • x) (g • i) = (MonoidAlgebra.of K ↥P) (Bundle.twist g i) • e x i
+'CommutingLifts.LieVertices.Bundle.read_module' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.extract_formula {G K : Type} [Group G] {P : Subgroup G} [Field K] {W : Type}
+  [AddCommGroup W] [Module K W] [Module (MonoidAlgebra K ↥P) W] [IsScalarTower K (MonoidAlgebra K ↥P) W]
+  (f : ↥(Actual.indSpace K P W)) (g : G) (i : G ⧸ P) :
+  Bundle.extract (Actual.shift g f) (g • i) = (MonoidAlgebra.of K ↥P) (Bundle.twist g i) • Bundle.extract f i
+'CommutingLifts.LieVertices.Bundle.extract_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.realize {G X K : Type} [Group G] {P : Subgroup G} [Field K] [Fintype G] [Fintype X]
+  [MulAction (↥P) X] (a : Box.System (↥P) K X) [DecidableEq X] :
+  ∃ e, ∀ (g : G) (x : (Bundle.induced a).space), e ((MonoidAlgebra.of K G) g • x) = Actual.shift g (e x)
+'CommutingLifts.LieVertices.Bundle.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.induced_retract {G X K : Type} [Group G] {P : Subgroup G} [Field K] [Fintype G]
+  [Fintype X] [MulAction (↥P) X] (a : Box.System (↥P) K X) [DecidableEq X] {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] (h : Actual.InInduction K P U a.space) :
+  Nonempty (Actual.Retract (MonoidAlgebra K G) (Bundle.induced a).space U)
+'CommutingLifts.LieVertices.Bundle.induced_retract' depends on axioms: [propext, Classical.choice, Quot.sound]

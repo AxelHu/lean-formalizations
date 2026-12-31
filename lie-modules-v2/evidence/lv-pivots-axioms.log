@@ -1,0 +1,43 @@
+CommutingLifts.LieVertices.Morse.Matching.entry {X K : Type} [Fintype X] [DecidableEq X] [Field K] {d : Matrix X X K}
+  {w : X → ℤ} {n : ℤ} (a : Morse.Matching w d n) (x : { i // a.up i } → K) (i : { i // a.up i }) :
+  a.minor x i = ∑ j, d (a.low i) ↑j * x j
+'CommutingLifts.LieVertices.Morse.Matching.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Morse.Matching.inject {X K : Type} [Fintype X] [DecidableEq X] [Field K] {d : Matrix X X K}
+  {w : X → ℤ} {n : ℤ} (a : Morse.Matching w d n) : Function.Injective ⇑a.minor
+'CommutingLifts.LieVertices.Morse.Matching.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Morse.Matching.solve {X K : Type} [Fintype X] [DecidableEq X] [Field K] {d : Matrix X X K}
+  {w : X → ℤ} {n : ℤ} (a : Morse.Matching w d n) (x : X → K) :
+  ∃ u, Morse.Matching.Supported a.up u ∧ a.Free (x - (FlagAction.lin d) u)
+'CommutingLifts.LieVertices.Morse.Matching.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Morse.Matching.pure {X K : Type} [Fintype X] [DecidableEq X] [Field K] {d : Matrix X X K}
+  {w : X → ℤ} {n : ℤ} (a : Morse.Matching w d n) (step : Cancellation.Step w d) {x : X → K} (hx : a.Free x)
+  (h : a.Free ((FlagAction.lin d) x)) (i : X) (hi : w i ≠ n) : x i = 0
+'CommutingLifts.LieVertices.Morse.Matching.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Morse.Matching.closed {X K : Type} [Fintype X] [DecidableEq X] [Field K] {d : Matrix X X K}
+  {w : X → ℤ} {n : ℤ} (a : Morse.Matching w d n) (step : Cancellation.Step w d) (sq : d * d = 0) {x : X → K}
+  (hx : a.Free x) (h : a.Free ((FlagAction.lin d) x)) : (FlagAction.lin d) x = 0
+'CommutingLifts.LieVertices.Morse.Matching.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Morse.Matching.concentrated {X K : Type} [Fintype X] [DecidableEq X] [Field K]
+  {d : Matrix X X K} {w : X → ℤ} {n : ℤ} (a : Morse.Matching w d n) (step : Cancellation.Step w d) (sq : d * d = 0) :
+  Cancellation.Concentrated w d n
+'CommutingLifts.LieVertices.Morse.Matching.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Morse.Matching.no_boundary {X K : Type} [Fintype X] [DecidableEq X] [Field K]
+  {d : Matrix X X K} {w : X → ℤ} {n : ℤ} (a : Morse.Matching w d n) (step : Cancellation.Step w d) (sq : d * d = 0)
+  {x : X → K} (h : a.Free x) (hy : x ∈ LinearMap.range (FlagAction.lin d)) : x = 0
+'CommutingLifts.LieVertices.Morse.Matching.no_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Morse.Matching.coord_injective {X K : Type} [Fintype X] [DecidableEq X] [Field K]
+  {d : Matrix X X K} {w : X → ℤ} {n : ℤ} (a : Morse.Matching w d n) : Function.Injective ⇑a.coord
+'CommutingLifts.LieVertices.Morse.Matching.coord_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Morse.Matching.coord_onto {X K : Type} [Fintype X] [DecidableEq X] [Field K]
+  {d : Matrix X X K} {w : X → ℤ} {n : ℤ} (a : Morse.Matching w d n) (step : Cancellation.Step w d) (sq : d * d = 0) :
+  Function.Surjective ⇑a.coord
+'CommutingLifts.LieVertices.Morse.Matching.coord_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Morse.Matching.coords {X K : Type} [Fintype X] [DecidableEq X] [Field K] {d : Matrix X X K}
+  {w : X → ℤ} {n : ℤ} (a : Morse.Matching w d n) (step : Cancellation.Step w d) (sq : d * d = 0) :
+  Differential.Homology (FlagAction.lin d) ≃ₗ[K] { i // a.Critical i } → K
+'CommutingLifts.LieVertices.Morse.Matching.coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Morse.Matching.coords_apply {X K : Type} [Fintype X] [DecidableEq X] [Field K]
+  {d : Matrix X X K} {w : X → ℤ} {n : ℤ} (a : Morse.Matching w d n) (step : Cancellation.Step w d) (sq : d * d = 0)
+  (x : ↥(LinearMap.ker (FlagAction.lin d))) (hf : a.Free ↑x) (i : { i // a.Critical i }) :
+  (a.coords step sq) ((Differential.boundaries (FlagAction.lin d)).mkQ x) i = ↑x ↑i
+'CommutingLifts.LieVertices.Morse.Matching.coords_apply' depends on axioms: [propext, Classical.choice, Quot.sound]

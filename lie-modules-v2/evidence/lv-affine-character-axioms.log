@@ -1,0 +1,562 @@
+CommutingLifts.LieVertices.AffChar.kernelElementary {G R : Type} [Group G] [CommRing R] {p : ℕ}
+  (h : Source.Elementary G p) (χ : G →* Rˣ) : Source.Elementary (↥χ.ker) p
+'CommutingLifts.LieVertices.AffChar.kernelElementary' depends on axioms: [propext]
+CommutingLifts.LieVertices.AffChar.power_one {G R : Type} [Group G] [CommRing R] {p : ℕ} (h : Source.Elementary G p)
+  (χ : G →* Rˣ) (x : G) : ↑(χ x) ^ p = 1
+'CommutingLifts.LieVertices.AffChar.power_one' depends on axioms: [propext]
+CommutingLifts.LieVertices.AffChar.primitive {G R : Type} [Group G] [CommRing R] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (χ : G →* Rˣ) (g : G) (hg : χ g ≠ 1) : IsPrimitiveRoot (↑(χ g)) p
+'CommutingLifts.LieVertices.AffChar.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.generator {G R : Type} [Group G] [CommRing R] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (χ : G →* Rˣ) (g : G) [IsDomain R] (hg : χ g ≠ 1) (c : G ⧸ χ.ker) : ∃ i < p, ↑g ^ i = c
+'CommutingLifts.LieVertices.AffChar.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.divides {G R : Type} [Group G] [CommRing R] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (χ : G →* Rˣ) (g : G) [IsDomain R] (hg : χ g ≠ 1) (c : G ⧸ χ.ker) :
+  1 - ↑(χ g) ∣ 1 - ↑((QuotientGroup.kerLift χ) c)
+'CommutingLifts.LieVertices.AffChar.divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.eig {G R : Type} [Group G] [CommRing R] {V : Type} [AddCommGroup V] [Module R V]
+  (ρ : Representation R G V) (χ : G →* Rˣ) : Submodule R V
+'CommutingLifts.LieVertices.AffChar.eig' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffChar.byKernel {G R : Type} [Group G] [CommRing R] {V : Type} [AddCommGroup V] [Module R V]
+  (ρ : Representation R G V) (χ : G →* Rˣ) : Submodule R V
+'CommutingLifts.LieVertices.AffChar.byKernel' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffChar.eig_le {G R : Type} [Group G] [CommRing R] {V : Type} [AddCommGroup V] [Module R V]
+  {ρ : Representation R G V} {χ : G →* Rˣ} : AffChar.eig ρ χ ≤ AffChar.byKernel ρ χ
+'CommutingLifts.LieVertices.AffChar.eig_le' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffChar.restrict {G R : Type} [Group G] [CommRing R] {V : Type} [AddCommGroup V] [Module R V]
+  (ρ : Representation R G V) (χ : G →* Rˣ) : ↥(AffChar.eig ρ χ) →ₗ[R] ↥(AffChar.byKernel ρ χ)
+'CommutingLifts.LieVertices.AffChar.restrict' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffChar.act {G R : Type} [Group G] [CommRing R] {V : Type} [AddCommGroup V] [Module R V]
+  (ρ : Representation R G V) (χ : G →* Rˣ) (g : G) : ↥(AffChar.byKernel ρ χ) →ₗ[R] ↥(AffChar.byKernel ρ χ)
+'CommutingLifts.LieVertices.AffChar.act' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffChar.act_at {G R : Type} [Group G] [CommRing R] {V : Type} [AddCommGroup V] [Module R V]
+  (ρ : Representation R G V) (χ : G →* Rˣ) (g : G) (x : ↥(AffChar.byKernel ρ χ)) : ↑((AffChar.act ρ χ g) x) = (ρ g) ↑x
+'CommutingLifts.LieVertices.AffChar.act_at' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffChar.act_eig {G R : Type} [Group G] [CommRing R] {V : Type} [AddCommGroup V] [Module R V]
+  {ρ : Representation R G V} {χ : G →* Rˣ} (x : ↥(AffChar.eig ρ χ)) (g : G) :
+  (AffChar.act ρ χ g) ((AffChar.restrict ρ χ) x) = ↑(χ g) • (AffChar.restrict ρ χ) x
+'CommutingLifts.LieVertices.AffChar.act_eig' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart {G R : Type} [Group G] [CommRing R] {V : Type} [AddCommGroup V] [Module R V]
+  [Fintype G] (ρ : Representation R G V) (χ : G →* Rˣ) (A : Type) [AddCommGroup A] [Module R A] : Type
+'CommutingLifts.LieVertices.AffChar.Chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.value {G R : Type} [Group G] [CommRing R] {V A : Type} [AddCommGroup V]
+  [AddCommGroup A] [Module R V] [Module R A] {ρ : Representation R G V} {χ : G →* Rˣ} [Fintype G]
+  (d : AffChar.Chart ρ χ A) : ↥(AffChar.eig ρ χ) →ₗ[R] A
+'CommutingLifts.LieVertices.AffChar.Chart.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.value_at {G R : Type} [Group G] [CommRing R] {V A : Type} [AddCommGroup V]
+  [AddCommGroup A] [Module R V] [Module R A] {ρ : Representation R G V} {χ : G →* Rˣ} [Fintype G]
+  (d : AffChar.Chart ρ χ A) (x : ↥(AffChar.eig ρ χ)) : d.value x = d.read ((AffChar.restrict ρ χ) x) 1
+'CommutingLifts.LieVertices.AffChar.Chart.value_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.coordinates {G R : Type} [Group G] [CommRing R] {V A : Type} [AddCommGroup V]
+  [AddCommGroup A] [Module R V] [Module R A] {ρ : Representation R G V} {χ : G →* Rˣ} [Fintype G]
+  (d : AffChar.Chart ρ χ A) (x : ↥(AffChar.eig ρ χ)) (c : G ⧸ χ.ker) :
+  d.read ((AffChar.restrict ρ χ) x) c = ↑((QuotientGroup.kerLift χ) c)⁻¹ • d.value x
+'CommutingLifts.LieVertices.AffChar.Chart.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.value_injective {G R : Type} [Group G] [CommRing R] {V A : Type}
+  [AddCommGroup V] [AddCommGroup A] [Module R V] [Module R A] {ρ : Representation R G V} {χ : G →* Rˣ} [Fintype G]
+  (d : AffChar.Chart ρ χ A) : Function.Injective ⇑d.value
+'CommutingLifts.LieVertices.AffChar.Chart.value_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.eigen_of_coefficients {G R : Type} [Group G] [CommRing R] {V A : Type}
+  [AddCommGroup V] [AddCommGroup A] [Module R V] [Module R A] {ρ : Representation R G V} {χ : G →* Rˣ} [Fintype G]
+  (d : AffChar.Chart ρ χ A) (x : ↥(AffChar.byKernel ρ χ)) (a : A)
+  (hx : ∀ (c : G ⧸ χ.ker), d.read x c = ↑((QuotientGroup.kerLift χ) c)⁻¹ • a) : ↑x ∈ AffChar.eig ρ χ
+'CommutingLifts.LieVertices.AffChar.Chart.eigen_of_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.value_surjective {G R : Type} [Group G] [CommRing R] {V A : Type}
+  [AddCommGroup V] [AddCommGroup A] [Module R V] [Module R A] {ρ : Representation R G V} {χ : G →* Rˣ} [Fintype G]
+  (d : AffChar.Chart ρ χ A) [IsDomain R] (g : G) (hg : χ g ≠ 1) : Function.Surjective ⇑d.value
+'CommutingLifts.LieVertices.AffChar.Chart.value_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.eigen {G R : Type} [Group G] [CommRing R] {V A : Type} [AddCommGroup V]
+  [AddCommGroup A] [Module R V] [Module R A] {ρ : Representation R G V} {χ : G →* Rˣ} [Fintype G]
+  (d : AffChar.Chart ρ χ A) [IsDomain R] (g : G) (hg : χ g ≠ 1) : ↥(AffChar.eig ρ χ) ≃ₗ[R] A
+'CommutingLifts.LieVertices.AffChar.Chart.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.eigen_at {G R : Type} [Group G] [CommRing R] {V A : Type} [AddCommGroup V]
+  [AddCommGroup A] [Module R V] [Module R A] {ρ : Representation R G V} {χ : G →* Rˣ} [Fintype G]
+  (d : AffChar.Chart ρ χ A) [IsDomain R] (g : G) (hg : χ g ≠ 1) (x : ↥(AffChar.eig ρ χ)) :
+  (d.eigen g hg) x = d.read ((AffChar.restrict ρ χ) x) 1
+'CommutingLifts.LieVertices.AffChar.Chart.eigen_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.twist_sub {G R : Type} [Group G] [CommRing R] {V : Type} [AddCommGroup V]
+  [Module R V] (ρ : Representation R G V) (χ : G →* Rˣ) : Norms.sub (Norms.twist ρ χ) χ.ker = Norms.sub ρ χ.ker
+'CommutingLifts.LieVertices.AffChar.twist_sub' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffChar.character_rep {G R : Type} [Group G] [CommRing R] (χ : G →* Rˣ) (c : G ⧸ χ.ker) :
+  χ (rep c) = (QuotientGroup.kerLift χ) c
+'CommutingLifts.LieVertices.AffChar.character_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.traced {G R : Type} [Group G] [CommRing R] {V : Type} [AddCommGroup V] [Module R V]
+  [Fintype G] (ρ : Representation R G V) (x : V) : ↥(Norms.fixed ρ)
+'CommutingLifts.LieVertices.AffChar.traced' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.trace_decomposition {G R : Type} [Group G] [CommRing R] {V : Type} [AddCommGroup V]
+  [Module R V] [Fintype G] (ρ : Representation R G V) (χ : G →* Rˣ) (x : V) :
+  (AffChar.restrict ρ χ) (AffChar.traced (Norms.twist ρ χ) x) =
+    ∑ c, ↑((QuotientGroup.kerLift χ) c)⁻¹ • (AffChar.act ρ χ (rep c)) (AffChar.traced (Norms.sub ρ χ.ker) x)
+'CommutingLifts.LieVertices.AffChar.trace_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.value_trace {G R : Type} [Group G] [CommRing R] {V A : Type} [AddCommGroup V]
+  [AddCommGroup A] [Module R V] [Module R A] {ρ : Representation R G V} {χ : G →* Rˣ} [Fintype G]
+  (d : AffChar.Chart ρ χ A) (x : V) :
+  d.value (AffChar.traced (Norms.twist ρ χ) x) =
+    ∑ c, ↑((QuotientGroup.kerLift χ) c) • d.read (AffChar.traced (Norms.sub ρ χ.ker) x) c
+'CommutingLifts.LieVertices.AffChar.Chart.value_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.weighted_sum {G R : Type} [Group G] [CommRing R] {V A : Type} [AddCommGroup V]
+  [AddCommGroup A] [Module R V] [Module R A] {ρ : Representation R G V} {χ : G →* Rˣ} [Fintype G]
+  (d : AffChar.Chart ρ χ A) (x : ↥(AffChar.byKernel ρ χ)) (q : R)
+  (hd : ∀ (c : G ⧸ χ.ker), q ∣ 1 - ↑((QuotientGroup.kerLift χ) c)) :
+  ∃ a, q • a = ∑ c, ↑((QuotientGroup.kerLift χ) c) • d.read x c
+'CommutingLifts.LieVertices.AffChar.Chart.weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.pair {G R : Type} [Group G] [CommRing R] {A : Type} [AddCommGroup A]
+  {χ : G →* Rˣ} (c : G ⧸ χ.ker) (a : A) (b : G ⧸ χ.ker) : A
+'CommutingLifts.LieVertices.AffChar.Chart.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.pair_sum {G R : Type} [Group G] [CommRing R] {A : Type} [AddCommGroup A]
+  {χ : G →* Rˣ} [Fintype G] (c : G ⧸ χ.ker) (a : A) : ∑ b, AffChar.Chart.pair c a b = 0
+'CommutingLifts.LieVertices.AffChar.Chart.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.pair_weight {G R : Type} [Group G] [CommRing R] {A : Type} [AddCommGroup A]
+  [Module R A] {χ : G →* Rˣ} [Fintype G] (c : G ⧸ χ.ker) (a : A) :
+  ∑ b, ↑((QuotientGroup.kerLift χ) b) • AffChar.Chart.pair c a b = (1 - ↑((QuotientGroup.kerLift χ) c)) • a
+'CommutingLifts.LieVertices.AffChar.Chart.pair_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.produce {G R : Type} [Group G] [CommRing R] {V A : Type} [AddCommGroup V]
+  [AddCommGroup A] [Module R V] [Module R A] {ρ : Representation R G V} {χ : G →* Rˣ} [Fintype G]
+  (d : AffChar.Chart ρ χ A) (hr : AffChar.byKernel ρ χ ≤ LinearMap.range (Norms.sub ρ χ.ker).norm) (g : G) (a : A) :
+  ∃ x, d.value (AffChar.traced (Norms.twist ρ χ) x) = (1 - ↑(χ g)) • a
+'CommutingLifts.LieVertices.AffChar.Chart.produce' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Chart.norm_range {G R : Type} [Group G] [CommRing R] {V A : Type} [AddCommGroup V]
+  [AddCommGroup A] [Module R V] [Module R A] {ρ : Representation R G V} {χ : G →* Rˣ} [Fintype G]
+  (d : AffChar.Chart ρ χ A) [IsDomain R] {p : ℕ} [Fact (Nat.Prime p)] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1)
+  (hr : AffChar.byKernel ρ χ ≤ LinearMap.range (Norms.sub ρ χ.ker).norm) :
+  LinearMap.range (Norms.twist ρ χ).norm = (1 - ↑(χ g)) • AffChar.eig ρ χ
+'CommutingLifts.LieVertices.AffChar.Chart.norm_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Aug.coord {C T R : Type} [Fintype C] [CommRing R] [AddCommGroup T] [Module R T]
+  (d : T ≃ₗ[R] ↥(Relative.Coordinates.total R C R).ker) (c : C) : T →ₗ[R] R
+'CommutingLifts.LieVertices.AffChar.Aug.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Aug.read {C T R A : Type} [Fintype C] [CommRing R] [AddCommGroup T] [Module R T]
+  [AddCommGroup A] [Module R A] (d : T ≃ₗ[R] ↥(Relative.Coordinates.total R C R).ker) : TensorProduct R T A →ₗ[R] C → A
+'CommutingLifts.LieVertices.AffChar.Aug.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Aug.read_pure {C T R A : Type} [Fintype C] [CommRing R] [AddCommGroup T] [Module R T]
+  [AddCommGroup A] [Module R A] (d : T ≃ₗ[R] ↥(Relative.Coordinates.total R C R).ker) (t : T) (a : A) (c : C) :
+  (AffChar.Aug.read d) (t ⊗ₜ[R] a) c = ↑(d t) c • a
+'CommutingLifts.LieVertices.AffChar.Aug.read_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Aug.sum_read {C T R A : Type} [Fintype C] [CommRing R] [AddCommGroup T] [Module R T]
+  [AddCommGroup A] [Module R A] (d : T ≃ₗ[R] ↥(Relative.Coordinates.total R C R).ker) (z : TensorProduct R T A) :
+  ∑ c, (AffChar.Aug.read d) z c = 0
+'CommutingLifts.LieVertices.AffChar.Aug.sum_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Aug.diff {C T R : Type} [Group C] [Fintype C] [CommRing R] [AddCommGroup T]
+  [Module R T] (d : T ≃ₗ[R] ↥(Relative.Coordinates.total R C R).ker) (c : C) : T
+'CommutingLifts.LieVertices.AffChar.Aug.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Aug.diff_at {C T R : Type} [Group C] [Fintype C] [CommRing R] [AddCommGroup T]
+  [Module R T] (d : T ≃ₗ[R] ↥(Relative.Coordinates.total R C R).ker) (b c : C) :
+  ↑(d (AffChar.Aug.diff d c)) b = (if b = c then 1 else 0) - if b = 1 then 1 else 0
+'CommutingLifts.LieVertices.AffChar.Aug.diff_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Aug.expand {C T R : Type} [Group C] [Fintype C] [CommRing R] [AddCommGroup T]
+  [Module R T] (d : T ≃ₗ[R] ↥(Relative.Coordinates.total R C R).ker) (t : T) : ∑ c, ↑(d t) c • AffChar.Aug.diff d c = t
+'CommutingLifts.LieVertices.AffChar.Aug.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Aug.recover {C T R A : Type} [Group C] [Fintype C] [CommRing R] [AddCommGroup T]
+  [Module R T] [AddCommGroup A] [Module R A] (d : T ≃ₗ[R] ↥(Relative.Coordinates.total R C R).ker) :
+  (C → A) →ₗ[R] TensorProduct R T A
+'CommutingLifts.LieVertices.AffChar.Aug.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Aug.recover_at {C T R A : Type} [Group C] [Fintype C] [CommRing R] [AddCommGroup T]
+  [Module R T] [AddCommGroup A] [Module R A] (d : T ≃ₗ[R] ↥(Relative.Coordinates.total R C R).ker) (u : C → A) :
+  (AffChar.Aug.recover d) u = ∑ c, AffChar.Aug.diff d c ⊗ₜ[R] u c
+'CommutingLifts.LieVertices.AffChar.Aug.recover_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Aug.recover_read {C T R A : Type} [Group C] [Fintype C] [CommRing R] [AddCommGroup T]
+  [Module R T] [AddCommGroup A] [Module R A] (d : T ≃ₗ[R] ↥(Relative.Coordinates.total R C R).ker)
+  (z : TensorProduct R T A) : (AffChar.Aug.recover d) ((AffChar.Aug.read d) z) = z
+'CommutingLifts.LieVertices.AffChar.Aug.recover_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Aug.injective {C T R A : Type} [Group C] [Fintype C] [CommRing R] [AddCommGroup T]
+  [Module R T] [AddCommGroup A] [Module R A] (d : T ≃ₗ[R] ↥(Relative.Coordinates.total R C R).ker) :
+  Function.Injective ⇑(AffChar.Aug.read d)
+'CommutingLifts.LieVertices.AffChar.Aug.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Aug.read_recover {C T R A : Type} [Group C] [Fintype C] [CommRing R] [AddCommGroup T]
+  [Module R T] [AddCommGroup A] [Module R A] (d : T ≃ₗ[R] ↥(Relative.Coordinates.total R C R).ker) (u : C → A)
+  (hu : ∑ c, u c = 0) : (AffChar.Aug.read d) ((AffChar.Aug.recover d) u) = u
+'CommutingLifts.LieVertices.AffChar.Aug.read_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Aug.natural {C T R A : Type} [Fintype C] [CommRing R] [AddCommGroup T] [Module R T]
+  [AddCommGroup A] [Module R A] (d : T ≃ₗ[R] ↥(Relative.Coordinates.total R C R).ker) (f : T →ₗ[R] T) (j : A →ₗ[R] A)
+  (b c : C) (hf : ∀ (t : T), ↑(d (f t)) b = ↑(d t) c) (z : TensorProduct R T A) :
+  (AffChar.Aug.read d) ((TensorProduct.map f j) z) b = j ((AffChar.Aug.read d) z c)
+'CommutingLifts.LieVertices.AffChar.Aug.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.hyperplane {G V R : Type} [Group G] [AddCommGroup V] [CommRing R]
+  (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) (p : ℕ) [Fact (Nat.Prime p)] [Module (ZMod p) V] : Submodule (ZMod p) V
+'CommutingLifts.LieVertices.AffChar.hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.restricted {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) :
+  Flags.Flat.Shift ↥χ.ker ↥(AffChar.hyperplane s χ p)
+'CommutingLifts.LieVertices.AffChar.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.restricted_regular {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ) :
+  Function.Bijective (AffChar.restricted s χ).move
+'CommutingLifts.LieVertices.AffChar.restricted_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.quotientShift {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) :
+  Flags.Flat.Shift (G ⧸ χ.ker) (V ⧸ AffChar.hyperplane s χ p)
+'CommutingLifts.LieVertices.AffChar.quotientShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.shift_mk {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) (g : G) :
+  (AffChar.quotientShift s χ).move ↑g = (AffChar.hyperplane s χ p).mkQ (s.move g)
+'CommutingLifts.LieVertices.AffChar.shift_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.quotient_regular {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ) :
+  Function.Bijective (AffChar.quotientShift s χ).move
+'CommutingLifts.LieVertices.AffChar.quotient_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.shift_pow {G V : Type} [Group G] [AddCommGroup V] (s : Flags.Flat.Shift G V) (x : G)
+  (i : ℕ) : s.move (x ^ i) = i • s.move x
+'CommutingLifts.LieVertices.AffChar.shift_pow' depends on axioms: [propext]
+CommutingLifts.LieVertices.AffChar.lineBasis {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [IsDomain R]
+  (hs : Function.Bijective s.move) (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) :
+  ZMod p ≃ₗ[ZMod p] V ⧸ AffChar.hyperplane s χ p
+'CommutingLifts.LieVertices.AffChar.lineBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.line_at {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (t : ZMod p) :
+  (AffChar.lineBasis s χ hs h g hg) t = t • (AffChar.hyperplane s χ p).mkQ (s.move g)
+'CommutingLifts.LieVertices.AffChar.line_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.line_rank {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) :
+  Module.finrank (ZMod p) (V ⧸ AffChar.hyperplane s χ p) = 1
+'CommutingLifts.LieVertices.AffChar.line_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.form {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [IsDomain R]
+  (hs : Function.Bijective s.move) (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) : V →ₗ[ZMod p] ZMod p
+'CommutingLifts.LieVertices.AffChar.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.form_zero {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (v : V) :
+  (AffChar.form s χ hs h g hg) v = 0 ↔ v ∈ AffChar.hyperplane s χ p
+'CommutingLifts.LieVertices.AffChar.form_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.form_one {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) : (AffChar.form s χ hs h g hg) (s.move g) = 1
+'CommutingLifts.LieVertices.AffChar.form_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.character_form {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (x : G) :
+  χ x = χ g ^ ((AffChar.form s χ hs h g hg) (s.move x)).val
+'CommutingLifts.LieVertices.AffChar.character_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.kernel_fixed {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [Finite V] : AffChar.byKernel (Relative.Affine.rep p R s) χ = Relative.Affine.fixed p R (AffChar.hyperplane s χ p)
+'CommutingLifts.LieVertices.AffChar.kernel_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.kernel_norm {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [Finite V] [Fintype G] :
+  (Norms.sub (Relative.Affine.rep p R s) χ.ker).norm = Relative.Affine.norm p R (AffChar.hyperplane s χ p)
+'CommutingLifts.LieVertices.AffChar.kernel_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.kernel_image {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [Finite V] [IsDomain R] [CharZero R] :
+  AffChar.byKernel (Relative.Affine.rep p R s) χ = (Relative.Affine.norm p R (AffChar.hyperplane s χ p)).range
+'CommutingLifts.LieVertices.AffChar.kernel_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.kernel_range {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [Finite V] [IsDomain R] [CharZero R] [Fintype G] :
+  AffChar.byKernel (Relative.Affine.rep p R s) χ = LinearMap.range (Norms.sub (Relative.Affine.rep p R s) χ.ker).norm
+'CommutingLifts.LieVertices.AffChar.kernel_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.toImage {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [Finite V] [IsDomain R] [CharZero R]
+  (hs : Function.Bijective s.move) :
+  ↥(AffChar.byKernel (Relative.Affine.rep p R s) χ) ≃ₗ[R] ↥(Relative.Affine.norm p R (AffChar.hyperplane s χ p)).range
+'CommutingLifts.LieVertices.AffChar.toImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.toImage_at {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [Finite V] [IsDomain R] [CharZero R] (x : ↥(AffChar.byKernel (Relative.Affine.rep p R s) χ)) :
+  ↑((AffChar.toImage s χ hs) x) = ↑x
+'CommutingLifts.LieVertices.AffChar.toImage_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.toTensor {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [Finite V] [IsDomain R] [CharZero R]
+  (hs : Function.Bijective s.move) :
+  ↥(AffChar.byKernel (Relative.Affine.rep p R s) χ) ≃ₗ[R]
+    TensorProduct R (Relative.Affine.M p R (V ⧸ AffChar.hyperplane s χ p))
+      ↥(Relative.Primal.relative R (AffChar.hyperplane s χ p))
+'CommutingLifts.LieVertices.AffChar.toTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.toTensor_move {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [Finite V] [IsDomain R] [CharZero R] (g : G) (x : ↥(AffChar.byKernel (Relative.Affine.rep p R s) χ)) :
+  (AffChar.toTensor s χ hs) ((AffChar.act (Relative.Affine.rep p R s) χ g) x) =
+    (TensorProduct.map ((Relative.Affine.rep p R (AffChar.quotientShift s χ)) ↑g) LinearMap.id)
+      ((AffChar.toTensor s χ hs) x)
+'CommutingLifts.LieVertices.AffChar.toTensor_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.lineCoords {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [Finite V] [Fintype G] [IsDomain R]
+  (hs : Function.Bijective s.move) (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) :
+  Relative.Affine.M p R (V ⧸ AffChar.hyperplane s χ p) ≃ₗ[R] ↥(Relative.Coordinates.total R (G ⧸ χ.ker) R).ker
+'CommutingLifts.LieVertices.AffChar.lineCoords' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.chart {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [Finite V] [Fintype G] [IsDomain R]
+  [CharZero R] (hs : Function.Bijective s.move) (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) :
+  AffChar.Chart (Relative.Affine.rep p R s) χ ↥(Relative.Primal.relative R (AffChar.hyperplane s χ p))
+'CommutingLifts.LieVertices.AffChar.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.eigenRelative {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [Finite V] [Fintype G] [IsDomain R]
+  [CharZero R] (hs : Function.Bijective s.move) (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) :
+  ↥(AffChar.eig (Relative.Affine.rep p R s) χ) ≃ₗ[R] ↥(Relative.Primal.relative R (AffChar.hyperplane s χ p))
+'CommutingLifts.LieVertices.AffChar.eigenRelative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.eigenRelative_at {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [Finite V] [Fintype G] [IsDomain R] [CharZero R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1)
+  (z : ↥(AffChar.eig (Relative.Affine.rep p R s) χ)) :
+  (AffChar.eigenRelative s χ hs h g hg) z =
+    (AffChar.Aug.read (AffChar.lineCoords s χ hs h g hg))
+      ((AffChar.toTensor s χ hs) ((AffChar.restrict (Relative.Affine.rep p R s) χ) z)) 1
+'CommutingLifts.LieVertices.AffChar.eigenRelative_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.shift_norm_range {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [Finite V] [Fintype G] [IsDomain R] [CharZero R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) :
+  LinearMap.range (Norms.twist (Relative.Affine.rep p R s) χ).norm =
+    (1 - ↑(χ g)) • Norms.fixed (Norms.twist (Relative.Affine.rep p R s) χ)
+'CommutingLifts.LieVertices.AffChar.shift_norm_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.elementary_regular {G : Type} [Group G] {p : ℕ} (h : Source.Elementary G p) :
+  Function.Bijective h.action.move
+'CommutingLifts.LieVertices.AffChar.elementary_regular' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffChar.norm_range {G R : Type} [Group G] [Fintype G] [CommRing R] [IsDomain R] [CharZero R]
+  {p : ℕ} [Fact (Nat.Prime p)] (h : Source.Elementary G p) (χ : G →* Rˣ) (g : G) (hg : χ g ≠ 1) :
+  LinearMap.range (Norms.twist (h.translation R) χ).norm = (1 - ↑(χ g)) • Norms.fixed (Norms.twist (h.translation R) χ)
+'CommutingLifts.LieVertices.AffChar.norm_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.assemble {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) (g : G) :
+  ZMod p × ↥(AffChar.hyperplane s χ p) →ₗ[ZMod p] V
+'CommutingLifts.LieVertices.AffChar.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.assemble_at {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) (g : G)
+  (z : ZMod p × ↥(AffChar.hyperplane s χ p)) : (AffChar.assemble s χ g) z = z.1 • s.move g + ↑z.2
+'CommutingLifts.LieVertices.AffChar.assemble_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.height_at {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (z : ZMod p × ↥(AffChar.hyperplane s χ p)) :
+  (AffChar.form s χ hs h g hg) ((AffChar.assemble s χ g) z) = z.1
+'CommutingLifts.LieVertices.AffChar.height_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.slice {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [IsDomain R]
+  (hs : Function.Bijective s.move) (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) :
+  (ZMod p × ↥(AffChar.hyperplane s χ p)) ≃ₗ[ZMod p] V
+'CommutingLifts.LieVertices.AffChar.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.slice_at {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (z : ZMod p × ↥(AffChar.hyperplane s χ p)) :
+  (AffChar.slice s χ hs h g hg) z = z.1 • s.move g + ↑z.2
+'CommutingLifts.LieVertices.AffChar.slice_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.slice_height {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (z : ZMod p × ↥(AffChar.hyperplane s χ p)) :
+  (AffChar.form s χ hs h g hg) ((AffChar.slice s χ hs h g hg) z) = z.1
+'CommutingLifts.LieVertices.AffChar.slice_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.slice_plane {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) :
+  Submodule.comap (↑(AffChar.slice s χ hs h g hg)) (AffChar.hyperplane s χ p) =
+    (Relative.Primal.standard (ZMod p) ↥(AffChar.hyperplane s χ p)).plane
+'CommutingLifts.LieVertices.AffChar.slice_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.points {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [IsDomain R]
+  (hs : Function.Bijective s.move) (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) :
+  ↥(AffChar.hyperplane s χ p) ≃ { v // (AffChar.form s χ hs h g hg) v = 1 }
+'CommutingLifts.LieVertices.AffChar.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.sliceHomology {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [Finite V] [IsDomain R]
+  (hs : Function.Bijective s.move) (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) :
+  Relative.Affine.M p R ↥(AffChar.hyperplane s χ p) ≃ₗ[R] ↥(Relative.Primal.relative R (AffChar.hyperplane s χ p))
+'CommutingLifts.LieVertices.AffChar.sliceHomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.eigenSlice {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [Finite V] [Fintype G] [IsDomain R]
+  [CharZero R] (hs : Function.Bijective s.move) (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) :
+  ↥(AffChar.eig (Relative.Affine.rep p R s) χ) ≃ₗ[R] Relative.Affine.M p R ↥(AffChar.hyperplane s χ p)
+'CommutingLifts.LieVertices.AffChar.eigenSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.identify {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [Finite V] [Fintype G]
+  (hs : Function.Bijective s.move) (h : Source.Elementary G p) :
+  Relative.Affine.M p R ↥(AffChar.hyperplane s χ p) ≃ₗ[R] ⋯.lattice R
+'CommutingLifts.LieVertices.AffChar.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.shiftEigen {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [Finite V] [Fintype G] [IsDomain R]
+  [CharZero R] (hs : Function.Bijective s.move) (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) :
+  ↥(AffChar.eig (Relative.Affine.rep p R s) χ) ≃ₗ[R] ⋯.lattice R
+'CommutingLifts.LieVertices.AffChar.shiftEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.eigen {G R : Type} [Group G] [CommRing R] {p : ℕ} [Fact (Nat.Prime p)] [Fintype G]
+  [IsDomain R] [CharZero R] (h : Source.Elementary G p) (χ : G →* Rˣ) (g : G) (hg : χ g ≠ 1) :
+  ↥(Norms.fixed (Norms.twist (h.translation R) χ)) ≃ₗ[R] ⋯.lattice R
+'CommutingLifts.LieVertices.AffChar.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.eigen_free {G R : Type} [Group G] [Fintype G] [CommRing R] [IsDomain R] [CharZero R]
+  {p : ℕ} [Fact (Nat.Prime p)] (h : Source.Elementary G p) (χ : G →* Rˣ) (g : G) (hg : χ g ≠ 1) :
+  Module.Free R ↥(Norms.fixed (Norms.twist (h.translation R) χ))
+'CommutingLifts.LieVertices.AffChar.eigen_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.eigen_finite {G R : Type} [Group G] [Fintype G] [CommRing R] [IsDomain R]
+  [CharZero R] {p : ℕ} [Fact (Nat.Prime p)] (h : Source.Elementary G p) (χ : G →* Rˣ) (g : G) (hg : χ g ≠ 1) :
+  Module.Finite R ↥(Norms.fixed (Norms.twist (h.translation R) χ))
+'CommutingLifts.LieVertices.AffChar.eigen_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.kernel_height {G R : Type} [Group G] [Fintype G] [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (χ : G →* Rˣ) (g : G) (hg : χ g ≠ 1) :
+  Flags.Flat.Shift.height p ↥χ.ker = Flags.Flat.Shift.height p G - 1
+'CommutingLifts.LieVertices.AffChar.kernel_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.eigen_rank {G R : Type} [Group G] [Fintype G] [CommRing R] [IsDomain R] [CharZero R]
+  {p : ℕ} [Fact (Nat.Prime p)] (h : Source.Elementary G p) (χ : G →* Rˣ) (g : G) (hg : χ g ≠ 1) :
+  Module.finrank R ↥(Norms.fixed (Norms.twist (h.translation R) χ)) =
+    Flags.Flat.size p (Flags.Flat.Shift.height p G - 1)
+'CommutingLifts.LieVertices.AffChar.eigen_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Stabilizer.preserved {V : Type} [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)]
+  [Module (ZMod p) V] (U : Submodule (ZMod p) V) (e : V ≃ₗ[ZMod p] V) (he : ∀ (v : V), U.mkQ (e v) = U.mkQ v) :
+  Submodule.map (↑e) U = U
+'CommutingLifts.LieVertices.AffChar.Stabilizer.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Stabilizer.ambient {V : Type} [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)]
+  [Module (ZMod p) V] (U : Submodule (ZMod p) V) (e : V ≃ₗ[ZMod p] V) (he : ∀ (v : V), U.mkQ (e v) = U.mkQ v) :
+  Relative.Affine.Stabilizer p U
+'CommutingLifts.LieVertices.AffChar.Stabilizer.ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Stabilizer.trivial_quotient {V : Type} [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)]
+  [Module (ZMod p) V] (U : Submodule (ZMod p) V) (e : V ≃ₗ[ZMod p] V) (he : ∀ (v : V), U.mkQ (e v) = U.mkQ v) :
+  Relative.Primal.induced ⋯ ⋯ (AffChar.Stabilizer.ambient U e he).e ⋯ = LinearEquiv.refl (ZMod p) (ZMod p × V ⧸ U)
+'CommutingLifts.LieVertices.AffChar.Stabilizer.trivial_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffChar.Stabilizer.on_direction {V : Type} [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)]
+  [Module (ZMod p) V] (U : Submodule (ZMod p) V) (e : V ≃ₗ[ZMod p] V) (he : ∀ (v : V), U.mkQ (e v) = U.mkQ v) :
+  Relative.Primal.induced ⋯ ⋯ (Relative.Primal.Origin.Change.linear (AffChar.Stabilizer.ambient U e he) ⋯).e ⋯ = e
+'CommutingLifts.LieVertices.AffChar.Stabilizer.on_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Stabilizer.linear_factor {V : Type} [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)]
+  [Module (ZMod p) V] (U : Submodule (ZMod p) V) (e : V ≃ₗ[ZMod p] V) (he : ∀ (v : V), U.mkQ (e v) = U.mkQ v)
+  [Finite V] : Relative.Affine.linearSymmetry p U (AffChar.Stabilizer.ambient U e he) = Relative.Primal.symmetry e ⋯
+'CommutingLifts.LieVertices.AffChar.Stabilizer.linear_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Stabilizer.quotient_perm {V : Type} [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)]
+  [Module (ZMod p) V] (U : Submodule (ZMod p) V) (e : V ≃ₗ[ZMod p] V) (he : ∀ (v : V), U.mkQ (e v) = U.mkQ v) [Finite V]
+  (z : Relative.Primal.Space (ZMod p) (ZMod p × V ⧸ U)) :
+  (Relative.Affine.quotientSymmetry p U (AffChar.Stabilizer.ambient U e he)).perm z = z
+'CommutingLifts.LieVertices.AffChar.Stabilizer.quotient_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.Stabilizer.quotient_factor {V : Type} [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)]
+  [Module (ZMod p) V] (U : Submodule (ZMod p) V) (e : V ≃ₗ[ZMod p] V) (he : ∀ (v : V), U.mkQ (e v) = U.mkQ v) [Finite V]
+  (R : Type) [CommRing R] :
+  (Relative.Affine.quotientSymmetry p U (AffChar.Stabilizer.ambient U e he)).pull R R =
+    LinearEquiv.refl R (Relative.Affine.M p R (V ⧸ U))
+'CommutingLifts.LieVertices.AffChar.Stabilizer.quotient_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffChar.Stabilizer.tensor_action {V : Type} [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)]
+  [Module (ZMod p) V] (U : Submodule (ZMod p) V) (e : V ≃ₗ[ZMod p] V) (he : ∀ (v : V), U.mkQ (e v) = U.mkQ v) [Finite V]
+  (R : Type) [CommRing R] (x : ↥(Relative.Affine.norm p R U).range) :
+  (Relative.Affine.normFactors p R U) ((Relative.Affine.normSymmetry p R U (AffChar.Stabilizer.ambient U e he)) x) =
+    (TensorProduct.map LinearMap.id ↑((Relative.Primal.symmetry e ⋯).pull R R)) ((Relative.Affine.normFactors p R U) x)
+'CommutingLifts.LieVertices.AffChar.Stabilizer.tensor_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.kernelPull {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [Finite V] [IsDomain R] [CharZero R]
+  (hs : Function.Bijective s.move) (e : V ≃ₗ[ZMod p] V)
+  (he : ∀ (v : V), (AffChar.hyperplane s χ p).mkQ (e v) = (AffChar.hyperplane s χ p).mkQ v) :
+  ↥(AffChar.byKernel (Relative.Affine.rep p R s) χ) →ₗ[R] ↥(AffChar.byKernel (Relative.Affine.rep p R s) χ)
+'CommutingLifts.LieVertices.AffChar.kernelPull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.image_pull {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [Finite V] [IsDomain R] [CharZero R] (e : V ≃ₗ[ZMod p] V)
+  (he : ∀ (v : V), (AffChar.hyperplane s χ p).mkQ (e v) = (AffChar.hyperplane s χ p).mkQ v)
+  (x : ↥(AffChar.byKernel (Relative.Affine.rep p R s) χ)) :
+  (AffChar.toImage s χ hs) ((AffChar.kernelPull s χ hs e he) x) =
+    (Relative.Affine.normSymmetry p R (AffChar.hyperplane s χ p)
+        (AffChar.Stabilizer.ambient (AffChar.hyperplane s χ p) e he))
+      ((AffChar.toImage s χ hs) x)
+'CommutingLifts.LieVertices.AffChar.image_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.kernelPull_at {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [Finite V] [IsDomain R] [CharZero R] (e : V ≃ₗ[ZMod p] V)
+  (he : ∀ (v : V), (AffChar.hyperplane s χ p).mkQ (e v) = (AffChar.hyperplane s χ p).mkQ v)
+  (x : ↥(AffChar.byKernel (Relative.Affine.rep p R s) χ)) :
+  ↑((AffChar.kernelPull s χ hs e he) x) =
+    ((Relative.Primal.Origin.Change.motion (AffChar.Stabilizer.ambient (AffChar.hyperplane s χ p) e he)).pull R R) ↑x
+'CommutingLifts.LieVertices.AffChar.kernelPull_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.chart_pull {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [Finite V] [Fintype G] [IsDomain R] [CharZero R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1)
+  (e : V ≃ₗ[ZMod p] V) (he : ∀ (v : V), (AffChar.hyperplane s χ p).mkQ (e v) = (AffChar.hyperplane s χ p).mkQ v)
+  (x : ↥(AffChar.byKernel (Relative.Affine.rep p R s) χ)) (c : G ⧸ χ.ker) :
+  (AffChar.chart s χ hs h g hg).read ((AffChar.kernelPull s χ hs e he) x) c =
+    ((Relative.Primal.symmetry e ⋯).pull R R) ((AffChar.chart s χ hs h g hg).read x c)
+'CommutingLifts.LieVertices.AffChar.chart_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.eigenPull {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [Finite V] [Fintype G] [IsDomain R]
+  [CharZero R] (hs : Function.Bijective s.move) (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (e : V ≃ₗ[ZMod p] V)
+  (he : ∀ (v : V), (AffChar.hyperplane s χ p).mkQ (e v) = (AffChar.hyperplane s χ p).mkQ v) :
+  ↥(AffChar.eig (Relative.Affine.rep p R s) χ) ≃ₗ[R] ↥(AffChar.eig (Relative.Affine.rep p R s) χ)
+'CommutingLifts.LieVertices.AffChar.eigenPull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.relative_equivariant {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [Finite V] [Fintype G] [IsDomain R] [CharZero R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1)
+  (e : V ≃ₗ[ZMod p] V) (he : ∀ (v : V), (AffChar.hyperplane s χ p).mkQ (e v) = (AffChar.hyperplane s χ p).mkQ v)
+  (x : ↥(AffChar.eig (Relative.Affine.rep p R s) χ)) :
+  (AffChar.eigenRelative s χ hs h g hg) ((AffChar.eigenPull s χ hs h g hg e he) x) =
+    ((Relative.Primal.symmetry e ⋯).pull R R) ((AffChar.eigenRelative s χ hs h g hg) x)
+'CommutingLifts.LieVertices.AffChar.relative_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.eigenPull_at {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [Finite V] [Fintype G] [IsDomain R] [CharZero R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1)
+  (e : V ≃ₗ[ZMod p] V) (he : ∀ (v : V), (AffChar.hyperplane s χ p).mkQ (e v) = (AffChar.hyperplane s χ p).mkQ v)
+  (x : ↥(AffChar.eig (Relative.Affine.rep p R s) χ)) :
+  ↑((AffChar.eigenPull s χ hs h g hg e he) x) =
+    ((Relative.Primal.Origin.Change.motion (AffChar.Stabilizer.ambient (AffChar.hyperplane s χ p) e he)).pull R R) ↑x
+'CommutingLifts.LieVertices.AffChar.eigenPull_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.on_quotient {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (e : V ≃ₗ[ZMod p] V)
+  (he : ∀ (v : V), (AffChar.form s χ hs h g hg) (e v) = (AffChar.form s χ hs h g hg) v) (v : V) :
+  (AffChar.hyperplane s χ p).mkQ (e v) = (AffChar.hyperplane s χ p).mkQ v
+'CommutingLifts.LieVertices.AffChar.on_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.sliceAction {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (χ : G →* Rˣ) [IsDomain R]
+  (hs : Function.Bijective s.move) (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (e : V ≃ₗ[ZMod p] V)
+  (he : ∀ (v : V), (AffChar.form s χ hs h g hg) (e v) = (AffChar.form s χ hs h g hg) v) :
+  (Relative.Primal.standard (ZMod p) ↥(AffChar.hyperplane s χ p)).Change ⊥
+'CommutingLifts.LieVertices.AffChar.sliceAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.slice_conjugacy {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (e : V ≃ₗ[ZMod p] V)
+  (he : ∀ (v : V), (AffChar.form s χ hs h g hg) (e v) = (AffChar.form s χ hs h g hg) v)
+  (z : ZMod p × ↥(AffChar.hyperplane s χ p)) :
+  (AffChar.slice s χ hs h g hg) ((AffChar.sliceAction s χ hs h g hg e he).e z) = e ((AffChar.slice s χ hs h g hg) z)
+'CommutingLifts.LieVertices.AffChar.slice_conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.slice_on_points {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (e : V ≃ₗ[ZMod p] V)
+  (he : ∀ (v : V), (AffChar.form s χ hs h g hg) (e v) = (AffChar.form s χ hs h g hg) v)
+  (u : ↥(AffChar.hyperplane s χ p)) :
+  ↑((AffChar.points s χ hs h g hg) ((AffChar.sliceAction s χ hs h g hg e he).e (1, u)).2) =
+    e ↑((AffChar.points s χ hs h g hg) u)
+'CommutingLifts.LieVertices.AffChar.slice_on_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.slice_transport {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (e : V ≃ₗ[ZMod p] V)
+  (he : ∀ (v : V), (AffChar.form s χ hs h g hg) (e v) = (AffChar.form s χ hs h g hg) v) [Finite V]
+  (x : Relative.Affine.M p R ↥(AffChar.hyperplane s χ p)) :
+  (AffChar.sliceHomology s χ hs h g hg) (((AffChar.sliceAction s χ hs h g hg e he).motion.pull R R) x) =
+    ((Relative.Primal.symmetry e ⋯).pull R R) ((AffChar.sliceHomology s χ hs h g hg) x)
+'CommutingLifts.LieVertices.AffChar.slice_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.pull_rename {V R : Type} [AddCommGroup V] [CommRing R] {p : ℕ} [Fact (Nat.Prime p)]
+  [Module (ZMod p) V] (e : V ≃ₗ[ZMod p] V) [Finite V] (U : Submodule (ZMod p) V) (hu : ∀ (v : V), U.mkQ (e v) = U.mkQ v)
+  (x : Relative.Affine.M p R V) :
+  ((Relative.Primal.Origin.Change.motion (AffChar.Stabilizer.ambient U e hu)).pull R R) x =
+    (Relative.Affine.rename p R e.symm) x
+'CommutingLifts.LieVertices.AffChar.pull_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.inverse_form {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (e : V ≃ₗ[ZMod p] V)
+  (he : ∀ (v : V), (AffChar.form s χ hs h g hg) (e v) = (AffChar.form s χ hs h g hg) v) (v : V) :
+  (AffChar.form s χ hs h g hg) (e.symm v) = (AffChar.form s χ hs h g hg) v
+'CommutingLifts.LieVertices.AffChar.inverse_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.slice_equivariant {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (e : V ≃ₗ[ZMod p] V)
+  (he : ∀ (v : V), (AffChar.form s χ hs h g hg) (e v) = (AffChar.form s χ hs h g hg) v) [Finite V] [Fintype G]
+  [CharZero R] (x : ↥(AffChar.eig (Relative.Affine.rep p R s) χ)) :
+  (AffChar.eigenSlice s χ hs h g hg) ((AffChar.eigenPull s χ hs h g hg e ⋯) x) =
+    ((AffChar.sliceAction s χ hs h g hg e he).motion.pull R R) ((AffChar.eigenSlice s χ hs h g hg) x)
+'CommutingLifts.LieVertices.AffChar.slice_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.stabilizer_equivariant {G V R : Type} [Group G] [AddCommGroup V] [CommRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (hs : Function.Bijective s.move) (χ : G →* Rˣ)
+  [IsDomain R] (h : Source.Elementary G p) (g : G) (hg : χ g ≠ 1) (e : V ≃ₗ[ZMod p] V)
+  (he : ∀ (v : V), (AffChar.form s χ hs h g hg) (e v) = (AffChar.form s χ hs h g hg) v) [Finite V] [Fintype G]
+  [CharZero R] :
+  ∃ l,
+    (∀ (x : ↥(AffChar.eig (Relative.Affine.rep p R s) χ)), ↑(l x) = (Relative.Affine.rename p R e) ↑x) ∧
+      ∀ (x : ↥(AffChar.eig (Relative.Affine.rep p R s) χ)),
+        (AffChar.eigenSlice s χ hs h g hg) (l x) =
+          ((AffChar.sliceAction s χ hs h g hg e.symm ⋯).motion.pull R R) ((AffChar.eigenSlice s χ hs h g hg) x)
+'CommutingLifts.LieVertices.AffChar.stabilizer_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.primitive_value {G R : Type} [Group G] [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (χ : G →* Rˣ) (hχ : χ ≠ 1) (ζ : R) (hζ : IsPrimitiveRoot ζ p) :
+  ∃ g, χ g ≠ 1 ∧ ↑(χ g) = ζ
+'CommutingLifts.LieVertices.AffChar.primitive_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffChar.norm_range_root {G R : Type} [Group G] [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (χ : G →* Rˣ) (hχ : χ ≠ 1) (ζ : R) (hζ : IsPrimitiveRoot ζ p)
+  [Fintype G] [CharZero R] :
+  LinearMap.range (Norms.twist (h.translation R) χ).norm = (1 - ζ) • Norms.fixed (Norms.twist (h.translation R) χ)
+'CommutingLifts.LieVertices.AffChar.norm_range_root' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,417 @@
+CommutingLifts.LieVertices.Packed.Tab9p3r9.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r9.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r9.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r9.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r9.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r9.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r9.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r9.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r9.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r9.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r9.adjacent : Packed.coxeter Packed.ternary 1 9 Packed.Tab9p3r9.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r9.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r9.tip :
+  Packed.Tab9p3r9.s.test Packed.ternary 1 9 Packed.Tab9p3r9.g
+      (Packed.columns Packed.ternary 1 Packed.Tab9p3r9.g Packed.Tab9p3r9.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r9.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r9.rk :
+  Packed.Tab9p3r9.q.test Packed.ternary 1 0 (Packed.ds Packed.ternary 1 Packed.Tab9p3r9.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r9.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r9.zero :
+  Packed.Tab9p3r9.u.missing.all (Packed.absent Packed.ternary 1 9 Packed.Tab9p3r9.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r9.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r9.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r9.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r9.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r81.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r81.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r81.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r81.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r81.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r81.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r81.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r81.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r81.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r81.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r81.adjacent : Packed.coxeter Packed.ternary 7 9 Packed.Tab9p3r81.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r81.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r81.tip :
+  Packed.Tab9p3r81.s.test Packed.ternary 7 9 Packed.Tab9p3r81.g
+      (Packed.columns Packed.ternary 7 Packed.Tab9p3r81.g Packed.Tab9p3r81.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r81.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r81.rk :
+  Packed.Tab9p3r81.q.test Packed.ternary 7 0 (Packed.ds Packed.ternary 7 Packed.Tab9p3r81.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r81.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r81.zero :
+  Packed.Tab9p3r81.u.missing.all (Packed.absent Packed.ternary 7 9 Packed.Tab9p3r81.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r81.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r81.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r81.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r81.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r72.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r72.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r72.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r72.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r72.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r72.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r72.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r72.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r72.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r72.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r72.adjacent : Packed.coxeter Packed.ternary 27 9 Packed.Tab9p3r72.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r72.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r72.tip :
+  Packed.Tab9p3r72.s.test Packed.ternary 27 9 Packed.Tab9p3r72.g
+      (Packed.columns Packed.ternary 27 Packed.Tab9p3r72.g Packed.Tab9p3r72.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r72.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r72.rk :
+  Packed.Tab9p3r72.q.test Packed.ternary 27 3 (Packed.ds Packed.ternary 27 Packed.Tab9p3r72.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r72.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r72.zero :
+  Packed.Tab9p3r72.u.missing.all (Packed.absent Packed.ternary 27 9 Packed.Tab9p3r72.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r72.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r72.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r72.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r72.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r711.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r711.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r711.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r711.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r711.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r711.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r711.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r711.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r711.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r711.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r711.adjacent : Packed.coxeter Packed.ternary 21 9 Packed.Tab9p3r711.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r711.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r711.tip :
+  Packed.Tab9p3r711.s.test Packed.ternary 21 9 Packed.Tab9p3r711.g
+      (Packed.columns Packed.ternary 21 Packed.Tab9p3r711.g Packed.Tab9p3r711.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r711.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r711.rk :
+  Packed.Tab9p3r711.q.test Packed.ternary 21 2 (Packed.ds Packed.ternary 21 Packed.Tab9p3r711.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r711.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r711.zero :
+  Packed.Tab9p3r711.u.missing.all (Packed.absent Packed.ternary 21 9 Packed.Tab9p3r711.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r711.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r711.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r711.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r711.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r63.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r63.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r63.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r63.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r63.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r63.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r63.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r63.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r63.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r63.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r63.adjacent : Packed.coxeter Packed.ternary 41 9 Packed.Tab9p3r63.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r63.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r63.tip :
+  Packed.Tab9p3r63.s.test Packed.ternary 41 9 Packed.Tab9p3r63.g
+      (Packed.columns Packed.ternary 41 Packed.Tab9p3r63.g Packed.Tab9p3r63.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r63.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r63.rk :
+  Packed.Tab9p3r63.q.test Packed.ternary 41 5 (Packed.ds Packed.ternary 41 Packed.Tab9p3r63.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r63.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r63.zero :
+  Packed.Tab9p3r63.u.missing.all (Packed.absent Packed.ternary 41 9 Packed.Tab9p3r63.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r63.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r63.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r63.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r63.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r621.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r621.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r621.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r621.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r621.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r621.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r621.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r621.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r621.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r621.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r621.adjacent : Packed.coxeter Packed.ternary 35 9 Packed.Tab9p3r621.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r621.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r621.tip :
+  Packed.Tab9p3r621.s.test Packed.ternary 35 9 Packed.Tab9p3r621.g
+      (Packed.columns Packed.ternary 35 Packed.Tab9p3r621.g Packed.Tab9p3r621.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r621.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r621.rk :
+  Packed.Tab9p3r621.q.test Packed.ternary 35 3 (Packed.ds Packed.ternary 35 Packed.Tab9p3r621.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r621.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r621.zero :
+  Packed.Tab9p3r621.u.missing.all (Packed.absent Packed.ternary 35 9 Packed.Tab9p3r621.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r621.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r621.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r621.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r621.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r54.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r54.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r54.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r54.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r54.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r54.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r54.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r54.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r54.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r54.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r54.adjacent : Packed.coxeter Packed.ternary 1 9 Packed.Tab9p3r54.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r54.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r54.tip :
+  Packed.Tab9p3r54.s.test Packed.ternary 1 9 Packed.Tab9p3r54.g
+      (Packed.columns Packed.ternary 1 Packed.Tab9p3r54.g Packed.Tab9p3r54.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r54.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r54.rk :
+  Packed.Tab9p3r54.q.test Packed.ternary 1 0 (Packed.ds Packed.ternary 1 Packed.Tab9p3r54.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r54.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r54.zero :
+  Packed.Tab9p3r54.u.missing.all (Packed.absent Packed.ternary 1 9 Packed.Tab9p3r54.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r54.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r54.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r54.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r54.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r531.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r531.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r531.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r531.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r531.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r531.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r531.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r531.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r531.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r531.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r531.adjacent : Packed.coxeter Packed.ternary 162 9 Packed.Tab9p3r531.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r531.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r531.tip :
+  Packed.Tab9p3r531.s.test Packed.ternary 162 9 Packed.Tab9p3r531.g
+      (Packed.columns Packed.ternary 162 Packed.Tab9p3r531.g Packed.Tab9p3r531.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r531.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r531.rk :
+  Packed.Tab9p3r531.q.test Packed.ternary 162 18 (Packed.ds Packed.ternary 162 Packed.Tab9p3r531.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r531.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r531.zero :
+  Packed.Tab9p3r531.u.missing.all (Packed.absent Packed.ternary 162 9 Packed.Tab9p3r531.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r531.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r531.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r531.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r531.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r522.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r522.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r522.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r522.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r522.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r522.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r522.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r522.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r522.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r522.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r522.adjacent : Packed.coxeter Packed.ternary 35 9 Packed.Tab9p3r522.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r522.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r522.tip :
+  Packed.Tab9p3r522.s.test Packed.ternary 35 9 Packed.Tab9p3r522.g
+      (Packed.columns Packed.ternary 35 Packed.Tab9p3r522.g Packed.Tab9p3r522.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r522.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r522.rk :
+  Packed.Tab9p3r522.q.test Packed.ternary 35 4 (Packed.ds Packed.ternary 35 Packed.Tab9p3r522.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r522.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r522.zero :
+  Packed.Tab9p3r522.u.missing.all (Packed.absent Packed.ternary 35 9 Packed.Tab9p3r522.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r522.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r522.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r522.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r522.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r5211.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r5211.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r5211.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r5211.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r5211.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r5211.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r5211.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r5211.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r5211.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r5211.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r5211.adjacent : Packed.coxeter Packed.ternary 189 9 Packed.Tab9p3r5211.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r5211.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r5211.tip :
+  Packed.Tab9p3r5211.s.test Packed.ternary 189 9 Packed.Tab9p3r5211.g
+      (Packed.columns Packed.ternary 189 Packed.Tab9p3r5211.g Packed.Tab9p3r5211.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r5211.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r5211.rk :
+  Packed.Tab9p3r5211.q.test Packed.ternary 189 21 (Packed.ds Packed.ternary 189 Packed.Tab9p3r5211.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r5211.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r5211.zero :
+  Packed.Tab9p3r5211.u.missing.all (Packed.absent Packed.ternary 189 9 Packed.Tab9p3r5211.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r5211.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r5211.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r5211.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r5211.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r441.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r441.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r441.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r441.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r441.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r441.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r441.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r441.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r441.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r441.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r441.adjacent : Packed.coxeter Packed.ternary 7 9 Packed.Tab9p3r441.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r441.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r441.tip :
+  Packed.Tab9p3r441.s.test Packed.ternary 7 9 Packed.Tab9p3r441.g
+      (Packed.columns Packed.ternary 7 Packed.Tab9p3r441.g Packed.Tab9p3r441.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r441.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r441.rk :
+  Packed.Tab9p3r441.q.test Packed.ternary 7 1 (Packed.ds Packed.ternary 7 Packed.Tab9p3r441.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r441.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r441.zero :
+  Packed.Tab9p3r441.u.missing.all (Packed.absent Packed.ternary 7 9 Packed.Tab9p3r441.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r441.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r441.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r441.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r441.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r432.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r432.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r432.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r432.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r432.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r432.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r432.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r432.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r432.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r432.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r432.adjacent : Packed.coxeter Packed.ternary 21 9 Packed.Tab9p3r432.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r432.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r432.tip :
+  Packed.Tab9p3r432.s.test Packed.ternary 21 9 Packed.Tab9p3r432.g
+      (Packed.columns Packed.ternary 21 Packed.Tab9p3r432.g Packed.Tab9p3r432.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r432.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r432.rk :
+  Packed.Tab9p3r432.q.test Packed.ternary 21 2 (Packed.ds Packed.ternary 21 Packed.Tab9p3r432.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r432.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r432.zero :
+  Packed.Tab9p3r432.u.missing.all (Packed.absent Packed.ternary 21 9 Packed.Tab9p3r432.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r432.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r432.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r432.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r432.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r4311.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r4311.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r4311.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r4311.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r4311.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r4311.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r4311.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r4311.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r4311.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r4311.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r4311.adjacent : Packed.coxeter Packed.ternary 27 9 Packed.Tab9p3r4311.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r4311.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r4311.tip :
+  Packed.Tab9p3r4311.s.test Packed.ternary 27 9 Packed.Tab9p3r4311.g
+      (Packed.columns Packed.ternary 27 Packed.Tab9p3r4311.g Packed.Tab9p3r4311.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r4311.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r4311.rk :
+  Packed.Tab9p3r4311.q.test Packed.ternary 27 3 (Packed.ds Packed.ternary 27 Packed.Tab9p3r4311.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r4311.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r4311.zero :
+  Packed.Tab9p3r4311.u.missing.all (Packed.absent Packed.ternary 27 9 Packed.Tab9p3r4311.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r4311.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r4311.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r4311.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r4311.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r4221.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r4221.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r4221.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r4221.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r4221.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r4221.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r4221.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r4221.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r4221.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r4221.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r4221.adjacent : Packed.coxeter Packed.ternary 189 9 Packed.Tab9p3r4221.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r4221.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r4221.tip :
+  Packed.Tab9p3r4221.s.test Packed.ternary 189 9 Packed.Tab9p3r4221.g
+      (Packed.columns Packed.ternary 189 Packed.Tab9p3r4221.g Packed.Tab9p3r4221.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r4221.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r4221.rk :
+  Packed.Tab9p3r4221.q.test Packed.ternary 189 21 (Packed.ds Packed.ternary 189 Packed.Tab9p3r4221.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r4221.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r4221.zero :
+  Packed.Tab9p3r4221.u.missing.all (Packed.absent Packed.ternary 189 9 Packed.Tab9p3r4221.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r4221.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r4221.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r4221.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r4221.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r3321.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r3321.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r3321.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r3321.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r3321.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r3321.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r3321.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r3321.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r3321.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r3321.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r3321.adjacent : Packed.coxeter Packed.ternary 41 9 Packed.Tab9p3r3321.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r3321.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r3321.tip :
+  Packed.Tab9p3r3321.s.test Packed.ternary 41 9 Packed.Tab9p3r3321.g
+      (Packed.columns Packed.ternary 41 Packed.Tab9p3r3321.g Packed.Tab9p3r3321.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r3321.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r3321.rk :
+  Packed.Tab9p3r3321.q.test Packed.ternary 41 4 (Packed.ds Packed.ternary 41 Packed.Tab9p3r3321.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r3321.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r3321.zero :
+  Packed.Tab9p3r3321.u.missing.all (Packed.absent Packed.ternary 41 9 Packed.Tab9p3r3321.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r3321.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r3321.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r3321.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r3321.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab9p3r32211.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab9p3r32211.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r32211.generators : List Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r32211.generators' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r32211.g (i : ℕ) : Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r32211.g' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r32211.q : Packed.Factors Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r32211.q' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r32211.s : Packed.Seed Packed.Planes
+'CommutingLifts.LieVertices.Packed.Tab9p3r32211.s' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab9p3r32211.adjacent :
+  Packed.coxeter Packed.ternary 162 9 Packed.Tab9p3r32211.g = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r32211.adjacent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r32211.tip :
+  Packed.Tab9p3r32211.s.test Packed.ternary 162 9 Packed.Tab9p3r32211.g
+      (Packed.columns Packed.ternary 162 Packed.Tab9p3r32211.g Packed.Tab9p3r32211.u.profile 9) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab9p3r32211.tip' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r32211.rk :
+  Packed.Tab9p3r32211.q.test Packed.ternary 162 18 (Packed.ds Packed.ternary 162 Packed.Tab9p3r32211.g 8) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r32211.rk' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r32211.zero :
+  Packed.Tab9p3r32211.u.missing.all (Packed.absent Packed.ternary 162 9 Packed.Tab9p3r32211.g) = true
+'CommutingLifts.LieVertices.Packed.Tab9p3r32211.zero' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.Tab9p3r32211.ok (K : Type) [Field K] [CharP K 3] :
+  Packed.Entry.Correct K 9 Packed.Tab9p3r32211.u
+'CommutingLifts.LieVertices.Packed.Tab9p3r32211.ok' depends on axioms: [propext, Classical.choice, Quot.sound]

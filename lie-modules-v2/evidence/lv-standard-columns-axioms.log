@@ -1,0 +1,379 @@
+CommutingLifts.LieVertices.Polytabloid.Garnir.base {G : Type} [Group G] (H : Subgroup G) : G ⧸ H
+'CommutingLifts.LieVertices.Polytabloid.Garnir.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Garnir.rep {G : Type} [Group G] (H : Subgroup G) (q : G ⧸ H) : G
+'CommutingLifts.LieVertices.Polytabloid.Garnir.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Garnir.rep_base {G : Type} [Group G] (H : Subgroup G) :
+  Polytabloid.Garnir.rep H (Polytabloid.Garnir.base H) = 1
+'CommutingLifts.LieVertices.Polytabloid.Garnir.rep_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Garnir.mk_rep {G : Type} [Group G] (H : Subgroup G) (q : G ⧸ H) :
+  ↑(Polytabloid.Garnir.rep H q) = q
+'CommutingLifts.LieVertices.Polytabloid.Garnir.mk_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Garnir.rep_not_mem {G : Type} [Group G] (H : Subgroup G) {q : G ⧸ H}
+  (h : q ≠ Polytabloid.Garnir.base H) : Polytabloid.Garnir.rep H q ∉ H
+'CommutingLifts.LieVertices.Polytabloid.Garnir.rep_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Garnir.cancel {G : Type} [Group G] (H : Subgroup G) [Fintype G] [Fintype ↥H]
+  (f : G → ℤ) (hr : ∀ (g u : G), u ∈ H → f (g * u) = f g) (hz : ∑ g, f g = 0) : ∑ q, f (Polytabloid.Garnir.rep H q) = 0
+'CommutingLifts.LieVertices.Polytabloid.Garnir.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.signZ {n : ℕ} (s : Dynkin.Sn n) : ℤ
+'CommutingLifts.LieVertices.Polytabloid.Tableau.signZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.signZ_mul {n : ℕ} (s u : Dynkin.Sn n) :
+  Polytabloid.Tableau.signZ (s * u) = Polytabloid.Tableau.signZ s * Polytabloid.Tableau.signZ u
+'CommutingLifts.LieVertices.Polytabloid.Tableau.signZ_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.garnirEntry {n : ℕ} (t : Polytabloid.Tableau n) (g : Dynkin.Sn n)
+  (a : t.Tabloid) (s : Dynkin.Sn n) : ℤ
+'CommutingLifts.LieVertices.Polytabloid.Tableau.garnirEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.garnirEntry_eq {n : ℕ} (t : Polytabloid.Tableau n) (g : Dynkin.Sn n)
+  (a : t.Tabloid) (s : Dynkin.Sn n) :
+  t.garnirEntry g a s = ∑ c, if a = t.tab (g * (s * ↑c)) then Polytabloid.Tableau.signZ (s * ↑c) else 0
+'CommutingLifts.LieVertices.Polytabloid.Tableau.garnirEntry_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.garnirEntry_right {n : ℕ} (t : Polytabloid.Tableau n) (g : Dynkin.Sn n)
+  (a : t.Tabloid) (s u : Dynkin.Sn n) (hu : u ∈ t.colGroup) : t.garnirEntry g a (s * u) = t.garnirEntry g a s
+'CommutingLifts.LieVertices.Polytabloid.Tableau.garnirEntry_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.Cancels {n : ℕ} (t : Polytabloid.Tableau n)
+  (P : Subgroup (Dynkin.Sn n)) : Prop
+'CommutingLifts.LieVertices.Polytabloid.Tableau.Cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.garnirEntry_total {n : ℕ} (t : Polytabloid.Tableau n)
+  {P : Subgroup (Dynkin.Sn n)} (h : t.Cancels P) (g : Dynkin.Sn n) (a : t.Tabloid) : ∑ s, t.garnirEntry g a ↑s = 0
+'CommutingLifts.LieVertices.Polytabloid.Tableau.garnirEntry_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.garnirEntry_sum {n : ℕ} (t : Polytabloid.Tableau n)
+  {P : Subgroup (Dynkin.Sn n)} (h : t.Cancels P) (g : Dynkin.Sn n) (a : t.Tabloid) :
+  ∑ q, t.garnirEntry g a ↑(Polytabloid.Garnir.rep (t.colGroup.subgroupOf P) q) = 0
+'CommutingLifts.LieVertices.Polytabloid.Tableau.garnirEntry_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.cast_garnirEntry {n : ℕ} (t : Polytabloid.Tableau n) (K : Type) [Field K]
+  (g s : Dynkin.Sn n) (a : t.Tabloid) :
+  ↑(t.garnirEntry g a s) = (t.coords K) (↑(Polytabloid.Tableau.eps K s • t.orbit K (g * s))) a
+'CommutingLifts.LieVertices.Polytabloid.Tableau.cast_garnirEntry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.garnir {n : ℕ} (t : Polytabloid.Tableau n) {P : Subgroup (Dynkin.Sn n)}
+  (K : Type) [Field K] (h : t.Cancels P) (g : Dynkin.Sn n) :
+  ∑ q,
+      Polytabloid.Tableau.eps K ↑(Polytabloid.Garnir.rep (t.colGroup.subgroupOf P) q) •
+        t.orbit K (g * ↑(Polytabloid.Garnir.rep (t.colGroup.subgroupOf P) q)) =
+    0
+'CommutingLifts.LieVertices.Polytabloid.Tableau.garnir' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.garnir_mem {n : ℕ} (t : Polytabloid.Tableau n)
+  {P : Subgroup (Dynkin.Sn n)} (K : Type) [Field K] (h : t.Cancels P) (g : Dynkin.Sn n) (V : Submodule K ↥(t.specht K))
+  (hv : ∀ (s : ↥P), ↑s ∉ t.colGroup → t.orbit K (g * ↑s) ∈ V) : t.orbit K g ∈ V
+'CommutingLifts.LieVertices.Polytabloid.Tableau.garnir_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.Belt {n : ℕ} (t : Polytabloid.Tableau n) (x y z : Dynkin.Letter n) : Prop
+'CommutingLifts.LieVertices.Polytabloid.Tableau.Belt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.beltGroup {n : ℕ} (t : Polytabloid.Tableau n) (x y : Dynkin.Letter n) :
+  Subgroup (Dynkin.Sn n)
+'CommutingLifts.LieVertices.Polytabloid.Tableau.beltGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.belt_swap {n : ℕ} (t : Polytabloid.Tableau n) {x y u v : Dynkin.Letter n}
+  (hu : t.Belt x y u) (hv : t.Belt x y v) : Equiv.swap u v ∈ t.beltGroup x y
+'CommutingLifts.LieVertices.Polytabloid.Tableau.belt_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.belt_of_moves {n : ℕ} (t : Polytabloid.Tableau n) {x y : Dynkin.Letter n}
+  {s : Dynkin.Sn n} (hs : s ∈ t.beltGroup x y) {z : Dynkin.Letter n} (h : s z ≠ z) : t.Belt x y z ∧ t.Belt x y (s z)
+'CommutingLifts.LieVertices.Polytabloid.Tableau.belt_of_moves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.letter_at {n : ℕ} (t : Polytabloid.Tableau n) (r : Fin t.rows) (j : ℕ)
+  (h : j < t.width r) : ∃ z, t.row z = r ∧ t.col z = j
+'CommutingLifts.LieVertices.Polytabloid.Tableau.letter_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.belt_row {n : ℕ} (t : Polytabloid.Tableau n) {x y : Dynkin.Letter n}
+  (hw : Antitone t.width) (hr : t.row x = t.row y) (hc : t.col x < t.col y) (r : Fin t.rows) (h : t.col x < t.width r) :
+  ∃ z, t.Belt x y z ∧ t.row z = r ∧ z ≠ y
+'CommutingLifts.LieVertices.Polytabloid.Tableau.belt_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.belt_collision {n : ℕ} (t : Polytabloid.Tableau n)
+  {x y : Dynkin.Letter n} (hw : Antitone t.width) (hr : t.row x = t.row y) (hc : t.col x < t.col y) (c : ↥t.colGroup) :
+  ∃ u v, t.Belt x y u ∧ t.Belt x y v ∧ u ≠ v ∧ t.row ((↑c)⁻¹ u) = t.row ((↑c)⁻¹ v)
+'CommutingLifts.LieVertices.Polytabloid.Tableau.belt_collision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.belt_cancels {n : ℕ} (t : Polytabloid.Tableau n) {x y : Dynkin.Letter n}
+  (hw : Antitone t.width) (hr : t.row x = t.row y) (hc : t.col x < t.col y) : t.Cancels (t.beltGroup x y)
+'CommutingLifts.LieVertices.Polytabloid.Tableau.belt_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Garnir.score {n : ℕ} (v : Dynkin.Letter n → ℕ) (g : Dynkin.Sn n) : ℤ
+'CommutingLifts.LieVertices.Polytabloid.Garnir.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Garnir.score_mul {n : ℕ} (v : Dynkin.Letter n → ℕ) (g u : Dynkin.Sn n) :
+  Polytabloid.Garnir.score v (g * u) = ∑ z, ↑(v (u⁻¹ z)) * ↑↑(g z)
+'CommutingLifts.LieVertices.Polytabloid.Garnir.score_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Garnir.score_lt {n : ℕ} (v : Dynkin.Letter n → ℕ) (g u : Dynkin.Sn n)
+  {x y : Dynkin.Letter n} (hxy : g y < g x) (hi : ∀ (z : Dynkin.Letter n), v z < v (u⁻¹ z) → g x ≤ g z)
+  (lo : ∀ (z : Dynkin.Letter n), v (u⁻¹ z) < v z → g z ≤ g y) (hn : ∃ z, v (u⁻¹ z) ≠ v z) :
+  Polytabloid.Garnir.score v g < Polytabloid.Garnir.score v (g * u)
+'CommutingLifts.LieVertices.Polytabloid.Garnir.score_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Garnir.swap_score_lt {n : ℕ} (v : Dynkin.Letter n → ℕ) (g : Dynkin.Sn n)
+  {x y : Dynkin.Letter n} (hxy : g y < g x) (hv : v x < v y) :
+  Polytabloid.Garnir.score v g < Polytabloid.Garnir.score v (g * Equiv.swap x y)
+'CommutingLifts.LieVertices.Polytabloid.Garnir.swap_score_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.ColumnStrict {n : ℕ} (t : Polytabloid.Tableau n) (g : Dynkin.Sn n) : Prop
+'CommutingLifts.LieVertices.Polytabloid.Tableau.ColumnStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.RowStrict {n : ℕ} (t : Polytabloid.Tableau n) (g : Dynkin.Sn n) : Prop
+'CommutingLifts.LieVertices.Polytabloid.Tableau.RowStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.Standard {n : ℕ} (t : Polytabloid.Tableau n) (g : Dynkin.Sn n) : Prop
+'CommutingLifts.LieVertices.Polytabloid.Tableau.Standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.colScore {n : ℕ} (t : Polytabloid.Tableau n) (g : Dynkin.Sn n) : ℤ
+'CommutingLifts.LieVertices.Polytabloid.Tableau.colScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.rowScore {n : ℕ} (t : Polytabloid.Tableau n) (g : Dynkin.Sn n) : ℤ
+'CommutingLifts.LieVertices.Polytabloid.Tableau.rowScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.column_le {n : ℕ} (t : Polytabloid.Tableau n) {g : Dynkin.Sn n}
+  {x y : Dynkin.Letter n} (hg : t.ColumnStrict g) (hc : t.col x = t.col y) (hr : t.row x ≤ t.row y) : g x ≤ g y
+'CommutingLifts.LieVertices.Polytabloid.Tableau.column_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.colScore_eq {n : ℕ} (t : Polytabloid.Tableau n) (g : Dynkin.Sn n)
+  {s : Dynkin.Sn n} (hs : s ∈ t.colGroup) : t.colScore (g * s) = t.colScore g
+'CommutingLifts.LieVertices.Polytabloid.Tableau.colScore_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.rowScore_swap {n : ℕ} (t : Polytabloid.Tableau n) {g : Dynkin.Sn n}
+  {x y : Dynkin.Letter n} (hxy : g y < g x) (hr : t.row x < t.row y) : t.rowScore g < t.rowScore (g * Equiv.swap x y)
+'CommutingLifts.LieVertices.Polytabloid.Tableau.rowScore_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.belt_grows {n : ℕ} (t : Polytabloid.Tableau n) {g : Dynkin.Sn n}
+  {x y : Dynkin.Letter n} (hg : t.ColumnStrict g) (hc : t.col x < t.col y) (hxy : g y < g x) (s : ↥(t.beltGroup x y))
+  (hs : ↑s ∉ t.colGroup) : t.colScore g < t.colScore (g * ↑s)
+'CommutingLifts.LieVertices.Polytabloid.Tableau.belt_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.orbit_col {n : ℕ} (t : Polytabloid.Tableau n) (K : Type) [Field K]
+  (g : Dynkin.Sn n) (d : ↥t.colGroup) : t.orbit K (g * ↑d) = Polytabloid.Tableau.eps K ↑d • t.orbit K g
+'CommutingLifts.LieVertices.Polytabloid.Tableau.orbit_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.orbit_swap {n : ℕ} (t : Polytabloid.Tableau n) (K : Type) [Field K]
+  (g : Dynkin.Sn n) {x y : Dynkin.Letter n} (hc : t.col x = t.col y) (hn : x ≠ y) :
+  t.orbit K (g * Equiv.swap x y) = -t.orbit K g
+'CommutingLifts.LieVertices.Polytabloid.Tableau.orbit_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.straighten {n : ℕ} (t : Polytabloid.Tableau n) (K : Type) [Field K]
+  (hw : Antitone t.width) (V : Submodule K ↥(t.specht K)) (hv : ∀ (g : Dynkin.Sn n), t.Standard g → t.orbit K g ∈ V)
+  (g₀ : Dynkin.Sn n) : t.orbit K g₀ ∈ V
+'CommutingLifts.LieVertices.Polytabloid.Tableau.straighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.Standards {n : ℕ} (t : Polytabloid.Tableau n) : Type
+'CommutingLifts.LieVertices.Polytabloid.Tableau.Standards' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.standardColumns {n : ℕ} (t : Polytabloid.Tableau n) (g : t.Standards) :
+  Dynkin.Sn n
+'CommutingLifts.LieVertices.Polytabloid.Tableau.standardColumns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.fillings {n : ℕ} (t : Polytabloid.Tableau n) :
+  Dynkin.Sn n ≃ ((r : Fin t.rows) × Fin (t.width r) ≃ Dynkin.Letter n)
+'CommutingLifts.LieVertices.Polytabloid.Tableau.fillings' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.filling_apply {n : ℕ} (t : Polytabloid.Tableau n) (g : Dynkin.Sn n)
+  (x : Dynkin.Letter n) : (t.fillings g) (t.boxes x) = g x
+'CommutingLifts.LieVertices.Polytabloid.Tableau.filling_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.standard_iff {n : ℕ} (t : Polytabloid.Tableau n) (g : Dynkin.Sn n) :
+  t.Standard g ↔
+    (∀ (r s : Fin t.rows) (j : Fin (t.width r)) (k : Fin (t.width s)),
+        ↑j = ↑k → r < s → (t.fillings g) ⟨r, j⟩ < (t.fillings g) ⟨s, k⟩) ∧
+      ∀ (r : Fin t.rows) (j k : Fin (t.width r)), j < k → (t.fillings g) ⟨r, j⟩ < (t.fillings g) ⟨r, k⟩
+'CommutingLifts.LieVertices.Polytabloid.Tableau.standard_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.full_of_standards {n : ℕ} (t : Polytabloid.Tableau n) (K : Type)
+  [Field K] (hw : Antitone t.width) {I : Type} (f : I → Dynkin.Sn n)
+  (hf : ∀ (g : Dynkin.Sn n), t.Standard g → ∃ i, f i = g) : t.Full K f
+'CommutingLifts.LieVertices.Polytabloid.Tableau.full_of_standards' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.full_standard {n : ℕ} (t : Polytabloid.Tableau n) (K : Type) [Field K]
+  (hw : Antitone t.width) : t.Full K t.standardColumns
+'CommutingLifts.LieVertices.Polytabloid.Tableau.full_standard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.list_standard {n : ℕ} (K : Type) [Field K] (w : List ℕ) (hs : w.sum = n)
+  (hw : w.SortedGE) : (Polytabloid.Tableau.ofList w hs).Full K (Polytabloid.Tableau.ofList w hs).standardColumns
+'CommutingLifts.LieVertices.Polytabloid.Tableau.list_standard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.standardB {n : ℕ} (t : Polytabloid.Tableau n) (K : Type) [Field K] :
+  Matrix t.Tabloid t.Standards K
+'CommutingLifts.LieVertices.Polytabloid.Tableau.standardB' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.standardZ {n : ℕ} (t : Polytabloid.Tableau n) :
+  Matrix t.Tabloid t.Standards ℤ
+'CommutingLifts.LieVertices.Polytabloid.Tableau.standardZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.standard_dimension {n : ℕ} (t : Polytabloid.Tableau n) (K : Type)
+  [Field K] (hw : Antitone t.width) :
+  ((t.standardB K).transpose * t.standardB K).rank = Module.finrank K (t.SimpleQuot K)
+'CommutingLifts.LieVertices.Polytabloid.Tableau.standard_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.standard_dynkin_rank {n : ℕ} (t : Polytabloid.Tableau n) (K : Type)
+  [Field K] (hw : Antitone t.width) :
+  ((t.standardB K).transpose * t.W K * t.standardB K).rank =
+    Module.finrank K ↥(LinearMap.range ((Algebra.lsmul K K (t.SimpleQuot K)) (Dynkin.omegaElement K n)))
+'CommutingLifts.LieVertices.Polytabloid.Tableau.standard_dynkin_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.standard_multiplicity {K ι : Type} [Field K] [Fintype ι] {n m : ℕ}
+  (t : Polytabloid.Tableau n) (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup (Dynkin.Sn m)}
+  {d : Actual.Parts K (Dynkin.Sn m) (↥(Dynkin.lie K m)) ι} (hw : Antitone t.width) (h : t.Regular p)
+  (a : Catalogue.ListAt n P d) {T : Type} [AddCommGroup T] [Module K T] [Module (Dynkin.GroupRing K n) T]
+  [IsScalarTower K (Dynkin.GroupRing K n) T] {q : T →ₗ[Dynkin.GroupRing K n] t.SimpleQuot K}
+  (hq : Actual.Head.Cover q) :
+  Fintype.card { i // Nonempty (↥(a.label ↑i) ≃ₗ[Dynkin.GroupRing K n] T) } =
+    ((t.standardB K).transpose * t.W K * t.standardB K).rank
+'CommutingLifts.LieVertices.Polytabloid.Tableau.standard_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.standard_ranks {K ι : Type} [Field K] [Fintype ι] {n m : ℕ}
+  (t : Polytabloid.Tableau n) (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup (Dynkin.Sn m)}
+  {d : Actual.Parts K (Dynkin.Sn m) (↥(Dynkin.lie K m)) ι} (hw : Antitone t.width) (h : t.Regular p)
+  (a : Catalogue.ListAt n P d) :
+  IsSimpleModule (Dynkin.GroupRing K n) (t.SimpleQuot K) ∧
+    ((t.standardB K).transpose * t.standardB K).rank = Module.finrank K (t.SimpleQuot K) ∧
+      ∃ T,
+        Actual.Indecomposable (Dynkin.GroupRing K n) ↥T ∧
+          (∃ q, Actual.Head.Cover q) ∧
+            Fintype.card { i // Nonempty (↥(a.label ↑i) ≃ₗ[Dynkin.GroupRing K n] ↥T) } =
+              ((t.standardB K).transpose * t.W K * t.standardB K).rank
+'CommutingLifts.LieVertices.Polytabloid.Tableau.standard_ranks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.standard_integral_ranks {K ι : Type} [Field K] [Fintype ι] {n m : ℕ}
+  (t : Polytabloid.Tableau n) (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup (Dynkin.Sn m)}
+  {d : Actual.Parts K (Dynkin.Sn m) (↥(Dynkin.lie K m)) ι} (hw : Antitone t.width) (h : t.Regular p)
+  (a : Catalogue.ListAt n P d) :
+  IsSimpleModule (Dynkin.GroupRing K n) (t.SimpleQuot K) ∧
+    ((t.standardZ.transpose * t.standardZ).map ⇑(Int.castRingHom K)).rank = Module.finrank K (t.SimpleQuot K) ∧
+      ∃ T,
+        Actual.Indecomposable (Dynkin.GroupRing K n) ↥T ∧
+          (∃ q, Actual.Head.Cover q) ∧
+            Fintype.card { i // Nonempty (↥(a.label ↑i) ≃ₗ[Dynkin.GroupRing K n] ↥T) } =
+              ((t.standardZ.transpose * t.integralW * t.standardZ).map ⇑(Int.castRingHom K)).rank
+'CommutingLifts.LieVertices.Polytabloid.Tableau.standard_integral_ranks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.column_unique {n : ℕ} (t : Polytabloid.Tableau n) {g : Dynkin.Sn n}
+  (hg : t.ColumnStrict g) (s : ↥t.colGroup) (hs : t.ColumnStrict (g * ↑s)) : s = 1
+'CommutingLifts.LieVertices.Polytabloid.Tableau.column_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.row_unique {n : ℕ} (t : Polytabloid.Tableau n) {g h : Dynkin.Sn n}
+  (hg : t.RowStrict g) (hh : t.RowStrict h) (he : t.tab g = t.tab h) : g = h
+'CommutingLifts.LieVertices.Polytabloid.Tableau.row_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.rowScore_tab {n : ℕ} (t : Polytabloid.Tableau n) {g h : Dynkin.Sn n}
+  (he : t.tab g = t.tab h) : t.rowScore g = t.rowScore h
+'CommutingLifts.LieVertices.Polytabloid.Tableau.rowScore_tab' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.rowScore_drop {n : ℕ} (t : Polytabloid.Tableau n) {g : Dynkin.Sn n}
+  (hg : t.ColumnStrict g) (c : ↥t.colGroup) (hn : c ≠ 1) : t.rowScore (g * ↑c) < t.rowScore g
+'CommutingLifts.LieVertices.Polytabloid.Tableau.rowScore_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.orbit_diagonal {n : ℕ} (t : Polytabloid.Tableau n) (K : Type) [Field K]
+  (g : Dynkin.Sn n) : (t.coords K) (↑(t.orbit K g)) (t.tab g) = 1
+'CommutingLifts.LieVertices.Polytabloid.Tableau.orbit_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.orbit_off_diagonal {n : ℕ} (t : Polytabloid.Tableau n)
+  {g h : Dynkin.Sn n} (K : Type) [Field K] (hg : t.Standard g) (hh : t.Standard h) (hne : g ≠ h)
+  (he : t.rowScore h ≤ t.rowScore g) : (t.coords K) (↑(t.orbit K h)) (t.tab g) = 0
+'CommutingLifts.LieVertices.Polytabloid.Tableau.orbit_off_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.part {n : ℕ} (t : Polytabloid.Tableau n) (i : ℕ) : ℕ
+'CommutingLifts.LieVertices.Polytabloid.Tableau.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.TopRows {n : ℕ} (t : Polytabloid.Tableau n) (k : ℕ) : Type
+'CommutingLifts.LieVertices.Polytabloid.Tableau.TopRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.Dominates {n : ℕ} (t u : Polytabloid.Tableau n) : Prop
+'CommutingLifts.LieVertices.Polytabloid.Tableau.Dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.part_count {n : ℕ} (t : Polytabloid.Tableau n) (i : ℕ) :
+  (∑ x, if ↑(t.row x) = i then 1 else 0) = t.part i
+'CommutingLifts.LieVertices.Polytabloid.Tableau.part_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.top_count {n : ℕ} (t : Polytabloid.Tableau n) (k : ℕ) :
+  Fintype.card (t.TopRows k) = ∑ i ∈ Finset.range k, t.part i
+'CommutingLifts.LieVertices.Polytabloid.Tableau.top_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.part_eq_of_dominates {n : ℕ} (t : Polytabloid.Tableau n)
+  {u : Polytabloid.Tableau n} (h : t.Dominates u) (h' : u.Dominates t) : t.part = u.part
+'CommutingLifts.LieVertices.Polytabloid.Tableau.part_eq_of_dominates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.Transverse {n : ℕ} (t u : Polytabloid.Tableau n) (g : Dynkin.Sn n) : Prop
+'CommutingLifts.LieVertices.Polytabloid.Tableau.Transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.inject_top_rows {n : ℕ} (t u : Polytabloid.Tableau n)
+  (hw : Antitone t.width) {g : Dynkin.Sn n} (hg : t.Transverse u g) (k : ℕ) : ∃ f, Function.Injective f
+'CommutingLifts.LieVertices.Polytabloid.Tableau.inject_top_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.dominates_of_transverse {n : ℕ} (t u : Polytabloid.Tableau n)
+  (hw : Antitone t.width) {g : Dynkin.Sn n} (hg : t.Transverse u g) : t.Dominates u
+'CommutingLifts.LieVertices.Polytabloid.Tableau.dominates_of_transverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.odd_zero {n : ℕ} (t : Polytabloid.Tableau n) (K : Type) [Field K]
+  {M : Type} [AddCommGroup M] [Module K M] [Module (Dynkin.GroupRing K n) M] [IsScalarTower K (Dynkin.GroupRing K n) M]
+  (v : M) (q : ↥t.colGroup) (hn : q ≠ 1) (hs : q * q = 1) (he : Equiv.Perm.sign ↑q = -1)
+  (hf : Dynkin.monomial K ↑q • v = v) : t.alt K • v = 0
+'CommutingLifts.LieVertices.Polytabloid.Tableau.odd_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.alt_delta_zero {n : ℕ} (t : Polytabloid.Tableau n) (K : Type) [Field K]
+  (u : Polytabloid.Tableau n) (g : Dynkin.Sn n) (hg : ¬t.Transverse u g) : t.alt K • u.delta K (u.tab g) = 0
+'CommutingLifts.LieVertices.Polytabloid.Tableau.alt_delta_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.alt_zero_of_not_dominates {n : ℕ} (t : Polytabloid.Tableau n) (K : Type)
+  [Field K] (u : Polytabloid.Tableau n) (hw : Antitone t.width) (hd : ¬t.Dominates u) (v : u.Space K) : t.alt K • v = 0
+'CommutingLifts.LieVertices.Polytabloid.Tableau.alt_zero_of_not_dominates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.alt_detects {n : ℕ} (t : Polytabloid.Tableau n) (K : Type) [Field K]
+  (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (h : t.Regular p) : ∃ x, t.alt K • x ≠ 0
+'CommutingLifts.LieVertices.Polytabloid.Tableau.alt_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.alt_zero_quotient {n : ℕ} (t : Polytabloid.Tableau n) (K : Type)
+  [Field K] (u : Polytabloid.Tableau n) (hw : Antitone t.width) (hd : ¬t.Dominates u) (y : u.SimpleQuot K) :
+  t.alt K • y = 0
+'CommutingLifts.LieVertices.Polytabloid.Tableau.alt_zero_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.dominates_of_embedding {n : ℕ} (t : Polytabloid.Tableau n) (K : Type)
+  [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (u : Polytabloid.Tableau n) (hw : Antitone t.width)
+  (h : t.Regular p) (f : t.SimpleQuot K →ₗ[Dynkin.GroupRing K n] u.SimpleQuot K) (hf : Function.Injective ⇑f) :
+  t.Dominates u
+'CommutingLifts.LieVertices.Polytabloid.Tableau.dominates_of_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.dominates_of_subquotient {n : ℕ} (t u : Polytabloid.Tableau n) (K : Type)
+  [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (hw : Antitone t.width) (h : t.Regular p)
+  (S : Submodule (Dynkin.GroupRing K n) (u.Space K)) (f : ↥S →ₗ[Dynkin.GroupRing K n] t.SimpleQuot K)
+  (hf : Function.Surjective ⇑f) : t.Dominates u
+'CommutingLifts.LieVertices.Polytabloid.Tableau.dominates_of_subquotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.parts_eq_of_iso {n : ℕ} (t u : Polytabloid.Tableau n) (K : Type)
+  [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (ht : Antitone t.width) (hu : Antitone u.width) (h : t.Regular p)
+  (e : t.SimpleQuot K ≃ₗ[Dynkin.GroupRing K n] u.SimpleQuot K) : t.part = u.part
+'CommutingLifts.LieVertices.Polytabloid.Tableau.parts_eq_of_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.distinct {n : ℕ} (t u : Polytabloid.Tableau n) (K : Type) [Field K]
+  (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (ht : Antitone t.width) (hu : Antitone u.width) (h : t.Regular p)
+  (hn : t.part ≠ u.part) : ¬Nonempty (t.SimpleQuot K ≃ₗ[Dynkin.GroupRing K n] u.SimpleQuot K)
+'CommutingLifts.LieVertices.Polytabloid.Tableau.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.list_distinct {n : ℕ} (K : Type) [Field K] (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP K p] {w v : List ℕ} (hs : w.sum = n) (hs' : v.sum = n) (hw : w.SortedGE) (hv : v.SortedGE)
+  (hw' : ∀ (i : Fin w.length), 0 < w.get i) (hv' : ∀ (i : Fin v.length), 0 < v.get i)
+  (h : (Polytabloid.Tableau.ofList w hs).Regular p) (hn : w ≠ v) :
+  ¬Nonempty
+      ((Polytabloid.Tableau.ofList w hs).SimpleQuot K ≃ₗ[Dynkin.GroupRing K n]
+        (Polytabloid.Tableau.ofList v hs').SimpleQuot K)
+'CommutingLifts.LieVertices.Polytabloid.Tableau.list_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.standard_independent {n : ℕ} (t : Polytabloid.Tableau n) (K : Type)
+  [Field K] : LinearIndependent K fun g => t.orbit K ↑g
+'CommutingLifts.LieVertices.Polytabloid.Tableau.standard_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.standardBasis {n : ℕ} (t : Polytabloid.Tableau n) (K : Type) [Field K]
+  (hw : Antitone t.width) : Module.Basis t.Standards K ↥(t.specht K)
+'CommutingLifts.LieVertices.Polytabloid.Tableau.standardBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.standardBasis_apply {n : ℕ} (t : Polytabloid.Tableau n) (K : Type)
+  [Field K] (hw : Antitone t.width) (g : t.Standards) : (t.standardBasis K hw) g = t.orbit K ↑g
+'CommutingLifts.LieVertices.Polytabloid.Tableau.standardBasis_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.specht_finrank {n : ℕ} (t : Polytabloid.Tableau n) (K : Type) [Field K]
+  (hw : Antitone t.width) : Module.finrank K ↥(t.specht K) = Fintype.card t.Standards
+'CommutingLifts.LieVertices.Polytabloid.Tableau.specht_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Polytabloid.Tableau.standard_matrix_rank {n : ℕ} (t : Polytabloid.Tableau n) (K : Type)
+  [Field K] (hw : Antitone t.width) : (t.standardB K).rank = Fintype.card t.Standards
+'CommutingLifts.LieVertices.Polytabloid.Tableau.standard_matrix_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,202 @@
+CommutingLifts.LieVertices.Green.Room (K G Y : Type) [Field K] [Group G] : Type
+'CommutingLifts.LieVertices.Green.Room' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.view {G Y K : Type} [Group G] [Field K] [AddCommGroup Y] [Module K Y] :
+  Green.Room K G Y ≃ₗ[K] Y × (G → K)
+'CommutingLifts.LieVertices.Green.view' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.view_move {G Y K : Type} [Group G] [Field K] [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] (g : G) (v : Green.Room K G Y) :
+  Green.view (((Actual.act K G (Green.Room K G Y)) g) v) =
+    (((Actual.act K G Y) g) (Green.view v).1, fun w => (Green.view v).2 (g⁻¹ * w))
+'CommutingLifts.LieVertices.Green.view_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.west {G Y K : Type} [Group G] [Field K] [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] (u : ↥(invariantRing G (Module.End K Y))) :
+  ↥(invariantRing G (Module.End K (Green.Room K G Y)))
+'CommutingLifts.LieVertices.Green.west' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.west_apply {G Y K : Type} [Group G] [Field K] [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] (u : ↥(invariantRing G (Module.End K Y)))
+  (v : Green.Room K G Y) : Green.view (↑(Green.west u) v) = (↑u (Green.view v).1, 0)
+'CommutingLifts.LieVertices.Green.west_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.west_same {G Y K : Type} [Group G] [Field K] [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] {x y : ↥(invariantRing G (Module.End K Y))}
+  (h : Same x y) : Same (Green.west x) (Green.west y)
+'CommutingLifts.LieVertices.Green.west_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.liftRoom {G Y K : Type} [Group G] [Field K] [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] (t : Module.End K (Y × (G → K)))
+  (h :
+    ∀ (g : G) (y : Y) (f : G → K),
+      t (((Actual.act K G Y) g) y, fun w => f (g⁻¹ * w)) =
+        (((Actual.act K G Y) g) (t (y, f)).1, fun w => (t (y, f)).2 (g⁻¹ * w))) :
+  ↥(invariantRing G (Module.End K (Green.Room K G Y)))
+'CommutingLifts.LieVertices.Green.liftRoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.liftRoom_apply {G Y K : Type} [Group G] [Field K] [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] (t : Module.End K (Y × (G → K)))
+  (h :
+    ∀ (g : G) (y : Y) (f : G → K),
+      t (((Actual.act K G Y) g) y, fun w => f (g⁻¹ * w)) =
+        (((Actual.act K G Y) g) (t (y, f)).1, fun w => (t (y, f)).2 (g⁻¹ * w)))
+  (v : Green.Room K G Y) : Green.view (↑(Green.liftRoom t h) v) = t (Green.view v)
+'CommutingLifts.LieVertices.Green.liftRoom_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.crossing {G Y K : Type} [Group G] [Field K] [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] {I D V : Type} [Group D] [AddCommGroup V]
+  [Module K V] {ρ : Representation K D V} {χ : D →* K} {c : Green.Chart G I D} [Fintype D] [DecidableEq D]
+  (b : Green.Frame ρ) (z : c.Section χ ρ Y) (hs : ∀ (d : D), χ d * χ d = 1)
+  (u : ↥(invariantRing G (Module.End K (Green.Room K G Y))))
+  (h :
+    ∀ (x : Green.Room K G Y),
+      Green.view (↑u x) = (0, fun w => ∑ d, b.coeff d * (χ d * (Green.view x).2 (w * c.inc d)))) :
+  Same (Green.west z.projector) u
+'CommutingLifts.LieVertices.Green.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.chain_same {A : Type} [Ring A] {x y z : A} (hx : IsIdempotentElem x)
+  (hz : IsIdempotentElem z) (h : Same x y) (k : Same y z) : Same x z
+'CommutingLifts.LieVertices.Green.chain_same' does not depend on any axioms
+CommutingLifts.LieVertices.Green.pushed_move {K G M U : Type} [Field K] [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U]
+  (s : Actual.Retract (MonoidAlgebra K G) M U) (g : ↥(NormGroup P)) (x : Brauer P (Module.End K U)) :
+  (Marks.push P s) ((normalAct g) x) = (normalAct g) ((Marks.push P s) x)
+'CommutingLifts.LieVertices.Green.pushed_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.corner_inj {K G Z Y : Type} [Field K] [Group G] {P : Subgroup G} [AddCommGroup Z]
+  [Module K Z] [Module (MonoidAlgebra K (Actual.Weyl P)) Z] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Z]
+  [AddCommGroup Y] [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y]
+  [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y] (t : Actual.Retract (MonoidAlgebra K (Actual.Weyl P)) Z Y) :
+  Function.Injective ⇑(Actual.corner t.i t.r)
+'CommutingLifts.LieVertices.Green.corner_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.corner_mul {K G Z Y : Type} [Field K] [Group G] {P : Subgroup G} [AddCommGroup Z]
+  [Module K Z] [Module (MonoidAlgebra K (Actual.Weyl P)) Z] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Z]
+  [AddCommGroup Y] [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y]
+  [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y] (t : Actual.Retract (MonoidAlgebra K (Actual.Weyl P)) Z Y)
+  (x y : Module.End K Y) : (Actual.corner t.i t.r) (x * y) = (Actual.corner t.i t.r) x * (Actual.corner t.i t.r) y
+'CommutingLifts.LieVertices.Green.corner_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.corner_square {K G M U Z Y : Type} [Field K] [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) Z] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Z] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y]
+  (c : Actual.Model K P M Z) (s : Actual.Retract (MonoidAlgebra K G) M U)
+  (t : Actual.Retract (MonoidAlgebra K (Actual.Weyl P)) Z Y) (h : c.iso ((Marks.push P s) 1) = ↑t.projector)
+  (x : Brauer P (Module.End K U)) :
+  (Actual.corner t.i t.r) ((Actual.corner t.r t.i) (c.iso ((Marks.push P s) x))) = c.iso ((Marks.push P s) x)
+'CommutingLifts.LieVertices.Green.corner_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.corner_back {K G M U Z Y : Type} [Field K] [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) Z] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Z] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y]
+  (c : Actual.Model K P M Z) (s : Actual.Retract (MonoidAlgebra K G) M U)
+  (t : Actual.Retract (MonoidAlgebra K (Actual.Weyl P)) Z Y) (h : c.iso ((Marks.push P s) 1) = ↑t.projector)
+  (x : Module.End K Y) :
+  (Marks.push P s) ((Marks.pull P s) (c.iso.symm ((Actual.corner t.i t.r) x))) = c.iso.symm ((Actual.corner t.i t.r) x)
+'CommutingLifts.LieVertices.Green.corner_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.cornerModel {K G M U Z Y : Type} [Field K] [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) Z] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Z] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y]
+  (c : Actual.Model K P M Z) (s : Actual.Retract (MonoidAlgebra K G) M U)
+  (t : Actual.Retract (MonoidAlgebra K (Actual.Weyl P)) Z Y) (matchOne : c.iso ((Marks.push P s) 1) = ↑t.projector) :
+  Actual.Model K P U Y
+'CommutingLifts.LieVertices.Green.cornerModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.realizes_corner {K G M U Z Y : Type} [Field K] [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) Z] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Z] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y]
+  (c : Actual.Model K P M Z) (s : Actual.Retract (MonoidAlgebra K G) M U)
+  (t : Actual.Retract (MonoidAlgebra K (Actual.Weyl P)) Z Y) (h : c.iso ((Marks.push P s) 1) = ↑t.projector)
+  (x : Brauer P (Module.End K U)) :
+  (Actual.corner t.i t.r) ((Green.cornerModel c s t h).iso x) = c.iso ((Marks.push P s) x)
+'CommutingLifts.LieVertices.Green.realizes_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.first {G : Type} [Group G] (K : Type) [Field K] (M : Type) [AddCommGroup M]
+  [Module (MonoidAlgebra K G) M] (P : Subgroup G) (S : Type) [AddCommGroup S] [Module K S]
+  [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] :
+  Actual.Retract (MonoidAlgebra K G) (Green.Ambient K G M P S) M
+'CommutingLifts.LieVertices.Green.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.cofirst (K G Y : Type) [Field K] [Group G] [AddCommGroup Y]
+  [Module (MonoidAlgebra K G) Y] : Actual.Retract (MonoidAlgebra K G) (Green.Room K G Y) Y
+'CommutingLifts.LieVertices.Green.cofirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Aligned {K G M S : Type} [Field K] [Group G] {P : Subgroup G} [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup S] [Module K S]
+  [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] {Y : Type} [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y] [Fintype G]
+  (c : Actual.Model K P (Green.Ambient K G M P S) (Green.Room K (Actual.Weyl P) Y)) : Prop
+'CommutingLifts.LieVertices.Green.Aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.trim {K G M S : Type} [Field K] [Group G] {P : Subgroup G} [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup S] [Module K S]
+  [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] {Y : Type} [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y] [Fintype G]
+  (c : Actual.Model K P (Green.Ambient K G M P S) (Green.Room K (Actual.Weyl P) Y)) (h : Green.Aligned c) :
+  Actual.Model K P M Y
+'CommutingLifts.LieVertices.Green.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.trimmed {K G M S : Type} [Field K] [Group G] {P : Subgroup G} [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup S] [Module K S]
+  [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] {Y : Type} [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y] [Fintype G]
+  (c : Actual.Model K P (Green.Ambient K G M P S) (Green.Room K (Actual.Weyl P) Y)) {U : Type} [AddCommGroup U]
+  [Module (MonoidAlgebra K G) U] (r : Actual.Retract (MonoidAlgebra K G) M U) (h : Green.Aligned c) :
+  c.realize ((localize P) ((Green.first K M P S).comp r).projector) =
+    Green.west ((Green.trim c h).realize ((localize P) r.projector))
+'CommutingLifts.LieVertices.Green.trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.OnRight {K G M S : Type} [Field K] [Group G] {P : Subgroup G} [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup S] [Module K S]
+  [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] {Y : Type} [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y] [Fintype G]
+  {H : Subgroup G} {D V I : Type} [Group D] [AddCommGroup V] [Module K V] [Fintype D] [DecidableEq D]
+  {ρ : Representation K D V} (c : Actual.Model K P (Green.Ambient K G M P S) (Green.Room K (Actual.Weyl P) Y))
+  (A : InducedCorner.Data K P H S D V) (a : Green.Chart (Actual.Weyl P) I D) (χ : D →* K) (b : Green.Frame ρ) : Prop
+'CommutingLifts.LieVertices.Green.OnRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.joined {K G M S : Type} [Field K] [Group G] {P : Subgroup G} [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup S] [Module K S]
+  [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] {Y : Type} [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y] [Fintype G]
+  (c : Actual.Model K P (Green.Ambient K G M P S) (Green.Room K (Actual.Weyl P) Y)) {U : Type} [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U]
+  (u : Actual.Retract (MonoidAlgebra K G) M U) {H : Subgroup G} {D V I : Type} [Group D] [AddCommGroup V] [Module K V]
+  [Fintype D] [DecidableEq D] (A : InducedCorner.Data K P H S D V) (h : H ≤ NormGroup P) {ρ : Representation K D V}
+  {χ : D →* K} {a : Green.Chart (Actual.Weyl P) I D} (b : Green.Frame ρ) (z : a.Section χ ρ Y) [FiniteDimensional K M]
+  [FiniteDimensional K S] (hs : InducedCorner.ConjugacyStable K S ⋯) (hi : Actual.Indecomposable (MonoidAlgebra K ↥P) S)
+  (hv : Actual.Vertex K ⊤ S) (iu : Actual.Indecomposable (MonoidAlgebra K G) U) (vu : Actual.Vertex K P U)
+  (hh : ∀ (d : D), χ d * χ d = 1) (hl : Green.Aligned c)
+  (hm : Same ((Green.trim c hl).realize ((localize P) u.projector)) z.projector) (hr : Green.OnRight c A a χ b) :
+  Green.Pair P ((Green.first K M P S).comp u).projector (Green.near M A h) (Green.full M A)
+'CommutingLifts.LieVertices.Green.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.at_label {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p] {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {T : Type} [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) (a : Dynkin.Letter n) [Nonempty (Dynkin.Letter t)] (ht : 1 ≤ t)
+  (r : Actual.Retract (MonoidAlgebra K (Dynkin.Sn t)) (↥(Dynkin.lie K t)) T) [Fintype (Actual.Weyl P)]
+  [Finite (Flags.Partition.Sections P (Dynkin.Letter n))]
+  {D : Regular.Slice K (Actual.Weyl P) (Dynkin.Sn t) (Flags.Partition.localRep K grp).asModule ↥(Dynkin.lie K t)}
+  {w : Flags.Partition.Building K ↥P} (hd : D.entry = Flags.Partition.Normal.entry grp s K e B ht a w)
+  (gd : Regular.Good p D) {U : Type} [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K (Dynkin.Sn n)) U]
+  [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn n)) U]
+  (u : Actual.Retract (MonoidAlgebra K (Dynkin.Sn n)) (↥(Dynkin.lie K n)) U)
+  (c : Actual.Model K P (↥(Dynkin.lie K n)) (Flags.Partition.localRep K grp).asModule)
+  (it : Actual.Indecomposable (MonoidAlgebra K (Dynkin.Sn t)) T)
+  (iu : Actual.Indecomposable (MonoidAlgebra K (Dynkin.Sn n)) U) (vu : Actual.Vertex K P U) :
+  Same (c.realize ((localize P) u.projector)) (Green.system grp s K e B a ht r).projector ↔
+    Same (D.reduce (c.realize ((localize P) u.projector))) r.projector
+'CommutingLifts.LieVertices.Green.at_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.from_action {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p] {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {T : Type} [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) (a : Dynkin.Letter n) [Nonempty (Dynkin.Letter t)] (ht : 1 ≤ t)
+  (r : Actual.Retract (MonoidAlgebra K (Dynkin.Sn t)) (↥(Dynkin.lie K t)) T) [Fintype (Actual.Weyl P)]
+  [Finite (Flags.Partition.Sections P (Dynkin.Letter n))]
+  {D : Regular.Slice K (Actual.Weyl P) (Dynkin.Sn t) (Flags.Partition.localRep K grp).asModule ↥(Dynkin.lie K t)}
+  {w : Flags.Partition.Building K ↥P} (hd : D.entry = Flags.Partition.Normal.entry grp s K e B ht a w)
+  (gd : Regular.Good p D) {U : Type} [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K (Dynkin.Sn n)) U]
+  [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn n)) U]
+  (u : Actual.Retract (MonoidAlgebra K (Dynkin.Sn n)) (↥(Dynkin.lie K n)) U)
+  (c :
+    Actual.Model K P (Green.Ambient K (Dynkin.Sn n) (↥(Dynkin.lie K n)) P (⋯.affine K))
+      (Green.Room K (Actual.Weyl P) (Flags.Partition.localRep K grp).asModule))
+  (b : Green.Frame (Green.labelRep K e T)) (it : Actual.Indecomposable (MonoidAlgebra K (Dynkin.Sn t)) T)
+  (iu : Actual.Indecomposable (MonoidAlgebra K (Dynkin.Sn n)) U) (vu : Actual.Vertex K P U) (hl : Green.Aligned c)
+  (hm : Same (D.reduce ((Green.trim c hl).realize ((localize P) u.projector))) r.projector)
+  (hr : Green.OnRight c (Green.induction s K e B a b) (Green.chart s B a) (Green.orientation K P) b) :
+  Green.Pair P ((Green.first K (↥(Dynkin.lie K n)) P (⋯.affine K)).comp u).projector
+    (Green.near (↥(Dynkin.lie K n)) (Green.induction s K e B a b) ⋯)
+    (Green.full (↥(Dynkin.lie K n)) (Green.induction s K e B a b))
+'CommutingLifts.LieVertices.Green.from_action' depends on axioms: [propext, Classical.choice, Quot.sound]

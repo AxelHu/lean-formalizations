@@ -1,0 +1,48 @@
+CommutingLifts.LieVertices.Cancellation.orbit_choice {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {X : Type}
+  [MulAction G X] (p : X → A → Prop) (h : ∀ (g : G) (i : X) (v : A), p i v → p (g • i) (g • v))
+  (hp : ∀ (i : X), ∃ v, p i v ∧ ∀ (g : G), g • i = i → g • v = v) : ∃ u, Family G u ∧ ∀ (i : X), p i (u i)
+'CommutingLifts.LieVertices.Cancellation.orbit_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.lift_small {G A : Type} [Group G] [Ring A] [MulSemiringAction G A]
+  {P : Subgroup G} {d e : A →+ A} (hd : Cancellation.Commutes P d) (he : Cancellation.Commutes P e)
+  (ih : ∀ Q < P, Cancellation.OnFixed Q d e) {x : A} (hx : CommutingLifts.LieVertices.Small P x) : ∃ y, d ↑y = e x
+'CommutingLifts.LieVertices.Cancellation.lift_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.fixed_lift {G A : Type} [Group G] [Ring A] [MulSemiringAction G A]
+  {P : Subgroup G} {d e : A →+ A} [Finite G] (hd : Cancellation.Commutes P d) (he : Cancellation.Commutes P e)
+  (ee : ∀ (x : A), e (e x) = e x) (ed : ∀ (x : A), e (d x) = d x)
+  (loc : ∀ Q ≤ P, ∀ (x : ↥(invariantRing (↥Q) A)), ∃ y, CommutingLifts.LieVertices.Small Q (e ↑x - d ↑y)) :
+  Cancellation.OnFixed P d e
+'CommutingLifts.LieVertices.Cancellation.fixed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.units {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] [MulSemiringAction G (Matrix X X K)] (h : FixedMatrix.Permutes P X K) :
+  Family (↥P) (Cancellation.unitAt K)
+'CommutingLifts.LieVertices.Cancellation.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.byColumns_unit {X K : Type} [Fintype X] [DecidableEq X] [Field K]
+  (u : X × X → Matrix X X K) (a : X × X) : (Cancellation.byColumns u) (Cancellation.unitAt K a) = u a
+'CommutingLifts.LieVertices.Cancellation.byColumns_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.expand {X K : Type} [Fintype X] [DecidableEq X] [Field K] (x : Matrix X X K) :
+  (Cancellation.byColumns (Cancellation.unitAt K)) x = x
+'CommutingLifts.LieVertices.Cancellation.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.on_units {X K : Type} [Fintype X] [DecidableEq X] [Field K]
+  {D E : Module.End K (Matrix X X K)} (he : ∀ (i : X × X), D (Cancellation.unitAt K i) = E (Cancellation.unitAt K i)) :
+  D = E
+'CommutingLifts.LieVertices.Cancellation.on_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.byColumns_commutes {G X K : Type} [Group G] [Fintype X] [DecidableEq X]
+  [Field K] {P : Subgroup G} [MulAction (↥P) X] [MulSemiringAction G (Matrix X X K)] (h : FixedMatrix.Permutes P X K)
+  {u : X × X → Matrix X X K} (hu : Family (↥P) u) :
+  Cancellation.Commutes P (LinearMap.toAddMonoidHom (Cancellation.byColumns u))
+'CommutingLifts.LieVertices.Cancellation.byColumns_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.lift_columns {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] [MulSemiringAction G (Matrix X X K)] (h : FixedMatrix.Permutes P X K)
+  {d e : Module.End K (Matrix X X K)} (hd : Cancellation.Commutes P (LinearMap.toAddMonoidHom d))
+  (he : Cancellation.Commutes P (LinearMap.toAddMonoidHom e))
+  (hh : ∀ Q ≤ P, Cancellation.OnFixed Q (LinearMap.toAddMonoidHom d) (LinearMap.toAddMonoidHom e)) :
+  ∃ t, Cancellation.Commutes P (LinearMap.toAddMonoidHom t) ∧ d * t = e
+'CommutingLifts.LieVertices.Cancellation.lift_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cancellation.solve {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] [MulSemiringAction G (Matrix X X K)] (h : FixedMatrix.Permutes P X K) [Finite G]
+  {d e : Module.End K (Matrix X X K)} (hd : Cancellation.Commutes P (LinearMap.toAddMonoidHom d))
+  (he : Cancellation.Commutes P (LinearMap.toAddMonoidHom e)) (ee : ∀ (x : Matrix X X K), e (e x) = e x)
+  (ed : ∀ (x : Matrix X X K), e (d x) = d x)
+  (loc : ∀ Q ≤ P, ∀ (x : ↥(invariantRing (↥Q) (Matrix X X K))), ∃ y, CommutingLifts.LieVertices.Small Q (e ↑x - d ↑y)) :
+  ∃ t, Cancellation.Commutes P (LinearMap.toAddMonoidHom t) ∧ d * t = e
+'CommutingLifts.LieVertices.Cancellation.solve' depends on axioms: [propext, Classical.choice, Quot.sound]

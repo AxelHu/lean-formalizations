@@ -1,0 +1,117 @@
+CommutingLifts.LieVertices.Adjacent.insert {A : Type} [Ring A] (s : ℕ → A) (j : ℕ) : ℕ → A
+'CommutingLifts.LieVertices.Adjacent.insert' does not depend on any axioms
+CommutingLifts.LieVertices.Adjacent.Anti {A : Type} [Ring A] (s : ℕ → A) (x : A) (i : ℕ) : Prop
+'CommutingLifts.LieVertices.Adjacent.Anti' depends on axioms: [propext]
+CommutingLifts.LieVertices.Adjacent.Anti.pass {A : Type} [Ring A] {s : ℕ → A} {i : ℕ} {x : A} (h : Adjacent.Anti s x i)
+  {a : A} (ha : a * s i = s i * a) : Adjacent.Anti s (x * a) i
+'CommutingLifts.LieVertices.Adjacent.Anti.pass' depends on axioms: [propext]
+CommutingLifts.LieVertices.Adjacent.Anti.sub {A : Type} [Ring A] {s : ℕ → A} {i : ℕ} {x : A} (h : Adjacent.Anti s x i)
+  {y : A} (hy : Adjacent.Anti s y i) : Adjacent.Anti s (x - y) i
+'CommutingLifts.LieVertices.Adjacent.Anti.sub' depends on axioms: [propext]
+CommutingLifts.LieVertices.Adjacent.Anti.add {A : Type} [Ring A] {s : ℕ → A} {i : ℕ} {x : A} (h : Adjacent.Anti s x i)
+  {y : A} (hy : Adjacent.Anti s y i) : Adjacent.Anti s (x + y) i
+'CommutingLifts.LieVertices.Adjacent.Anti.add' depends on axioms: [propext]
+CommutingLifts.LieVertices.Adjacent.Relations.early {A : Type} [Ring A] {s : ℕ → A} {i j k n : ℕ}
+  (r : Adjacent.Relations s n) (hi : 1 ≤ i) (hgap : i < j - k) (hj : j < n) :
+  Adjacent.insert s j k * s i = s i * Adjacent.insert s j k
+'CommutingLifts.LieVertices.Adjacent.Relations.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Relations.late {A : Type} [Ring A] {s : ℕ → A} {i j k n : ℕ}
+  (r : Adjacent.Relations s n) (hk : k ≤ j) (hi : j + 1 < i) (hn : i < n) :
+  Adjacent.insert s j k * s i = s i * Adjacent.insert s j k
+'CommutingLifts.LieVertices.Adjacent.Relations.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Relations.tip {A : Type} [Ring A] {s : ℕ → A} {j k n : ℕ} {x : A}
+  (r : Adjacent.Relations s n) (hk : k + 1 ≤ j) (hn : j < n) (hx : 0 < k → Adjacent.Anti s x (j - 1)) :
+  Adjacent.Anti s (x * Adjacent.insert s j (k + 1)) j
+'CommutingLifts.LieVertices.Adjacent.Relations.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Relations.extend {A : Type} [Ring A] {s : ℕ → A} {i j k n : ℕ} {x : A}
+  (r : Adjacent.Relations s n) (hk : k ≤ j) (hn : j < n) (hx : ∀ (i : ℕ), j - k < i → i < j → Adjacent.Anti s x i)
+  (hi : j - k < i) (hij : i ≤ j) : Adjacent.Anti s (x * Adjacent.insert s j k) i
+'CommutingLifts.LieVertices.Adjacent.Relations.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Depth (e : ℕ → ℕ) (n : ℕ) : Prop
+'CommutingLifts.LieVertices.Adjacent.Depth' does not depend on any axioms
+CommutingLifts.LieVertices.Adjacent.start (e : ℕ → ℕ) (j : ℕ) : ℕ
+'CommutingLifts.LieVertices.Adjacent.start' does not depend on any axioms
+CommutingLifts.LieVertices.Adjacent.Depth.le {e : ℕ → ℕ} {j n : ℕ} (h : Adjacent.Depth e n) (hj : j < n) : e j ≤ j
+'CommutingLifts.LieVertices.Adjacent.Depth.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Depth.between {e : ℕ → ℕ} {i j n : ℕ} (h : Adjacent.Depth e n) (hj : j < n)
+  (hi : Adjacent.start e j ≤ i) (hij : i ≤ j) : Adjacent.start e i = Adjacent.start e j ∧ e i = i - Adjacent.start e j
+'CommutingLifts.LieVertices.Adjacent.Depth.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Depth.start_zero {e : ℕ → ℕ} {j n : ℕ} (h : Adjacent.Depth e n) (hj : j < n) :
+  e (Adjacent.start e j) = 0
+'CommutingLifts.LieVertices.Adjacent.Depth.start_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Depth.active {e : ℕ → ℕ} {i j n : ℕ} (h : Adjacent.Depth e n) (hj : j < n)
+  (hi : Adjacent.start e j < i) (hij : i ≤ j) : 0 < e i
+'CommutingLifts.LieVertices.Adjacent.Depth.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.sweep {A : Type} [Ring A] (s : ℕ → A) (e : ℕ → ℕ) : ℕ → A
+'CommutingLifts.LieVertices.Adjacent.sweep' does not depend on any axioms
+CommutingLifts.LieVertices.Adjacent.alternating {i k n : ℕ} {A : Type} [Ring A] {s : ℕ → A} {e : ℕ → ℕ}
+  (r : Adjacent.Relations s n) (h : Adjacent.Depth e n) (hk : k ≤ n) (hi : i < k) (he : 0 < e i) :
+  Adjacent.Anti s (Adjacent.sweep s e k) i
+'CommutingLifts.LieVertices.Adjacent.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Profile : Type
+'CommutingLifts.LieVertices.Packed.Profile' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.depth (e : Packed.Profile) (j : ℕ) : ℕ
+'CommutingLifts.LieVertices.Packed.depth' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.valid (n : ℕ) (e : Packed.Profile) : Bool
+'CommutingLifts.LieVertices.Packed.valid' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.good {n : ℕ} {e : Packed.Profile} (h : Packed.valid n e = true) :
+  Adjacent.Depth (Packed.depth e) n
+'CommutingLifts.LieVertices.Packed.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.alternatingElt (K : Type) [Field K] (n : ℕ) (e : Packed.Profile) :
+  Dynkin.GroupRing K n
+'CommutingLifts.LieVertices.Packed.alternatingElt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.place {α : Type} (o : Packed.Ops α) (d : ℕ) (g : ℕ → α) (j : ℕ) : ℕ → α
+'CommutingLifts.LieVertices.Packed.place' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.columns {α : Type} (o : Packed.Ops α) (d : ℕ) (g : ℕ → α) (e : Packed.Profile) : ℕ → α
+'CommutingLifts.LieVertices.Packed.columns' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.read_place {α K : Type} [Field K] {d n : ℕ} {o : Packed.Ops α} {g : ℕ → α}
+  [DecidableEq α] (r : Packed.Realizes K o d) (h : Packed.coxeter o d n g = true) {j k : ℕ} (hk : k ≤ j) (hj : j < n) :
+  r.read (Packed.place o d g j k) =
+    (Packed.algebra r h) (Adjacent.insert (fun t => Dynkin.monomial K (Adjacent.simple n t)) j k)
+'CommutingLifts.LieVertices.Packed.read_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.read_columns {α K : Type} [Field K] {d n : ℕ} {o : Packed.Ops α} {g : ℕ → α}
+  [DecidableEq α] (r : Packed.Realizes K o d) (h : Packed.coxeter o d n g = true) {e : Packed.Profile}
+  (he : Adjacent.Depth (Packed.depth e) n) :
+  r.read (Packed.columns o d g e n) = (Packed.algebra r h) (Packed.alternatingElt K n e)
+'CommutingLifts.LieVertices.Packed.read_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Entry : Type
+'CommutingLifts.LieVertices.Packed.Entry' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Entry.Correct (K : Type) [Field K] (n : ℕ) (u : Packed.Entry) : Prop
+'CommutingLifts.LieVertices.Packed.Entry.Correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.absent {α : Type} [DecidableEq α] (o : Packed.Ops α) (d n : ℕ) (g : ℕ → α)
+  (e : Packed.Profile) : Bool
+'CommutingLifts.LieVertices.Packed.absent' depends on axioms: [propext, Classical.choice]
+CommutingLifts.LieVertices.Packed.certify {α : Type} [DecidableEq α] (K : Type) [Field K] (n : ℕ) (u : Packed.Entry)
+  (o : Packed.Ops α) (g : ℕ → α) (r : Packed.Realizes K o u.size) (s : Packed.Seed α) (q : Packed.Factors α)
+  (hn : 1 ≤ n) (he : Packed.valid n u.profile = true) (hc : Packed.coxeter o u.size n g = true)
+  (hs : s.test o u.size n g (Packed.columns o u.size g u.profile n) = true)
+  (hq : q.test o u.size u.copies (Packed.ds o u.size g (n - 1)) = true)
+  (hz : u.missing.all (Packed.absent o u.size n g) = true) : Packed.Entry.Correct K n u
+'CommutingLifts.LieVertices.Packed.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.monomial_rel (K : Type) [Field K] (n : ℕ) :
+  Adjacent.Relations (fun i => Dynkin.monomial K (Adjacent.simple n i)) n
+'CommutingLifts.LieVertices.Packed.monomial_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.long_swap {n i j : ℕ} (hi : 1 ≤ i) (hj : i < j) (hn : j < n) :
+  Dynkin.letterSwap n i (j + 1) = Adjacent.simple n j * Dynkin.letterSwap n i j * Adjacent.simple n j
+'CommutingLifts.LieVertices.Packed.long_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.block_swap {n : ℕ} {e : Packed.Profile} {i j : ℕ} (K : Type) [Field K]
+  (he : Adjacent.Depth (Packed.depth e) n) (hi : 1 ≤ i) (hij : i < j) (hj : j ≤ n)
+  (hs : ∀ (t : ℕ), i ≤ t → t < j → 0 < Packed.depth e t) :
+  Packed.alternatingElt K n e * Dynkin.monomial K (Dynkin.letterSwap n i j) = -Packed.alternatingElt K n e
+'CommutingLifts.LieVertices.Packed.block_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.idx {n : ℕ} (x : Dynkin.Letter n) : ℕ
+'CommutingLifts.LieVertices.Packed.idx' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.idx_succ {n : ℕ} (x : Dynkin.Letter n) : Packed.idx x + 1 = ↑x
+'CommutingLifts.LieVertices.Packed.idx_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.idx_lt {n : ℕ} (x : Dynkin.Letter n) : Packed.idx x < n
+'CommutingLifts.LieVertices.Packed.idx_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.swap_right {n : ℕ} {e : Packed.Profile} (K : Type) [Field K]
+  (he : Adjacent.Depth (Packed.depth e) n) {x y : Dynkin.Letter n} (hne : x ≠ y)
+  (hxy : Adjacent.start (Packed.depth e) (Packed.idx x) = Adjacent.start (Packed.depth e) (Packed.idx y)) :
+  Packed.alternatingElt K n e * Dynkin.monomial K (Equiv.swap x y) = -Packed.alternatingElt K n e
+'CommutingLifts.LieVertices.Packed.swap_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.paired_zero {K : Type} [Field K] {n : ℕ} {M : Type} [AddCommGroup M] [Module K M]
+  [Module (Dynkin.GroupRing K n) M] [IsScalarTower K (Dynkin.GroupRing K n) M] {a : Dynkin.GroupRing K n} (v : M)
+  (q : Dynkin.Sn n) (hq : q ≠ 1) (hs : q * q = 1) (ha : a * Dynkin.monomial K q = -a)
+  (hv : Dynkin.monomial K q • v = v) : a • v = 0
+'CommutingLifts.LieVertices.Packed.paired_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,67 @@
+CommutingLifts.LieVertices.Flags.Chart.prime {D P : Type} [Lattice D] [OrderTop D] [Group P] {l z : D}
+  (c : Flags.Chart P l) {p : ℕ} [hp : Fact (Nat.Prime p)] (hl : l ≤ z) (hz : IsCoatom (c.sub z)) [Finite P]
+  (grp : IsPGroup p P) (y : Flags.Complement l z ⊤) : (c.sub l).relIndex (c.sub ↑y) = p
+'CommutingLifts.LieVertices.Flags.Chart.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Chart.lower_rank {D P : Type} [Lattice D] [OrderTop D] [Group P] {l z : D}
+  (c : Flags.Chart P l) {p : ℕ} [hp : Fact (Nat.Prime p)] [Finite P] (grp : IsPGroup p P) (hl : l ≤ z)
+  (hz : IsCoatom (c.sub z)) (y : Flags.Complement l z ⊤) :
+  Flags.Chart.rank p (c.sub ↑y) = Flags.Chart.rank p (c.sub l) - 1
+'CommutingLifts.LieVertices.Flags.Chart.lower_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Chart.exists_rule {D P : Type} [Lattice D] [OrderTop D] [Group P] {l : D}
+  (c : Flags.Chart P l) {p : ℕ} [hp : Fact (Nat.Prime p)] [Finite P] (grp : IsPGroup p P) [Fintype D] : ∃ r, c.Good p r
+'CommutingLifts.LieVertices.Flags.Chart.exists_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.joined {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  (s : Flags.Partition.Inv P X) : s ⊔ Flags.Partition.orbitPart P X = Flags.Partition.spread s
+'CommutingLifts.LieVertices.Flags.Partition.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.transitive {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  (y : Flags.Partition.Sections P X) (a i : X) : ∃ g, ↑↑y (g • a) i
+'CommutingLifts.LieVertices.Flags.Partition.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.thin {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  (y : Flags.Partition.Sections P X) {i j : X} (h : ↑↑y i j) (ht : (MulAction.orbitRel (↥P) X) i j) : i = j
+'CommutingLifts.LieVertices.Flags.Partition.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.transverse_anti {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  (y t : Flags.Partition.Sections P X) (h : ↑y ≤ ↑t) : y = t
+'CommutingLifts.LieVertices.Flags.Partition.transverse_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.lower {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  (y : Flags.Partition.Sections P X) : Setoid (Flags.Partition.Index P X) ↪o Flags.Partition.Inv P X
+'CommutingLifts.LieVertices.Flags.Partition.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.full {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  (y : Flags.Partition.Sections P X) (s : Flags.Partition.Inv P X) :
+  ⊥ ≤ s → ∀ (hs : s ≤ ↑y), ∃ t, (Flags.Partition.lower y) t = s
+'CommutingLifts.LieVertices.Flags.Partition.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.stabilizer_block {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  (a : X) (y : Flags.Partition.Sections P X) : Flags.Partition.block a ↑y = MulAction.stabilizer (↥P) a
+'CommutingLifts.LieVertices.Flags.Partition.stabilizer_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.chart {G X : Type} [Group G] [MulAction G X] {P : Subgroup G} (a : X)
+  (y : Flags.Partition.Sections P X) : Flags.Chart ↥P ↑y
+'CommutingLifts.LieVertices.Flags.Partition.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.radical_pow {G : Type} [Group G] {P : Subgroup G} [Finite ↥P] {p : ℕ}
+  [hp : Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) (g : ↥P) : Flags.Radical (g ^ p)
+'CommutingLifts.LieVertices.Flags.Partition.radical_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.radical_comm {G : Type} [Group G] {P : Subgroup G} [Finite ↥P] {p : ℕ}
+  [hp : Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) (g h : ↥P) : Flags.Radical (g * h * (h * g)⁻¹)
+'CommutingLifts.LieVertices.Flags.Partition.radical_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.supported {G X : Type} [Group G] [MulAction G X] {P : Subgroup G} [Finite ↥P]
+  {p : ℕ} [hp : Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) [FaithfulSMul G X] (y : Flags.Partition.Sections P X) (a : X)
+  (hr : ∀ (g : ↥P), Flags.Radical g → g ∈ Flags.Partition.block a ↑y) : Flags.Partition.Supported P X p
+'CommutingLifts.LieVertices.Flags.Partition.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.fixed_rule {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  [Fintype X] [Finite G] {p : ℕ} [Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) (a : X) :
+  ∃ r,
+    r.Single (Flags.Partition.degree p P a) ∧
+      ∀ (x : Flags.Chain ⊥ ⊤),
+        r.point x = none → ∃ y, Flags.hits y x ∧ ∀ (g : ↥P), Flags.Radical g → g ∈ Flags.Partition.block a ↑y
+'CommutingLifts.LieVertices.Flags.Partition.fixed_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.admits {G X : Type} [Group G] [MulAction G X] {P : Subgroup G} [Fintype X]
+  [Finite G] {p : ℕ} [Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) (a : X) :
+  Flags.Symmetry.Admits (Flags.Partition.Inv P X)
+'CommutingLifts.LieVertices.Flags.Partition.admits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.comparison {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  [Fintype X] {p : ℕ} [Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) (a : X) (K : Type) [Field K] [CharP K p] [Fintype G] :
+  Nonempty (Actual.Model K P (FlagAction.outer ⋯ ⋯).asModule (FlagAction.inner grp ⋯ ⋯).asModule)
+'CommutingLifts.LieVertices.Flags.Partition.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.vanishes {G X : Type} [Group G] [MulAction G X] {P : Subgroup G} [Fintype X]
+  {p : ℕ} [Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) (a : X) (K : Type) [Field K] [CharP K p] [Fintype G]
+  [FaithfulSMul G X] (bad : ¬Flags.Partition.Supported P X p) :
+  Subsingleton (Differential.Homology (FlagAction.lin (FlagAction.restriction P (Flags.Symmetry.mat (Setoid X) K))))
+'CommutingLifts.LieVertices.Flags.Partition.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]

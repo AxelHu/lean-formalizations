@@ -1,0 +1,80 @@
+CommutingLifts.LieVertices.Labels.Covers {p n : ℕ} (K : Type) [Field K] (u : Labels.Shapes n p) (U : Type)
+  [AddCommGroup U] [Module (Dynkin.GroupRing K n) U] : Prop
+'CommutingLifts.LieVertices.Labels.Covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.covers_eq {K : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)] [CharP K p] {U : Type}
+  [AddCommGroup U] [Module (Dynkin.GroupRing K n) U] {u v : Labels.Shapes n p} (a : Labels.Covers K u U)
+  (b : Labels.Covers K v U) : u = v
+'CommutingLifts.LieVertices.Labels.covers_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.covers_iso {K : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {U V : Type} [AddCommGroup U] [Module (Dynkin.GroupRing K n) U] [AddCommGroup V] [Module (Dynkin.GroupRing K n) V]
+  {u : Labels.Shapes n p} (hi : Actual.Indecomposable (Dynkin.GroupRing K n) U) (a : Labels.Covers K u U)
+  (b : Labels.Covers K u V) : Nonempty (U ≃ₗ[Dynkin.GroupRing K n] V)
+'CommutingLifts.LieVertices.Labels.covers_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.iso_covers {K : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {U V : Type} [AddCommGroup U] [Module (Dynkin.GroupRing K n) U] [AddCommGroup V] [Module (Dynkin.GroupRing K n) V]
+  {u v : Labels.Shapes n p} (a : Labels.Covers K u U) (b : Labels.Covers K v V) (e : U ≃ₗ[Dynkin.GroupRing K n] V) :
+  u = v
+'CommutingLifts.LieVertices.Labels.iso_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.projective_shape {K : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {U : Type} [AddCommGroup U] [Module K U] [Module (Dynkin.GroupRing K n) U] [IsScalarTower K (Dynkin.GroupRing K n) U]
+  [FiniteDimensional K U] (hi : Actual.Indecomposable (Dynkin.GroupRing K n) U)
+  (hp : Module.Projective (Dynkin.GroupRing K n) U) : ∃! u, Labels.Covers K u U
+'CommutingLifts.LieVertices.Labels.projective_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.name_exists {K ι : Type} [Field K] [Fintype ι] {n t : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (a : Catalogue.ListAt t P d) (x : d.Occurs P) : ∃! u, Labels.Covers K u ↥(a.label ↑x)
+'CommutingLifts.LieVertices.Labels.name_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.name {K ι : Type} [Field K] [Fintype ι] {n t : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (a : Catalogue.ListAt t P d) (x : d.Occurs P) : Labels.Shapes t p
+'CommutingLifts.LieVertices.Labels.name' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.name_spec {K ι : Type} [Field K] [Fintype ι] {n t : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (a : Catalogue.ListAt t P d) (x : d.Occurs P) : Labels.Covers K (Labels.name p a x) ↥(a.label ↑x)
+'CommutingLifts.LieVertices.Labels.name_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.name_iff {K ι : Type} [Field K] [Fintype ι] {n t : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (a : Catalogue.ListAt t P d) (x : d.Occurs P) (u : Labels.Shapes t p) {T : Type} [AddCommGroup T]
+  [Module (Dynkin.GroupRing K t) T] (h : Labels.Covers K u T) :
+  Labels.name p a x = u ↔ Nonempty (↥(a.label ↑x) ≃ₗ[Dynkin.GroupRing K t] T)
+'CommutingLifts.LieVertices.Labels.name_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.same_name {K ι : Type} [Field K] [Fintype ι] {n t : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (a : Catalogue.ListAt t P d) (x y : d.Occurs P) :
+  Labels.name p a x = Labels.name p a y ↔ Nonempty (↥(d.summand ↑x) ≃ₗ[Dynkin.GroupRing K n] ↥(d.summand ↑y))
+'CommutingLifts.LieVertices.Labels.same_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.gram {K : Type} [Field K] (p t : ℕ) (u : Labels.Shapes t p) :
+  Matrix (Labels.shape u).Standards (Labels.shape u).Standards K
+'CommutingLifts.LieVertices.Labels.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.paired {K : Type} [Field K] (p t : ℕ) (u : Labels.Shapes t p) :
+  Matrix (Labels.shape u).Standards (Labels.shape u).Standards K
+'CommutingLifts.LieVertices.Labels.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.name_rank {K ι : Type} [Field K] [Fintype ι] {n t : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (a : Catalogue.ListAt t P d) (u : Labels.Shapes t p) :
+  (Labels.gram p t u).rank = Module.finrank K (Labels.irreducible K u) ∧
+    Fintype.card { i // Labels.name p a i = u } = (Labels.paired p t u).rank
+'CommutingLifts.LieVertices.Labels.name_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.sum_ranks {K ι : Type} [Field K] [Fintype ι] {n t : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (a : Catalogue.ListAt t P d) : Fintype.card (d.Occurs P) = ∑ u, (Labels.paired p t u).rank
+'CommutingLifts.LieVertices.Labels.sum_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.appears {K ι : Type} [Field K] [Fintype ι] {n t : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (a : Catalogue.ListAt t P d) (u : Labels.Shapes t p) :
+  u ∈ Set.range (Labels.name p a) ↔ 0 < (Labels.paired p t u).rank
+'CommutingLifts.LieVertices.Labels.appears' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.Named {K ι : Type} [Field K] [Fintype ι] {n t : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (a : Catalogue.ListAt t P d) : Prop
+'CommutingLifts.LieVertices.Labels.Named' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.named {K ι : Type} [Field K] [Fintype ι] {n t : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (a : Catalogue.ListAt t P d) : Labels.Named p a
+'CommutingLifts.LieVertices.Labels.named' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.all_labels {K ι : Type} [Field K] [Fintype ι] {n t : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hn : 1 ≤ n)
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p)
+  (count : Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) = t) :
+  ∃ B e L, Labels.Named p L ∧ Green.Concludes s K B e d L
+'CommutingLifts.LieVertices.Labels.all_labels' depends on axioms: [propext, Classical.choice, Quot.sound]

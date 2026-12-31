@@ -1,0 +1,85 @@
+CommutingLifts.LieVertices.Green.Frame {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V] [Fintype G]
+  (ρ : Representation K G V) : Type
+'CommutingLifts.LieVertices.Green.Frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.i {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V] [Fintype G]
+  {ρ : Representation K G V} (b : Green.Frame ρ) : V →ₗ[K] G → K
+'CommutingLifts.LieVertices.Green.Frame.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.j {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V] [Fintype G]
+  {ρ : Representation K G V} (b : Green.Frame ρ) : (G → K) →ₗ[K] V
+'CommutingLifts.LieVertices.Green.Frame.j' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.i_apply {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V]
+  [Fintype G] {ρ : Representation K G V} (b : Green.Frame ρ) (v : V) (g : G) : b.i v g = b.f ((ρ g⁻¹) v)
+'CommutingLifts.LieVertices.Green.Frame.i_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.move_i {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V]
+  [Fintype G] {ρ : Representation K G V} (b : Green.Frame ρ) (g : G) (v : V) (x : G) : b.i ((ρ g) v) x = b.i v (g⁻¹ * x)
+'CommutingLifts.LieVertices.Green.Frame.move_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.move_j {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V]
+  [Fintype G] {ρ : Representation K G V} (b : Green.Frame ρ) (g : G) (w : G → K) :
+  (b.j fun x => w (g⁻¹ * x)) = (ρ g) (b.j w)
+'CommutingLifts.LieVertices.Green.Frame.move_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.j_apply {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V]
+  [Fintype G] {ρ : Representation K G V} (b : Green.Frame ρ) (w : G → K) : b.j w = ∑ x, w x • (ρ x) b.v
+'CommutingLifts.LieVertices.Green.Frame.j_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.split {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V]
+  [Fintype G] {ρ : Representation K G V} (b : Green.Frame ρ) (v : V) : b.j (b.i v) = v
+'CommutingLifts.LieVertices.Green.Frame.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.ofRegular {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V]
+  [Fintype G] {ρ : Representation K G V} (v : V)
+  (h : Function.Bijective ⇑(Regular.expansion ρ (LinearMap.id.smulRight v))) : Green.Frame ρ
+'CommutingLifts.LieVertices.Green.Frame.ofRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.transfer {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V]
+  [Fintype G] {ρ : Representation K G V} (U : Subgroup G) (h : ↑U.index ≠ 0)
+  (b : Green.Frame (MonoidHom.comp ρ U.subtype)) : Green.Frame ρ
+'CommutingLifts.LieVertices.Green.Frame.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.reindex {K G V L : Type} [Field K] [Group G] [AddCommGroup V] [Module K V]
+  [Group L] [Fintype G] {ρ : Representation K G V} [Fintype L] (e : L ≃* G) (b : Green.Frame ρ) :
+  Green.Frame (MonoidHom.comp ρ e.toMonoidHom)
+'CommutingLifts.LieVertices.Green.Frame.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.external {K G V L T : Type} [Field K] [Group G] [AddCommGroup V] [Module K V]
+  [Group L] [AddCommGroup T] [Module K T] (ρ : Representation K G V) (τ : Representation K L T) :
+  Representation K (G × L) (TensorProduct K V T)
+'CommutingLifts.LieVertices.Green.Frame.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.external_apply {K G V L T : Type} [Field K] [Group G] [AddCommGroup V]
+  [Module K V] [Group L] [AddCommGroup T] [Module K T] {ρ : Representation K G V} {τ : Representation K L T} (d : G × L)
+  (v : V) (t : T) : ((Green.Frame.external ρ τ) d) (v ⊗ₜ[K] t) = (ρ d.1) v ⊗ₜ[K] (τ d.2) t
+'CommutingLifts.LieVertices.Green.Frame.external_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.bilinear {K V T : Type} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup T]
+  [Module K T] (f : Module.Dual K V) (g : Module.Dual K T) : Module.Dual K (TensorProduct K V T)
+'CommutingLifts.LieVertices.Green.Frame.bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.bilinear_apply {K V T : Type} [Field K] [AddCommGroup V] [Module K V]
+  [AddCommGroup T] [Module K T] (f : Module.Dual K V) (g : Module.Dual K T) (v : V) (t : T) :
+  (Green.Frame.bilinear f g) (v ⊗ₜ[K] t) = f v * g t
+'CommutingLifts.LieVertices.Green.Frame.bilinear_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.tensor {K G V L T : Type} [Field K] [Group G] [AddCommGroup V] [Module K V]
+  [Group L] [AddCommGroup T] [Module K T] [Fintype G] {ρ : Representation K G V} {τ : Representation K L T} [Fintype L]
+  (b : Green.Frame ρ) (c : Green.Frame τ) : Green.Frame (Green.Frame.external ρ τ)
+'CommutingLifts.LieVertices.Green.Frame.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.regular {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V]
+  [Fintype G] [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V]
+  (i : V →ₗ[MonoidAlgebra K G] MonoidAlgebra K G) (r : MonoidAlgebra K G →ₗ[MonoidAlgebra K G] V)
+  (h : ∀ (x : V), r (i x) = x) : Green.Frame (Actual.act K G V)
+'CommutingLifts.LieVertices.Green.Frame.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Frame.exists_of_embedding {K G V : Type} [Field K] [Group G] [AddCommGroup V]
+  [Module K V] [Fintype G] [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V]
+  (i : V →ₗ[MonoidAlgebra K G] MonoidAlgebra K G) (h : Function.Injective ⇑i)
+  (hp : Module.Projective (MonoidAlgebra K G) V) : Nonempty (Green.Frame (Actual.act K G V))
+'CommutingLifts.LieVertices.Green.Frame.exists_of_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.labelRep {n : ℕ} {P : Subgroup (Dynkin.Sn n)} (K : Type) [Field K] {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) (T : Type) [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T] :
+  Representation K (Flags.Partition.Normal.Grid.D P) (TensorProduct K (Flags.Partition.Building K ↥P) T)
+'CommutingLifts.LieVertices.Green.labelRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.label_pure {n : ℕ} {P : Subgroup (Dynkin.Sn n)} (K : Type) [Field K] {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {T : Type} [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T]
+  (d : Flags.Partition.Normal.Grid.D P) (w : Flags.Partition.Building K ↥P) (v : T) :
+  ((Green.labelRep K e T) d) (w ⊗ₜ[K] v) =
+    ((Flags.Partition.Normal.upperAction K ↥P) d.1) w ⊗ₜ[K] ((Actual.act K (Dynkin.Sn t) T) (e.permCongrHom d.2)) v
+'CommutingLifts.LieVertices.Green.label_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.label_frame {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p] {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {T : Type} [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T]
+  [Fintype (Actual.Weyl P)] (hn : 1 ≤ n) (c : Actual.Retract (MonoidAlgebra K (Dynkin.Sn t)) (↥(Dynkin.lie K t)) T)
+  (hp : Module.Projective (MonoidAlgebra K (Dynkin.Sn t)) T) : Nonempty (Green.Frame (Green.labelRep K e T))
+'CommutingLifts.LieVertices.Green.label_frame' depends on axioms: [propext, Classical.choice, Quot.sound]

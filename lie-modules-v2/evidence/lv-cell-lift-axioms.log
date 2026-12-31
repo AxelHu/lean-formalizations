@@ -1,0 +1,56 @@
+CommutingLifts.LieVertices.Box.System.direct {G K X Y : Type} [Group G] [Field K] [MulAction G X] [MulAction G Y]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] (a : Box.System G K X) (b : Box.System G K Y) :
+  ∃ e, ∀ (g : G) (x : a.H × b.H), ((a.sum b).rep g) (e x) = e (((a.rep.prod b.rep) g) x)
+'CommutingLifts.LieVertices.Box.System.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.Affords {G K X U : Type} [Group G] [Field K] [MulAction G X] [Fintype X]
+  [DecidableEq X] [AddCommGroup U] [Module K U] (a : Box.System G K X) (ρ : Representation K G U) : Prop
+'CommutingLifts.LieVertices.OrbitRank.Affords' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.Affords.direct {G K X Y U V : Type} [Group G] [Field K] [MulAction G X]
+  [MulAction G Y] [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] [AddCommGroup U] [AddCommGroup V] [Module K U]
+  [Module K V] {ρ : Representation K G U} {σ : Representation K G V} {a : Box.System G K X} {b : Box.System G K Y}
+  (ha : OrbitRank.Affords a ρ) (hb : OrbitRank.Affords b σ) : OrbitRank.Affords (a.sum b) (ρ.prod σ)
+'CommutingLifts.LieVertices.OrbitRank.Affords.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.Affords.change {G K X U V : Type} [Group G] [Field K] [MulAction G X] [Fintype X]
+  [DecidableEq X] [AddCommGroup U] [AddCommGroup V] [Module K U] [Module K V] {ρ : Representation K G U}
+  {a : Box.System G K X} {τ : Representation K G V} (h : OrbitRank.Affords a ρ) (u : V ≃ₗ[K] U)
+  (hu : ∀ (g : G) (v : V), (ρ g) (u v) = u ((τ g) v)) : OrbitRank.Affords a τ
+'CommutingLifts.LieVertices.OrbitRank.Affords.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.Affords.adjust {G K X U : Type} [Group G] [Field K] [MulAction G X] [Fintype X]
+  [DecidableEq X] [AddCommGroup U] [Module K U] {ρ : Representation K G U} {a : Box.System G K X}
+  (ha : OrbitRank.Affords a ρ) (n : ℤ) : OrbitRank.Affords (a.adjust n) ρ
+'CommutingLifts.LieVertices.OrbitRank.Affords.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.Affords.models {G K X U : Type} [Group G] [Field K] [MulAction G X] [Fintype X]
+  [DecidableEq X] [AddCommGroup U] [Module K U] {ρ : Representation K G U} {a : Box.System G K X}
+  (h : OrbitRank.Affords a ρ) : { V := U, add := inst✝, moduleK := inst✝¹, ρ := ρ }.Models a
+'CommutingLifts.LieVertices.OrbitRank.Affords.models' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.fixed_eq {G : Type} [Group G] {T M : Type} [Field T] [AddCommGroup M] [Module T M]
+  (τ : Representation T G M) : Norms.fixed (τ.linHom τ) = MapLift.hom τ τ
+'CommutingLifts.LieVertices.OrbitRank.fixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.block {G A B Aq Bq Ap Bp : Type} [Group G] [AddCommGroup A] [AddCommGroup B]
+  [Module.Free ℤ A] [Module.Finite ℤ A] [Module.Free ℤ B] [Module.Finite ℤ B] [AddCommGroup Aq] [Module ℚ Aq]
+  [AddCommGroup Bq] [Module ℚ Bq] [AddCommGroup Ap] [AddCommGroup Bp] {ρ : Representation ℤ G A}
+  {σ : Representation ℤ G B} {ρq : Representation ℚ G Aq} {σq : Representation ℚ G Bq} {aq : A →ₗ[ℤ] Aq}
+  {bq : B →ₗ[ℤ] Bq} {ap : A →ₗ[ℤ] Ap} {bp : B →ₗ[ℤ] Bp} {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) Ap]
+  [Module (ZMod p) Bp] {ρp : Representation (ZMod p) G Ap} {σp : Representation (ZMod p) G Bp}
+  (haq : MapLift.Change ρ ρq aq) (hbq : MapLift.Change σ σq bq) (hap : MapLift.Change ρ ρp ap)
+  (hbp : MapLift.Change σ σp bp)
+  (hd :
+    Module.finrank (ZMod p) ↥(Norms.fixed ((ρp.prod σp).linHom (ρp.prod σp))) =
+      Module.finrank ℚ ↥(Norms.fixed ((ρq.prod σq).linHom (ρq.prod σq))))
+  (u : Ap →ₗ[ZMod p] Bp) (hu : u ∈ MapLift.hom ρp σp) : ∃ v ∈ MapLift.hom ρ σ, ∀ (x : A), u (ap x) = bp (v x)
+'CommutingLifts.LieVertices.OrbitRank.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.lift_cells {G A B Aq Bq Ap Bp : Type} [Group G] [AddCommGroup A] [AddCommGroup B]
+  [Module.Free ℤ A] [Module.Finite ℤ A] [Module.Free ℤ B] [Module.Finite ℤ B] [AddCommGroup Aq] [Module ℚ Aq]
+  [AddCommGroup Bq] [Module ℚ Bq] [AddCommGroup Ap] [AddCommGroup Bp] {ρ : Representation ℤ G A}
+  {σ : Representation ℤ G B} {ρq : Representation ℚ G Aq} {σq : Representation ℚ G Bq} {aq : A →ₗ[ℤ] Aq}
+  {bq : B →ₗ[ℤ] Bq} {ap : A →ₗ[ℤ] Ap} {bp : B →ₗ[ℤ] Bp} {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) Ap]
+  [Module (ZMod p) Bp] {ρp : Representation (ZMod p) G Ap} {σp : Representation (ZMod p) G Bp}
+  (haq : MapLift.Change ρ ρq aq) (hbq : MapLift.Change σ σq bq) (hap : MapLift.Change ρ ρp ap)
+  (hbp : MapLift.Change σ σp bp) {X Y : Type} [MulAction G X] [MulAction G Y] [Fintype X] [Fintype Y] [DecidableEq X]
+  [DecidableEq Y] [Fintype G] (gp : IsPGroup p G) {a : Box.System G (ZMod p) X} {b : Box.System G (ZMod p) Y}
+  {c : Box.System G ℚ X} {d : Box.System G ℚ Y} {s : Subgroup G → ℤ} {n : ℤ} (ha : OrbitRank.Affords a ρp)
+  (hb : OrbitRank.Affords b σp) (h : ∀ (P : Subgroup G), a.At P (s P) ∧ b.At P (s P)) (hc : OrbitRank.Affords c ρq)
+  (hd : OrbitRank.Affords d σq) (h1 : a.w = c.w) (h2 : b.w = d.w) (cc : Cancellation.Concentrated c.w c.d n)
+  (cd : Cancellation.Concentrated d.w d.d n) (u : Ap →ₗ[ZMod p] Bp) (hu : u ∈ MapLift.hom ρp σp) :
+  ∃ v ∈ MapLift.hom ρ σ, ∀ (x : A), u (ap x) = bp (v x)
+'CommutingLifts.LieVertices.OrbitRank.lift_cells' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,121 @@
+CommutingLifts.LieVertices.Adjacent.Relations {M : Type} [Monoid M] (s : ℕ → M) (n : ℕ) : Prop
+'CommutingLifts.LieVertices.Adjacent.Relations' does not depend on any axioms
+CommutingLifts.LieVertices.Adjacent.run {M : Type} [Monoid M] (s : ℕ → M) (j : ℕ) : ℕ → M
+'CommutingLifts.LieVertices.Adjacent.run' does not depend on any axioms
+CommutingLifts.LieVertices.Adjacent.Word.mul {M : Type} [Monoid M] {s : ℕ → M} {m : ℕ} {x y : M}
+  (hx : Adjacent.Word s m x) (hy : Adjacent.Word s m y) : Adjacent.Word s m (x * y)
+'CommutingLifts.LieVertices.Adjacent.Word.mul' does not depend on any axioms
+CommutingLifts.LieVertices.Adjacent.Word.mono {M : Type} [Monoid M] {s : ℕ → M} {n m : ℕ} {x : M}
+  (hx : Adjacent.Word s m x) (h : m ≤ n) : Adjacent.Word s n x
+'CommutingLifts.LieVertices.Adjacent.Word.mono' does not depend on any axioms
+CommutingLifts.LieVertices.Adjacent.run_word {M : Type} [Monoid M] {m j k : ℕ} (s : ℕ → M) (hj : 1 ≤ j)
+  (h : j + k ≤ m) : Adjacent.Word s m (Adjacent.run s j k)
+'CommutingLifts.LieVertices.Adjacent.run_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Relations.commute {M : Type} [Monoid M] {s : ℕ → M} {n j k i : ℕ}
+  (r : Adjacent.Relations s n) (hi : 1 ≤ i) (hij : i + 1 < j) (hn : j + k ≤ n) :
+  s i * Adjacent.run s j k = Adjacent.run s j k * s i
+'CommutingLifts.LieVertices.Adjacent.Relations.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Relations.slide {M : Type} [Monoid M] {s : ℕ → M} {n j k i : ℕ}
+  (r : Adjacent.Relations s n) (hj : 1 ≤ j) (hij : j ≤ i) (hi : i + 1 < j + k) (hn : j + k ≤ n) :
+  s (i + 1) * Adjacent.run s j k = Adjacent.run s j k * s i
+'CommutingLifts.LieVertices.Adjacent.Relations.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Relations.normal {M : Type} [Monoid M] {s : ℕ → M} {n m : ℕ}
+  (r : Adjacent.Relations s n) {x : M} (hx : Adjacent.Word s (m + 1) x) (hn : m + 1 ≤ n) :
+  ∃ j, 1 ≤ j ∧ j ≤ m + 1 ∧ ∃ y, Adjacent.Word s m y ∧ x = Adjacent.run s j (m + 1 - j) * y
+'CommutingLifts.LieVertices.Adjacent.Relations.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.simple (n i : ℕ) : Dynkin.Sn n
+'CommutingLifts.LieVertices.Adjacent.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.simple_val {i n : ℕ} (hi : 1 ≤ i) (hn : i < n) :
+  Equiv.Perm.ofSubtype (Adjacent.simple n i) = Equiv.swap i (i + 1)
+'CommutingLifts.LieVertices.Adjacent.simple_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.relations (n : ℕ) : Adjacent.Relations (Adjacent.simple n) n
+'CommutingLifts.LieVertices.Adjacent.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.pair (n : ℕ) {M : Type} (s : ℕ → M) (i : ℕ) : Dynkin.Sn n × M
+'CommutingLifts.LieVertices.Adjacent.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Relations.paired {n : ℕ} {M : Type} [Monoid M] {s : ℕ → M}
+  (hs : Adjacent.Relations s n) : Adjacent.Relations (Adjacent.pair n s) n
+'CommutingLifts.LieVertices.Adjacent.Relations.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Small {n : ℕ} (m : ℕ) (g : Dynkin.Sn n) : Prop
+'CommutingLifts.LieVertices.Adjacent.Small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Word.small {m n : ℕ} {M : Type} [Monoid M] {s : ℕ → M} {z : Dynkin.Sn n × M}
+  (h : Adjacent.Word (Adjacent.pair n s) m z) (hm : m ≤ n) : Adjacent.Small m z.1
+'CommutingLifts.LieVertices.Adjacent.Word.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.run_sends {j k n : ℕ} {M : Type} [Monoid M] (s : ℕ → M) (hj : 1 ≤ j)
+  (hn : j + k ≤ n) : (Equiv.Perm.ofSubtype (Adjacent.run (Adjacent.pair n s) j k).1) (j + k) = j
+'CommutingLifts.LieVertices.Adjacent.run_sends' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Small.mul {m n : ℕ} {g h : Dynkin.Sn n} (hg : Adjacent.Small m g)
+  (hh : Adjacent.Small m h) : Adjacent.Small m (g * h)
+'CommutingLifts.LieVertices.Adjacent.Small.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Small.inv {m n : ℕ} {g : Dynkin.Sn n} (hg : Adjacent.Small m g) :
+  Adjacent.Small m g⁻¹
+'CommutingLifts.LieVertices.Adjacent.Small.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Small.image {i m n : ℕ} {g : Dynkin.Sn n} (hg : Adjacent.Small m g) (hi : 1 ≤ i)
+  (him : i ≤ m) : 1 ≤ (Equiv.Perm.ofSubtype g) i ∧ (Equiv.Perm.ofSubtype g) i ≤ m
+'CommutingLifts.LieVertices.Adjacent.Small.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.last {M : Type} [Monoid M] {j m n : ℕ} (s : ℕ → M) (hj : 1 ≤ j) (hjm : j ≤ m + 1)
+  (hm : m + 1 ≤ n) : (Equiv.Perm.ofSubtype (Adjacent.run (Adjacent.pair n s) j (m + 1 - j)).1) (m + 1) = j
+'CommutingLifts.LieVertices.Adjacent.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.represents {M : Type} [Monoid M] {m n : ℕ} (s : ℕ → M) (hm : m ≤ n)
+  {g : Dynkin.Sn n} (hg : Adjacent.Small m g) : ∃ z, Adjacent.Word (Adjacent.pair n s) m z ∧ z.1 = g
+'CommutingLifts.LieVertices.Adjacent.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.exists_word {M : Type} [Monoid M] {n : ℕ} (s : ℕ → M) (g : Dynkin.Sn n) :
+  ∃ a, Adjacent.Word (Adjacent.pair n s) n (g, a)
+'CommutingLifts.LieVertices.Adjacent.exists_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.last_of_normal {M : Type} [Monoid M] {j m n : ℕ} {s : ℕ → M} {z : Dynkin.Sn n × M}
+  (hz : Adjacent.Word (Adjacent.pair n s) m z) (hj : 1 ≤ j) (hjm : j ≤ m + 1) (hm : m + 1 ≤ n) :
+  (Equiv.Perm.ofSubtype (Adjacent.run (Adjacent.pair n s) j (m + 1 - j) * z).1) (m + 1) = j
+'CommutingLifts.LieVertices.Adjacent.last_of_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Relations.unique {M : Type} [Monoid M] {m n : ℕ} {s : ℕ → M}
+  (hs : Adjacent.Relations s n) (hm : m ≤ n) {x y : Dynkin.Sn n × M} (hx : Adjacent.Word (Adjacent.pair n s) m x)
+  (hy : Adjacent.Word (Adjacent.pair n s) m y) (he : x.1 = y.1) : x = y
+'CommutingLifts.LieVertices.Adjacent.Relations.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Relations.lift {M : Type} [Monoid M] {n : ℕ} {s : ℕ → M}
+  (hs : Adjacent.Relations s n) : Dynkin.Sn n →* M
+'CommutingLifts.LieVertices.Adjacent.Relations.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.Relations.lift_simple {M : Type} [Monoid M] {i n : ℕ} {s : ℕ → M}
+  (hs : Adjacent.Relations s n) (hi : 1 ≤ i) (hin : i < n) : hs.lift (Adjacent.simple n i) = s i
+'CommutingLifts.LieVertices.Adjacent.Relations.lift_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.ext {M : Type} [Monoid M] {n : ℕ} (f g : Dynkin.Sn n →* M)
+  (h : ∀ (i : ℕ), 1 ≤ i → i < n → f (Adjacent.simple n i) = g (Adjacent.simple n i)) : f = g
+'CommutingLifts.LieVertices.Adjacent.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.initial {n : ℕ} (hn : 1 ≤ n) : Dynkin.cycle n 1 = 1
+'CommutingLifts.LieVertices.Adjacent.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Adjacent.step {j n : ℕ} (hj : 1 ≤ j) (hn : j < n) :
+  Dynkin.cycle n (j + 1) = Adjacent.simple n j * Dynkin.cycle n j
+'CommutingLifts.LieVertices.Adjacent.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.each (n : ℕ) (f : ℕ → Bool) : Bool
+'CommutingLifts.LieVertices.Packed.each' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.each_at {n : ℕ} {f : ℕ → Bool} (h : Packed.each n f = true) {i : ℕ} (hi : 1 ≤ i)
+  (hin : i < n) : f i = true
+'CommutingLifts.LieVertices.Packed.each_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.coxeter {α : Type} [DecidableEq α] (o : Packed.Ops α) (d n : ℕ) (g : ℕ → α) : Bool
+'CommutingLifts.LieVertices.Packed.coxeter' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.realizes_relations {α K : Type} [Field K] {d n : ℕ} {o : Packed.Ops α} {g : ℕ → α}
+  [DecidableEq α] (r : Packed.Realizes K o d) (h : Packed.coxeter o d n g = true) :
+  Adjacent.Relations (fun i => r.read (g i)) n
+'CommutingLifts.LieVertices.Packed.realizes_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.algebra {α K : Type} [Field K] {d n : ℕ} {o : Packed.Ops α} {g : ℕ → α}
+  [DecidableEq α] (r : Packed.Realizes K o d) (h : Packed.coxeter o d n g = true) :
+  Dynkin.GroupRing K n →ₐ[K] Packed.Mat K d
+'CommutingLifts.LieVertices.Packed.algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.generator {α K : Type} [Field K] {d n : ℕ} {o : Packed.Ops α} {g : ℕ → α}
+  [DecidableEq α] (r : Packed.Realizes K o d) (h : Packed.coxeter o d n g = true) {i : ℕ} (h1 : 1 ≤ i) (hn : i < n) :
+  (Packed.algebra r h) (Dynkin.monomial K (Adjacent.simple n i)) = r.read (g i)
+'CommutingLifts.LieVertices.Packed.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.turn {α : Type} (o : Packed.Ops α) (d : ℕ) (g : ℕ → α) : ℕ → α
+'CommutingLifts.LieVertices.Packed.turn' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.ds {α : Type} (o : Packed.Ops α) (d : ℕ) (g : ℕ → α) : ℕ → α
+'CommutingLifts.LieVertices.Packed.ds' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.read_turn {α K : Type} [Field K] {d n : ℕ} {o : Packed.Ops α} {g : ℕ → α}
+  [DecidableEq α] (r : Packed.Realizes K o d) (h : Packed.coxeter o d n g = true) (m : ℕ) (hm : m < n) :
+  r.read (Packed.turn o d g m) = (Packed.algebra r h) (Dynkin.monomial K (Dynkin.cycle n (m + 1)))
+'CommutingLifts.LieVertices.Packed.read_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.read_ds {α K : Type} [Field K] {d n : ℕ} {o : Packed.Ops α} {g : ℕ → α}
+  [DecidableEq α] (r : Packed.Realizes K o d) (h : Packed.coxeter o d n g = true) (m : ℕ) (hm : m < n) :
+  r.read (Packed.ds o d g m) = (Packed.algebra r h) (Dynkin.omegaAux K n m)
+'CommutingLifts.LieVertices.Packed.read_ds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.exact_rank {α K : Type} [Field K] {d n : ℕ} {o : Packed.Ops α} {g : ℕ → α}
+  [DecidableEq α] (r : Packed.Realizes K o d) (h : Packed.coxeter o d n g = true) {m : ℕ} (q : Packed.Factors α)
+  (hn : 1 ≤ n) (hq : q.test o d m (Packed.ds o d g (n - 1)) = true) :
+  Matrix.rank ((Packed.algebra r h) (Dynkin.omegaElement K n)) = m
+'CommutingLifts.LieVertices.Packed.exact_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

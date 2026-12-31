@@ -1,0 +1,138 @@
+CommutingLifts.LieVertices.Flags.Partition.Normal.inside {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (A : Subgroup (MulAut ↥P)) : Subgroup (Actual.Weyl P)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.inside_slots {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (A : Subgroup (MulAut ↥P)) :
+  Flags.Partition.Normal.inside s A ≤ (Flags.Partition.Normal.onSlots P).ker
+'CommutingLifts.LieVertices.Flags.Partition.Normal.inside_slots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.pair_bijective {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n))
+  (a : Dynkin.Letter n) (A : Subgroup (MulAut ↥P)) : Function.Bijective (Flags.Partition.Normal.inPair s B A)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.pair_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.section_card {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (hn : 1 ≤ n) :
+  Nat.card (Flags.Partition.Sections P (Dynkin.Letter n)) =
+    Nat.card ↥P ^ (Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) - 1)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.section_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.inside_order {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (A : Subgroup (MulAut ↥P)) (hn : 1 ≤ n) :
+  Nat.card ↥(Flags.Partition.Normal.inside s A) =
+    Nat.card ↥P ^ (Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) - 1) * Nat.card ↥A
+'CommutingLifts.LieVertices.Flags.Partition.Normal.inside_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.unipotent_p {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) [hp : Fact (Nat.Prime p)]
+  (S : Sylow p (MulAut ↥P)) (hn : 1 ≤ n) : IsPGroup p ↥(Flags.Partition.Normal.unipotent s S)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.unipotent_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.unipotent_bound {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) [hp : Fact (Nat.Prime p)]
+  (S : Sylow p (MulAut ↥P)) (K : Type) [Field K] [CharP K p] (hn : 1 ≤ n) :
+  Module.finrank K (Flags.Partition.localRep K grp).asModule ≤
+    Nat.card ↥(Flags.Partition.Normal.unipotent s S) *
+      (Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) - 1).factorial
+'CommutingLifts.LieVertices.Flags.Partition.Normal.unipotent_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.sylow_count {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (S : Sylow p (MulAut ↥P)) (hn : 1 ≤ n) :
+  Nat.card (Actual.Weyl P) =
+    (↑S).index *
+      (Nat.card ↥(Flags.Partition.Normal.unipotent s S) *
+        Nat.card (Equiv.Perm (Flags.Partition.Index P (Dynkin.Letter n))))
+'CommutingLifts.LieVertices.Flags.Partition.Normal.sylow_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.lower_dimension {n : ℕ} {P : Subgroup (Dynkin.Sn n)} (K : Type)
+  [Field K] (hn : 1 ≤ n) :
+  Module.finrank K (Flags.Partition.OrbitCoh K P (Dynkin.Letter n)) =
+    (Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) - 1).factorial
+'CommutingLifts.LieVertices.Flags.Partition.Normal.lower_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.pin_action {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p]
+  (a : Dynkin.Letter n) (g : Actual.Weyl P) (j : Flags.Partition.Sections P (Dynkin.Letter n))
+  (w : Flags.Partition.Building K ↥P) (z : Flags.Partition.OrbitCoh K P (Dynkin.Letter n)) :
+  ((Actual.act K (Actual.Weyl P) (Flags.Partition.localRep K grp).asModule) g)
+      ((Regular.pin (Flags.Partition.Normal.coordinates grp s K a) j w) z) =
+    (Regular.pin (Flags.Partition.Normal.coordinates grp s K a) (((Flags.Partition.Normal.onSections P) g) j)
+        (((Flags.Partition.Normal.upperAction K ↥P) ((Flags.Partition.Normal.linear s) g)) w))
+      (((Flags.Partition.Normal.lowerAction K P (Dynkin.Letter n)) ((Flags.Partition.Normal.onSlots P) g)) z)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.pin_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.active_slot {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K]
+  [CharP K p] (S : Sylow p (MulAut ↥P)) (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) [Fintype (Actual.Weyl P)]
+  (hn : 1 ≤ n) (a : Dynkin.Letter n) :
+  ∃ w,
+    Function.Injective
+      ⇑(Regular.total (Flags.Partition.Normal.restriction grp s K S)
+          (Regular.pin (Flags.Partition.Normal.coordinates grp s K a) B.slice w))
+'CommutingLifts.LieVertices.Flags.Partition.Normal.active_slot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.regular_basis {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K]
+  [CharP K p] (S : Sylow p (MulAut ↥P)) (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) [Fintype (Actual.Weyl P)]
+  (hn : 1 ≤ n) (a : Dynkin.Letter n) :
+  ∃ w,
+    Function.Bijective
+      ⇑(Regular.expansion (Flags.Partition.Normal.restriction grp s K S)
+          (Regular.pin (Flags.Partition.Normal.coordinates grp s K a) B.slice w))
+'CommutingLifts.LieVertices.Flags.Partition.Normal.regular_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Regular.detect {G Z Y K : Type} [Group G] [Field K] [AddCommGroup Z] [Module K Z]
+  [AddCommGroup Y] [Module K Y] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p G)
+  (τ : Representation K G Z) (ρ : Representation K G Y) (T : Z →ₗ[K] Y)
+  (ht : ∀ (g : G) (x : Z), T ((τ g) x) = (ρ g) (T x)) (test : ∀ (x : Z), T x = 0 → (∀ (g : G), (τ g) x = x) → x = 0) :
+  Function.Injective ⇑T
+'CommutingLifts.LieVertices.Regular.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.injective_norm {Z Y K : Type} [Field K] [AddCommGroup Z] [Module K Z]
+  [AddCommGroup Y] [Module K Y] {T : Z →ₗ[K] Y} (diag : ∀ (f : Module.End K Z), ∃ l, ∀ (x : Z), T (f x) = l (T x))
+  (h : ∃ x, T x ≠ 0) : Function.Injective ⇑T
+'CommutingLifts.LieVertices.Regular.injective_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.expansion_injective {G Z Y K : Type} [Group G] [Field K] [AddCommGroup Z]
+  [Module K Z] [AddCommGroup Y] [Module K Y] [Fintype G] (ρ : Representation K G Y) (i : Z →ₗ[K] Y) {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p G) (h : Function.Injective ⇑(Regular.total ρ i)) :
+  Function.Injective ⇑(Regular.expansion ρ i)
+'CommutingLifts.LieVertices.Regular.expansion_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.expansion_bijective {G Z Y K : Type} [Group G] [Field K] [AddCommGroup Z]
+  [Module K Z] [AddCommGroup Y] [Module K Y] [Fintype G] (ρ : Representation K G Y) (i : Z →ₗ[K] Y) {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] [FiniteDimensional K Z] [FiniteDimensional K Y] (hp : IsPGroup p G)
+  (h : Function.Injective ⇑(Regular.total ρ i)) (dim : Module.finrank K Y ≤ Nat.card G * Module.finrank K Z) :
+  Function.Bijective ⇑(Regular.expansion ρ i)
+'CommutingLifts.LieVertices.Regular.expansion_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.pin_induction {Z Y K I W : Type} [Field K] [AddCommGroup Z] [Module K Z]
+  [AddCommGroup Y] [Module K Y] [AddCommGroup W] [Module K W] (e : (I → TensorProduct K Z W) ≃ₗ[K] Y) [Finite I]
+  {P : Y → Prop} (zero : P 0) (add : ∀ (u v : Y), P u → P v → P (u + v))
+  (step : ∀ (j : I) (w : W) (z : Z), P ((Regular.pin e j w) z)) (x : Y) : P x
+'CommutingLifts.LieVertices.Regular.pin_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.operate_pin {Z Y K I W : Type} [Field K] [AddCommGroup Z] [Module K Z]
+  [AddCommGroup Y] [Module K Y] [AddCommGroup W] [Module K W] (e : (I → TensorProduct K Z W) ≃ₗ[K] Y)
+  (f : Module.End K Z) (j : I) (w : W) (z : Z) :
+  (Regular.operate e f) ((Regular.pin e j w) z) = (Regular.pin e j w) (f z)
+'CommutingLifts.LieVertices.Regular.operate_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.from_one_slot {G Z Y K I W : Type} [Group G] [Field K] [AddCommGroup Z] [Module K Z]
+  [AddCommGroup Y] [Module K Y] [AddCommGroup W] [Module K W] (e : (I → TensorProduct K Z W) ≃ₗ[K] Y) [Fintype G]
+  [Finite I] (ρ : Representation K G Y) (i : I)
+  (reach : ∀ (j : I), ∃ g, ∀ (w : W) (z : Z), (ρ g) ((Regular.pin e i w) z) = (Regular.pin e j w) z)
+  (active : ∃ y, ∑ g, (ρ g) y ≠ 0) : ∃ w z, (Regular.total ρ (Regular.pin e i w)) z ≠ 0
+'CommutingLifts.LieVertices.Regular.from_one_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.slot_norm {G Z Y K I W : Type} [Group G] [Field K] [AddCommGroup Z] [Module K Z]
+  [AddCommGroup Y] [Module K Y] [AddCommGroup W] [Module K W] (e : (I → TensorProduct K Z W) ≃ₗ[K] Y) [Fintype G]
+  [Finite I] (ρ : Representation K G Y) (i : I)
+  (move : ∀ (g : G) (j : I) (w : W), ∃ k v, ∀ (z : Z), (ρ g) ((Regular.pin e j w) z) = (Regular.pin e k v) z)
+  (reach : ∀ (j : I), ∃ g, ∀ (w : W) (z : Z), (ρ g) ((Regular.pin e i w) z) = (Regular.pin e j w) z)
+  (active : ∃ y, ∑ g, (ρ g) y ≠ 0) : ∃ w, Function.Injective ⇑(Regular.total ρ (Regular.pin e i w))
+'CommutingLifts.LieVertices.Regular.slot_norm' depends on axioms: [propext, Classical.choice, Quot.sound]

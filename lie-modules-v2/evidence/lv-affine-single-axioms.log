@@ -1,0 +1,58 @@
+CommutingLifts.LieVertices.LieLattice.single_iso {R U V : Type} [Ring R] [AddCommGroup U] [AddCommGroup V] [Module R U]
+  [Module R V] (e : U ≃ₗ[R] V) (h : Actual.Indecomposable R U) : Actual.Indecomposable R V
+'CommutingLifts.LieVertices.LieLattice.single_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.from_whole {G K : Type} [Group G] [Field K] {P : Subgroup G} {U V : Type}
+  [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup V]
+  [Module K V] (σ : Representation K (↥P) V) (hw : Marks.Whole K P U σ.asModule)
+  (hi : Actual.Indecomposable (MonoidAlgebra K G) U) : Actual.Indecomposable (MonoidAlgebra K G) (Norms.act σ).asModule
+'CommutingLifts.LieVertices.LieLattice.from_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.single_coefficients {G K : Type} [Group G] [Field K] {P : Subgroup G} {V W : Type}
+  [AddCommGroup V] [AddCommGroup W] [Module K V] [Module K W] {ρ : Representation K (↥P) V}
+  {σ : Representation K (↥P) W} (e : V ≃ₗ[K] W) (he : ∀ (g : ↥P) (x : V), e ((ρ g) x) = (σ g) (e x))
+  (h : Actual.Indecomposable (MonoidAlgebra K G) (Norms.act ρ).asModule) :
+  Actual.Indecomposable (MonoidAlgebra K G) (Norms.act σ).asModule
+'CommutingLifts.LieVertices.LieLattice.single_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.isSingle {G : Type} [Group G] {P : Subgroup G} {R V : Type} [CommRing R]
+  [AddCommGroup V] [Module R V] (σ : Representation R (↥P) V) : Prop
+'CommutingLifts.LieVertices.LieLattice.isSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.isLocal {G : Type} [Group G] {P : Subgroup G} {R V : Type} [CommRing R]
+  [AddCommGroup V] [Module R V] (σ : Representation R (↥P) V) : Prop
+'CommutingLifts.LieVertices.LieLattice.isLocal' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.localRing {G : Type} [Group G] {P : Subgroup G} {R V : Type} [CommRing R]
+  [AddCommGroup V] [Module R V] (σ : Representation R (↥P) V) : Prop
+'CommutingLifts.LieVertices.LieLattice.localRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.flag_single {G : Type} [Group G] [Fintype G] {P : Subgroup G} {p : ℕ}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p G) (h : Source.Elementary (↥P) p) (K : Type) [Field K] [CharP K p] :
+  LieLattice.isSingle (h.rep K)
+'CommutingLifts.LieVertices.LieLattice.flag_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.field_single {G : Type} [Group G] [Fintype G] {P : Subgroup G} {p : ℕ}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p G) (h : Source.Elementary (↥P) p) (K : Type) [Field K] [CharP K p] :
+  LieLattice.isSingle (h.translation K)
+'CommutingLifts.LieVertices.LieLattice.field_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.local_test {G : Type} [Group G] [Fintype G] {P : Subgroup G} {p : ℕ}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p G) (h : Source.Elementary (↥P) p) :
+  LieLattice.isLocal (h.translation (Smith.Zp p))
+'CommutingLifts.LieVertices.LieLattice.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.integral_single {G : Type} [Group G] [Fintype G] {P : Subgroup G} {p : ℕ}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p G) (h : Source.Elementary (↥P) p) :
+  LieLattice.isSingle (h.translation (Smith.Zp p))
+'CommutingLifts.LieVertices.LieLattice.integral_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.integral_local {G : Type} [Group G] [Fintype G] {P : Subgroup G} {p : ℕ}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p G) (h : Source.Elementary (↥P) p) :
+  LieLattice.localRing (h.translation (Smith.Zp p))
+'CommutingLifts.LieVertices.LieLattice.integral_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.field_test {G : Type} [Group G] [Fintype G] {P : Subgroup G} {p : ℕ}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p G) (h : Source.Elementary (↥P) p) (K : Type) [Field K] [CharP K p] :
+  LieLattice.isLocal (h.translation K)
+'CommutingLifts.LieVertices.LieLattice.field_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.copies {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] {I : Type}
+  {Q : I → Subgroup G} (h : ∀ (i : I), Source.Elementary (↥(Q i)) p) (R : Type) [CommRing R] {A : Type} [AddCommGroup A]
+  [Module R A] (ρ : Higher.Rep R G A) (m : I → ℕ) : Type
+'CommutingLifts.LieVertices.LieLattice.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.bounded {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  {R I A M : Type} [CommRing R] [Fintype I] [AddCommGroup A] [Module R A] [AddCommGroup M] [Module R M]
+  {ρ : Higher.Rep R G A} {τ : Higher.Rep R G M} {Q : I → Subgroup G} (h : ∀ (i : I), Source.Elementary (↥(Q i)) p)
+  {m : I → ℕ} (D : LieLattice.copies h R ρ m) (ins : M →ₗ[R] A) (ret : A →ₗ[R] M) (hi : ins ∈ MapLift.hom τ ρ)
+  (hr : ret ∈ MapLift.hom ρ τ) (hs : ∀ (x : M), ret (ins x) = x)
+  (hl : ∀ (i : I), LieLattice.isLocal (⋯.translation R)) : ∃ k ≤ m, Nonempty (LieLattice.copies h R τ k)
+'CommutingLifts.LieVertices.LieLattice.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]

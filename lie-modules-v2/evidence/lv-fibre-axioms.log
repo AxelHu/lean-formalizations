@@ -1,0 +1,110 @@
+CommutingLifts.LieVertices.Fibre.Section.inj {G H : Type} [Group G] [Group H] (s : Fibre.Section G H) :
+  Function.Injective ⇑s.inc
+'CommutingLifts.LieVertices.Fibre.Section.inj' does not depend on any axioms
+CommutingLifts.LieVertices.Fibre.Section.left {K G H : Type} [Field K] [Group G] [Group H] (s : Fibre.Section G H)
+  (r : MonoidAlgebra K H) : (Fibre.Section.down K s) ((Fibre.Section.up K s) r) = r
+'CommutingLifts.LieVertices.Fibre.Section.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.lift_product {K G H : Type} [Field K] [Group G] [Group H]
+  (s : Fibre.Section G H) (a : MonoidAlgebra K G) (r : MonoidAlgebra K H) (g : G) :
+  s.sliceG g (a * (Fibre.Section.up K s) r) = s.sliceG g a * r
+'CommutingLifts.LieVertices.Fibre.Section.lift_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.annihilator {K G H : Type} [Field K] [Group G] [Group H]
+  (s : Fibre.Section G H) (a : MonoidAlgebra K G) (w v : MonoidAlgebra K H)
+  (h : ∀ (b : MonoidAlgebra K H), b * w = 0 → b * v = 0) (ha : a * (Fibre.Section.up K s) w = 0) :
+  a * (Fibre.Section.up K s) v = 0
+'CommutingLifts.LieVertices.Fibre.Section.annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.unipotent {K G H : Type} [Field K] [Group G] [Group H] (s : Fibre.Section G H)
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (h : s.Elementary p) (a : ↥s.pr.ker) :
+  ((MonoidAlgebra.of K G) ↑a - 1) ^ p = 0
+'CommutingLifts.LieVertices.Fibre.Section.unipotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.fixed_nonzero {K G H : Type} [Field K] [Group G] [Group H]
+  (s : Fibre.Section G H) {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (h : s.Elementary p) [Fintype G]
+  (I : Submodule (MonoidAlgebra K G) (MonoidAlgebra K G)) (u : ↥I) (hn : ↑u ≠ 0) :
+  ∃ v ∈ I, v ≠ 0 ∧ ∀ (a : ↥s.pr.ker), (MonoidAlgebra.of K G) ↑a * v = v
+'CommutingLifts.LieVertices.Fibre.Section.fixed_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.right_invariant {K G H : Type} [Field K] [Group G] [Group H]
+  (s : Fibre.Section G H) {v : MonoidAlgebra K G} (hf : ∀ (a : ↥s.pr.ker), (MonoidAlgebra.of K G) ↑a * v = v) (b : G)
+  (hb : s.pr b = 1) : v * (MonoidAlgebra.of K G) b = v
+'CommutingLifts.LieVertices.Fibre.Section.right_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.fixed_product {K G H : Type} [Field K] [Group G] [Group H]
+  (s : Fibre.Section G H) {v : MonoidAlgebra K G} (hf : ∀ (a : ↥s.pr.ker), (MonoidAlgebra.of K G) ↑a * v = v)
+  (a : MonoidAlgebra K G) : v * a = v * (Fibre.Section.up K s) ((Fibre.Section.down K s) a)
+'CommutingLifts.LieVertices.Fibre.Section.fixed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.no_right_fixed {K G H : Type} [Field K] [Group G] [Group H]
+  (s : Fibre.Section G H) [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (h : s.Elementary p)
+  (a v : MonoidAlgebra K G) (ha : (Fibre.Section.down K s) a = 0) (hv : v * a = v) : v = 0
+'CommutingLifts.LieVertices.Fibre.Section.no_right_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.no_left_fixed {K G H : Type} [Field K] [Group G] [Group H]
+  (s : Fibre.Section G H) [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (h : s.Elementary p)
+  (a v : MonoidAlgebra K G) (ha : (Fibre.Section.down K s) a = 0) (hv : a * v = v) : v = 0
+'CommutingLifts.LieVertices.Fibre.Section.no_left_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.exit_enter {K G H : Type} [Field K] [Group G] [Group H] (s : Fibre.Section G H)
+  (w : MonoidAlgebra K H) (x : ↥(MonoidAlgebra K H ∙ w)) : s.exit w (s.enter w x) = x
+'CommutingLifts.LieVertices.Fibre.Section.exit_enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.exit_end {K G H : Type} [Field K] [Group G] [Group H] (s : Fibre.Section G H)
+  (w : MonoidAlgebra K H) (f : Module.End (MonoidAlgebra K G) ↥(MonoidAlgebra K G ∙ (Fibre.Section.up K s) w))
+  (x : ↥(MonoidAlgebra K G ∙ (Fibre.Section.up K s) w)) : s.exit w (f x) = (s.red w f) (s.exit w x)
+'CommutingLifts.LieVertices.Fibre.Section.exit_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.reduce_apply {K G H : Type} [Field K] [Group G] [Group H]
+  (s : Fibre.Section G H) (w : MonoidAlgebra K H)
+  (f : Module.End (MonoidAlgebra K G) ↥(MonoidAlgebra K G ∙ (Fibre.Section.up K s) w)) (x : ↥(MonoidAlgebra K H ∙ w)) :
+  ((s.reduce w) f) x = s.exit w (f (s.enter w x))
+'CommutingLifts.LieVertices.Fibre.Section.reduce_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.relations {K G H : Type} [Field K] [Group G] [Group H] (s : Fibre.Section G H)
+  (w : MonoidAlgebra K H) (f : Module.End (MonoidAlgebra K H) ↥(MonoidAlgebra K H ∙ w)) :
+  (s.generate w (s.start w)).ker ≤ (s.generate w (s.enter w (f (Fibre.Section.point w)))).ker
+'CommutingLifts.LieVertices.Fibre.Section.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.lift_enter {K G H : Type} [Field K] [Group G] [Group H] (s : Fibre.Section G H)
+  (w : MonoidAlgebra K H) (f : Module.End (MonoidAlgebra K H) ↥(MonoidAlgebra K H ∙ w)) (x : ↥(MonoidAlgebra K H ∙ w)) :
+  (s.lift w f) (s.enter w x) = s.enter w (f x)
+'CommutingLifts.LieVertices.Fibre.Section.lift_enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.surjective {K G H : Type} [Field K] [Group G] [Group H] (s : Fibre.Section G H)
+  (w : MonoidAlgebra K H) : Function.Surjective ⇑(s.reduce w)
+'CommutingLifts.LieVertices.Fibre.Section.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.reflects_zero {K G H : Type} [Field K] [Group G] [Group H]
+  (s : Fibre.Section G H) (w : MonoidAlgebra K H) [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (h : s.Elementary p) (f : Module.End (MonoidAlgebra K G) ↥(MonoidAlgebra K G ∙ (Fibre.Section.up K s) w))
+  (hf : IsIdempotentElem f) (hz : (s.reduce w) f = 0) : f = 0
+'CommutingLifts.LieVertices.Fibre.Section.reflects_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.norm_right_iff {K G : Type} [Field K] [Group G] [Fintype G]
+  {I : Submodule (MonoidAlgebra K G) (MonoidAlgebra K G)} (u : Module.End (MonoidAlgebra K G) ↥I) :
+  Traced ⊥ ((Actual.invariantEquiv K G ↥I) u) ↔ ∃ e, Actual.rightOp e = u
+'CommutingLifts.LieVertices.Actual.norm_right_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.projective_right {K G : Type} [Field K] [Group G] [Fintype G]
+  {I : Submodule (MonoidAlgebra K G) (MonoidAlgebra K G)} {u : Module.End (MonoidAlgebra K G) ↥I}
+  (h : IsIdempotentElem u) : Module.Projective (MonoidAlgebra K G) ↥(LinearMap.range u) ↔ ∃ e, Actual.rightOp e = u
+'CommutingLifts.LieVertices.Actual.projective_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.reduce_right {K G H : Type} [Field K] [Group G] [Group H]
+  (s : Fibre.Section G H) (w : MonoidAlgebra K H) (e : ↥(MonoidAlgebra K G ∙ (Fibre.Section.up K s) w)) :
+  (s.reduce w) (Actual.rightOp e) = Actual.rightOp (s.exit w e)
+'CommutingLifts.LieVertices.Fibre.Section.reduce_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.lift_right {K G H : Type} [Field K] [Group G] [Group H] (s : Fibre.Section G H)
+  (w : MonoidAlgebra K H) (e : ↥(MonoidAlgebra K H ∙ w)) :
+  (s.reduce w) (Actual.rightOp (s.enter w e)) = Actual.rightOp e
+'CommutingLifts.LieVertices.Fibre.Section.lift_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.extend {K G H : Type} [Field K] [Group G] [Group H] (s : Fibre.Section G H)
+  (w : MonoidAlgebra K H) :
+  Module.End (MonoidAlgebra K H) ↥(MonoidAlgebra K H ∙ w) →+*
+    Module.End (MonoidAlgebra K G) ↥(MonoidAlgebra K G ∙ (Fibre.Section.up K s) w)
+'CommutingLifts.LieVertices.Fibre.Section.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.retract {K G H : Type} [Field K] [Group G] [Group H] (s : Fibre.Section G H)
+  (w : MonoidAlgebra K H) (x : Module.End (MonoidAlgebra K H) ↥(MonoidAlgebra K H ∙ w)) :
+  (s.reduce w) ((s.extend w) x) = x
+'CommutingLifts.LieVertices.Fibre.Section.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.reduce_primitive {K G H : Type} [Field K] [Group G] [Group H]
+  (s : Fibre.Section G H) (w : MonoidAlgebra K H) [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (h : s.Elementary p) {e : Module.End (MonoidAlgebra K G) ↥(MonoidAlgebra K G ∙ (Fibre.Section.up K s) w)}
+  (he : Primitive e) : Primitive ((s.reduce w) e)
+'CommutingLifts.LieVertices.Fibre.Section.reduce_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.same_iff {K G H : Type} [Field K] [Group G] [Group H] (s : Fibre.Section G H)
+  (w : MonoidAlgebra K H) [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (h : s.Elementary p)
+  {e f : Module.End (MonoidAlgebra K G) ↥(MonoidAlgebra K G ∙ (Fibre.Section.up K s) w)} (he : Primitive e)
+  (hf : Primitive f) : Same ((s.reduce w) e) ((s.reduce w) f) ↔ Same e f
+'CommutingLifts.LieVertices.Fibre.Section.same_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Fibre.Section.projective_iff {K G H : Type} [Field K] [Group G] [Group H]
+  (s : Fibre.Section G H) (w : MonoidAlgebra K H) [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (h : s.Elementary p) {e : Module.End (MonoidAlgebra K G) ↥(MonoidAlgebra K G ∙ (Fibre.Section.up K s) w)} [Fintype H]
+  (he : Primitive e) :
+  Module.Projective (MonoidAlgebra K H) ↥(LinearMap.range ((s.reduce w) e)) ↔
+    Module.Projective (MonoidAlgebra K G) ↥(LinearMap.range e)
+'CommutingLifts.LieVertices.Fibre.Section.projective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

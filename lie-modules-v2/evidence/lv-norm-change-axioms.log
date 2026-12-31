@@ -1,0 +1,542 @@
+CommutingLifts.LieVertices.NormChange.localized_base (p : ℕ) [Fact (Nat.Prime p)] {A L : Type} [AddCommGroup A]
+  [AddCommGroup L] [Module (Smith.Zp p) L] (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] :
+  IsBaseChange (Smith.Zp p) a
+'CommutingLifts.LieVertices.NormChange.localized_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.extend (p : ℕ) [Fact (Nat.Prime p)] {A L B : Type} [AddCommGroup A]
+  [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [Module (Smith.Zp p) B] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B) : L →ₗ[Smith.Zp p] B
+'CommutingLifts.LieVertices.NormChange.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.extend_apply (p : ℕ) [Fact (Nat.Prime p)] {A L B : Type} [AddCommGroup A]
+  [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [Module (Smith.Zp p) B] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B) (x : A) : (NormChange.extend p a c) (a x) = c x
+'CommutingLifts.LieVertices.NormChange.extend_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.extend_comp (p : ℕ) [Fact (Nat.Prime p)] {A L B : Type} [AddCommGroup A]
+  [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [Module (Smith.Zp p) B] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B) : ↑ℤ (NormChange.extend p a c) ∘ₗ a = c
+'CommutingLifts.LieVertices.NormChange.extend_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.extend_base (p : ℕ) [Fact (Nat.Prime p)] {A L B S : Type} [AddCommGroup A]
+  [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [Module (Smith.Zp p) B] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] [CommRing S] [Algebra (Smith.Zp p) S] [Module S B]
+  [IsScalarTower (Smith.Zp p) S B] {c : A →ₗ[ℤ] B} (hc : IsBaseChange S c) : IsBaseChange S (NormChange.extend p a c)
+'CommutingLifts.LieVertices.NormChange.extend_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.extend_move (p : ℕ) [Fact (Nat.Prime p)] {A L B S : Type} [AddCommGroup A]
+  [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [Module (Smith.Zp p) B] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] [CommRing S] [Algebra (Smith.Zp p) S] [Module S B]
+  [IsScalarTower (Smith.Zp p) S B] {G : Type} [Group G] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hc : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) (g : G)
+  (x : L) : (NormChange.extend p a c) ((ρl g) x) = (ρS g) ((NormChange.extend p a c) x)
+'CommutingLifts.LieVertices.NormChange.extend_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normSpace {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) : Submodule R A
+'CommutingLifts.LieVertices.NormChange.normSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.norm_le {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) :
+  NormChange.normSpace ρ φ ≤ IndFixed.invariants ρ φ
+'CommutingLifts.LieVertices.NormChange.norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.norm_move {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) (g : G) (x : A) :
+  (ρ g) ((Norms.sub ρ φ.ker).norm x) = (Norms.sub ρ φ.ker).norm ((ρ g) x)
+'CommutingLifts.LieVertices.NormChange.norm_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.norm_stable {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) (g : G) (x : ↥(NormChange.normSpace ρ φ)) :
+  (ρ g) ↑x ∈ NormChange.normSpace ρ φ
+'CommutingLifts.LieVertices.NormChange.norm_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normInclusion {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) :
+  ↥(NormChange.normSpace ρ φ) →ₗ[R] ↥(IndFixed.invariants ρ φ)
+'CommutingLifts.LieVertices.NormChange.normInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normInclusion_apply {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) (x : ↥(NormChange.normSpace ρ φ)) :
+  ↑((NormChange.normInclusion ρ φ) x) = ↑x
+'CommutingLifts.LieVertices.NormChange.normInclusion_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normDeflate {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) (hφ : Function.Surjective ⇑φ) :
+  Representation R T ↥(NormChange.normSpace ρ φ)
+'CommutingLifts.LieVertices.NormChange.normDeflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normDeflate_move {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) (hφ : Function.Surjective ⇑φ) (g : G)
+  (x : ↥(NormChange.normSpace ρ φ)) : ↑(((NormChange.normDeflate ρ φ hφ) (φ g)) x) = (ρ g) ↑x
+'CommutingLifts.LieVertices.NormChange.normDeflate_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normInclusion_move {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) (hφ : Function.Surjective ⇑φ) (t : T)
+  (x : ↥(NormChange.normSpace ρ φ)) :
+  (NormChange.normInclusion ρ φ) (((NormChange.normDeflate ρ φ hφ) t) x) =
+    ((IndFixed.deflate ρ φ hφ) t) ((NormChange.normInclusion ρ φ) x)
+'CommutingLifts.LieVertices.NormChange.normInclusion_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normDeflate_norm {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) (hφ : Function.Surjective ⇑φ) (g : G) (x : A) :
+  ↑(((NormChange.normDeflate ρ φ hφ) (φ g)) ⟨(Norms.sub ρ φ.ker).norm x, ⋯⟩) = (Norms.sub ρ φ.ker).norm ((ρ g) x)
+'CommutingLifts.LieVertices.NormChange.normDeflate_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.base_of_split {R S : Type} [CommRing R] [CommRing S] [Algebra R S]
+  {A X M N : Type} [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N] {c : A →ₗ[R] X}
+  (hc : IsBaseChange S c) (f : M →ₗ[R] N) (i : M →ₗ[R] A) (p : A →ₗ[R] M) (j : N →ₗ[S] X) (F : A →ₗ[R] M)
+  (H : X →ₗ[S] N) (hp : ∀ (x : M), p (i x) = x) (hH : Function.Surjective ⇑H) (hi : ∀ (x : M), j (f x) = c (i x))
+  (hF : ∀ (x : A), H (c x) = f (F x)) : IsBaseChange S f
+'CommutingLifts.LieVertices.NormChange.base_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.fixedMap {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S] [Group G]
+  [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) : ↥(IndFixed.invariants ρ φ) →ₗ[R] ↥(IndFixed.invariants τ φ)
+'CommutingLifts.LieVertices.NormChange.fixedMap' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.NormChange.fixedMap_apply {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) (x : ↥(IndFixed.invariants ρ φ)) :
+  ↑((NormChange.fixedMap φ c hm) x) = c ↑x
+'CommutingLifts.LieVertices.NormChange.fixedMap_apply' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.NormChange.fixedMap_move {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) (hφ : Function.Surjective ⇑φ) (t : T)
+  (x : ↥(IndFixed.invariants ρ φ)) :
+  (NormChange.fixedMap φ c hm) (((IndFixed.deflate ρ φ hφ) t) x) =
+    ((IndFixed.deflate τ φ hφ) t) ((NormChange.fixedMap φ c hm) x)
+'CommutingLifts.LieVertices.NormChange.fixedMap_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.norm_commute {R S G T A X : Type} [CommRing R] [CommRing S] [Group G] [Group T]
+  [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] {ρ : Representation R G A}
+  {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x))
+  [Fintype G] (x : A) : c ((Norms.sub ρ φ.ker).norm x) = (Norms.sub τ φ.ker).norm (c x)
+'CommutingLifts.LieVertices.NormChange.norm_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normMap {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S] [Group G]
+  [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) [Fintype G]
+  (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) :
+  ↥(IndFixed.invariants ρ φ) →ₗ[R] ↥(NormChange.normSpace τ φ)
+'CommutingLifts.LieVertices.NormChange.normMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normMap_apply {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) [Fintype G]
+  (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) (x : ↥(IndFixed.invariants ρ φ)) :
+  ↑((NormChange.normMap φ c hm h) x) = c ↑x
+'CommutingLifts.LieVertices.NormChange.normMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normMap_move {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) [Fintype G]
+  (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) (hφ : Function.Surjective ⇑φ) (t : T)
+  (x : ↥(IndFixed.invariants ρ φ)) :
+  (NormChange.normMap φ c hm h) (((IndFixed.deflate ρ φ hφ) t) x) =
+    ((NormChange.normDeflate τ φ hφ) t) ((NormChange.normMap φ c hm h) x)
+'CommutingLifts.LieVertices.NormChange.normMap_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normMap_inclusion {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) [Fintype G]
+  (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) (x : ↥(IndFixed.invariants ρ φ)) :
+  (NormChange.normInclusion τ φ) ((NormChange.normMap φ c hm h) x) = (NormChange.fixedMap φ c hm) x
+'CommutingLifts.LieVertices.NormChange.normMap_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normInto {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) (U : Submodule R A)
+  (h : NormChange.normSpace ρ φ ≤ U) : A →ₗ[R] ↥U
+'CommutingLifts.LieVertices.NormChange.normInto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normInto_apply {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) (U : Submodule R A)
+  (h : NormChange.normSpace ρ φ ≤ U) (x : A) : ↑((NormChange.normInto ρ φ U h) x) = (Norms.sub ρ φ.ker).norm x
+'CommutingLifts.LieVertices.NormChange.normInto_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normInto_surjective {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) (U : Submodule R A)
+  (h : NormChange.normSpace ρ φ ≤ U) (hs : U ≤ NormChange.normSpace ρ φ) :
+  Function.Surjective ⇑(NormChange.normInto ρ φ U h)
+'CommutingLifts.LieVertices.NormChange.normInto_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.fixed_retraction {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) [IsDomain R] [IsPrincipalIdealRing R]
+  [Module.Free R A] [Module.Finite R A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) :
+  ∃ r, ∀ (x : ↥(IndFixed.invariants ρ φ)), r ↑x = x
+'CommutingLifts.LieVertices.NormChange.fixed_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.base_to_image {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) [Fintype G] [IsDomain R] [IsPrincipalIdealRing R]
+  [Module.Free R A] [Module.Finite R A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) (hc : IsBaseChange S c)
+  (U : Submodule S X) (lo : NormChange.normSpace τ φ ≤ U) (hi : U ≤ NormChange.normSpace τ φ)
+  (f : ↥(IndFixed.invariants ρ φ) →ₗ[R] ↥U) (hf : ∀ (x : ↥(IndFixed.invariants ρ φ)), ↑(f x) = c ↑x) : IsBaseChange S f
+'CommutingLifts.LieVertices.NormChange.base_to_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normMap_base {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) [Fintype G] [IsDomain R] [IsPrincipalIdealRing R]
+  [Module.Free R A] [Module.Finite R A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ)
+  (hc : IsBaseChange S c) : IsBaseChange S (NormChange.normMap φ c hm h)
+'CommutingLifts.LieVertices.NormChange.normMap_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.fixedMap_base_of_covered {R S G T A X : Type} [CommRing R] [CommRing S]
+  [Algebra R S] [Group G] [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X]
+  [IsScalarTower R S X] {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) [Fintype G] [IsDomain R] [IsPrincipalIdealRing R]
+  [Module.Free R A] [Module.Finite R A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) (hc : IsBaseChange S c)
+  (ht : IndFixed.invariants τ φ ≤ NormChange.normSpace τ φ) : IsBaseChange S (NormChange.fixedMap φ c hm)
+'CommutingLifts.LieVertices.NormChange.fixedMap_base_of_covered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.NormChange.inverse_base {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {A X : Type}
+  [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X] {c : A →ₗ[R] X}
+  (hc : IsBaseChange S c) {F : Module.End R A} {H : Module.End S X} (hF : ∀ (x : A), c (F x) = H (c x))
+  (B : Module.End R A) (hB : F * B * F = F) : H * hc.lift (c ∘ₗ B) * H = H
+'CommutingLifts.LieVertices.NormChange.inverse_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.mem_of_smul_mem {S : Type} [CommRing S] {X : Type} [AddCommGroup X] [Module S X]
+  {H B : Module.End S X} (hB : H * B * H = H) {r : S} (hr : IsSMulRegular X r) {x : X}
+  (hx : r • x ∈ LinearMap.range H) : x ∈ LinearMap.range H
+'CommutingLifts.LieVertices.NormChange.mem_of_smul_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.regular_base {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {A X : Type}
+  [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X] {c : A →ₗ[R] X}
+  (hc : IsBaseChange S c) [Module.Free R A] {r : S} (hr : IsRegular r) : IsSMulRegular X r
+'CommutingLifts.LieVertices.NormChange.regular_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.norm_scalar {R G T A : Type} [CommRing R] [Group G] [Fintype G] [Group T]
+  [AddCommGroup A] [Module R A] (ρ : Representation R G A) (φ : G →* T) (x : ↥(IndFixed.invariants ρ φ)) :
+  (Norms.sub ρ φ.ker).norm ↑x = ↑(Fintype.card ↥φ.ker) • ↑x
+'CommutingLifts.LieVertices.NormChange.norm_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.norm_inverse_base {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) [Fintype G] [IsDomain R] [IsPrincipalIdealRing R]
+  [Module.Free R A] [Module.Finite R A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ)
+  (hc : IsBaseChange S c) : ∃ B, (Norms.sub τ φ.ker).norm * B * (Norms.sub τ φ.ker).norm = (Norms.sub τ φ.ker).norm
+'CommutingLifts.LieVertices.NormChange.norm_inverse_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.covered_of_regular {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) [Fintype G] [IsDomain R] [IsPrincipalIdealRing R]
+  [Module.Free R A] [Module.Finite R A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) (hc : IsBaseChange S c)
+  (hr : IsRegular ↑(Fintype.card ↥φ.ker)) : IndFixed.invariants τ φ ≤ NormChange.normSpace τ φ
+'CommutingLifts.LieVertices.NormChange.covered_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.fixedMap_base {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) [Fintype G] [IsDomain R] [IsPrincipalIdealRing R]
+  [Module.Free R A] [Module.Finite R A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) (hc : IsBaseChange S c)
+  (hr : IsRegular ↑(Fintype.card ↥φ.ker)) : IsBaseChange S (NormChange.fixedMap φ c hm)
+'CommutingLifts.LieVertices.NormChange.fixedMap_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.regular_local_order (p : ℕ) [Fact (Nat.Prime p)] {G T : Type} [Group G] [Group T]
+  (φ : G →* T) [Fintype G] : IsRegular ↑(Fintype.card ↥φ.ker)
+'CommutingLifts.LieVertices.NormChange.regular_local_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.local_covered (p : ℕ) [Fact (Nat.Prime p)] {G T A L : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) :
+  IndFixed.invariants ρl φ ≤ NormChange.normSpace ρl φ
+'CommutingLifts.LieVertices.NormChange.local_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.local_fixed_base (p : ℕ) [Fact (Nat.Prime p)] {G T A L : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) :
+  IsBaseChange (Smith.Zp p) (NormChange.fixedMap φ a ha)
+'CommutingLifts.LieVertices.NormChange.local_fixed_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.local_fixed_localized (p : ℕ) [Fact (Nat.Prime p)] {G T A L : Type} [Group G]
+  [Group T] [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) :
+  IsLocalizedModule (Smith.primeIdeal p).primeCompl (NormChange.fixedMap φ a ha)
+'CommutingLifts.LieVertices.NormChange.local_fixed_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toFixed (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Algebra (Smith.Zp p) S]
+  [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) :
+  ↥(IndFixed.invariants ρl φ) →ₗ[Smith.Zp p] ↥(IndFixed.invariants ρS φ)
+'CommutingLifts.LieVertices.NormChange.toFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toFixed_apply (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G]
+  [Group T] [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S]
+  [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B]
+  {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x))
+  (x : ↥(IndFixed.invariants ρl φ)) : ↑((NormChange.toFixed p φ a c ha hm) x) = (NormChange.extend p a c) ↑x
+'CommutingLifts.LieVertices.NormChange.toFixed_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toFixed_move (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Algebra (Smith.Zp p) S]
+  [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x))
+  (hφ : Function.Surjective ⇑φ) (t : T) (x : ↥(IndFixed.invariants ρl φ)) :
+  (NormChange.toFixed p φ a c ha hm) (((IndFixed.deflate ρl φ hφ) t) x) =
+    ((IndFixed.deflate ρS φ hφ) t) ((NormChange.toFixed p φ a c ha hm) x)
+'CommutingLifts.LieVertices.NormChange.toFixed_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toFixed_integral (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G]
+  [Group T] [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S]
+  [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B]
+  {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x))
+  (x : ↥(IndFixed.invariants ρ φ)) :
+  (NormChange.toFixed p φ a c ha hm) ((NormChange.fixedMap φ a ha) x) = (NormChange.fixedMap φ c hm) x
+'CommutingLifts.LieVertices.NormChange.toFixed_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toFixed_comp (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Algebra (Smith.Zp p) S]
+  [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) :
+  ↑ℤ (NormChange.toFixed p φ a c ha hm) ∘ₗ NormChange.fixedMap φ a ha = NormChange.fixedMap φ c hm
+'CommutingLifts.LieVertices.NormChange.toFixed_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toFixed_base (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Algebra (Smith.Zp p) S]
+  [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) (hc : IsBaseChange S c)
+  (hr : IsRegular ↑(Fintype.card ↥φ.ker)) : IsBaseChange S (NormChange.toFixed p φ a c ha hm)
+'CommutingLifts.LieVertices.NormChange.toFixed_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toNorm (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Algebra (Smith.Zp p) S]
+  [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) :
+  ↥(IndFixed.invariants ρl φ) →ₗ[Smith.Zp p] ↥(NormChange.normSpace ρS φ)
+'CommutingLifts.LieVertices.NormChange.toNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toNorm_apply (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Algebra (Smith.Zp p) S]
+  [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ)
+  (x : ↥(IndFixed.invariants ρl φ)) : ↑((NormChange.toNorm p φ a c ha hm h) x) = (NormChange.extend p a c) ↑x
+'CommutingLifts.LieVertices.NormChange.toNorm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toNorm_move (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Algebra (Smith.Zp p) S]
+  [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ)
+  (hφ : Function.Surjective ⇑φ) (t : T) (x : ↥(IndFixed.invariants ρl φ)) :
+  (NormChange.toNorm p φ a c ha hm h) (((IndFixed.deflate ρl φ hφ) t) x) =
+    ((NormChange.normDeflate ρS φ hφ) t) ((NormChange.toNorm p φ a c ha hm h) x)
+'CommutingLifts.LieVertices.NormChange.toNorm_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toNorm_integral (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G]
+  [Group T] [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S]
+  [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B]
+  {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ)
+  (x : ↥(IndFixed.invariants ρ φ)) :
+  (NormChange.toNorm p φ a c ha hm h) ((NormChange.fixedMap φ a ha) x) = (NormChange.normMap φ c hm h) x
+'CommutingLifts.LieVertices.NormChange.toNorm_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toNorm_comp (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Algebra (Smith.Zp p) S]
+  [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) :
+  ↑ℤ (NormChange.toNorm p φ a c ha hm h) ∘ₗ NormChange.fixedMap φ a ha = NormChange.normMap φ c hm h
+'CommutingLifts.LieVertices.NormChange.toNorm_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toNorm_base (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Algebra (Smith.Zp p) S]
+  [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ)
+  (hc : IsBaseChange S c) : IsBaseChange S (NormChange.toNorm p φ a c ha hm h)
+'CommutingLifts.LieVertices.NormChange.toNorm_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toNorm_inclusion (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G]
+  [Group T] [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S]
+  [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B]
+  {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ)
+  (x : ↥(IndFixed.invariants ρl φ)) :
+  (NormChange.normInclusion ρS φ) ((NormChange.toNorm p φ a c ha hm h) x) = (NormChange.toFixed p φ a c ha hm) x
+'CommutingLifts.LieVertices.NormChange.toNorm_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normCopies (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Algebra (Smith.Zp p) S]
+  [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) [Fintype T] {I : Type}
+  [Fintype I] {P : I → Subgroup T} {M N : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module (Smith.Zp p) (M i)]
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module (Smith.Zp p) (N i)] [(i : I) → Module S (N i)]
+  [∀ (i : I), IsScalarTower (Smith.Zp p) S (N i)] {σ : (i : I) → Representation (Smith.Zp p) (↥(P i)) (M i)}
+  {τ : (i : I) → Representation S (↥(P i)) (N i)} {m : I → ℕ} (hc : IsBaseChange S c) (hφ : Function.Surjective ⇑φ)
+  (D : Higher.InducedCopies (IndFixed.deflate ρl φ hφ) σ m) {b : (i : I) → M i →ₗ[Smith.Zp p] N i}
+  (fb : ∀ (i : I), IsBaseChange S (b i))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : M i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) :
+  Higher.InducedCopies (NormChange.normDeflate ρS φ hφ) τ m
+'CommutingLifts.LieVertices.NormChange.normCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normCopies_value (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G]
+  [Group T] [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S]
+  [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B]
+  {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) [Fintype T] {I : Type}
+  [Fintype I] {P : I → Subgroup T} {M N : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module (Smith.Zp p) (M i)]
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module (Smith.Zp p) (N i)] [(i : I) → Module S (N i)]
+  [∀ (i : I), IsScalarTower (Smith.Zp p) S (N i)] {σ : (i : I) → Representation (Smith.Zp p) (↥(P i)) (M i)}
+  {τ : (i : I) → Representation S (↥(P i)) (N i)} {m : I → ℕ} (hc : IsBaseChange S c) (hφ : Function.Surjective ⇑φ)
+  (D : Higher.InducedCopies (IndFixed.deflate ρl φ hφ) σ m) {b : (i : I) → M i →ₗ[Smith.Zp p] N i}
+  (fb : ∀ (i : I), IsBaseChange S (b i))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : M i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) (x : ↥(IndFixed.invariants ρl φ))
+  (j : (i : I) × Fin (m i)) (t : T) :
+  ↑((NormChange.normCopies p φ a c ha hm h hc hφ D fb hb).e ((NormChange.toNorm p φ a c ha hm h) x) j) t =
+    (b j.fst) (↑(D.e x j) t)
+'CommutingLifts.LieVertices.NormChange.normCopies_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.fixedCopies (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Algebra (Smith.Zp p) S]
+  [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) [Fintype T] {I : Type}
+  [Fintype I] {P : I → Subgroup T} {M N : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module (Smith.Zp p) (M i)]
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module (Smith.Zp p) (N i)] [(i : I) → Module S (N i)]
+  [∀ (i : I), IsScalarTower (Smith.Zp p) S (N i)] {σ : (i : I) → Representation (Smith.Zp p) (↥(P i)) (M i)}
+  {τ : (i : I) → Representation S (↥(P i)) (N i)} {m : I → ℕ} (hc : IsBaseChange S c) (hφ : Function.Surjective ⇑φ)
+  (D : Higher.InducedCopies (IndFixed.deflate ρl φ hφ) σ m) {b : (i : I) → M i →ₗ[Smith.Zp p] N i}
+  (fb : ∀ (i : I), IsBaseChange S (b i))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : M i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x))
+  (hr : IsRegular ↑(Fintype.card ↥φ.ker)) : Higher.InducedCopies (IndFixed.deflate ρS φ hφ) τ m
+'CommutingLifts.LieVertices.NormChange.fixedCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.fixedCopies_value (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G]
+  [Group T] [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S]
+  [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B]
+  {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) [Fintype T] {I : Type}
+  [Fintype I] {P : I → Subgroup T} {M N : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module (Smith.Zp p) (M i)]
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module (Smith.Zp p) (N i)] [(i : I) → Module S (N i)]
+  [∀ (i : I), IsScalarTower (Smith.Zp p) S (N i)] {σ : (i : I) → Representation (Smith.Zp p) (↥(P i)) (M i)}
+  {τ : (i : I) → Representation S (↥(P i)) (N i)} {m : I → ℕ} (hc : IsBaseChange S c) (hφ : Function.Surjective ⇑φ)
+  (D : Higher.InducedCopies (IndFixed.deflate ρl φ hφ) σ m) {b : (i : I) → M i →ₗ[Smith.Zp p] N i}
+  (fb : ∀ (i : I), IsBaseChange S (b i))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : M i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x))
+  (hr : IsRegular ↑(Fintype.card ↥φ.ker)) (x : ↥(IndFixed.invariants ρl φ)) (j : (i : I) × Fin (m i)) (t : T) :
+  ↑((NormChange.fixedCopies p φ a c ha hm h hc hφ D fb hb hr).e ((NormChange.toFixed p φ a c ha hm) x) j) t =
+    (b j.fst) (↑(D.e x j) t)
+'CommutingLifts.LieVertices.NormChange.fixedCopies_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.covered_of_base {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Fintype G] [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X]
+  [IsScalarTower R S X] {τ : Representation S G X} {φ : G →* T} {f : A →ₗ[R] ↥(IndFixed.invariants τ φ)}
+  (hf : IsBaseChange S f) (h : ∀ (x : A), ↑(f x) ∈ NormChange.normSpace τ φ) :
+  IndFixed.invariants τ φ ≤ NormChange.normSpace τ φ
+'CommutingLifts.LieVertices.NormChange.covered_of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.fixedMap_base_iff {R S G T A X : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [Group G] [Group T] [AddCommGroup A] [Module R A] [AddCommGroup X] [Module R X] [Module S X] [IsScalarTower R S X]
+  {ρ : Representation R G A} {τ : Representation S G X} (φ : G →* T) (c : A →ₗ[R] X)
+  (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (τ g) (c x)) [Fintype G] [IsDomain R] [IsPrincipalIdealRing R]
+  [Module.Free R A] [Module.Finite R A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ)
+  (hc : IsBaseChange S c) :
+  IsBaseChange S (NormChange.fixedMap φ c hm) ↔ IndFixed.invariants τ φ ≤ NormChange.normSpace τ φ
+'CommutingLifts.LieVertices.NormChange.fixedMap_base_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toFixed_base_iff (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G]
+  [Group T] [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S]
+  [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B]
+  {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ)
+  (hc : IsBaseChange S c) :
+  IsBaseChange S (NormChange.toFixed p φ a c ha hm) ↔ IndFixed.invariants ρS φ ≤ NormChange.normSpace ρS φ
+'CommutingLifts.LieVertices.NormChange.toFixed_base_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.field_extension {K A B : Type} [Field K] [AddCommGroup A] [Module.Free ℤ A]
+  [Module.Finite ℤ A] [AddCommGroup B] [Module K B] {c : A →ₗ[ℤ] B} (hc : IsBaseChange K c) : Smith.Extension K c
+'CommutingLifts.LieVertices.NormChange.field_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.norm_change {K A B : Type} [Field K] [AddCommGroup A] [Module.Free ℤ A]
+  [Module.Finite ℤ A] [AddCommGroup B] [Module K B] {c : A →ₗ[ℤ] B} {G T : Type} [Group G] [Fintype G] [Group T]
+  {ρ : Representation ℤ G A} {τ : Representation K G B} (φ : G →* T) (hφ : Function.Surjective ⇑φ)
+  (hm : MapLift.Change ρ τ c) (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) :
+  MapLift.Change (IndFixed.deflate ρ φ hφ) (NormChange.normDeflate τ φ hφ) (NormChange.normMap φ c ⋯ h)
+'CommutingLifts.LieVertices.NormChange.norm_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.fixed_change {K A B : Type} [Field K] [AddCommGroup A] [Module.Free ℤ A]
+  [Module.Finite ℤ A] [AddCommGroup B] [Module K B] {c : A →ₗ[ℤ] B} {G T : Type} [Group G] [Fintype G] [Group T]
+  {ρ : Representation ℤ G A} {τ : Representation K G B} (φ : G →* T) (hφ : Function.Surjective ⇑φ)
+  (hm : MapLift.Change ρ τ c) (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ)
+  (hr : IsRegular ↑(Fintype.card ↥φ.ker)) :
+  MapLift.Change (IndFixed.deflate ρ φ hφ) (IndFixed.deflate τ φ hφ) (NormChange.fixedMap φ c ⋯)
+'CommutingLifts.LieVertices.NormChange.fixed_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toNorm_on_norm (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G]
+  [Group T] [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S]
+  [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B]
+  {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) (x : A) :
+  ↑((NormChange.toNorm p φ a c ha hm h) ((NormChange.normInto ρl φ (IndFixed.invariants ρl φ) ⋯) (a x))) =
+    (Norms.sub ρS φ.ker).norm (c x)
+'CommutingLifts.LieVertices.NormChange.toNorm_on_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toFixed_on_norm (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G]
+  [Group T] [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S]
+  [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B]
+  {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  (x : A) :
+  ↑((NormChange.toFixed p φ a c ha hm) ((NormChange.normInto ρl φ (IndFixed.invariants ρl φ) ⋯) (a x))) =
+    (Norms.sub ρS φ.ker).norm (c x)
+'CommutingLifts.LieVertices.NormChange.toFixed_on_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.normCopies_integral (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G]
+  [Group T] [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S]
+  [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B]
+  {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) [Fintype T] {I : Type}
+  [Fintype I] {P : I → Subgroup T} {M N : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module (Smith.Zp p) (M i)]
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module (Smith.Zp p) (N i)] [(i : I) → Module S (N i)]
+  [∀ (i : I), IsScalarTower (Smith.Zp p) S (N i)] {σ : (i : I) → Representation (Smith.Zp p) (↥(P i)) (M i)}
+  {τ : (i : I) → Representation S (↥(P i)) (N i)} {m : I → ℕ} (hc : IsBaseChange S c) (hφ : Function.Surjective ⇑φ)
+  (D : Higher.InducedCopies (IndFixed.deflate ρl φ hφ) σ m) {b : (i : I) → M i →ₗ[Smith.Zp p] N i}
+  (fb : ∀ (i : I), IsBaseChange S (b i))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : M i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) (x : A) (j : (i : I) × Fin (m i))
+  (t : T) :
+  ↑((NormChange.normCopies p φ a c ha hm h hc hφ D fb hb).e ⟨(Norms.sub ρS φ.ker).norm (c x), ⋯⟩ j) t =
+    (b j.fst) (↑(D.e ((NormChange.normInto ρl φ (IndFixed.invariants ρl φ) ⋯) (a x)) j) t)
+'CommutingLifts.LieVertices.NormChange.normCopies_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.fixedCopies_integral (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G]
+  [Group T] [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S]
+  [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B] [Module S B] [IsScalarTower (Smith.Zp p) S B]
+  {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L} {ρS : Representation S G B} (φ : G →* T)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) [Fintype T] {I : Type}
+  [Fintype I] {P : I → Subgroup T} {M N : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module (Smith.Zp p) (M i)]
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module (Smith.Zp p) (N i)] [(i : I) → Module S (N i)]
+  [∀ (i : I), IsScalarTower (Smith.Zp p) S (N i)] {σ : (i : I) → Representation (Smith.Zp p) (↥(P i)) (M i)}
+  {τ : (i : I) → Representation S (↥(P i)) (N i)} {m : I → ℕ} (hc : IsBaseChange S c) (hφ : Function.Surjective ⇑φ)
+  (D : Higher.InducedCopies (IndFixed.deflate ρl φ hφ) σ m) {b : (i : I) → M i →ₗ[Smith.Zp p] N i}
+  (fb : ∀ (i : I), IsBaseChange S (b i))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : M i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x))
+  (hr : IsRegular ↑(Fintype.card ↥φ.ker)) (x : ↥(IndFixed.invariants ρ φ)) (j : (i : I) × Fin (m i)) (t : T) :
+  ↑((NormChange.fixedCopies p φ a c ha hm h hc hφ D fb hb hr).e ((NormChange.fixedMap φ c hm) x) j) t =
+    (b j.fst) (↑(D.e ((NormChange.fixedMap φ a ha) x) j) t)
+'CommutingLifts.LieVertices.NormChange.fixedCopies_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.extend_residue (p : ℕ) [Fact (Nat.Prime p)] {A L B : Type} [AddCommGroup A]
+  [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [Module (Smith.Zp p) B] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] [Module (ZMod p) B] (c : A →ₗ[ℤ] B) :
+  ↑ℤ (NormChange.extend p a c) = MapInduce.residue a c
+'CommutingLifts.LieVertices.NormChange.extend_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toNorm_residue (p : ℕ) [Fact (Nat.Prime p)] {G T A L B : Type} [Group G] [Group T]
+  [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [Algebra (Smith.Zp p) (ZMod p)]
+  [Module (Smith.Zp p) B] [Module (ZMod p) B] [IsScalarTower (Smith.Zp p) (ZMod p) B] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation (ZMod p) G B} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) :
+  have x := ⋯;
+  ↑ℤ (NormChange.toNorm p φ a c ha hm h) = MapInduce.residue (NormChange.fixedMap φ a ha) (NormChange.normMap φ c hm h)
+'CommutingLifts.LieVertices.NormChange.toNorm_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.NormChange.toNorm_residue_apply (p : ℕ) [Fact (Nat.Prime p)] {G T A L B : Type} [Group G]
+  [Group T] [AddCommGroup A] [AddCommGroup L] [Module (Smith.Zp p) L] [AddCommGroup B] [Algebra (Smith.Zp p) (ZMod p)]
+  [Module (Smith.Zp p) B] [Module (ZMod p) B] [IsScalarTower (Smith.Zp p) (ZMod p) B] {ρ : Representation ℤ G A}
+  {ρl : Representation (Smith.Zp p) G L} {ρS : Representation (ZMod p) G B} (φ : G →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x)) [Fintype G]
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ)
+  (x : ↥(IndFixed.invariants ρl φ)) : ↑((NormChange.toNorm p φ a c ha hm h) x) = (MapInduce.residue a c) ↑x
+'CommutingLifts.LieVertices.NormChange.toNorm_residue_apply' depends on axioms: [propext, Classical.choice, Quot.sound]

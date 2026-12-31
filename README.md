@@ -37,7 +37,7 @@ scope and verification commands for each paper.
 
 ## Lie modules and Lie powers
 
-- [Lie modules, affine flags and the Dynkin operator](lie-modules/) · [Proof guide](lie-modules/README.txt)
+- [Lie modules, affine flags and the Dynkin operator](lie-modules-v2/) · [Version 2 proof guide](lie-modules-v2/PROOF-GUIDE.md) · [Changes](lie-modules-v2/CHANGES.md) · [Version 1](lie-modules/)
 - [Tensor summands of Lie powers and hook multiplicities](lie-proportions/) · [Main theorem](lie-proportions/formal/CommutingLifts/LieProportionsUniversal.lean)
 
 ## Reproduce a check

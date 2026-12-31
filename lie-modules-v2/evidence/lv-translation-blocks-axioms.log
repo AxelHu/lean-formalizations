@@ -1,0 +1,340 @@
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.Shifts {X : Type} (P : Subgroup (Equiv.Perm X)) : Type
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.Shifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.turn {X : Type} (P : Subgroup (Equiv.Perm X)) :
+  Flags.Partition.Normal.Grid.D P →* MulAut (Flags.Partition.Normal.Grid.Shifts P)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.turn_apply {X : Type} {P : Subgroup (Equiv.Perm X)}
+  (d : Flags.Partition.Normal.Grid.D P) (t : Flags.Partition.Normal.Grid.Shifts P) (i : Flags.Partition.Index P X) :
+  ((Flags.Partition.Normal.Grid.turn P) d) t i = d.1 (t (d.2⁻¹ i))
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.turn_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.Blocks {X : Type} (P : Subgroup (Equiv.Perm X)) : Type
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.Blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.rebase {X : Type} {P : Subgroup (Equiv.Perm X)}
+  (t : Flags.Partition.Normal.Grid.Shifts P) : ↥P × Flags.Partition.Index P X ≃ ↥P × Flags.Partition.Index P X
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.rebase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.shifted {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X)
+  (t : Flags.Partition.Normal.Grid.Shifts P) : Flags.Partition.Normal.Grid P X
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.shifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realizeBlock {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X)
+  (w : Flags.Partition.Normal.Grid.Blocks P) : ↥(NormGroup P)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realizeBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realize_at {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) (w : Flags.Partition.Normal.Grid.Blocks P)
+  (h : ↥P) (i : Flags.Partition.Index P X) :
+  ↑(Flags.Partition.Normal.Grid.realizeBlock s B w) (B.e (h, i)) = B.e (w.left (w.right.2 i) * w.right.1 h, w.right.2 i)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realize_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realize_linear {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X)
+  (w : Flags.Partition.Normal.Grid.Blocks P) :
+  P.normalizerMonoidHom (Flags.Partition.Normal.Grid.realizeBlock s B w) = w.right.1
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realize_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realize_slots {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X)
+  (w : Flags.Partition.Normal.Grid.Blocks P) :
+  (Flags.Partition.Normal.slots P X) (Flags.Partition.Normal.Grid.realizeBlock s B w) = w.right.2
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realize_slots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.back_at {X : Type} (v : Equiv.Perm X) (x : X) : v⁻¹ (v x) = x
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.back_at' depends on axioms: [Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realize_mul {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X)
+  (w z : Flags.Partition.Normal.Grid.Blocks P) :
+  Flags.Partition.Normal.Grid.realizeBlock s B (w * z) =
+    Flags.Partition.Normal.Grid.realizeBlock s B w * Flags.Partition.Normal.Grid.realizeBlock s B z
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realize_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realize_injective {X : Type} {P : Subgroup (Equiv.Perm X)}
+  {p : ℕ} (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) :
+  Function.Injective (Flags.Partition.Normal.Grid.realizeBlock s B)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realize_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.recover_action {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) (g : ↥(NormGroup P)) (h : ↥P)
+  (i : Flags.Partition.Index P X) :
+  ↑g (B.e (h, i)) =
+    B.e (B.coord (↑g (B.e (1, i))) * (P.normalizerMonoidHom g) h, ((Flags.Partition.Normal.slots P X) g) i)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.recover_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.origins {X : Type} {P : Subgroup (Equiv.Perm X)}
+  (B : Flags.Partition.Normal.Grid P X) (g : ↥(NormGroup P)) : Flags.Partition.Normal.Grid.Shifts P
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.origins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realize_surjective {X : Type} {P : Subgroup (Equiv.Perm X)}
+  {p : ℕ} (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) :
+  Function.Surjective (Flags.Partition.Normal.Grid.realizeBlock s B)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.realize_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.normalizer {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) :
+  Flags.Partition.Normal.Grid.Blocks P ≃* ↥(NormGroup P)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.normalizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.normalizer_apply {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X)
+  (w : Flags.Partition.Normal.Grid.Blocks P) :
+  (Flags.Partition.Normal.Grid.normalizer s B) w = Flags.Partition.Normal.Grid.realizeBlock s B w
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.normalizer_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.diag {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (_s : Flags.Partition.Supported P X p) : Subgroup (Flags.Partition.Normal.Grid.Shifts P)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.turn_diag {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (d : Flags.Partition.Normal.Grid.D P) :
+  Subgroup.map (MulEquiv.toMonoidHom ((Flags.Partition.Normal.Grid.turn P) d)) (Flags.Partition.Normal.Grid.diag s) =
+    Flags.Partition.Normal.Grid.diag s
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.turn_diag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.ModShifts {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) : Type
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.ModShifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.modTurn {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) :
+  Flags.Partition.Normal.Grid.D P →* MulAut (Flags.Partition.Normal.Grid.ModShifts s)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.modTurn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.modTurn_mk {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (d : Flags.Partition.Normal.Grid.D P)
+  (x : Flags.Partition.Normal.Grid.Shifts P) :
+  ((Flags.Partition.Normal.Grid.modTurn s) d) ((QuotientGroup.mk' (Flags.Partition.Normal.Grid.diag s)) x) =
+    (QuotientGroup.mk' (Flags.Partition.Normal.Grid.diag s)) (((Flags.Partition.Normal.Grid.turn P) d) x)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.modTurn_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.ModBlocks {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) : Type
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.ModBlocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.erase {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) :
+  Flags.Partition.Normal.Grid.Blocks P →* Flags.Partition.Normal.Grid.ModBlocks s
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.erase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.erase_onto {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) : Function.Surjective ⇑(Flags.Partition.Normal.Grid.erase s)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.erase_onto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.erase_one {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (z : Flags.Partition.Normal.Grid.Blocks P) :
+  (Flags.Partition.Normal.Grid.erase s) z = 1 ↔ z.left ∈ Flags.Partition.Normal.Grid.diag s ∧ z.right = 1
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.erase_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.diagonal_at {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) (h : ↥P) :
+  ↑((Flags.Partition.Normal.Grid.normalizer s B) ⟨fun x => h, 1⟩) = ↑h
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.diagonal_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.diagonal_iff {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X)
+  (z : Flags.Partition.Normal.Grid.Blocks P) :
+  (Flags.Partition.Normal.Grid.normalizer s B) z ∈ P.subgroupOf (NormGroup P) ↔
+    (Flags.Partition.Normal.Grid.erase s) z = 1
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.diagonal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.readBlock {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) :
+  ↥(NormGroup P) →* Flags.Partition.Normal.Grid.ModBlocks s
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.readBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.readBlock_ker {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) :
+  (Flags.Partition.Normal.Grid.readBlock s B).ker = P.subgroupOf (NormGroup P)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.readBlock_ker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.quotientRead {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) :
+  Actual.Weyl P →* Flags.Partition.Normal.Grid.ModBlocks s
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.quotientRead' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.read_erase {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X)
+  (z : Flags.Partition.Normal.Grid.Blocks P) :
+  (Flags.Partition.Normal.Grid.quotientRead s B) ((Actual.toWeyl P) ((Flags.Partition.Normal.Grid.normalizer s B) z)) =
+    (Flags.Partition.Normal.Grid.erase s) z
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.read_erase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.quotientRead_bijective {X : Type} {P : Subgroup (Equiv.Perm X)}
+  {p : ℕ} (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) :
+  Function.Bijective ⇑(Flags.Partition.Normal.Grid.quotientRead s B)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.quotientRead_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.weylBlocks {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) :
+  Actual.Weyl P ≃* Flags.Partition.Normal.Grid.ModBlocks s
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.weylBlocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.weylBlocks_apply {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X)
+  (z : Flags.Partition.Normal.Grid.Blocks P) :
+  (Flags.Partition.Normal.Grid.weylBlocks s B) ((Actual.toWeyl P) ((Flags.Partition.Normal.Grid.normalizer s B) z)) =
+    (Flags.Partition.Normal.Grid.erase s) z
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.weylBlocks_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.normalizer_right {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) (d : Flags.Partition.Normal.Grid.D P) :
+  (Flags.Partition.Normal.Grid.normalizer s B) ⟨1, d⟩ = B.ι (B.l d)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.normalizer_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.weylBlocks_inc {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) (d : Flags.Partition.Normal.Grid.D P) :
+  (Flags.Partition.Normal.Grid.weylBlocks s B) (B.inc d) = ⟨1, d⟩
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.weylBlocks_inc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.read_right {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) (w : Actual.Weyl P) :
+  ((Flags.Partition.Normal.Grid.weylBlocks s B) w).right =
+    ((Flags.Partition.Normal.linear s) w, (Flags.Partition.Normal.onSlots P) w)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.read_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.displacement {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X)
+  (t : Flags.Partition.Normal.Grid.ModShifts s) : Flags.Partition.Sections P X
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.displacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.displace {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) (w : Actual.Weyl P) :
+  Flags.Partition.Normal.Grid.displacement s B ((Flags.Partition.Normal.Grid.weylBlocks s B) w).left =
+    ((Flags.Partition.Normal.onSections P) w) B.slice
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.displace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.invariant_displacements {X : Type} {P : Subgroup (Equiv.Perm X)}
+  {p : ℕ} (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) (a : X) :
+  Function.Bijective (Flags.Partition.Normal.Grid.displacement s B)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.invariant_displacements' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.affineSections {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) (a : X) :
+  Flags.Partition.Normal.Grid.ModShifts s ≃ Flags.Partition.Sections P X
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.affineSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.affine_move {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) (a : X) (w : Actual.Weyl P)
+  (t : Flags.Partition.Normal.Grid.ModShifts s) :
+  ((Flags.Partition.Normal.onSections P) w) ((Flags.Partition.Normal.Grid.affineSections s B a) t) =
+    (Flags.Partition.Normal.Grid.affineSections s B a)
+      (((Flags.Partition.Normal.Grid.weylBlocks s B) w).left *
+        ((Flags.Partition.Normal.Grid.modTurn s) ((Flags.Partition.Normal.Grid.weylBlocks s B) w).right) t)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.affine_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity (K : Type) [Field K] (U : Type) [Fintype U]
+  [DecidableEq U] : Equiv.Perm U →* K
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_transport (K : Type) [Field K] {U V : Type} [Fintype U]
+  [Fintype V] [DecidableEq U] [DecidableEq V] (e : U ≃ V) (g : Equiv.Perm U) :
+  (Flags.Partition.Normal.Grid.parity K V) (e.permCongr g) = (Flags.Partition.Normal.Grid.parity K U) g
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.block_parity (K : Type) [Field K] {U V : Type} [Fintype U]
+  [Fintype V] [DecidableEq U] [DecidableEq V] (u : Equiv.Perm U) (v : Equiv.Perm V) :
+  (Flags.Partition.Normal.Grid.parity K (U × V)) (Equiv.prodCongr u v) =
+    (Flags.Partition.Normal.Grid.parity K U) u ^ Fintype.card V *
+      (Flags.Partition.Normal.Grid.parity K V) v ^ Fintype.card U
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.block_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_power (K : Type) [Field K] {U : Type} [Fintype U]
+  [DecidableEq U] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (v : Equiv.Perm U) (r : ℕ) :
+  (Flags.Partition.Normal.Grid.parity K U) v ^ p ^ r = (Flags.Partition.Normal.Grid.parity K U) v
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_trivial (K : Type) [Field K] {U : Type} [Fintype U]
+  [DecidableEq U] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (v : Equiv.Perm U) (r : ℕ) (hr : v ^ p ^ r = 1) :
+  (Flags.Partition.Normal.Grid.parity K U) v = 1
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_trivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_translations {X : Type} {P : Subgroup (Equiv.Perm X)}
+  {p : ℕ} [Fintype X] [DecidableEq X] (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X)
+  (K : Type) [Field K] [Fact (Nat.Prime p)] [CharP K p] (w : Flags.Partition.Normal.Grid.Shifts P) :
+  (Flags.Partition.Normal.Grid.parity K X) ↑((Flags.Partition.Normal.Grid.normalizer s B) (SemidirectProduct.inl w)) = 1
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_translations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_right {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  [Fintype X] [DecidableEq X] (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) (K : Type)
+  [Field K] [Fact (Nat.Prime p)] [CharP K p] (d : Flags.Partition.Normal.Grid.D P) :
+  (Flags.Partition.Normal.Grid.parity K X) ↑((Flags.Partition.Normal.Grid.normalizer s B) (SemidirectProduct.inr d)) =
+    (Flags.Partition.Normal.Grid.parity K ↥P) d.1.toEquiv ^ Fintype.card (Flags.Partition.Index P X) *
+      (Flags.Partition.Normal.Grid.parity K (Flags.Partition.Index P X)) d.2
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_normal {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  [Fintype X] [DecidableEq X] (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) (K : Type)
+  [Field K] [Fact (Nat.Prime p)] [CharP K p] (z : Flags.Partition.Normal.Grid.Blocks P) :
+  (Flags.Partition.Normal.Grid.parity K X) ↑((Flags.Partition.Normal.Grid.normalizer s B) z) =
+    (Flags.Partition.Normal.Grid.parity K ↥P) z.right.1.toEquiv ^ Fintype.card (Flags.Partition.Index P X) *
+      (Flags.Partition.Normal.Grid.parity K (Flags.Partition.Index P X)) z.right.2
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.epsilon {X : Type} [Fintype X] [DecidableEq X] (K : Type)
+  [Field K] (P : Subgroup (Equiv.Perm X)) : MulAut ↥P →* K
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.epsilon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_lift {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  [Fintype X] [DecidableEq X] (s : Flags.Partition.Supported P X p) (B : Flags.Partition.Normal.Grid P X) (K : Type)
+  [Field K] [Fact (Nat.Prime p)] [CharP K p] (g : ↥(NormGroup P)) :
+  (Flags.Partition.Normal.Grid.parity K X) ↑g =
+    (Flags.Partition.Normal.Grid.epsilon K P) ((Flags.Partition.Normal.linear s) ((Actual.toWeyl P) g)) ^
+        Fintype.card (Flags.Partition.Index P X) *
+      (Flags.Partition.Normal.Grid.parity K (Flags.Partition.Index P X))
+        ((Flags.Partition.Normal.onSlots P) ((Actual.toWeyl P) g))
+'CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.parity_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

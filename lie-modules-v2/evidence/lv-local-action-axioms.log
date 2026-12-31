@@ -1,0 +1,53 @@
+CommutingLifts.LieVertices.Flags.Send.commuting {D E : Type} [PartialOrder D] [PartialOrder E] {l r : D} {u v : E}
+  {a b : D} {i j : E} (f : D ↪o E) (fl : f l = u) (fr : f r = v) (g : D ↪o E) (ga : g a = i) (gb : g b = j) (p : D ≃o D)
+  (pl : p l = a) (pr : p r = b) (q : E ≃o E) (qu : q u = i) (qv : q v = j) (h : ∀ (x : D), q (f x) = g (p x))
+  (s : Flags.Chain l r) :
+  Flags.Send.send q.toOrderEmbedding qu qv (Flags.Send.send f fl fr s) =
+    Flags.Send.send g ga gb (Flags.Send.send p.toOrderEmbedding pl pr s)
+'CommutingLifts.LieVertices.Flags.Send.commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Send.diagram {K D E : Type} [Field K] [PartialOrder D] [PartialOrder E] {l r : D}
+  {u v : E} {a b : D} {i j : E} (f : D ↪o E) (fl : f l = u) (fr : f r = v)
+  (sur : ∀ (y : E), u ≤ y → y ≤ v → ∃ x, f x = y) (g : D ↪o E) (ga : g a = i) (gb : g b = j)
+  (all : ∀ (y : E), i ≤ y → y ≤ j → ∃ x, g x = y) (p : D ≃o D) (pl : p l = a) (pr : p r = b) (q : E ≃o E) (qu : q u = i)
+  (qv : q v = j) [Fintype D] [Fintype E] (h : ∀ (x : D), q (f x) = g (p x)) (s : Flags.Cut.H K l r) :
+  (Flags.Send.byIso K q qu qv) ((Flags.Send.pass K f fl fr sur) s) =
+    (Flags.Send.pass K g ga gb all) ((Flags.Send.byIso K p pl pr) s)
+'CommutingLifts.LieVertices.Flags.Send.diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Send.byIso_pair {K D : Type} [Field K] [PartialOrder D] {l m r a b : D} [Fintype D]
+  (p : D ≃o D) {c : D} (pm : p m = c) (x : Flags.Cut.H K l m) (y : Flags.Cut.H K m r) (h₁ : p l = a) (h₂ : p r = b) :
+  (Flags.Send.byIso K p h₁ h₂) ((Flags.Cut.pair x) y) =
+    (Flags.Cut.pair ((Flags.Send.byIso K p h₁ pm) x)) ((Flags.Send.byIso K p pm h₂) y)
+'CommutingLifts.LieVertices.Flags.Send.byIso_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Symmetry.outer_eq {D G : Type} [Lattice D] [BoundedOrder D] [Fintype D] [Group G]
+  [Flags.Symmetry G D] (K : Type) [Field K] (g : G) (v : Flags.Cut.H K ⊥ ⊤) :
+  ((FlagAction.outer ⋯ ⋯) g) v = (Flags.Send.byIso K (Flags.Symmetry.relabel g) ⋯ ⋯) v
+'CommutingLifts.LieVertices.Flags.Symmetry.outer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.lowerAction {G : Type} [Group G] (K : Type) [Field K] (P : Subgroup G)
+  (X : Type) [MulAction G X] [Fintype X] :
+  Representation K (Equiv.Perm (Flags.Partition.Index P X)) (Flags.Partition.OrbitCoh K P X)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.lowerAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.upperAction (K : Type) [Field K] (U : Type) [Group U] [Fintype U] :
+  Representation K (MulAut U) (Flags.Partition.Building K U)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.upperAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.left_action {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  [Fintype X] (K : Type) [Field K] (g : ↥(NormGroup P)) (y : Flags.Partition.Sections P X)
+  (x : Flags.Partition.OrbitCoh K P X) :
+  (Flags.Send.byIso K (Flags.Partition.Normal.stable X g) ⋯ ⋯) ((Flags.Partition.leftSide K y) x) =
+    (Flags.Partition.leftSide K (((Flags.Partition.Normal.permute P X) g) y))
+      (((Flags.Partition.Normal.lowerAction K P X) ((Flags.Partition.Normal.slots P X) g)) x)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.left_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.right_action {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  [Fintype X] [Fintype G] (K : Type) [Field K] {p : ℕ} (g : ↥(NormGroup P)) (y : Flags.Partition.Sections P X) (a : X)
+  (s : Flags.Partition.Supported P X p) (x : Flags.Partition.Building K ↥P) :
+  (Flags.Send.byIso K (Flags.Partition.Normal.stable X g) ⋯ ⋯) ((Flags.Partition.rightSide K a s y) x) =
+    (Flags.Partition.rightSide K a s (((Flags.Partition.Normal.permute P X) g) y))
+      (((Flags.Partition.Normal.upperAction K ↥P) (P.normalizerMonoidHom g)) x)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.right_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

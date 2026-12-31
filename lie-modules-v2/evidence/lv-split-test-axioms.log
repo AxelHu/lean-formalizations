@@ -1,0 +1,101 @@
+CommutingLifts.LieVertices.Detection.right {G A : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {P : Subgroup G} (f e : A) (hf : ∀ (g : ↥P), g • f = f) (he : ∀ (g : ↥P), g • e = e) (ee : IsIdempotentElem e)
+  (ef : e * f = f) (loc : ∀ Q ≤ P, ∃ s, CommutingLifts.LieVertices.Small Q (e - f * ↑s)) : ∃ s, f * ↑s = e
+'CommutingLifts.LieVertices.Detection.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.left {G A : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {P : Subgroup G} (f e : A) (hf : ∀ (g : ↥P), g • f = f) (he : ∀ (g : ↥P), g • e = e) (ee : IsIdempotentElem e)
+  (fe : f * e = f) (loc : ∀ Q ≤ P, ∃ s, CommutingLifts.LieVertices.Small Q (e - ↑s * f)) : ∃ s, ↑s * f = e
+'CommutingLifts.LieVertices.Detection.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.board {G : Type} [Group G] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)]
+  (K X Y : Type) [Field K] [CharP K p] [MulAction G X] [MulAction G Y] [Fintype X] [Fintype Y] [DecidableEq X]
+  [DecidableEq Y] (hp : IsPGroup p ↥P) :
+  ↥(invariantRing (↥P) (Matrix (X ⊕ Y) (X ⊕ Y) K)) →+*
+    Matrix (↑(MulAction.fixedPoints (↥P) X) ⊕ ↑(MulAction.fixedPoints (↥P) Y))
+      (↑(MulAction.fixedPoints (↥P) X) ⊕ ↑(MulAction.fixedPoints (↥P) Y)) K
+'CommutingLifts.LieVertices.Detection.board' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.board_entry {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : IsPGroup p ↥P) (m : ↥(invariantRing (↥P) (Matrix (X ⊕ Y) (X ⊕ Y) K)))
+  (i j : ↑(MulAction.fixedPoints (↥P) X) ⊕ ↑(MulAction.fixedPoints (↥P) Y)) :
+  (Detection.board K X Y hp) m i j = ↑m ↑((Box.pieces P) i) ↑((Box.pieces P) j)
+'CommutingLifts.LieVertices.Detection.board_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.board_onto {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : IsPGroup p ↥P) : Function.Surjective ⇑(Detection.board K X Y hp)
+'CommutingLifts.LieVertices.Detection.board_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.board_zero {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  [Fintype G] (hp : IsPGroup p ↥P) (m : ↥(invariantRing (↥P) (Matrix (X ⊕ Y) (X ⊕ Y) K)))
+  (h : (Detection.board K X Y hp) m = 0) : CommutingLifts.LieVertices.Small P ↑m
+'CommutingLifts.LieVertices.Detection.board_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.Intertwines {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y]
+  (P : Subgroup G) (f : Matrix Y X K) : Prop
+'CommutingLifts.LieVertices.Detection.Intertwines' depends on axioms: [propext]
+CommutingLifts.LieVertices.Detection.part {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] (Q : Subgroup G)
+  (f : Matrix Y X K) : Matrix (↑(MulAction.fixedPoints (↥Q) Y)) (↑(MulAction.fixedPoints (↥Q) X)) K
+'CommutingLifts.LieVertices.Detection.part' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Detection.arrow {X Y K : Type} [Field K] (f : Matrix Y X K) : Matrix (X ⊕ Y) (X ⊕ Y) K
+'CommutingLifts.LieVertices.Detection.arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.source (X Y K : Type) [DecidableEq X] [Field K] : Matrix (X ⊕ Y) (X ⊕ Y) K
+'CommutingLifts.LieVertices.Detection.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.target (X Y K : Type) [DecidableEq Y] [Field K] : Matrix (X ⊕ Y) (X ⊕ Y) K
+'CommutingLifts.LieVertices.Detection.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.invariant {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} (A : Matrix (X ⊕ Y) (X ⊕ Y) K)
+  (h : ∀ (g : ↥P) (i j : X ⊕ Y), A (g • i) (g • j) = A i j) (g : ↥P) : g • A = A
+'CommutingLifts.LieVertices.Detection.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.arrow_invariant {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y]
+  [Field K] [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} {f : Matrix Y X K}
+  (h : Detection.Intertwines P f) (g : ↥P) : g • Detection.arrow f = Detection.arrow f
+'CommutingLifts.LieVertices.Detection.arrow_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.source_invariant {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y]
+  [Field K] [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} (g : ↥P) :
+  g • Detection.source X Y K = Detection.source X Y K
+'CommutingLifts.LieVertices.Detection.source_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.target_invariant {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y]
+  [Field K] [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} (g : ↥P) :
+  g • Detection.target X Y K = Detection.target X Y K
+'CommutingLifts.LieVertices.Detection.target_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.pick_arrow {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {f : Matrix Y X K} (hp : IsPGroup p ↥P) (h : Detection.Intertwines P f) :
+  (Detection.board K X Y hp) ⟨Detection.arrow f, ⋯⟩ = Detection.arrow (Detection.part P f)
+'CommutingLifts.LieVertices.Detection.pick_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.pick_source {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : IsPGroup p ↥P) :
+  (Detection.board K X Y hp) ⟨Detection.source X Y K, ⋯⟩ =
+    Detection.source (↑(MulAction.fixedPoints (↥P) X)) (↑(MulAction.fixedPoints (↥P) Y)) K
+'CommutingLifts.LieVertices.Detection.pick_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.pick_target {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : IsPGroup p ↥P) :
+  (Detection.board K X Y hp) ⟨Detection.target X Y K, ⋯⟩ =
+    Detection.target (↑(MulAction.fixedPoints (↥P) X)) (↑(MulAction.fixedPoints (↥P) Y)) K
+'CommutingLifts.LieVertices.Detection.pick_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.left_cut {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  [Fintype G] {f : Matrix Y X K} (hp : IsPGroup p ↥P) (h : Detection.Intertwines P f)
+  (hi : Function.Injective ⇑(Detection.part P f).mulVecLin) :
+  ∃ s, CommutingLifts.LieVertices.Small P (Detection.source X Y K - ↑s * Detection.arrow f)
+'CommutingLifts.LieVertices.Detection.left_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.right_cut {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  [Fintype G] {f : Matrix Y X K} (hp : IsPGroup p ↥P) (h : Detection.Intertwines P f)
+  (hi : Function.Surjective ⇑(Detection.part P f).mulVecLin) :
+  ∃ s, CommutingLifts.LieVertices.Small P (Detection.target X Y K - Detection.arrow f * ↑s)
+'CommutingLifts.LieVertices.Detection.right_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.upper_right {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G}
+  (s : ↥(invariantRing (↥P) (Matrix (X ⊕ Y) (X ⊕ Y) K))) : Detection.Intertwines P (↑s).toBlocks₁₂
+'CommutingLifts.LieVertices.Detection.upper_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.injective {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  [Fintype G] {f : Matrix Y X K} (hp : IsPGroup p ↥P) (h : Detection.Intertwines P f)
+  (hi : ∀ Q ≤ P, Function.Injective ⇑(Detection.part Q f).mulVecLin) : ∃ w, Detection.Intertwines P w ∧ w * f = 1
+'CommutingLifts.LieVertices.Detection.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Detection.surjective {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  [Fintype G] {f : Matrix Y X K} (hp : IsPGroup p ↥P) (h : Detection.Intertwines P f)
+  (hi : ∀ Q ≤ P, Function.Surjective ⇑(Detection.part Q f).mulVecLin) : ∃ w, Detection.Intertwines P w ∧ f * w = 1
+'CommutingLifts.LieVertices.Detection.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]

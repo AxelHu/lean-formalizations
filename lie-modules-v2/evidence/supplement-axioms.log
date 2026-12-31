@@ -1,0 +1,1488 @@
+DotLie39.GlobalCode.classCard {K ι : Type} [Field K] [Fintype ι] {n : ℕ}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι)
+  {m : ℕ} (c : DotLie39.GlobalCode D m) : Nat.card (Quotient (DotLie39.nonprojectiveIsoSetoid D)) = m
+'DotLie39.GlobalCode.classCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.GlobalCode.quotientEquiv {K ι : Type} [Field K] [Fintype ι] {n : ℕ}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι)
+  {m : ℕ} (c : DotLie39.GlobalCode D m) : Quotient (DotLie39.nonprojectiveIsoSetoid D) ≃ Fin m
+'DotLie39.GlobalCode.quotientEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.GlobalCode.same {K ι : Type} [Field K] [Fintype ι] {n : ℕ}
+  {D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι}
+  {m : ℕ} (self : DotLie39.GlobalCode D m) (x y : CommutingLifts.LieVertices.Small.Selected.Nonprojects D) :
+  self.classify x = self.classify y ↔
+    Nonempty (↥(D.summand ↑x) ≃ₗ[CommutingLifts.LieVertices.Dynkin.GroupRing K n] ↥(D.summand ↑y))
+'DotLie39.GlobalCode.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.PrimePowerLayers (K : Type) [Field K] {p d : ℕ} [Fact (Nat.Prime p)] [CharP K p] {ι : Type} [Fintype ι]
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn (p ^ d))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K (p ^ d))) ι) :
+  Type
+'DotLie39.PrimePowerLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.PrimePowerLayers.occurrences {K : Type} [Field K] {p d : ℕ} [Fact (Nat.Prime p)] [CharP K p] {ι : Type}
+  [Fintype ι]
+  {D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn (p ^ d))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K (p ^ d))) ι}
+  (self : DotLie39.PrimePowerLayers K D) :
+  (i : Fin d) × D.Occurs (self.Q i) ≃ CommutingLifts.LieVertices.Small.Selected.Nonprojects D
+'DotLie39.PrimePowerLayers.occurrences' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.PrimePowerLayers.regular_once {K : Type} [Field K] {p d : ℕ} [Fact (Nat.Prime p)] [CharP K p] {ι : Type}
+  [Fintype ι]
+  {D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn (p ^ d))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K (p ^ d))) ι}
+  (self : DotLie39.PrimePowerLayers K D) (i : Fin d) : p ^ ↑i = 1 → Fintype.card (D.Occurs (self.Q i)) = 1
+'DotLie39.PrimePowerLayers.regular_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.PrimePowerLayers.thin_empty {K : Type} [Field K] {p d : ℕ} [Fact (Nat.Prime p)] [CharP K p] {ι : Type}
+  [Fintype ι]
+  {D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn (p ^ d))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K (p ^ d))) ι}
+  (self : DotLie39.PrimePowerLayers K D) (i : Fin d) : p ^ ↑i ≤ 4 → p ∣ p ^ ↑i → IsEmpty (D.Occurs (self.Q i))
+'DotLie39.PrimePowerLayers.thin_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.PrimePowerLayers.total {K : Type} [Field K] {p d : ℕ} [Fact (Nat.Prime p)] [CharP K p] {ι : Type} [Fintype ι]
+  {D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn (p ^ d))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K (p ^ d))) ι}
+  (self : DotLie39.PrimePowerLayers K D) :
+  Fintype.card (CommutingLifts.LieVertices.Small.Selected.Nonprojects D) = ∑ i, Fintype.card (D.Occurs (self.Q i))
+'DotLie39.PrimePowerLayers.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actualRangeKerEquiv {W : Type} [AddCommGroup W] (f : W →ₗ[ℤ] W) (s : ↥f.range →ₗ[ℤ] W)
+  (hs : f.rangeRestrict ∘ₗ s = LinearMap.id) : W ≃ₗ[ℤ] ↥f.range × ↥f.ker
+'DotLie39.SmithFaithfulSix.actualRangeKerEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_block_first_return (w : List ℕ) (xs : List (List ℕ))
+  (hb : w :: xs ∈ DotLie39.SmithFaithfulSix.blocks) :
+  ∃ x,
+    DotLie39.SmithFaithfulSix.wordOf ↑x = w ∧
+      DotLie39.SmithFaithfulSix.normalize (↑x * DotLie39.SmithFaithfulSix.longCycle ^ (w :: xs).length) = ↑x ∧
+        (∀ (j : ℕ),
+            0 < j →
+              j < (w :: xs).length →
+                DotLie39.SmithFaithfulSix.normalize (↑x * DotLie39.SmithFaithfulSix.longCycle ^ j) ≠ ↑x) ∧
+          ↑(DotLie39.SmithFaithfulSix.normalizeExponent (↑x * DotLie39.SmithFaithfulSix.longCycle ^ (w :: xs).length)) =
+            DotLie39.SmithFaithfulSix.returnPhase (w :: xs)
+'DotLie39.SmithFaithfulSix.actual_block_first_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_block_orbit_len (b : DotLie39.SmithFaithfulSix.Block) :
+  CommutingLifts.LieVertices.CycleCount.len (DotLie39.SmithFaithfulSix.blockOrbitEquiv b) = (↑b).length
+'DotLie39.SmithFaithfulSix.actual_block_orbit_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_block_orbit_return (b : DotLie39.SmithFaithfulSix.Block) :
+  ↑(DotLie39.SmithFaithfulSix.normalizeExponent
+        (↑(DotLie39.SmithFaithfulSix.blockRep b) *
+          DotLie39.SmithFaithfulSix.longCycle ^
+            CommutingLifts.LieVertices.CycleCount.len (DotLie39.SmithFaithfulSix.blockOrbitEquiv b))) =
+    DotLie39.SmithFaithfulSix.returnPhase ↑b
+'DotLie39.SmithFaithfulSix.actual_block_orbit_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_cycle_phase (x : DotLie39.SmithFaithfulSix.Normalized) :
+  ↑(DotLie39.SmithFaithfulSix.normalizeExponent (↑x * DotLie39.SmithFaithfulSix.longCycle)) =
+    DotLie39.SmithFaithfulSix.phase (DotLie39.SmithFaithfulSix.wordOf ↑x)
+'DotLie39.SmithFaithfulSix.actual_cycle_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_cycle_step (x : DotLie39.SmithFaithfulSix.Normalized) :
+  DotLie39.SmithFaithfulSix.wordOf ↑(DotLie39.SmithFaithfulSix.longCycle⁻¹ • x) =
+    DotLie39.SmithFaithfulSix.step (DotLie39.SmithFaithfulSix.wordOf ↑x)
+'DotLie39.SmithFaithfulSix.actual_cycle_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_good_card : Nat.card { o // DotLie39.SmithFaithfulSix.ActualGood o } = 22
+'DotLie39.SmithFaithfulSix.actual_good_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_good_iff (b : DotLie39.SmithFaithfulSix.Block) :
+  DotLie39.SmithFaithfulSix.ActualGood (DotLie39.SmithFaithfulSix.blockOrbitEquiv b) ↔
+    DotLie39.SmithFaithfulSix.admissible ↑b = true
+'DotLie39.SmithFaithfulSix.actual_good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_lost_three_card :
+  Nat.card { o // DotLie39.SmithFaithfulSix.ActualGood o ∧ 3 ∣ CommutingLifts.LieVertices.CycleCount.mult o } = 2
+'DotLie39.SmithFaithfulSix.actual_lost_three_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_lost_two_card :
+  Nat.card { o // DotLie39.SmithFaithfulSix.ActualGood o ∧ 2 ∣ CommutingLifts.LieVertices.CycleCount.mult o } = 3
+'DotLie39.SmithFaithfulSix.actual_lost_two_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_normalized_of_word (w : List ℕ) (hw : w ∈ DotLie39.SmithFaithfulSix.words) :
+  ∃ g,
+    g DotLie39.SmithFaithfulSix.firstLetter = DotLie39.SmithFaithfulSix.firstLetter ∧
+      DotLie39.SmithFaithfulSix.wordOf g = w
+'DotLie39.SmithFaithfulSix.actual_normalized_of_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_orbit_card :
+  Nat.card (CommutingLifts.LieVertices.CycleCount.Orbit 6 DotLie39.SmithFaithfulSix.Normalized) = 24
+'DotLie39.SmithFaithfulSix.actual_orbit_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_orbit_filter_count (test : List (List ℕ) → Bool)
+  (P : CommutingLifts.LieVertices.CycleCount.Orbit 6 DotLie39.SmithFaithfulSix.Normalized → Prop)
+  (h : ∀ (b : DotLie39.SmithFaithfulSix.Block), test ↑b = true ↔ P (DotLie39.SmithFaithfulSix.blockOrbitEquiv b)) :
+  Nat.card { o // P o } = (List.filter test DotLie39.SmithFaithfulSix.blocks).length
+'DotLie39.SmithFaithfulSix.actual_orbit_filter_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_prefix_letter (k : Fin 5) (i : Fin 6) :
+  (CommutingLifts.LieVertices.Dynkin.cycle 6 (↑k + 2)) (DotLie39.SmithFaithfulSix.letterSix i) =
+    DotLie39.SmithFaithfulSix.letterSix (DotLie39.SmithFaithfulSix.prefixSource k i)
+'DotLie39.SmithFaithfulSix.actual_prefix_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_prefix_step (k : Fin 5) (x : DotLie39.SmithFaithfulSix.Normalized) :
+  DotLie39.SmithFaithfulSix.wordOf ↑((CommutingLifts.LieVertices.Dynkin.cycle 6 (↑k + 2))⁻¹ • x) =
+    DotLie39.SmithFaithfulSix.prefixStep k (DotLie39.SmithFaithfulSix.wordOf ↑x)
+'DotLie39.SmithFaithfulSix.actual_prefix_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_return_at_orbit_out (b : DotLie39.SmithFaithfulSix.Block) :
+  ↑(DotLie39.SmithFaithfulSix.normalizeExponent
+        (↑(Quotient.out (DotLie39.SmithFaithfulSix.blockOrbitEquiv b)) *
+          DotLie39.SmithFaithfulSix.longCycle ^
+            CommutingLifts.LieVertices.CycleCount.len (DotLie39.SmithFaithfulSix.blockOrbitEquiv b))) =
+    DotLie39.SmithFaithfulSix.returnPhase ↑b
+'DotLie39.SmithFaithfulSix.actual_return_at_orbit_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_return_first_exponent (g : CommutingLifts.LieVertices.Dynkin.Sn 6) (n : ℕ)
+  (hn : n ≤ 6) :
+  ↑(DotLie39.SmithFaithfulSix.normalizeExponent (g * DotLie39.SmithFaithfulSix.longCycle ^ n)) =
+    (DotLie39.SmithFaithfulSix.wordOf g)[(6 - n) % 6]?.getD 0
+'DotLie39.SmithFaithfulSix.actual_return_first_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_smith_range_diagonal {W I : Type} [AddCommGroup W] [Fintype I] {f : W →ₗ[ℤ] W} {r : ℕ}
+  (t : Module.Basis.SmithNormalForm f.range I r) :
+  ∃ L R,
+    ∀ (x : W),
+      L (f x) =
+        (DotLie39.SmithFaithfulSix.sixSignedDiagonalZeros (Fin (Fintype.card I - r)) (Fin (Fintype.card I - r)) t.a)
+          (R x)
+'DotLie39.SmithFaithfulSix.actual_smith_range_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_smith_range_diagonal_240 {W I : Type} [AddCommGroup W] [Fintype I] {f : W →ₗ[ℤ] W}
+  (t : Module.Basis.SmithNormalForm f.range I 44) (hI : Fintype.card I = 240) :
+  ∃ L R, ∀ (x : W), L (f x) = (DotLie39.SmithFaithfulSix.sixSignedDiagonalZeros (Fin 196) (Fin 196) t.a) (R x)
+'DotLie39.SmithFaithfulSix.actual_smith_range_diagonal_240' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.all_blocks_returns :
+  DotLie39.SmithFaithfulSix.blocks.all DotLie39.SmithFaithfulSix.returnValid = true
+'DotLie39.SmithFaithfulSix.all_blocks_returns' depends on axioms: [propext, Classical.choice]
+DotLie39.SmithFaithfulSix.basis_embedding_extend {I : Type} [Fintype I] {r : ℕ} (g : Fin r ↪ I) :
+  ∃ e, (∀ (i : Fin r), e (Sum.inl i) = g i) ∧ ∀ (j : Fin (Fintype.card I - r)), e (Sum.inr j) ∉ Set.range ⇑g
+'DotLie39.SmithFaithfulSix.basis_embedding_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.blockOrbitEquiv :
+  DotLie39.SmithFaithfulSix.Block ≃ CommutingLifts.LieVertices.CycleCount.Orbit 6 DotLie39.SmithFaithfulSix.Normalized
+'DotLie39.SmithFaithfulSix.blockOrbitEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.blockRep_returns (b : DotLie39.SmithFaithfulSix.Block) :
+  DotLie39.SmithFaithfulSix.normalize
+        (↑(DotLie39.SmithFaithfulSix.blockRep b) * DotLie39.SmithFaithfulSix.longCycle ^ (↑b).length) =
+      ↑(DotLie39.SmithFaithfulSix.blockRep b) ∧
+    (∀ (j : ℕ),
+        0 < j →
+          j < (↑b).length →
+            DotLie39.SmithFaithfulSix.normalize
+                (↑(DotLie39.SmithFaithfulSix.blockRep b) * DotLie39.SmithFaithfulSix.longCycle ^ j) ≠
+              ↑(DotLie39.SmithFaithfulSix.blockRep b)) ∧
+      ↑(DotLie39.SmithFaithfulSix.normalizeExponent
+            (↑(DotLie39.SmithFaithfulSix.blockRep b) * DotLie39.SmithFaithfulSix.longCycle ^ (↑b).length)) =
+        DotLie39.SmithFaithfulSix.returnPhase ↑b
+'DotLie39.SmithFaithfulSix.blockRep_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.blocks_closed_six :
+  (DotLie39.SmithFaithfulSix.blocks.all fun b =>
+      (List.range 7).all fun j => decide (DotLie39.SmithFaithfulSix.step^[j] (b.head?.getD []) ∈ b)) =
+    true
+'DotLie39.SmithFaithfulSix.blocks_closed_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.blocks_cycles :
+  DotLie39.SmithFaithfulSix.blocks.all DotLie39.SmithFaithfulSix.cyclicValid = true
+'DotLie39.SmithFaithfulSix.blocks_cycles' does not depend on any axioms
+DotLie39.SmithFaithfulSix.blocks_flatten_nodup : DotLie39.SmithFaithfulSix.blocks.flatten.Nodup
+'DotLie39.SmithFaithfulSix.blocks_flatten_nodup' does not depend on any axioms
+DotLie39.SmithFaithfulSix.blocks_iterates :
+  (DotLie39.SmithFaithfulSix.blocks.all fun b =>
+      decide (List.iterate DotLie39.SmithFaithfulSix.step (b.head?.getD []) b.length = b)) =
+    true
+'DotLie39.SmithFaithfulSix.blocks_iterates' does not depend on any axioms
+DotLie39.SmithFaithfulSix.blocks_length : DotLie39.SmithFaithfulSix.blocks.length = 24
+'DotLie39.SmithFaithfulSix.blocks_length' does not depend on any axioms
+DotLie39.SmithFaithfulSix.blocks_partition :
+  DotLie39.SmithFaithfulSix.blocks.flatten.Perm DotLie39.SmithFaithfulSix.words
+'DotLie39.SmithFaithfulSix.blocks_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.blocks_return_phase_all_sites :
+  (DotLie39.SmithFaithfulSix.blocks.all fun b =>
+      b.all fun w => decide (DotLie39.SmithFaithfulSix.returnPhase b = w[(6 - b.length) % 6]?.getD 0)) =
+    true
+'DotLie39.SmithFaithfulSix.blocks_return_phase_all_sites' depends on axioms: [propext, Classical.choice]
+DotLie39.SmithFaithfulSix.canonical_full_list :
+  List.ofFn DotLie39.SmithFaithfulSix.sixCanonicalFull =
+    List.replicate 38 1 ++ List.replicate 4 2 ++ List.replicate 2 6 ++ List.replicate 196 0
+'DotLie39.SmithFaithfulSix.canonical_full_list' does not depend on any axioms
+DotLie39.SmithFaithfulSix.correction_cocycle (g h : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  (↑(DotLie39.SmithFaithfulSix.normalizeExponent g) +
+        ↑(DotLie39.SmithFaithfulSix.normalizeExponent (DotLie39.SmithFaithfulSix.normalize g * h))) %
+      6 =
+    ↑(DotLie39.SmithFaithfulSix.normalizeExponent (g * h))
+'DotLie39.SmithFaithfulSix.correction_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.correction_unit_cocycle {R : Type} [CommRing R] (z : Rˣ) (hz : z ^ 6 = 1)
+  (g h : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  z ^ ↑(DotLie39.SmithFaithfulSix.normalizeExponent g) *
+      z ^ ↑(DotLie39.SmithFaithfulSix.normalizeExponent (DotLie39.SmithFaithfulSix.normalize g * h)) =
+    z ^ ↑(DotLie39.SmithFaithfulSix.normalizeExponent (g * h))
+'DotLie39.SmithFaithfulSix.correction_unit_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.cycle_power_first_identity (k : ℤ)
+  (h :
+    (DotLie39.SmithFaithfulSix.longCycle ^ k) DotLie39.SmithFaithfulSix.firstLetter =
+      DotLie39.SmithFaithfulSix.firstLetter) :
+  DotLie39.SmithFaithfulSix.longCycle ^ k = 1
+'DotLie39.SmithFaithfulSix.cycle_power_first_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.divisor_six_count_identities (l : List ℕ) (h : ∀ a ∈ l, 0 < a ∧ a ∣ 6) :
+  l.length = List.count 1 l + List.count 2 l + List.count 3 l + List.count 6 l ∧
+    (List.filter (fun a => decide (2 ∣ a)) l).length = List.count 2 l + List.count 6 l ∧
+      (List.filter (fun a => decide (3 ∣ a)) l).length = List.count 3 l + List.count 6 l
+'DotLie39.SmithFaithfulSix.divisor_six_count_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulLines {R : Type} [CommRing R] (z : Rˣ) (hz : z ^ 6 = 1) :
+  CommutingLifts.LieVertices.RightAction.Lines (DotLie39.SmithFaithfulSix.faithfulRepresentation z hz)
+    DotLie39.SmithFaithfulSix.Normalized
+'DotLie39.SmithFaithfulSix.faithfulLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulLines_actualGood {R K : Type} [CommRing R] [Field K] [Algebra R K] (z : Rˣ)
+  (hz : z ^ 6 = 1) (hξ : IsPrimitiveRoot ((algebraMap R K) ↑z) 6)
+  (o : CommutingLifts.LieVertices.CycleCount.Orbit 6 DotLie39.SmithFaithfulSix.Normalized) :
+  CommutingLifts.LieVertices.CycleCount.Admissible
+      (CommutingLifts.LieVertices.RightAction.lines (DotLie39.SmithFaithfulSix.faithfulLines z hz))
+      ((algebraMap R K) ↑z) o ↔
+    DotLie39.SmithFaithfulSix.ActualGood o
+'DotLie39.SmithFaithfulSix.faithfulLines_actualGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulLines_good_card {R K : Type} [CommRing R] [Field K] [Algebra R K] (z : Rˣ)
+  (hz : z ^ 6 = 1) (hξ : IsPrimitiveRoot ((algebraMap R K) ↑z) 6) :
+  Nat.card
+      { o //
+        CommutingLifts.LieVertices.CycleCount.Admissible
+          (CommutingLifts.LieVertices.RightAction.lines (DotLie39.SmithFaithfulSix.faithfulLines z hz))
+          ((algebraMap R K) ↑z) o } =
+    22
+'DotLie39.SmithFaithfulSix.faithfulLines_good_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulLines_lost_three_card {R K : Type} [CommRing R] [Field K] [Algebra R K] (z : Rˣ)
+  (hz : z ^ 6 = 1) (hξ : IsPrimitiveRoot ((algebraMap R K) ↑z) 6) :
+  Nat.card
+      { o //
+        CommutingLifts.LieVertices.CycleCount.Admissible
+            (CommutingLifts.LieVertices.RightAction.lines (DotLie39.SmithFaithfulSix.faithfulLines z hz))
+            ((algebraMap R K) ↑z) o ∧
+          3 ∣ CommutingLifts.LieVertices.CycleCount.mult o } =
+    2
+'DotLie39.SmithFaithfulSix.faithfulLines_lost_three_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulLines_lost_two_card {R K : Type} [CommRing R] [Field K] [Algebra R K] (z : Rˣ)
+  (hz : z ^ 6 = 1) (hξ : IsPrimitiveRoot ((algebraMap R K) ↑z) 6) :
+  Nat.card
+      { o //
+        CommutingLifts.LieVertices.CycleCount.Admissible
+            (CommutingLifts.LieVertices.RightAction.lines (DotLie39.SmithFaithfulSix.faithfulLines z hz))
+            ((algebraMap R K) ↑z) o ∧
+          2 ∣ CommutingLifts.LieVertices.CycleCount.mult o } =
+    3
+'DotLie39.SmithFaithfulSix.faithfulLines_lost_two_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulLines_period {R : Type} [CommRing R] (z : Rˣ) (hz : z ^ 6 = 1)
+  (g : CommutingLifts.LieVertices.Dynkin.Sn 6) (x : DotLie39.SmithFaithfulSix.Normalized) :
+  (DotLie39.SmithFaithfulSix.faithfulLines z hz).c g x ^ 6 = 1
+'DotLie39.SmithFaithfulSix.faithfulLines_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulOperator (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F] :
+  Module.End (NumberField.RingOfIntegers F) (DotLie39.SmithFaithfulSix.Normalized → NumberField.RingOfIntegers F)
+'DotLie39.SmithFaithfulSix.faithfulOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulOperator_moves (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F] :
+  DotLie39.SmithFaithfulSix.faithfulOperator F =
+    DotLie39.rightInitial
+      (DotLie39.SmithFaithfulSix.faithfulRepresentation (DotLie39.SmithFaithfulSix.faithfulRoot F) ⋯) 5
+'DotLie39.SmithFaithfulSix.faithfulOperator_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulOperator_rowMatrix (F : Type) [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] {I : Type} [Fintype I] [DecidableEq I]
+  (B : Module.Basis I ℤ (DotLie39.SmithFaithfulSix.Normalized → NumberField.RingOfIntegers F)) :
+  ((LinearMap.toMatrix B B) (↑ℤ (DotLie39.SmithFaithfulSix.faithfulOperator F))).transpose =
+    DotLie39.rightRowProduct
+      (DotLie39.SmithFaithfulSix.faithfulRepresentation (DotLie39.SmithFaithfulSix.faithfulRoot F) ⋯) B 5
+'DotLie39.SmithFaithfulSix.faithfulOperator_rowMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulRepresentation {R : Type} [CommRing R] (z : Rˣ) (hz : z ^ 6 = 1) :
+  Representation R (CommutingLifts.LieVertices.Dynkin.Sn 6)ᵐᵒᵖ (DotLie39.SmithFaithfulSix.Normalized → R)
+'DotLie39.SmithFaithfulSix.faithfulRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulRoot (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F] :
+  (NumberField.RingOfIntegers F)ˣ
+'DotLie39.SmithFaithfulSix.faithfulRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulRoot_pow (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F] :
+  DotLie39.SmithFaithfulSix.faithfulRoot F ^ 6 = 1
+'DotLie39.SmithFaithfulSix.faithfulRoot_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulRoot_primitive (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F] :
+  IsPrimitiveRoot ((algebraMap (NumberField.RingOfIntegers F) F) ↑(DotLie39.SmithFaithfulSix.faithfulRoot F)) 6
+'DotLie39.SmithFaithfulSix.faithfulRoot_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithfulRoot_val (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F] :
+  ↑(DotLie39.SmithFaithfulSix.faithfulRoot F) = CommutingLifts.LieVertices.CycloQuot.integralZeta 6 F
+'DotLie39.SmithFaithfulSix.faithfulRoot_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithful_cyclotomic_invariant_torsion (F : Type) [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] :
+  Nonempty
+    (↥(Submodule.torsion (NumberField.RingOfIntegers F)
+          ((DotLie39.SmithFaithfulSix.Normalized → NumberField.RingOfIntegers F) ⧸
+            LinearMap.range (DotLie39.SmithFaithfulSix.faithfulOperator F))) ≃ₗ[ℤ]
+      (Fin 4 → ZMod 2) × (Fin 2 → ZMod 6))
+'DotLie39.SmithFaithfulSix.faithful_cyclotomic_invariant_torsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DotLie39.SmithFaithfulSix.faithful_cyclotomic_rank (F : Type) [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] :
+  Module.finrank F ↥(LinearMap.baseChange F (DotLie39.SmithFaithfulSix.faithfulOperator F)).range = 22
+'DotLie39.SmithFaithfulSix.faithful_cyclotomic_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithful_cyclotomic_torsion (F : Type) [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] :
+  Nonempty
+    (↥(Submodule.torsion (NumberField.RingOfIntegers F)
+          ((DotLie39.SmithFaithfulSix.Normalized → NumberField.RingOfIntegers F) ⧸
+            LinearMap.range (DotLie39.SmithFaithfulSix.faithfulOperator F))) ≃ₗ[ℤ]
+      (Fin 6 → ZMod 2) × (Fin 2 → ZMod 3))
+'DotLie39.SmithFaithfulSix.faithful_cyclotomic_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithful_integer_rank (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F] :
+  Module.finrank ℤ ↥(↑ℤ (DotLie39.SmithFaithfulSix.faithfulOperator F)).range = 44
+'DotLie39.SmithFaithfulSix.faithful_integer_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithful_integer_smith_normal_form (F : Type) [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] :
+  ∃ L R,
+    ∀ (v : DotLie39.SmithFaithfulSix.Normalized → NumberField.RingOfIntegers F),
+      L ((↑ℤ (DotLie39.SmithFaithfulSix.faithfulOperator F)) v) =
+        (DotLie39.SmithFaithfulSix.sixDiagonal DotLie39.SmithFaithfulSix.sixCanonicalFull) (R v)
+'DotLie39.SmithFaithfulSix.faithful_integer_smith_normal_form' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DotLie39.SmithFaithfulSix.faithful_integer_torsion (F : Type) [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] :
+  Nonempty
+    (↥(Submodule.torsion ℤ
+          ((DotLie39.SmithFaithfulSix.Normalized → NumberField.RingOfIntegers F) ⧸
+            (↑ℤ (DotLie39.SmithFaithfulSix.faithfulOperator F)).range)) ≃ₗ[ℤ]
+      (Fin 4 → ZMod 2) × (Fin 2 → ZMod 6))
+'DotLie39.SmithFaithfulSix.faithful_integer_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithful_six_integer_basis (F : Type) [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] : ∃ B, B 0 = 1 ∧ B 1 = CommutingLifts.LieVertices.CycloQuot.integralZeta 6 F
+'DotLie39.SmithFaithfulSix.faithful_six_integer_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.forced_smith_six_counts (l : List ℕ) (h : ∀ a ∈ l, 0 < a ∧ a ∣ 6)
+  (hchain : List.Pairwise (fun x1 x2 => x1 ∣ x2) l) (hr : l.length = 44)
+  (h2 : (List.filter (fun a => decide (2 ∣ a)) l).length = 6)
+  (h3 : (List.filter (fun a => decide (3 ∣ a)) l).length = 2) :
+  List.count 1 l = 38 ∧ List.count 2 l = 4 ∧ List.count 3 l = 0 ∧ List.count 6 l = 2
+'DotLie39.SmithFaithfulSix.forced_smith_six_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.goodBlocks_length : DotLie39.SmithFaithfulSix.goodBlocks.length = 22
+'DotLie39.SmithFaithfulSix.goodBlocks_length' depends on axioms: [propext]
+DotLie39.SmithFaithfulSix.good_length_one :
+  (List.filter (fun b => b.length == 1) DotLie39.SmithFaithfulSix.goodBlocks).length = 1
+'DotLie39.SmithFaithfulSix.good_length_one' depends on axioms: [propext]
+DotLie39.SmithFaithfulSix.good_length_six :
+  (List.filter (fun b => b.length == 6) DotLie39.SmithFaithfulSix.goodBlocks).length = 18
+'DotLie39.SmithFaithfulSix.good_length_six' depends on axioms: [propext]
+DotLie39.SmithFaithfulSix.good_length_three :
+  (List.filter (fun b => b.length == 3) DotLie39.SmithFaithfulSix.goodBlocks).length = 2
+'DotLie39.SmithFaithfulSix.good_length_three' depends on axioms: [propext]
+DotLie39.SmithFaithfulSix.good_length_two :
+  (List.filter (fun b => b.length == 2) DotLie39.SmithFaithfulSix.goodBlocks).length = 1
+'DotLie39.SmithFaithfulSix.good_length_two' depends on axioms: [propext]
+DotLie39.SmithFaithfulSix.good_lost_three :
+  (List.filter (fun b => decide (3 ∣ 6 / b.length)) DotLie39.SmithFaithfulSix.goodBlocks).length = 2
+'DotLie39.SmithFaithfulSix.good_lost_three' depends on axioms: [propext]
+DotLie39.SmithFaithfulSix.good_lost_two :
+  (List.filter (fun b => decide (2 ∣ 6 / b.length)) DotLie39.SmithFaithfulSix.goodBlocks).length = 3
+'DotLie39.SmithFaithfulSix.good_lost_two' depends on axioms: [propext]
+DotLie39.SmithFaithfulSix.invariantTorsionSix :
+  ((Fin 6 → ZMod 2) × (Fin 2 → ZMod 3)) ≃ₗ[ℤ] (Fin 4 → ZMod 2) × (Fin 2 → ZMod 6)
+'DotLie39.SmithFaithfulSix.invariantTorsionSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.inverse_cycle_power (j : ℕ) :
+  (DotLie39.SmithFaithfulSix.longCycle ^ j)⁻¹ = DotLie39.SmithFaithfulSix.longCycle ^ (6 - j % 6)
+'DotLie39.SmithFaithfulSix.inverse_cycle_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.longCycle_pow_letter (k i : Fin 6) :
+  ↑(DotLie39.SmithFaithfulSix.letterSix.symm
+        ((DotLie39.SmithFaithfulSix.longCycle ^ ↑k) (DotLie39.SmithFaithfulSix.letterSix i))) =
+    (↑i + 6 - ↑k) % 6
+'DotLie39.SmithFaithfulSix.longCycle_pow_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.normalize_decomposition (g : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  g =
+    DotLie39.SmithFaithfulSix.longCycle ^ (-↑↑(DotLie39.SmithFaithfulSix.normalizeExponent g)) *
+      DotLie39.SmithFaithfulSix.normalize g
+'DotLie39.SmithFaithfulSix.normalize_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.normalize_first (g : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  (DotLie39.SmithFaithfulSix.normalize g) DotLie39.SmithFaithfulSix.firstLetter = DotLie39.SmithFaithfulSix.firstLetter
+'DotLie39.SmithFaithfulSix.normalize_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.normalize_left_power (k : ℤ) (g : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  DotLie39.SmithFaithfulSix.normalize (DotLie39.SmithFaithfulSix.longCycle ^ k * g) =
+    DotLie39.SmithFaithfulSix.normalize g
+'DotLie39.SmithFaithfulSix.normalize_left_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.normalize_of_first (g : CommutingLifts.LieVertices.Dynkin.Sn 6)
+  (hg : g DotLie39.SmithFaithfulSix.firstLetter = DotLie39.SmithFaithfulSix.firstLetter) :
+  DotLie39.SmithFaithfulSix.normalize g = g
+'DotLie39.SmithFaithfulSix.normalize_of_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.normalize_right_mul (g h : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  DotLie39.SmithFaithfulSix.normalize (DotLie39.SmithFaithfulSix.normalize g * h) =
+    DotLie39.SmithFaithfulSix.normalize (g * h)
+'DotLie39.SmithFaithfulSix.normalize_right_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.normalizedWordEquiv :
+  DotLie39.SmithFaithfulSix.Normalized ≃ { w // w ∈ DotLie39.SmithFaithfulSix.words }
+'DotLie39.SmithFaithfulSix.normalizedWordEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.normalized_card : Fintype.card DotLie39.SmithFaithfulSix.Normalized = 120
+'DotLie39.SmithFaithfulSix.normalized_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.normalized_eq_iff_left_cycle (g h : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  DotLie39.SmithFaithfulSix.normalize g = DotLie39.SmithFaithfulSix.normalize h ↔
+    ∃ k, g = DotLie39.SmithFaithfulSix.longCycle ^ k * h
+'DotLie39.SmithFaithfulSix.normalized_eq_iff_left_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.orbit_word_mem_block (x : DotLie39.SmithFaithfulSix.Normalized)
+  (b : DotLie39.SmithFaithfulSix.Block)
+  (h :
+    CommutingLifts.LieVertices.CycleCount.orbitOf 6 x =
+      CommutingLifts.LieVertices.CycleCount.orbitOf 6 (DotLie39.SmithFaithfulSix.blockRep b)) :
+  DotLie39.SmithFaithfulSix.wordOf ↑x ∈ ↑b
+'DotLie39.SmithFaithfulSix.orbit_word_mem_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.original_coordinates_card : Fintype.card DotLie39.SmithFaithfulSix.Coords = 240
+'DotLie39.SmithFaithfulSix.original_coordinates_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.original_integer_matrix (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F] :
+  ∃ B,
+    B 0 = 1 ∧
+      B 1 = CommutingLifts.LieVertices.CycloQuot.integralZeta 6 F ∧
+        ((LinearMap.toMatrix (B.smulTower' (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F)))
+                (B.smulTower' (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F))))
+              (↑ℤ (DotLie39.SmithFaithfulSix.faithfulOperator F))).transpose =
+          DotLie39.SmithFaithfulSix.rawRowProduct 5
+'DotLie39.SmithFaithfulSix.original_integer_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.original_integer_row_apply (F : Type) [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] (B : Module.Basis (Fin 2) ℤ (NumberField.RingOfIntegers F)) (h0 : B 0 = 1)
+  (h1 : B 1 = CommutingLifts.LieVertices.CycloQuot.integralZeta 6 F)
+  (v : DotLie39.SmithFaithfulSix.Normalized → NumberField.RingOfIntegers F) :
+  (B.smulTower' (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F))).equivFun
+      ((↑ℤ (DotLie39.SmithFaithfulSix.faithfulOperator F)) v) =
+    Matrix.vecMul ((B.smulTower' (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F))).equivFun v)
+      (DotLie39.SmithFaithfulSix.rawRowProduct 5)
+'DotLie39.SmithFaithfulSix.original_integer_row_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.original_row_smith_normal_form :
+  ∃ L R,
+    ∀ (x : DotLie39.SmithFaithfulSix.Coords → ℤ),
+      L (Matrix.vecMul x (DotLie39.SmithFaithfulSix.rawRowProduct 5)) =
+        (DotLie39.SmithFaithfulSix.sixDiagonal DotLie39.SmithFaithfulSix.sixCanonicalFull) (R x)
+'DotLie39.SmithFaithfulSix.original_row_smith_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.original_row_smith_over (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F] :
+  ∃ L R,
+    ∀ (x : DotLie39.SmithFaithfulSix.Coords → ℤ),
+      L (Matrix.vecMul x (DotLie39.SmithFaithfulSix.rawRowProduct 5)) =
+        (DotLie39.SmithFaithfulSix.sixDiagonal DotLie39.SmithFaithfulSix.sixCanonicalFull) (R x)
+'DotLie39.SmithFaithfulSix.original_row_smith_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.pairFunctionsZ (I U V : Type) [AddCommGroup U] [AddCommGroup V] :
+  ((I → U) × (I → V)) ≃ₗ[ℤ] I → U × V
+'DotLie39.SmithFaithfulSix.pairFunctionsZ' depends on axioms: [propext, Quot.sound]
+DotLie39.SmithFaithfulSix.pairLeft {I : Type} [DecidableEq I] (u v : I) (h : u ≠ v) : (I → ℤ) ≃ₗ[ℤ] I → ℤ
+'DotLie39.SmithFaithfulSix.pairLeft' depends on axioms: [propext, Quot.sound]
+DotLie39.SmithFaithfulSix.pairRight {I : Type} [DecidableEq I] (u v : I) (h : u ≠ v) : (I → ℤ) ≃ₗ[ℤ] I → ℤ
+'DotLie39.SmithFaithfulSix.pairRight' depends on axioms: [propext, Quot.sound]
+DotLie39.SmithFaithfulSix.pair_replace_equation {I : Type} [DecidableEq I] (a : I → ℕ) (u v : I) (h : u ≠ v)
+  (hu : a u = 2) (hv : a v = 3) (x : I → ℤ) :
+  (DotLie39.SmithFaithfulSix.pairLeft u v h) ((DotLie39.SmithFaithfulSix.sixDiagonal a) x) =
+    (DotLie39.SmithFaithfulSix.sixDiagonal (DotLie39.SmithFaithfulSix.pairReplace a u v))
+      ((DotLie39.SmithFaithfulSix.pairRight u v h) x)
+'DotLie39.SmithFaithfulSix.pair_replace_equation' depends on axioms: [propext, Quot.sound]
+DotLie39.SmithFaithfulSix.predictedSmith_counts :
+  List.count 1 DotLie39.SmithFaithfulSix.predictedSmith = 38 ∧
+    List.count 2 DotLie39.SmithFaithfulSix.predictedSmith = 4 ∧
+      List.count 6 DotLie39.SmithFaithfulSix.predictedSmith = 2 ∧ DotLie39.SmithFaithfulSix.predictedSmith.length = 44
+'DotLie39.SmithFaithfulSix.predictedSmith_counts' does not depend on any axioms
+DotLie39.SmithFaithfulSix.predictedSmith_length :
+  DotLie39.SmithFaithfulSix.predictedSmith.length = 2 * DotLie39.SmithFaithfulSix.goodBlocks.length
+'DotLie39.SmithFaithfulSix.predictedSmith_length' depends on axioms: [propext]
+DotLie39.SmithFaithfulSix.predictedSmith_three_count :
+  (List.filter (fun a => decide (3 ∣ a)) DotLie39.SmithFaithfulSix.predictedSmith).length =
+    (List.filter (fun b => decide (3 ∣ 6 / b.length)) DotLie39.SmithFaithfulSix.goodBlocks).length
+'DotLie39.SmithFaithfulSix.predictedSmith_three_count' depends on axioms: [propext]
+DotLie39.SmithFaithfulSix.predictedSmith_two_count :
+  (List.filter (fun a => decide (2 ∣ a)) DotLie39.SmithFaithfulSix.predictedSmith).length =
+    2 * (List.filter (fun b => decide (2 ∣ 6 / b.length)) DotLie39.SmithFaithfulSix.goodBlocks).length
+'DotLie39.SmithFaithfulSix.predictedSmith_two_count' depends on axioms: [propext]
+DotLie39.SmithFaithfulSix.primarySixProduct (W : DotLie39.SmithFaithfulSix.PrimeSix → Type)
+  [(q : DotLie39.SmithFaithfulSix.PrimeSix) → AddCommGroup (W q)]
+  [(q : DotLie39.SmithFaithfulSix.PrimeSix) → Module ℤ (W q)] :
+  ((q : DotLie39.SmithFaithfulSix.PrimeSix) → W q) ≃ₗ[ℤ]
+    W DotLie39.SmithFaithfulSix.primeSixTwo × W DotLie39.SmithFaithfulSix.primeSixThree
+'DotLie39.SmithFaithfulSix.primarySixProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.primeSixThree : DotLie39.SmithFaithfulSix.PrimeSix
+'DotLie39.SmithFaithfulSix.primeSixThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.primeSixTwo : DotLie39.SmithFaithfulSix.PrimeSix
+'DotLie39.SmithFaithfulSix.primeSixTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.prime_six_two_or_three (q : DotLie39.SmithFaithfulSix.PrimeSix) :
+  q = DotLie39.SmithFaithfulSix.primeSixTwo ∨ q = DotLie39.SmithFaithfulSix.primeSixThree
+'DotLie39.SmithFaithfulSix.prime_six_two_or_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.primitive_six_power_eq_iff {K : Type} [Field K] {ξ : K} (hξ : IsPrimitiveRoot ξ 6) (a b : ℕ)
+  (ha : a < 6) : ξ ^ a = ξ ^ b ↔ a = b % 6
+'DotLie39.SmithFaithfulSix.primitive_six_power_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.quadratic_six_integral_basis {R : Type} [CommRing R] (B : Module.Basis (Fin 2) ℤ R) (z : R)
+  (hz : z ^ 2 - z + 1 = 0) : ∃ C, C 0 = 1 ∧ C 1 = z
+'DotLie39.SmithFaithfulSix.quadratic_six_integral_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.quadratic_six_matrix_trace (M : Matrix (Fin 2) (Fin 2) ℤ) (h : M ^ 2 - M + 1 = 0) :
+  M.trace = 1
+'DotLie39.SmithFaithfulSix.quadratic_six_matrix_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.rawRowMove (k : Fin 5) :
+  Matrix DotLie39.SmithFaithfulSix.Coords DotLie39.SmithFaithfulSix.Coords ℤ
+'DotLie39.SmithFaithfulSix.rawRowMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.rawRowMove_eq_actual (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F]
+  (B : Module.Basis (Fin 2) ℤ (NumberField.RingOfIntegers F)) (h0 : B 0 = 1)
+  (h1 : B 1 = CommutingLifts.LieVertices.CycloQuot.integralZeta 6 F) (k : Fin 5) :
+  DotLie39.rightRowStep (DotLie39.SmithFaithfulSix.faithfulRepresentation (DotLie39.SmithFaithfulSix.faithfulRoot F) ⋯)
+      (B.smulTower' (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F))) ↑k =
+    DotLie39.SmithFaithfulSix.rawRowMove k
+'DotLie39.SmithFaithfulSix.rawRowMove_eq_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.rawRowProduct : ℕ → Matrix DotLie39.SmithFaithfulSix.Coords DotLie39.SmithFaithfulSix.Coords ℤ
+'DotLie39.SmithFaithfulSix.rawRowProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.rawRowProduct_eq_actual (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F]
+  (B : Module.Basis (Fin 2) ℤ (NumberField.RingOfIntegers F)) (h0 : B 0 = 1)
+  (h1 : B 1 = CommutingLifts.LieVertices.CycloQuot.integralZeta 6 F) (n : ℕ) (hn : n ≤ 5) :
+  DotLie39.rightRowProduct
+      (DotLie39.SmithFaithfulSix.faithfulRepresentation (DotLie39.SmithFaithfulSix.faithfulRoot F) ⋯)
+      (B.smulTower' (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F))) n =
+    DotLie39.SmithFaithfulSix.rawRowProduct n
+'DotLie39.SmithFaithfulSix.rawRowProduct_eq_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.rawWordCoordinates :
+  DotLie39.SmithFaithfulSix.Coords ≃ { w // w ∈ DotLie39.SmithFaithfulSix.words } × Fin 2
+'DotLie39.SmithFaithfulSix.rawWordCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.rectangularFamily {I J : Type} [Fintype I] [Fintype J] (U : Type) [AddCommGroup U]
+  [Module ℤ U] (k : ℕ) (h : Fintype.card I * Fintype.card J = k) : (I → J → U) ≃ₗ[ℤ] Fin k → U
+'DotLie39.SmithFaithfulSix.rectangularFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.residueSixCRT : ZMod 6 ≃ₗ[ℤ] ZMod 2 × ZMod 3
+'DotLie39.SmithFaithfulSix.residueSixCRT' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.right_power_action (x : DotLie39.SmithFaithfulSix.Normalized) (j : ℕ) :
+  ↑((DotLie39.SmithFaithfulSix.longCycle ^ j)⁻¹ • x) =
+    DotLie39.SmithFaithfulSix.normalize (↑x * DotLie39.SmithFaithfulSix.longCycle ^ j)
+'DotLie39.SmithFaithfulSix.right_power_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.sixCanonical_counts :
+  (DotLie39.SmithFaithfulSix.sixCount DotLie39.SmithFaithfulSix.sixCanonical fun x => x = 1) = 38 ∧
+    (DotLie39.SmithFaithfulSix.sixCount DotLie39.SmithFaithfulSix.sixCanonical fun x => x = 2) = 4 ∧
+      (DotLie39.SmithFaithfulSix.sixCount DotLie39.SmithFaithfulSix.sixCanonical fun x => x = 3) = 0 ∧
+        (DotLie39.SmithFaithfulSix.sixCount DotLie39.SmithFaithfulSix.sixCanonical fun x => x = 6) = 2
+'DotLie39.SmithFaithfulSix.sixCanonical_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.sixCount_eq_card {I : Type} [Fintype I] (a : I → ℕ) (p : ℕ → Prop) :
+  DotLie39.SmithFaithfulSix.sixCount a p = Fintype.card { i // p (a i) }
+'DotLie39.SmithFaithfulSix.sixCount_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.sixCount_identities {I : Type} [Fintype I] (a : I → ℕ)
+  (ha : ∀ (i : I), a i = 1 ∨ a i = 2 ∨ a i = 3 ∨ a i = 6) :
+  (Fintype.card I =
+      (((DotLie39.SmithFaithfulSix.sixCount a fun x => x = 1) + DotLie39.SmithFaithfulSix.sixCount a fun x => x = 2) +
+          DotLie39.SmithFaithfulSix.sixCount a fun x => x = 3) +
+        DotLie39.SmithFaithfulSix.sixCount a fun x => x = 6) ∧
+    ((DotLie39.SmithFaithfulSix.sixCount a fun x => 2 ∣ x) =
+        (DotLie39.SmithFaithfulSix.sixCount a fun x => x = 2) + DotLie39.SmithFaithfulSix.sixCount a fun x => x = 6) ∧
+      (DotLie39.SmithFaithfulSix.sixCount a fun x => 3 ∣ x) =
+        (DotLie39.SmithFaithfulSix.sixCount a fun x => x = 3) + DotLie39.SmithFaithfulSix.sixCount a fun x => x = 6
+'DotLie39.SmithFaithfulSix.sixCount_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.sixCount_replace {I : Type} [Fintype I] [DecidableEq I] (a : I → ℕ) (u v : I) (h : u ≠ v)
+  (hu : a u = 2) (hv : a v = 3) (p : ℕ → Prop) :
+  ((DotLie39.SmithFaithfulSix.sixCount (DotLie39.SmithFaithfulSix.pairReplace a u v) p + if p 2 then 1 else 0) +
+      if p 3 then 1 else 0) =
+    (DotLie39.SmithFaithfulSix.sixCount a p + if p 1 then 1 else 0) + if p 6 then 1 else 0
+'DotLie39.SmithFaithfulSix.sixCount_replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.sixSignChange {I : Type} (a : I → ℤ) : (I → ℤ) ≃ₗ[ℤ] I → ℤ
+'DotLie39.SmithFaithfulSix.sixSignChange' depends on axioms: [propext, Quot.sound]
+DotLie39.SmithFaithfulSix.six_count_reindex {I J : Type} [Fintype I] [Fintype J] (a : I → ℕ) (b : J → ℕ)
+  (h :
+    ∀ (n : ℕ),
+      (DotLie39.SmithFaithfulSix.sixCount a fun x => x = n) = DotLie39.SmithFaithfulSix.sixCount b fun x => x = n) :
+  ∃ e, ∀ (i : I), b (e i) = a i
+'DotLie39.SmithFaithfulSix.six_count_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.six_flatten_equation (n : ℕ) (x : Fin 44 ⊕ Fin n → ℤ) :
+  (DotLie39.SmithFaithfulSix.sixFlatten n)
+      ((DotLie39.SmithFaithfulSix.sixDiagonalZeros (Fin n) (Fin n) DotLie39.SmithFaithfulSix.sixCanonical) x) =
+    (DotLie39.SmithFaithfulSix.sixDiagonal DotLie39.SmithFaithfulSix.sixCanonicalFull)
+      ((DotLie39.SmithFaithfulSix.sixFlatten n) x)
+'DotLie39.SmithFaithfulSix.six_flatten_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.six_normalize_canonical {I : Type} [Fintype I] [DecidableEq I] (a : I → ℕ)
+  (ha : ∀ (i : I), 0 < a i ∧ a i ∣ 6) (hr : Fintype.card I = 44)
+  (h2 : (DotLie39.SmithFaithfulSix.sixCount a fun x => 2 ∣ x) = 6)
+  (h3 : (DotLie39.SmithFaithfulSix.sixCount a fun x => 3 ∣ x) = 2) :
+  ∃ L R,
+    ∀ (x : I → ℤ),
+      L ((DotLie39.SmithFaithfulSix.sixDiagonal a) x) =
+        (DotLie39.SmithFaithfulSix.sixDiagonal DotLie39.SmithFaithfulSix.sixCanonical) (R x)
+'DotLie39.SmithFaithfulSix.six_normalize_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.six_normalize_canonical_signed_fin240 {I : Type} [Fintype I] [DecidableEq I] (a : I → ℤ)
+  (ha : ∀ (i : I), 0 < (a i).natAbs ∧ (a i).natAbs ∣ 6) (hr : Fintype.card I = 44)
+  (h2 : (DotLie39.SmithFaithfulSix.sixCount (fun i => (a i).natAbs) fun x => 2 ∣ x) = 6)
+  (h3 : (DotLie39.SmithFaithfulSix.sixCount (fun i => (a i).natAbs) fun x => 3 ∣ x) = 2) :
+  ∃ L R,
+    ∀ (x : I ⊕ Fin 196 → ℤ),
+      L ((DotLie39.SmithFaithfulSix.sixSignedDiagonalZeros (Fin 196) (Fin 196) a) x) =
+        (DotLie39.SmithFaithfulSix.sixDiagonal DotLie39.SmithFaithfulSix.sixCanonicalFull) (R x)
+'DotLie39.SmithFaithfulSix.six_normalize_canonical_signed_fin240' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DotLie39.SmithFaithfulSix.six_normalize_canonical_signed_zeros {I : Type} [Fintype I] [DecidableEq I] (J K : Type)
+  (a : I → ℤ) (ha : ∀ (i : I), 0 < (a i).natAbs ∧ (a i).natAbs ∣ 6) (hr : Fintype.card I = 44)
+  (h2 : (DotLie39.SmithFaithfulSix.sixCount (fun i => (a i).natAbs) fun x => 2 ∣ x) = 6)
+  (h3 : (DotLie39.SmithFaithfulSix.sixCount (fun i => (a i).natAbs) fun x => 3 ∣ x) = 2) :
+  ∃ L R,
+    ∀ (x : I ⊕ J → ℤ),
+      L ((DotLie39.SmithFaithfulSix.sixSignedDiagonalZeros J K a) x) =
+        (DotLie39.SmithFaithfulSix.sixDiagonalZeros J K DotLie39.SmithFaithfulSix.sixCanonical) (R x)
+'DotLie39.SmithFaithfulSix.six_normalize_canonical_signed_zeros' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DotLie39.SmithFaithfulSix.six_normalize_canonical_zeros {I : Type} [Fintype I] [DecidableEq I] (J K : Type) (a : I → ℕ)
+  (ha : ∀ (i : I), 0 < a i ∧ a i ∣ 6) (hr : Fintype.card I = 44)
+  (h2 : (DotLie39.SmithFaithfulSix.sixCount a fun x => 2 ∣ x) = 6)
+  (h3 : (DotLie39.SmithFaithfulSix.sixCount a fun x => 3 ∣ x) = 2) :
+  ∃ L R,
+    ∀ (x : I ⊕ J → ℤ),
+      L ((DotLie39.SmithFaithfulSix.sixDiagonalZeros J K a) x) =
+        (DotLie39.SmithFaithfulSix.sixDiagonalZeros J K DotLie39.SmithFaithfulSix.sixCanonical) (R x)
+'DotLie39.SmithFaithfulSix.six_normalize_canonical_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.six_normalize_no_three {I : Type} [Fintype I] [DecidableEq I] (a : I → ℕ)
+  (ha : ∀ (i : I), a i = 1 ∨ a i = 2 ∨ a i = 3 ∨ a i = 6)
+  (h2 : (DotLie39.SmithFaithfulSix.sixCount a fun x => 3 ∣ x) ≤ DotLie39.SmithFaithfulSix.sixCount a fun x => 2 ∣ x) :
+  ∃ b,
+    (∀ (i : I), b i = 1 ∨ b i = 2 ∨ b i = 6) ∧
+      ((DotLie39.SmithFaithfulSix.sixCount b fun x => 2 ∣ x) = DotLie39.SmithFaithfulSix.sixCount a fun x => 2 ∣ x) ∧
+        ((DotLie39.SmithFaithfulSix.sixCount b fun x => 3 ∣ x) = DotLie39.SmithFaithfulSix.sixCount a fun x => 3 ∣ x) ∧
+          ∃ L R,
+            ∀ (x : I → ℤ),
+              L ((DotLie39.SmithFaithfulSix.sixDiagonal a) x) = (DotLie39.SmithFaithfulSix.sixDiagonal b) (R x)
+'DotLie39.SmithFaithfulSix.six_normalize_no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.six_reindex_equation {I J : Type} (a : I → ℕ) (b : J → ℕ) (e : I ≃ J)
+  (h : ∀ (i : I), b (e i) = a i) (x : I → ℤ) :
+  (LinearEquiv.funCongrLeft ℤ ℤ e.symm) ((DotLie39.SmithFaithfulSix.sixDiagonal a) x) =
+    (DotLie39.SmithFaithfulSix.sixDiagonal b) ((LinearEquiv.funCongrLeft ℤ ℤ e.symm) x)
+'DotLie39.SmithFaithfulSix.six_reindex_equation' depends on axioms: [propext, Quot.sound]
+DotLie39.SmithFaithfulSix.six_signed_abs_equation {I : Type} (a x : I → ℤ) :
+  (fun i => a i * x i) =
+    (DotLie39.SmithFaithfulSix.sixDiagonal fun i => (a i).natAbs) ((DotLie39.SmithFaithfulSix.sixSignChange a) x)
+'DotLie39.SmithFaithfulSix.six_signed_abs_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.six_signed_zero_equation {I J K : Type} (a : I → ℤ) (x : I ⊕ J → ℤ) :
+  (DotLie39.SmithFaithfulSix.sixSignedDiagonalZeros J K a) x =
+    (DotLie39.SmithFaithfulSix.sixDiagonalZeros J K fun i => (a i).natAbs)
+      ((DotLie39.SmithFaithfulSix.sixSignChangeZeros J a) x)
+'DotLie39.SmithFaithfulSix.six_signed_zero_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.six_zero_extension {I I' J K : Type} (a : I → ℕ) (b : I' → ℕ) (L R : (I → ℤ) ≃ₗ[ℤ] I' → ℤ)
+  (h :
+    ∀ (x : I → ℤ), L ((DotLie39.SmithFaithfulSix.sixDiagonal a) x) = (DotLie39.SmithFaithfulSix.sixDiagonal b) (R x)) :
+  ∃ L' R',
+    ∀ (x : I ⊕ J → ℤ),
+      L' ((DotLie39.SmithFaithfulSix.sixDiagonalZeros J K a) x) =
+        (DotLie39.SmithFaithfulSix.sixDiagonalZeros J K b) (R' x)
+'DotLie39.SmithFaithfulSix.six_zero_extension' depends on axioms: [propext, Quot.sound]
+DotLie39.SmithFaithfulSix.smith_counts_from_actual_orbits (l : List ℕ) (h : ∀ a ∈ l, 0 < a ∧ a ∣ 6)
+  (hchain : List.Pairwise (fun x1 x2 => x1 ∣ x2) l)
+  (hr : l.length = 2 * Nat.card { o // DotLie39.SmithFaithfulSix.ActualGood o })
+  (h2 :
+    (List.filter (fun a => decide (2 ∣ a)) l).length =
+      2 * Nat.card { o // DotLie39.SmithFaithfulSix.ActualGood o ∧ 2 ∣ CommutingLifts.LieVertices.CycleCount.mult o })
+  (h3 :
+    (List.filter (fun a => decide (3 ∣ a)) l).length =
+      Nat.card { o // DotLie39.SmithFaithfulSix.ActualGood o ∧ 3 ∣ CommutingLifts.LieVertices.CycleCount.mult o }) :
+  List.count 1 l = 38 ∧ List.count 2 l = 4 ∧ List.count 3 l = 0 ∧ List.count 6 l = 2
+'DotLie39.SmithFaithfulSix.smith_counts_from_actual_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.splitFinZ (U : Type) [AddCommGroup U] (m n : ℕ) :
+  (Fin (m + n) → U) ≃ₗ[ℤ] (Fin m → U) × (Fin n → U)
+'DotLie39.SmithFaithfulSix.splitFinZ' depends on axioms: [propext, Quot.sound]
+DotLie39.SmithFaithfulSix.square_factor_three_unit (a c : ℤ) (h : a * a * c = -3) : IsUnit a
+'DotLie39.SmithFaithfulSix.square_factor_three_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.trace_pairing_det_two {R : Type} [CommRing R] (B : Module.Basis (Fin 2) ℤ R) (x y : R) :
+  (Algebra.trace ℤ R) (x * x) * (Algebra.trace ℤ R) (y * y) -
+      (Algebra.trace ℤ R) (x * y) * (Algebra.trace ℤ R) (y * x) =
+    ((B.repr x) 0 * (B.repr y) 1 - (B.repr x) 1 * (B.repr y) 0) ^ 2 *
+      ((Algebra.trace ℤ R) (B 0 * B 0) * (Algebra.trace ℤ R) (B 1 * B 1) -
+        (Algebra.trace ℤ R) (B 0 * B 1) * (Algebra.trace ℤ R) (B 1 * B 0))
+'DotLie39.SmithFaithfulSix.trace_pairing_det_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.wordOf_actual_iterate (x : DotLie39.SmithFaithfulSix.Normalized) (n : ℕ) :
+  DotLie39.SmithFaithfulSix.wordOf
+      (DotLie39.SmithFaithfulSix.normalize (↑x * DotLie39.SmithFaithfulSix.longCycle ^ n)) =
+    DotLie39.SmithFaithfulSix.step^[n] (DotLie39.SmithFaithfulSix.wordOf ↑x)
+'DotLie39.SmithFaithfulSix.wordOf_actual_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.wordOf_actual_step (g : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  DotLie39.SmithFaithfulSix.wordOf (DotLie39.SmithFaithfulSix.normalize (g * DotLie39.SmithFaithfulSix.longCycle)) =
+    DotLie39.SmithFaithfulSix.step (DotLie39.SmithFaithfulSix.wordOf g)
+'DotLie39.SmithFaithfulSix.wordOf_actual_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.wordOf_cycle (g : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  DotLie39.SmithFaithfulSix.wordOf (g * DotLie39.SmithFaithfulSix.longCycle) =
+    DotLie39.SmithFaithfulSix.rawCycle (DotLie39.SmithFaithfulSix.wordOf g)
+'DotLie39.SmithFaithfulSix.wordOf_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.wordOf_cycle_phase (g : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  ↑(DotLie39.SmithFaithfulSix.normalizeExponent (g * DotLie39.SmithFaithfulSix.longCycle)) =
+    DotLie39.SmithFaithfulSix.phase (DotLie39.SmithFaithfulSix.wordOf g)
+'DotLie39.SmithFaithfulSix.wordOf_cycle_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.wordOf_injective : Function.Injective DotLie39.SmithFaithfulSix.wordOf
+'DotLie39.SmithFaithfulSix.wordOf_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.wordOf_normalize (g : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  DotLie39.SmithFaithfulSix.wordOf (DotLie39.SmithFaithfulSix.normalize g) =
+    List.map (fun x => (x + 6 - ↑(DotLie39.SmithFaithfulSix.normalizeExponent g)) % 6)
+      (DotLie39.SmithFaithfulSix.wordOf g)
+'DotLie39.SmithFaithfulSix.wordOf_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.wordOf_normalized_mem (g : CommutingLifts.LieVertices.Dynkin.Sn 6)
+  (hg : g DotLie39.SmithFaithfulSix.firstLetter = DotLie39.SmithFaithfulSix.firstLetter) :
+  DotLie39.SmithFaithfulSix.wordOf g ∈ DotLie39.SmithFaithfulSix.words
+'DotLie39.SmithFaithfulSix.wordOf_normalized_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.wordOf_perm (g : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  (DotLie39.SmithFaithfulSix.wordOf g).Perm (List.range 6)
+'DotLie39.SmithFaithfulSix.wordOf_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.wordOf_prefix (k : Fin 5) (g : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  DotLie39.SmithFaithfulSix.wordOf (g * CommutingLifts.LieVertices.Dynkin.cycle 6 (↑k + 2)) =
+    DotLie39.SmithFaithfulSix.rawPrefixWord k (DotLie39.SmithFaithfulSix.wordOf g)
+'DotLie39.SmithFaithfulSix.wordOf_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.wordOf_prefix_phase (k : Fin 5) (g : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  ↑(DotLie39.SmithFaithfulSix.normalizeExponent (g * CommutingLifts.LieVertices.Dynkin.cycle 6 (↑k + 2))) =
+    DotLie39.SmithFaithfulSix.prefixPhase k (DotLie39.SmithFaithfulSix.wordOf g)
+'DotLie39.SmithFaithfulSix.wordOf_prefix_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.word_mem_block_orbit (x : DotLie39.SmithFaithfulSix.Normalized)
+  (b : DotLie39.SmithFaithfulSix.Block) (h : DotLie39.SmithFaithfulSix.wordOf ↑x ∈ ↑b) :
+  CommutingLifts.LieVertices.CycleCount.orbitOf 6 x =
+    CommutingLifts.LieVertices.CycleCount.orbitOf 6 (DotLie39.SmithFaithfulSix.blockRep b)
+'DotLie39.SmithFaithfulSix.word_mem_block_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.words_length : DotLie39.SmithFaithfulSix.words.length = 120
+'DotLie39.SmithFaithfulSix.words_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.words_nodup : DotLie39.SmithFaithfulSix.words.Nodup
+'DotLie39.SmithFaithfulSix.words_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.actual_integer_diagonal_profile {F : Type} [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] {V : Type} [AddCommGroup V] [Module (NumberField.RingOfIntegers F) V]
+  (f : V →ₗ[NumberField.RingOfIntegers F] V) (hrank : Module.finrank F ↥(LinearMap.baseChange F f).range = 22)
+  (et : ↥(Submodule.torsion (NumberField.RingOfIntegers F) (V ⧸ f.range)) ≃ₗ[ℤ] (Fin 6 → ZMod 2) × (Fin 2 → ZMod 3))
+  {J : Type} [Fintype J] {k : ℕ} (t : Module.Basis.SmithNormalForm (↑ℤ f).range J k) :
+  k = 44 ∧
+    (∀ (i : Fin k), (t.a i).natAbs ∣ 6) ∧
+      Fintype.card { j // 2 ∣ (t.a j).natAbs } = 6 ∧ Fintype.card { j // 3 ∣ (t.a j).natAbs } = 2
+'DotLie39.SmithSixInteger.actual_integer_diagonal_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.diagCoeff_image {W I : Type} [AddCommGroup W] {N : Submodule ℤ W} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N I r) (j : Fin r) : DotLie39.SmithSixInteger.diagCoeff s (s.f j) = s.a j
+'DotLie39.SmithSixInteger.diagCoeff_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.diagCoeff_mem {W I : Type} [AddCommGroup W] {N : Submodule ℤ W} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N I r) [Fintype I] (x : W) :
+  x ∈ N ↔ ∀ (i : I), DotLie39.SmithSixInteger.diagCoeff s i ∣ (s.bM.repr x) i
+'DotLie39.SmithSixInteger.diagCoeff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.diagCoeff_outside {W I : Type} [AddCommGroup W] {N : Submodule ℤ W} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N I r) {i : I} (hi : i ∉ Set.range ⇑s.f) :
+  DotLie39.SmithSixInteger.diagCoeff s i = 0
+'DotLie39.SmithSixInteger.diagCoeff_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.diagonalQuotient {W I : Type} [AddCommGroup W] {N : Submodule ℤ W} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N I r) [Fintype I] :
+  W ⧸ N ≃+ ((i : I) → ZMod (DotLie39.SmithSixInteger.diagCoeff s i).natAbs)
+'DotLie39.SmithSixInteger.diagonalQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.divisor_six_cases {n : ℕ} (h : n ∣ 6) : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 6
+'DotLie39.SmithSixInteger.divisor_six_cases' depends on axioms: [propext]
+DotLie39.SmithSixInteger.factors_divide_six {W I : Type} [AddCommGroup W] {N : Submodule ℤ W} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N I r) (hkill : ∀ (x : ↥(Submodule.torsion ℤ (W ⧸ N))), 6 • x = 0) (i : Fin r) :
+  (s.a i).natAbs ∣ 6
+'DotLie39.SmithSixInteger.factors_divide_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.faithfulMove_R_entry (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F]
+  (g : CommutingLifts.LieVertices.Dynkin.Sn 6) (x y : DotLie39.SmithFaithfulSix.Normalized) :
+  (LinearMap.toMatrix (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F))
+        (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F)))
+      (DotLie39.SmithFaithfulSix.faithfulMove (DotLie39.SmithFaithfulSix.faithfulRoot F) g) y x =
+    if y = g⁻¹ • x then
+      ↑(DotLie39.SmithFaithfulSix.faithfulRoot F) ^ ↑(DotLie39.SmithFaithfulSix.normalizeExponent (↑x * g))
+    else 0
+'DotLie39.SmithSixInteger.faithfulMove_R_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.faithfulMove_integer_block (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F]
+  (B : Module.Basis (Fin 2) ℤ (NumberField.RingOfIntegers F)) (h0 : B 0 = 1)
+  (h1 : B 1 = CommutingLifts.LieVertices.CycloQuot.integralZeta 6 F) (g : CommutingLifts.LieVertices.Dynkin.Sn 6)
+  (x y : DotLie39.SmithFaithfulSix.Normalized) (i j : Fin 2) :
+  (LinearMap.toMatrix (B.smulTower' (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F)))
+        (B.smulTower' (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F))))
+      (↑ℤ (DotLie39.SmithFaithfulSix.faithfulMove (DotLie39.SmithFaithfulSix.faithfulRoot F) g)) (y, i) (x, j) =
+    if y = g⁻¹ • x then (!![0, -1; 1, 1] ^ ↑(DotLie39.SmithFaithfulSix.normalizeExponent (↑x * g))) i j else 0
+'DotLie39.SmithSixInteger.faithfulMove_integer_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.faithful_root_block (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F]
+  (B : Module.Basis (Fin 2) ℤ (NumberField.RingOfIntegers F)) (h0 : B 0 = 1)
+  (h1 : B 1 = CommutingLifts.LieVertices.CycloQuot.integralZeta 6 F) :
+  (Algebra.leftMulMatrix B) ↑(DotLie39.SmithFaithfulSix.faithfulRoot F) = !![0, -1; 1, 1]
+'DotLie39.SmithSixInteger.faithful_root_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.integerTorsionEquiv {F : Type} [Field F] [NumberField F] {V : Type} [AddCommGroup V]
+  [Module (NumberField.RingOfIntegers F) V] (f : V →ₗ[NumberField.RingOfIntegers F] V) :
+  ↥(Submodule.torsion ℤ (V ⧸ (↑ℤ f).range)) ≃ₗ[ℤ] ↥(Submodule.torsion (NumberField.RingOfIntegers F) (V ⧸ f.range))
+'DotLie39.SmithSixInteger.integerTorsionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.integer_block_read {R : Type} [CommRing R] {I W : Type} [Fintype I] [DecidableEq I]
+  [AddCommGroup W] [Module R W] (B : Module.Basis (Fin 2) ℤ R) (C : Module.Basis I R W) (f : W →ₗ[R] W) :
+  (LinearMap.toMatrix (B.smulTower' C) (B.smulTower' C)) (↑ℤ f) =
+    (Matrix.comp I I (Fin 2) (Fin 2) ℤ) (((LinearMap.toMatrix C C) f).map ⇑(Algebra.leftMulMatrix B))
+'DotLie39.SmithSixInteger.integer_block_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.integer_range_rank {F : Type} [Field F] [NumberField F] {V : Type} [AddCommGroup V]
+  [Module (NumberField.RingOfIntegers F) V] [IsCyclotomicExtension {6} ℚ F] (f : V →ₗ[NumberField.RingOfIntegers F] V) :
+  Module.finrank ℤ ↥(↑ℤ f).range = 2 * Module.finrank F ↥(LinearMap.baseChange F f).range
+'DotLie39.SmithSixInteger.integer_range_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.killedCongr {X Y : Type} [AddMonoid X] [AddMonoid Y] (e : X ≃+ Y) (p : ℕ) :
+  { x // p • x = 0 } ≃ { y // p • y = 0 }
+'DotLie39.SmithSixInteger.killedCongr' depends on axioms: [propext, Quot.sound]
+DotLie39.SmithSixInteger.killedPiEquiv {J : Type} {A : J → Type} [(j : J) → AddMonoid (A j)] (p : ℕ) :
+  { x // p • x = 0 } ≃ ((j : J) → { x // p • x = 0 })
+'DotLie39.SmithSixInteger.killedPiEquiv' depends on axioms: [Quot.sound]
+DotLie39.SmithSixInteger.killedProdEquiv {X Y : Type} [AddMonoid X] [AddMonoid Y] (p : ℕ) :
+  { x // p • x = 0 } ≃ { x // p • x = 0 } × { y // p • y = 0 }
+'DotLie39.SmithSixInteger.killedProdEquiv' depends on axioms: [propext, Quot.sound]
+DotLie39.SmithSixInteger.killedQuotient_card {W I : Type} [AddCommGroup W] {N : Submodule ℤ W} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N I r) [Fintype I] (p : ℕ) (hp : Nat.Prime p) :
+  Nat.card { x // p • x = 0 } = p ^ Fintype.card { j // p ∣ (s.a j).natAbs }
+'DotLie39.SmithSixInteger.killedQuotient_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.killedTorsionEquiv (M : Type) [AddCommGroup M] (p : ℕ) (hp : p ≠ 0) :
+  { x // p • x = 0 } ≃ { x // p • x = 0 }
+'DotLie39.SmithSixInteger.killedTorsionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.killedZmod_card (p n : ℕ) (hp : Nat.Prime p) :
+  Nat.card { x // p • x = 0 } = if n ≠ 0 ∧ p ∣ n then p else 1
+'DotLie39.SmithSixInteger.killedZmod_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.killed_six_from_primary {W : Type} [AddCommGroup W] {N : Submodule ℤ W}
+  (e : ↥(Submodule.torsion ℤ (W ⧸ N)) ≃ₗ[ℤ] (Fin 6 → ZMod 2) × (Fin 2 → ZMod 3)) (x : ↥(Submodule.torsion ℤ (W ⧸ N))) :
+  6 • x = 0
+'DotLie39.SmithSixInteger.killed_six_from_primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.normalized_factor_counts {r : ℕ} (a : Fin r → ℕ) (hr : r = 44) (hd : ∀ (i : Fin r), a i ∣ 6)
+  (hc : ∀ (i j : Fin r), i ≤ j → a i ∣ a j) (he : Fintype.card { i // 2 ∣ a i } = 6)
+  (ht : Fintype.card { i // 3 ∣ a i } = 2) :
+  (∀ (i : Fin r), a i = 1 ∨ a i = 2 ∨ a i = 6) ∧
+    Fintype.card { i // a i = 1 } = 38 ∧ Fintype.card { i // a i = 2 } = 4 ∧ Fintype.card { i // a i = 6 } = 2
+'DotLie39.SmithSixInteger.normalized_factor_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.normalized_no_three {r : ℕ} (a : Fin r → ℕ) (hc : ∀ (i j : Fin r), i ≤ j → a i ∣ a j)
+  (he : Fintype.card { i // 2 ∣ a i } = 6) (ht : Fintype.card { i // 3 ∣ a i } = 2) (i : Fin r) : a i ≠ 3
+'DotLie39.SmithSixInteger.normalized_no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.primaryIndexEquiv {W I : Type} [AddCommGroup W] {N : Submodule ℤ W} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N I r) (p : ℕ) :
+  { j // p ∣ (s.a j).natAbs } ≃
+    { i // (DotLie39.SmithSixInteger.diagCoeff s i).natAbs ≠ 0 ∧ p ∣ (DotLie39.SmithSixInteger.diagCoeff s i).natAbs }
+'DotLie39.SmithSixInteger.primaryIndexEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.primary_card_pair (p : ℕ) (hp : Nat.Prime p) :
+  Nat.card { x // p • x = 0 } = (if p ∣ 2 then p else 1) ^ 6 * (if p ∣ 3 then p else 1) ^ 2
+'DotLie39.SmithSixInteger.primary_card_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.primary_counts {W I : Type} [AddCommGroup W] {N : Submodule ℤ W} {r : ℕ}
+  (s : Module.Basis.SmithNormalForm N I r) [Fintype I]
+  (e : ↥(Submodule.torsion ℤ (W ⧸ N)) ≃ₗ[ℤ] (Fin 6 → ZMod 2) × (Fin 2 → ZMod 3)) :
+  Fintype.card { j // 2 ∣ (s.a j).natAbs } = 6 ∧ Fintype.card { j // 3 ∣ (s.a j).natAbs } = 2
+'DotLie39.SmithSixInteger.primary_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.range_finrank_fraction {R L W : Type} [CommRing R] [IsDomain R] [Field L] [Algebra R L]
+  [IsFractionRing R L] [AddCommGroup W] [Module R W] (f : W →ₗ[R] W) :
+  Module.finrank L ↥(LinearMap.baseChange L f).range = Module.finrank R ↥f.range
+'DotLie39.SmithSixInteger.range_finrank_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.root_block {R : Type} [CommRing R] (B : Module.Basis (Fin 2) ℤ R) (z : R) (h0 : B 0 = 1)
+  (h1 : B 1 = z) (hz : z ^ 2 - z + 1 = 0) : (Algebra.leftMulMatrix B) z = !![0, -1; 1, 1]
+'DotLie39.SmithSixInteger.root_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.root_quadratic (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F] :
+  ↑(DotLie39.SmithFaithfulSix.faithfulRoot F) ^ 2 - ↑(DotLie39.SmithFaithfulSix.faithfulRoot F) + 1 = 0
+'DotLie39.SmithSixInteger.root_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithSixInteger.torsionCongr {M N : Type} [AddCommGroup M] [AddCommGroup N] (e : M ≃ₗ[ℤ] N) :
+  ↥(Submodule.torsion ℤ M) ≃ₗ[ℤ] ↥(Submodule.torsion ℤ N)
+'DotLie39.SmithSixInteger.torsionCongr' depends on axioms: [propext, Quot.sound]
+DotLie39.SmithSixInteger.torsion_eq_restrict {F : Type} [Field F] [NumberField F] (M : Type) [AddCommGroup M]
+  [Module (NumberField.RingOfIntegers F) M] :
+  Submodule.torsion ℤ M = Submodule.restrictScalars ℤ (Submodule.torsion (NumberField.RingOfIntegers F) M)
+'DotLie39.SmithSixInteger.torsion_eq_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.acting_initialProduct {R V : Type} [CommRing R] [AddCommGroup V] [Module R V] {n : ℕ}
+  (τ : Representation R (CommutingLifts.LieVertices.Dynkin.Sn n)ᵐᵒᵖ V) (k : ℕ) :
+  (CommutingLifts.LieVertices.RightAction.acting τ) (CommutingLifts.LieVertices.Smith.initialProduct R n k) =
+    DotLie39.rightInitial τ k
+'DotLie39.acting_initialProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.acting_initialProduct_rowMatrix {R V : Type} [CommRing R] [AddCommGroup V] [Module R V] {n : ℕ}
+  (τ : Representation R (CommutingLifts.LieVertices.Dynkin.Sn n)ᵐᵒᵖ V) {I : Type} [Fintype I] [DecidableEq I]
+  (B : Module.Basis I ℤ V) (k : ℕ) :
+  ((LinearMap.toMatrix B B)
+        (↑ℤ
+          ((CommutingLifts.LieVertices.RightAction.acting τ)
+            (CommutingLifts.LieVertices.Smith.initialProduct R n k)))).transpose =
+    DotLie39.rightRowProduct τ B k
+'DotLie39.acting_initialProduct_rowMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.actualLabelEnumeration_complete {n p : ℕ} (u : CommutingLifts.LieVertices.Labels.Shapes n p) :
+  u ∈ DotLie39.actualLabelEnumeration n p
+'DotLie39.actualLabelEnumeration_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.actualLabelEnumeration_length (n p : ℕ) :
+  (DotLie39.actualLabelEnumeration n p).length = (DotLie39.regularRowEnumeration n p).length
+'DotLie39.actualLabelEnumeration_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.actualLabelEnumeration_nodup {n p : ℕ} (h : (DotLie39.regularRowEnumeration n p).Nodup) :
+  (DotLie39.actualLabelEnumeration n p).Nodup
+'DotLie39.actualLabelEnumeration_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.actualLabelEnumeration_rows (n p : ℕ) :
+  List.map CommutingLifts.LieVertices.Labels.rows (DotLie39.actualLabelEnumeration n p) =
+    DotLie39.regularRowEnumeration n p
+'DotLie39.actualLabelEnumeration_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.actualLabelFinEquiv (n p : ℕ) (h : (DotLie39.actualLabelEnumeration n p).Nodup) :
+  Fin (DotLie39.actualLabelEnumeration n p).length ≃ CommutingLifts.LieVertices.Labels.Shapes n p
+'DotLie39.actualLabelFinEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.actualRowsEquiv (n p : ℕ) :
+  CommutingLifts.LieVertices.Labels.Shapes n p ≃ { l // l ∈ DotLie39.regularRowEnumeration n p }
+'DotLie39.actualRowsEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.actual_rows_enumeration_complete {n p : ℕ} (u : CommutingLifts.LieVertices.Labels.Shapes n p) :
+  CommutingLifts.LieVertices.Labels.rows u ∈ DotLie39.regularRowEnumeration n p
+'DotLie39.actual_rows_enumeration_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.actual_rows_enumeration_iff_unique {n p : ℕ} (l : List ℕ) :
+  l ∈ DotLie39.regularRowEnumeration n p ↔ ∃! u, CommutingLifts.LieVertices.Labels.rows u = l
+'DotLie39.actual_rows_enumeration_iff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.actual_rows_enumeration_sound {n p : ℕ} (l : List ℕ) (h : l ∈ DotLie39.regularRowEnumeration n p) :
+  ∃ u, CommutingLifts.LieVertices.Labels.rows u = l
+'DotLie39.actual_rows_enumeration_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.actual_shape_of_rows {n p : ℕ} (l : List ℕ) (hs : l.sum = n) (hpos : ∀ a ∈ l, 0 < a)
+  (hsort : List.Pairwise (fun x1 x2 => x1 ≥ x2) l) (hcount : ∀ a ∈ l, List.count a l < p) :
+  ∃ u, CommutingLifts.LieVertices.Labels.rows u = l
+'DotLie39.actual_shape_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.actual_table_stratum {K ι : Type} [Field K] [Fintype ι] {N t p l k : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι)
+  (hn : 1 ≤ N)
+  (s : CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter N) p)
+  (ht : Nat.card (CommutingLifts.LieVertices.Flags.Partition.Index P (CommutingLifts.LieVertices.Dynkin.Letter N)) = t)
+  (entry : Fin l → CommutingLifts.LieVertices.Packed.Entry)
+  (he : ∃ e, ∀ (i : Fin l), CommutingLifts.LieVertices.Packed.Known K (entry i) (e i))
+  (hc : Fintype.card { i // 0 < (entry i).copies } = k) :
+  Fintype.card (D.Occurs P) = ∑ i, (entry i).copies ∧ Nonempty (DotLie39.OccurrenceCode D P k)
+'DotLie39.actual_table_stratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.code_of_label_table {K ι : Type} [Field K] [Fintype ι] {n : ℕ}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι)
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} {t p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (a : CommutingLifts.LieVertices.Catalogue.ListAt t P D) {l k : ℕ}
+  (entry : Fin l → CommutingLifts.LieVertices.Packed.Entry) (e : Fin l ≃ CommutingLifts.LieVertices.Labels.Shapes t p)
+  (h : ∀ (i : Fin l), CommutingLifts.LieVertices.Packed.Known K (entry i) (e i))
+  (hc : Fintype.card { i // 0 < (entry i).copies } = k) : DotLie39.OccurrenceCode D P k
+'DotLie39.code_of_label_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.code_small {K ι : Type} [Field K] [Fintype ι] {n : ℕ}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι)
+  (P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)) (m : ℕ) (hc : Fintype.card (D.Occurs P) = m) (hm : m ≤ 1) :
+  DotLie39.OccurrenceCode D P m
+'DotLie39.code_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eightCoverIndex
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 8 2), CommutingLifts.LieVertices.Labels.rows μ ∈ DotLie39.eightRows)
+  (μ : CommutingLifts.LieVertices.Labels.Shapes 8 2) :
+  ∃ i, CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.eightEntries i).rows
+'DotLie39.eightCoverIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eightDimensionRank (K : Type) [Field K] [CharP K 2]
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 8 2), CommutingLifts.LieVertices.Labels.rows μ ∈ DotLie39.eightRows)
+  (i : Fin 6) (μ : CommutingLifts.LieVertices.Labels.Shapes 8 2)
+  (hrow : CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.eightEntries i).rows) :
+  Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K μ) = (DotLie39.eightEntries i).size ∧
+    CommutingLifts.LieVertices.Packed.count K μ = (DotLie39.eightEntries i).copies
+'DotLie39.eightDimensionRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eightIdentification (K : Type) [Field K] [CharP K 2]
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 8 2),
+      CommutingLifts.LieVertices.Labels.rows μ ∈ DotLie39.eightRows) :
+  ∃ e,
+    ∀ (i : Fin 6),
+      CommutingLifts.LieVertices.Labels.rows (e i) = (DotLie39.eightEntries i).rows ∧
+        CommutingLifts.LieVertices.Packed.Known K (DotLie39.eightEntries i) (e i)
+'DotLie39.eightIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eightLabelFinEquiv : Fin 6 ≃ CommutingLifts.LieVertices.Labels.Shapes 8 2
+'DotLie39.eightLabelFinEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eightRows_entry (i : Fin 6) : (DotLie39.eightEntries i).rows = DotLie39.eightRows[↑i]!
+'DotLie39.eightRows_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eightUnique (K : Type) [Field K] [CharP K 2]
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 8 2),
+      CommutingLifts.LieVertices.Labels.rows μ ∈ DotLie39.eightRows) :
+  (∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 8 2),
+      ∃! i, CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.eightEntries i).rows) ∧
+    (∀ (i : Fin 6), ∃! μ, CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.eightEntries i).rows) ∧
+      ∀ (i : Fin 6) (μ : CommutingLifts.LieVertices.Labels.Shapes 8 2),
+        CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.eightEntries i).rows →
+          CommutingLifts.LieVertices.Packed.Known K (DotLie39.eightEntries i) μ
+'DotLie39.eightUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_actual_catalogue {K ι : Type} [Field K] [CharP K 2] [Fintype ι] {N : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  {d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι}
+  (a : CommutingLifts.LieVertices.Catalogue.ListAt 8 P d) :
+  ∃ e,
+    (∀ (i : Fin 6),
+        CommutingLifts.LieVertices.Labels.rows (e i) = DotLie39.eightRows[↑i]! ∧
+          Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K (e i)) = DotLie39.eightDimensions i ∧
+            Fintype.card { j // CommutingLifts.LieVertices.Labels.name 2 a j = e i } = DotLie39.eightCopies i) ∧
+      Fintype.card (d.Occurs P) = 15
+'DotLie39.eight_actual_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_actual_integer_matrix_table (K : Type) [Field K] [CharP K 2] :
+  ∃ e,
+    ∀ (i : Fin 6),
+      CommutingLifts.LieVertices.Labels.rows (e i) = DotLie39.eightRows[↑i]! ∧
+        (CommutingLifts.LieVertices.Labels.gram 2 8 (e i)).rank = DotLie39.eightDimensions i ∧
+          (CommutingLifts.LieVertices.Labels.paired 2 8 (e i)).rank = DotLie39.eightCopies i
+'DotLie39.eight_actual_integer_matrix_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_actual_stratum {K ι : Type} [Field K] [Fintype ι] {N : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι)
+  [CharP K 2] (hn : 1 ≤ N)
+  (s : CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter N) 2)
+  (ht :
+    Nat.card (CommutingLifts.LieVertices.Flags.Partition.Index P (CommutingLifts.LieVertices.Dynkin.Letter N)) = 8) :
+  Fintype.card (D.Occurs P) = 15 ∧ Nonempty (DotLie39.OccurrenceCode D P 4)
+'DotLie39.eight_actual_stratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_actual_table (K : Type) [Field K] [CharP K 2] :
+  ∃ e,
+    ∀ (i : Fin 6),
+      CommutingLifts.LieVertices.Labels.rows (e i) = DotLie39.eightRows[↑i]! ∧
+        Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K (e i)) = DotLie39.eightDimensions i ∧
+          CommutingLifts.LieVertices.Packed.count K (e i) = DotLie39.eightCopies i
+'DotLie39.eight_actual_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_actual_unique (K : Type) [Field K] [CharP K 2] :
+  (∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 8 2),
+      ∃! i,
+        CommutingLifts.LieVertices.Labels.rows μ = DotLie39.eightRows[↑i]! ∧
+          Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K μ) = DotLie39.eightDimensions i ∧
+            CommutingLifts.LieVertices.Packed.count K μ = DotLie39.eightCopies i) ∧
+    ∀ (i : Fin 6),
+      ∃! μ,
+        CommutingLifts.LieVertices.Labels.rows μ = DotLie39.eightRows[↑i]! ∧
+          Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K μ) = DotLie39.eightDimensions i ∧
+            CommutingLifts.LieVertices.Packed.count K μ = DotLie39.eightCopies i
+'DotLie39.eight_actual_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_correct (K : Type) [Field K] [CharP K 2] (i : Fin 6) :
+  CommutingLifts.LieVertices.Packed.Entry.Correct K 8 (DotLie39.eightEntries i)
+'DotLie39.eight_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_distinct (i j : Fin 6) :
+  i < j → CommutingLifts.LieVertices.Packed.distinct (DotLie39.eightEntries i) (DotLie39.eightEntries j) = true
+'DotLie39.eight_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_full_identification (K : Type) [Field K] [CharP K 2] :
+  ∃ e,
+    ∀ (i : Fin 6),
+      CommutingLifts.LieVertices.Labels.rows (e i) = (DotLie39.eightEntries i).rows ∧
+        CommutingLifts.LieVertices.Packed.Known K (DotLie39.eightEntries i) (e i)
+'DotLie39.eight_full_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_label_card : Fintype.card (CommutingLifts.LieVertices.Labels.Shapes 8 2) = 6
+'DotLie39.eight_label_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_labels_length : (DotLie39.actualLabelEnumeration 8 2).length = 6
+'DotLie39.eight_labels_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_labels_nodup : (DotLie39.actualLabelEnumeration 8 2).Nodup
+'DotLie39.eight_labels_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_numerical_entries (i : Fin 6) :
+  (DotLie39.eightEntries i).size = DotLie39.eightDimensions i ∧
+    (DotLie39.eightEntries i).copies = DotLie39.eightCopies i
+'DotLie39.eight_numerical_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_positive_rows : Fintype.card { i // 0 < (DotLie39.eightEntries i).copies } = 4
+'DotLie39.eight_positive_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_suffix (i j : Fin 6) :
+  CommutingLifts.LieVertices.Packed.possible 8 (DotLie39.eightEntries i).profile (DotLie39.eightEntries j).rows = true →
+    i ≤ j
+'DotLie39.eight_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.fibres_eq_count {n p : ℕ} (K : Type) [Field K] [Fact (Nat.Prime p)] [CharP K p] {ι : Type} [Fintype ι] {N : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  {d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι}
+  (a : CommutingLifts.LieVertices.Catalogue.ListAt n P d) (u : CommutingLifts.LieVertices.Labels.Shapes n p) :
+  Fintype.card { i // CommutingLifts.LieVertices.Labels.name p a i = u } = CommutingLifts.LieVertices.Packed.count K u
+'DotLie39.fibres_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.fiveCoverIndex
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 5 5), CommutingLifts.LieVertices.Labels.rows μ ∈ DotLie39.fiveRows)
+  (μ : CommutingLifts.LieVertices.Labels.Shapes 5 5) :
+  ∃ i, CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.fiveEntries i).rows
+'DotLie39.fiveCoverIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.fiveDimensionRank (K : Type) [Field K] [CharP K 5]
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 5 5), CommutingLifts.LieVertices.Labels.rows μ ∈ DotLie39.fiveRows)
+  (i : Fin 6) (μ : CommutingLifts.LieVertices.Labels.Shapes 5 5)
+  (hrow : CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.fiveEntries i).rows) :
+  Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K μ) = (DotLie39.fiveEntries i).size ∧
+    CommutingLifts.LieVertices.Packed.count K μ = (DotLie39.fiveEntries i).copies
+'DotLie39.fiveDimensionRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.fiveIdentification (K : Type) [Field K] [CharP K 5]
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 5 5),
+      CommutingLifts.LieVertices.Labels.rows μ ∈ DotLie39.fiveRows) :
+  ∃ e,
+    ∀ (i : Fin 6),
+      CommutingLifts.LieVertices.Labels.rows (e i) = (DotLie39.fiveEntries i).rows ∧
+        CommutingLifts.LieVertices.Packed.Known K (DotLie39.fiveEntries i) (e i)
+'DotLie39.fiveIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.fiveLabelFinEquiv : Fin 6 ≃ CommutingLifts.LieVertices.Labels.Shapes 5 5
+'DotLie39.fiveLabelFinEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.fiveRows_entry (i : Fin 6) : (DotLie39.fiveEntries i).rows = DotLie39.fiveRows[↑i]!
+'DotLie39.fiveRows_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.fiveUnique (K : Type) [Field K] [CharP K 5]
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 5 5),
+      CommutingLifts.LieVertices.Labels.rows μ ∈ DotLie39.fiveRows) :
+  (∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 5 5),
+      ∃! i, CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.fiveEntries i).rows) ∧
+    (∀ (i : Fin 6), ∃! μ, CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.fiveEntries i).rows) ∧
+      ∀ (i : Fin 6) (μ : CommutingLifts.LieVertices.Labels.Shapes 5 5),
+        CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.fiveEntries i).rows →
+          CommutingLifts.LieVertices.Packed.Known K (DotLie39.fiveEntries i) μ
+'DotLie39.fiveUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_actual_catalogue {K ι : Type} [Field K] [CharP K 5] [Fintype ι] {N : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  {d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι}
+  (a : CommutingLifts.LieVertices.Catalogue.ListAt 5 P d) :
+  ∃ e,
+    (∀ (i : Fin 6),
+        CommutingLifts.LieVertices.Labels.rows (e i) = DotLie39.fiveRows[↑i]! ∧
+          Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K (e i)) = DotLie39.fiveDimensions i ∧
+            Fintype.card { j // CommutingLifts.LieVertices.Labels.name 5 a j = e i } = DotLie39.fiveCopies i) ∧
+      Fintype.card (d.Occurs P) = 3
+'DotLie39.five_actual_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_actual_integer_matrix_table (K : Type) [Field K] [CharP K 5] :
+  ∃ e,
+    ∀ (i : Fin 6),
+      CommutingLifts.LieVertices.Labels.rows (e i) = DotLie39.fiveRows[↑i]! ∧
+        (CommutingLifts.LieVertices.Labels.gram 5 5 (e i)).rank = DotLie39.fiveDimensions i ∧
+          (CommutingLifts.LieVertices.Labels.paired 5 5 (e i)).rank = DotLie39.fiveCopies i
+'DotLie39.five_actual_integer_matrix_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_actual_stratum {K ι : Type} [Field K] [Fintype ι] {N : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι)
+  [CharP K 5] (hn : 1 ≤ N)
+  (s : CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter N) 5)
+  (ht :
+    Nat.card (CommutingLifts.LieVertices.Flags.Partition.Index P (CommutingLifts.LieVertices.Dynkin.Letter N)) = 5) :
+  Fintype.card (D.Occurs P) = 3 ∧ Nonempty (DotLie39.OccurrenceCode D P 3)
+'DotLie39.five_actual_stratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_actual_table (K : Type) [Field K] [CharP K 5] :
+  ∃ e,
+    ∀ (i : Fin 6),
+      CommutingLifts.LieVertices.Labels.rows (e i) = DotLie39.fiveRows[↑i]! ∧
+        Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K (e i)) = DotLie39.fiveDimensions i ∧
+          CommutingLifts.LieVertices.Packed.count K (e i) = DotLie39.fiveCopies i
+'DotLie39.five_actual_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_actual_unique (K : Type) [Field K] [CharP K 5] :
+  (∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 5 5),
+      ∃! i,
+        CommutingLifts.LieVertices.Labels.rows μ = DotLie39.fiveRows[↑i]! ∧
+          Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K μ) = DotLie39.fiveDimensions i ∧
+            CommutingLifts.LieVertices.Packed.count K μ = DotLie39.fiveCopies i) ∧
+    ∀ (i : Fin 6),
+      ∃! μ,
+        CommutingLifts.LieVertices.Labels.rows μ = DotLie39.fiveRows[↑i]! ∧
+          Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K μ) = DotLie39.fiveDimensions i ∧
+            CommutingLifts.LieVertices.Packed.count K μ = DotLie39.fiveCopies i
+'DotLie39.five_actual_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_correct (K : Type) [Field K] [CharP K 5] (i : Fin 6) :
+  CommutingLifts.LieVertices.Packed.Entry.Correct K 5 (DotLie39.fiveEntries i)
+'DotLie39.five_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_distinct (i j : Fin 6) :
+  i < j → CommutingLifts.LieVertices.Packed.distinct (DotLie39.fiveEntries i) (DotLie39.fiveEntries j) = true
+'DotLie39.five_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_full_identification (K : Type) [Field K] [CharP K 5] :
+  ∃ e,
+    ∀ (i : Fin 6),
+      CommutingLifts.LieVertices.Labels.rows (e i) = (DotLie39.fiveEntries i).rows ∧
+        CommutingLifts.LieVertices.Packed.Known K (DotLie39.fiveEntries i) (e i)
+'DotLie39.five_full_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_label_card : Fintype.card (CommutingLifts.LieVertices.Labels.Shapes 5 5) = 6
+'DotLie39.five_label_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_labels_length : (DotLie39.actualLabelEnumeration 5 5).length = 6
+'DotLie39.five_labels_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_labels_nodup : (DotLie39.actualLabelEnumeration 5 5).Nodup
+'DotLie39.five_labels_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_numerical_entries (i : Fin 6) :
+  (DotLie39.fiveEntries i).size = DotLie39.fiveDimensions i ∧ (DotLie39.fiveEntries i).copies = DotLie39.fiveCopies i
+'DotLie39.five_numerical_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_positive_rows : Fintype.card { i // 0 < (DotLie39.fiveEntries i).copies } = 3
+'DotLie39.five_positive_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_suffix (i j : Fin 6) :
+  CommutingLifts.LieVertices.Packed.possible 5 (DotLie39.fiveEntries i).profile (DotLie39.fiveEntries j).rows = true →
+    i ≤ j
+'DotLie39.five_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.glue_occurrence_codes {K ι : Type} [Field K] [Fintype ι] {n : ℕ}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι)
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {b : ℕ} (Q : Fin b → Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n))
+  (hne : ∀ (i : Fin b), Q i ≠ ⊥) (hord : Function.Injective fun i => Nat.card ↥(Q i))
+  (hc : CommutingLifts.LieVertices.Small.Representatives.Covers D Q p) (m : Fin b → ℕ)
+  (c : (i : Fin b) → DotLie39.OccurrenceCode D (Q i) (m i)) : DotLie39.GlobalCode D (∑ i, m i)
+'DotLie39.glue_occurrence_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.gram_eq_dimension {n p : ℕ} (K : Type) [Field K] (u : CommutingLifts.LieVertices.Labels.Shapes n p) :
+  (CommutingLifts.LieVertices.Labels.gram p n u).rank =
+    Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K u)
+'DotLie39.gram_eq_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.identification_unique {K : Type} [Field K] {n p m : ℕ}
+  (entry : Fin m → CommutingLifts.LieVertices.Packed.Entry) (e : Fin m ≃ CommutingLifts.LieVertices.Labels.Shapes n p)
+  (he :
+    ∀ (i : Fin m),
+      CommutingLifts.LieVertices.Labels.rows (e i) = (entry i).rows ∧
+        CommutingLifts.LieVertices.Packed.Known K (entry i) (e i)) :
+  (∀ (μ : CommutingLifts.LieVertices.Labels.Shapes n p),
+      ∃! i, CommutingLifts.LieVertices.Labels.rows μ = (entry i).rows) ∧
+    (∀ (i : Fin m), ∃! μ, CommutingLifts.LieVertices.Labels.rows μ = (entry i).rows) ∧
+      ∀ (i : Fin m) (μ : CommutingLifts.LieVertices.Labels.Shapes n p),
+        CommutingLifts.LieVertices.Labels.rows μ = (entry i).rows →
+          CommutingLifts.LieVertices.Packed.Known K (entry i) μ
+'DotLie39.identification_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.isomorphic_vertex_order {K ι : Type} [Field K] [Fintype ι] {n : ℕ}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι)
+  {P Q : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} {i j : ι}
+  (hp : CommutingLifts.LieVertices.Actual.Vertex K P ↥(D.summand i))
+  (hq : CommutingLifts.LieVertices.Actual.Vertex K Q ↥(D.summand j))
+  (h : Nonempty (↥(D.summand i) ≃ₗ[CommutingLifts.LieVertices.Dynkin.GroupRing K n] ↥(D.summand j))) :
+  Nat.card ↥P = Nat.card ↥Q
+'DotLie39.isomorphic_vertex_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.known_integral_ranks {n p : ℕ} (K : Type) [Field K] {u : CommutingLifts.LieVertices.Packed.Entry}
+  {μ : CommutingLifts.LieVertices.Labels.Shapes n p} (h : CommutingLifts.LieVertices.Packed.Known K u μ) :
+  (CommutingLifts.LieVertices.Labels.gram p n μ).rank = u.size ∧
+    (CommutingLifts.LieVertices.Labels.paired p n μ).rank = u.copies
+'DotLie39.known_integral_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.layer_empty {K ι : Type} [Field K] [Fintype ι] {p d : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn (p ^ d))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K (p ^ d))) ι}
+  (L : DotLie39.PrimePowerLayers K D) (i : Fin d) (hi : p ^ ↑i ≤ 4) (hd : p ∣ p ^ ↑i) :
+  Fintype.card (D.Occurs (L.Q i)) = 0 ∧ Nonempty (DotLie39.OccurrenceCode D (L.Q i) 0)
+'DotLie39.layer_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.layer_numerical_total {K ι : Type} [Field K] [Fintype ι] {p d : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn (p ^ d))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K (p ^ d))) ι}
+  (L : DotLie39.PrimePowerLayers K D) (v m : Fin d → ℕ)
+  (h : ∀ (i : Fin d), Fintype.card (D.Occurs (L.Q i)) = v i ∧ Nonempty (DotLie39.OccurrenceCode D (L.Q i) (m i))) :
+  Fintype.card (CommutingLifts.LieVertices.Small.Selected.Nonprojects D) = ∑ i, v i ∧
+    Nonempty (DotLie39.GlobalCode D (∑ i, m i))
+'DotLie39.layer_numerical_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.layer_one {K ι : Type} [Field K] [Fintype ι] {p d : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn (p ^ d))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K (p ^ d))) ι}
+  (L : DotLie39.PrimePowerLayers K D) (i : Fin d) (hi : p ^ ↑i = 1) :
+  Fintype.card (D.Occurs (L.Q i)) = 1 ∧ Nonempty (DotLie39.OccurrenceCode D (L.Q i) 1)
+'DotLie39.layer_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nineCoverIndex
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 9 3), CommutingLifts.LieVertices.Labels.rows μ ∈ DotLie39.nineRows)
+  (μ : CommutingLifts.LieVertices.Labels.Shapes 9 3) :
+  ∃ i, CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.nineEntries i).rows
+'DotLie39.nineCoverIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nineDimensionRank (K : Type) [Field K] [CharP K 3]
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 9 3), CommutingLifts.LieVertices.Labels.rows μ ∈ DotLie39.nineRows)
+  (i : Fin 16) (μ : CommutingLifts.LieVertices.Labels.Shapes 9 3)
+  (hrow : CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.nineEntries i).rows) :
+  Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K μ) = (DotLie39.nineEntries i).size ∧
+    CommutingLifts.LieVertices.Packed.count K μ = (DotLie39.nineEntries i).copies
+'DotLie39.nineDimensionRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nineIdentification (K : Type) [Field K] [CharP K 3]
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 9 3),
+      CommutingLifts.LieVertices.Labels.rows μ ∈ DotLie39.nineRows) :
+  ∃ e,
+    ∀ (i : Fin 16),
+      CommutingLifts.LieVertices.Labels.rows (e i) = (DotLie39.nineEntries i).rows ∧
+        CommutingLifts.LieVertices.Packed.Known K (DotLie39.nineEntries i) (e i)
+'DotLie39.nineIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nineLabelFinEquiv : Fin 16 ≃ CommutingLifts.LieVertices.Labels.Shapes 9 3
+'DotLie39.nineLabelFinEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nineRows_entry (i : Fin 16) : (DotLie39.nineEntries i).rows = DotLie39.nineRows[↑i]!
+'DotLie39.nineRows_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nineUnique (K : Type) [Field K] [CharP K 3]
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 9 3),
+      CommutingLifts.LieVertices.Labels.rows μ ∈ DotLie39.nineRows) :
+  (∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 9 3),
+      ∃! i, CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.nineEntries i).rows) ∧
+    (∀ (i : Fin 16), ∃! μ, CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.nineEntries i).rows) ∧
+      ∀ (i : Fin 16) (μ : CommutingLifts.LieVertices.Labels.Shapes 9 3),
+        CommutingLifts.LieVertices.Labels.rows μ = (DotLie39.nineEntries i).rows →
+          CommutingLifts.LieVertices.Packed.Known K (DotLie39.nineEntries i) μ
+'DotLie39.nineUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_actual_catalogue {K ι : Type} [Field K] [CharP K 3] [Fintype ι] {N : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  {d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι}
+  (a : CommutingLifts.LieVertices.Catalogue.ListAt 9 P d) :
+  ∃ e,
+    (∀ (i : Fin 16),
+        CommutingLifts.LieVertices.Labels.rows (e i) = DotLie39.nineRows[↑i]! ∧
+          Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K (e i)) = DotLie39.nineDimensions i ∧
+            Fintype.card { j // CommutingLifts.LieVertices.Labels.name 3 a j = e i } = DotLie39.nineCopies i) ∧
+      Fintype.card (d.Occurs P) = 105
+'DotLie39.nine_actual_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_actual_integer_matrix_table (K : Type) [Field K] [CharP K 3] :
+  ∃ e,
+    ∀ (i : Fin 16),
+      CommutingLifts.LieVertices.Labels.rows (e i) = DotLie39.nineRows[↑i]! ∧
+        (CommutingLifts.LieVertices.Labels.gram 3 9 (e i)).rank = DotLie39.nineDimensions i ∧
+          (CommutingLifts.LieVertices.Labels.paired 3 9 (e i)).rank = DotLie39.nineCopies i
+'DotLie39.nine_actual_integer_matrix_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_actual_stratum {K ι : Type} [Field K] [Fintype ι] {N : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι)
+  [CharP K 3] (hn : 1 ≤ N)
+  (s : CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter N) 3)
+  (ht :
+    Nat.card (CommutingLifts.LieVertices.Flags.Partition.Index P (CommutingLifts.LieVertices.Dynkin.Letter N)) = 9) :
+  Fintype.card (D.Occurs P) = 105 ∧ Nonempty (DotLie39.OccurrenceCode D P 13)
+'DotLie39.nine_actual_stratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_actual_table (K : Type) [Field K] [CharP K 3] :
+  ∃ e,
+    ∀ (i : Fin 16),
+      CommutingLifts.LieVertices.Labels.rows (e i) = DotLie39.nineRows[↑i]! ∧
+        Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K (e i)) = DotLie39.nineDimensions i ∧
+          CommutingLifts.LieVertices.Packed.count K (e i) = DotLie39.nineCopies i
+'DotLie39.nine_actual_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_actual_unique (K : Type) [Field K] [CharP K 3] :
+  (∀ (μ : CommutingLifts.LieVertices.Labels.Shapes 9 3),
+      ∃! i,
+        CommutingLifts.LieVertices.Labels.rows μ = DotLie39.nineRows[↑i]! ∧
+          Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K μ) = DotLie39.nineDimensions i ∧
+            CommutingLifts.LieVertices.Packed.count K μ = DotLie39.nineCopies i) ∧
+    ∀ (i : Fin 16),
+      ∃! μ,
+        CommutingLifts.LieVertices.Labels.rows μ = DotLie39.nineRows[↑i]! ∧
+          Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K μ) = DotLie39.nineDimensions i ∧
+            CommutingLifts.LieVertices.Packed.count K μ = DotLie39.nineCopies i
+'DotLie39.nine_actual_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_correct (K : Type) [Field K] [CharP K 3] (i : Fin 16) :
+  CommutingLifts.LieVertices.Packed.Entry.Correct K 9 (DotLie39.nineEntries i)
+'DotLie39.nine_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_distinct (i j : Fin 16) :
+  i < j → CommutingLifts.LieVertices.Packed.distinct (DotLie39.nineEntries i) (DotLie39.nineEntries j) = true
+'DotLie39.nine_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_full_identification (K : Type) [Field K] [CharP K 3] :
+  ∃ e,
+    ∀ (i : Fin 16),
+      CommutingLifts.LieVertices.Labels.rows (e i) = (DotLie39.nineEntries i).rows ∧
+        CommutingLifts.LieVertices.Packed.Known K (DotLie39.nineEntries i) (e i)
+'DotLie39.nine_full_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_label_card : Fintype.card (CommutingLifts.LieVertices.Labels.Shapes 9 3) = 16
+'DotLie39.nine_label_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_labels_length : (DotLie39.actualLabelEnumeration 9 3).length = 16
+'DotLie39.nine_labels_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_labels_nodup : (DotLie39.actualLabelEnumeration 9 3).Nodup
+'DotLie39.nine_labels_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_numerical_entries (i : Fin 16) :
+  (DotLie39.nineEntries i).size = DotLie39.nineDimensions i ∧ (DotLie39.nineEntries i).copies = DotLie39.nineCopies i
+'DotLie39.nine_numerical_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_positive_rows : Fintype.card { i // 0 < (DotLie39.nineEntries i).copies } = 13
+'DotLie39.nine_positive_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_suffix (i j : Fin 16) :
+  CommutingLifts.LieVertices.Packed.possible 9 (DotLie39.nineEntries i).profile (DotLie39.nineEntries j).rows = true →
+    i ≤ j
+'DotLie39.nine_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nonprojectiveIsoSetoid {K ι : Type} [Field K] [Fintype ι] {n : ℕ}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι) :
+  Setoid (CommutingLifts.LieVertices.Small.Selected.Nonprojects D)
+'DotLie39.nonprojectiveIsoSetoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.occurrence_each_by_table {n p : ℕ} (K : Type) [Field K] [Fact (Nat.Prime p)] [CharP K p] {ι : Type} [Fintype ι]
+  {N : ℕ} {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  {d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι}
+  {m : ℕ} (a : CommutingLifts.LieVertices.Catalogue.ListAt n P d)
+  (entry : Fin m → CommutingLifts.LieVertices.Packed.Entry)
+  (label : Fin m ≃ CommutingLifts.LieVertices.Labels.Shapes n p)
+  (h : ∀ (i : Fin m), CommutingLifts.LieVertices.Packed.Known K (entry i) (label i)) (i : Fin m) :
+  Fintype.card { j // CommutingLifts.LieVertices.Labels.name p a j = label i } = (entry i).copies
+'DotLie39.occurrence_each_by_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.occurrence_total_by_table {n p : ℕ} (K : Type) [Field K] [Fact (Nat.Prime p)] [CharP K p] {ι : Type}
+  [Fintype ι] {N : ℕ} {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  {d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι}
+  {m : ℕ} (a : CommutingLifts.LieVertices.Catalogue.ListAt n P d)
+  (entry : Fin m → CommutingLifts.LieVertices.Packed.Entry)
+  (label : Fin m ≃ CommutingLifts.LieVertices.Labels.Shapes n p)
+  (h : ∀ (i : Fin m), CommutingLifts.LieVertices.Packed.Known K (entry i) (label i)) :
+  Fintype.card (d.Occurs P) = ∑ i, (entry i).copies
+'DotLie39.occurrence_total_by_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.paired_eq_count {n p : ℕ} (K : Type) [Field K] (u : CommutingLifts.LieVertices.Labels.Shapes n p) :
+  (CommutingLifts.LieVertices.Labels.paired p n u).rank = CommutingLifts.LieVertices.Packed.count K u
+'DotLie39.paired_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.primePowerLayers (K : Type) [Field K] {p d : ℕ} [Fact (Nat.Prime p)] [CharP K p] {ι : Type} [Fintype ι]
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn (p ^ d))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K (p ^ d))) ι) :
+  DotLie39.PrimePowerLayers K D
+'DotLie39.primePowerLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.rightInitial {R V : Type} [CommRing R] [AddCommGroup V] [Module R V] {n : ℕ}
+  (τ : Representation R (CommutingLifts.LieVertices.Dynkin.Sn n)ᵐᵒᵖ V) : ℕ → Module.End R V
+'DotLie39.rightInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.rightRowProduct {R V : Type} [CommRing R] [AddCommGroup V] [Module R V] {n : ℕ}
+  (τ : Representation R (CommutingLifts.LieVertices.Dynkin.Sn n)ᵐᵒᵖ V) {I : Type} [Fintype I] [DecidableEq I]
+  (B : Module.Basis I ℤ V) : ℕ → Matrix I I ℤ
+'DotLie39.rightRowProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.rightRowStep {R V : Type} [CommRing R] [AddCommGroup V] [Module R V] {n : ℕ}
+  (τ : Representation R (CommutingLifts.LieVertices.Dynkin.Sn n)ᵐᵒᵖ V) {I : Type} [Fintype I] [DecidableEq I]
+  (B : Module.Basis I ℤ V) (k : ℕ) : Matrix I I ℤ
+'DotLie39.rightRowStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.right_acting_mul {R G V : Type} [CommRing R] [Group G] [AddCommGroup V] [Module R V]
+  (τ : Representation R Gᵐᵒᵖ V) (a b : CommutingLifts.LieVertices.Smith.A R G) :
+  (CommutingLifts.LieVertices.RightAction.acting τ) (a * b) =
+    (CommutingLifts.LieVertices.RightAction.acting τ) b * (CommutingLifts.LieVertices.RightAction.acting τ) a
+'DotLie39.right_acting_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.right_acting_one {R G V : Type} [CommRing R] [Group G] [AddCommGroup V] [Module R V]
+  (τ : Representation R Gᵐᵒᵖ V) : (CommutingLifts.LieVertices.RightAction.acting τ) 1 = 1
+'DotLie39.right_acting_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.right_integer_columns {R : Type} [CommRing R] [IsDedekindDomain R] [CharZero R] {K : Type} [Field K]
+  [CharZero K] [Algebra R K] {V X : Type} [AddCommGroup V] [Module R V] {n m : ℕ} [Fintype X]
+  [MulAction (CommutingLifts.LieVertices.Dynkin.Sn n) X]
+  {τ : Representation R (CommutingLifts.LieVertices.Dynkin.Sn n)ᵐᵒᵖ V}
+  (u : CommutingLifts.LieVertices.RightAction.Lines τ X) (hK : Function.Injective ⇑(algebraMap R K)) (hn : 1 ≤ n)
+  (hm : m ≠ 0) (hc : ∀ (g : CommutingLifts.LieVertices.Dynkin.Sn n) (x : X), u.c g x ^ m = 1) {ξ : K}
+  (hξ : IsPrimitiveRoot ξ n) [Module.Finite ℤ R] [Module.Free ℤ R] (z : ℕ → R)
+  (hz : ∀ p ∈ m.primeFactors, IsPrimitiveRoot (z p) p) :
+  Nonempty
+    (↥(Submodule.torsion R
+          (V ⧸
+            LinearMap.range
+              ((CommutingLifts.LieVertices.RightAction.acting τ) (CommutingLifts.LieVertices.Smith.element R n)))) ≃ₗ[ℤ]
+      (q : ↥m.primeFactors) →
+        CommutingLifts.LieVertices.CycleCount.Lost (CommutingLifts.LieVertices.RightAction.lines u) ξ ↑q →
+          Fin (Module.finrank ℤ R / (↑q - 1)) → ZMod ↑q)
+'DotLie39.right_integer_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.rowsCompositions_complete (fuel n : ℕ) (l : List ℕ) (hlen : l.length ≤ fuel) (hsum : l.sum = n)
+  (hpos : ∀ a ∈ l, 0 < a) : l ∈ DotLie39.rowsCompositions fuel n
+'DotLie39.rowsCompositions_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.rowsCompositions_sound (fuel n : ℕ) (l : List ℕ) (h : l ∈ DotLie39.rowsCompositions fuel n) :
+  l.sum = n ∧ ∀ a ∈ l, 0 < a
+'DotLie39.rowsCompositions_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.rows_eight_two (u : CommutingLifts.LieVertices.Labels.Shapes 8 2) :
+  CommutingLifts.LieVertices.Labels.rows u ∈ [[8], [7, 1], [6, 2], [5, 3], [5, 2, 1], [4, 3, 1]]
+'DotLie39.rows_eight_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.rows_five_five (u : CommutingLifts.LieVertices.Labels.Shapes 5 5) :
+  CommutingLifts.LieVertices.Labels.rows u ∈ [[5], [4, 1], [3, 2], [3, 1, 1], [2, 2, 1], [2, 1, 1, 1]]
+'DotLie39.rows_five_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.rows_nine_three (u : CommutingLifts.LieVertices.Labels.Shapes 9 3) :
+  CommutingLifts.LieVertices.Labels.rows u ∈
+    [[9], [8, 1], [7, 2], [7, 1, 1], [6, 3], [6, 2, 1], [5, 4], [5, 3, 1], [5, 2, 2], [5, 2, 1, 1], [4, 4, 1],
+      [4, 3, 2], [4, 3, 1, 1], [4, 2, 2, 1], [3, 3, 2, 1], [3, 2, 2, 1, 1]]
+'DotLie39.rows_nine_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.sixteen_exact_classes {K ι : Type} [Field K] [Fintype ι] [CharP K 2]
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn 16)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K 16)) ι) :
+  Fintype.card (CommutingLifts.LieVertices.Small.Selected.Nonprojects D) = 16 ∧
+    Nat.card (Quotient (DotLie39.nonprojectiveIsoSetoid D)) = 5
+'DotLie39.sixteen_exact_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.sixteen_nonprojective_counts {K ι : Type} [Field K] [Fintype ι] [CharP K 2]
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn (2 ^ 4))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K (2 ^ 4))) ι) :
+  Fintype.card (CommutingLifts.LieVertices.Small.Selected.Nonprojects D) = 16 ∧ Nonempty (DotLie39.GlobalCode D 5)
+'DotLie39.sixteen_nonprojective_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.suffixInjection_eq {m : ℕ} (f : Fin m → Fin m) (hinj : Function.Injective f) (hsuffix : ∀ (i : Fin m), i ≤ f i)
+  (i : Fin m) : f i = i
+'DotLie39.suffixInjection_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.support_eq_positive_count {n p : ℕ} (K : Type) [Field K] [Fact (Nat.Prime p)] [CharP K p] {ι : Type}
+  [Fintype ι] {N : ℕ} {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  {d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι}
+  (a : CommutingLifts.LieVertices.Catalogue.ListAt n P d) (u : CommutingLifts.LieVertices.Labels.Shapes n p) :
+  u ∈ Set.range (CommutingLifts.LieVertices.Labels.name p a) ↔ 0 < CommutingLifts.LieVertices.Packed.count K u
+'DotLie39.support_eq_positive_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.triangularIdentification {K : Type} [Field K] {n p m : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (entry : Fin m → CommutingLifts.LieVertices.Packed.Entry)
+  (hcorrect : ∀ (i : Fin m), CommutingLifts.LieVertices.Packed.Entry.Correct K n (entry i))
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes n p),
+      ∃ j, CommutingLifts.LieVertices.Labels.rows μ = (entry j).rows)
+  (hsuffix :
+    ∀ (i j : Fin m), CommutingLifts.LieVertices.Packed.possible n (entry i).profile (entry j).rows = true → i ≤ j)
+  (hdistinct : ∀ (i j : Fin m), i < j → CommutingLifts.LieVertices.Packed.distinct (entry i) (entry j) = true) :
+  ∃ e,
+    ∀ (i : Fin m),
+      CommutingLifts.LieVertices.Labels.rows (e i) = (entry i).rows ∧
+        CommutingLifts.LieVertices.Packed.Known K (entry i) (e i)
+'DotLie39.triangularIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.twentyfive_exact_classes {K ι : Type} [Field K] [Fintype ι] [CharP K 5]
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn 25)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K 25)) ι) :
+  Fintype.card (CommutingLifts.LieVertices.Small.Selected.Nonprojects D) = 4 ∧
+    Nat.card (Quotient (DotLie39.nonprojectiveIsoSetoid D)) = 4
+'DotLie39.twentyfive_exact_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.twentyfive_nonprojective_counts {K ι : Type} [Field K] [Fintype ι] [CharP K 5]
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn (5 ^ 2))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K (5 ^ 2))) ι) :
+  Fintype.card (CommutingLifts.LieVertices.Small.Selected.Nonprojects D) = 4 ∧ Nonempty (DotLie39.GlobalCode D 4)
+'DotLie39.twentyfive_nonprojective_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.twentyseven_exact_classes {K ι : Type} [Field K] [Fintype ι] [CharP K 3]
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn 27)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K 27)) ι) :
+  Fintype.card (CommutingLifts.LieVertices.Small.Selected.Nonprojects D) = 106 ∧
+    Nat.card (Quotient (DotLie39.nonprojectiveIsoSetoid D)) = 14
+'DotLie39.twentyseven_exact_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.twentyseven_nonprojective_counts {K ι : Type} [Field K] [Fintype ι] [CharP K 3]
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn (3 ^ 3))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K (3 ^ 3))) ι) :
+  Fintype.card (CommutingLifts.LieVertices.Small.Selected.Nonprojects D) = 106 ∧ Nonempty (DotLie39.GlobalCode D 14)
+'DotLie39.twentyseven_nonprojective_counts' depends on axioms: [propext, Classical.choice, Quot.sound]

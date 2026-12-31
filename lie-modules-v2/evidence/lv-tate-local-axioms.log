@@ -1,0 +1,185 @@
+CommutingLifts.LieVertices.TransferZero.point {R G I A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] {ρ : Higher.Rep R G A}
+  {σ : (i : I) → Higher.Rep R G (N i)} (D : Higher.Components ρ σ) (i : I) : ↥(Norms.fixed ρ) →ₗ[R] ↥(Norms.fixed (σ i))
+'CommutingLifts.LieVertices.TransferZero.point' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.norm_coord {R G I A : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup A]
+  [Module R A] {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] {ρ : Higher.Rep R G A}
+  {σ : (i : I) → Higher.Rep R G (N i)} (D : Higher.Components ρ σ) (i : I) (x : A) :
+  D.e ((Representation.norm ρ) x) i = (Representation.norm (σ i)) (D.e x i)
+'CommutingLifts.LieVertices.TransferZero.norm_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.read {R G I A : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup A]
+  [Module R A] {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] {ρ : Higher.Rep R G A}
+  {σ : (i : I) → Higher.Rep R G (N i)} (D : Higher.Components ρ σ) : ↥(Norms.fixed ρ) →ₗ[R] (i : I) → Norms.Tate (σ i)
+'CommutingLifts.LieVertices.TransferZero.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.kernel {R G I A : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup A]
+  [Module R A] {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] {ρ : Higher.Rep R G A}
+  {σ : (i : I) → Higher.Rep R G (N i)} (D : Higher.Components ρ σ) : (TransferZero.read D).ker = Norms.image ρ
+'CommutingLifts.LieVertices.TransferZero.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.onto {R G I A : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup A]
+  [Module R A] {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] {ρ : Higher.Rep R G A}
+  {σ : (i : I) → Higher.Rep R G (N i)} (D : Higher.Components ρ σ) : Function.Surjective ⇑(TransferZero.read D)
+'CommutingLifts.LieVertices.TransferZero.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.factors {R G I A : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup A]
+  [Module R A] {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] {ρ : Higher.Rep R G A}
+  {σ : (i : I) → Higher.Rep R G (N i)} (D : Higher.Components ρ σ) : Norms.Tate ρ ≃ₗ[R] (i : I) → Norms.Tate (σ i)
+'CommutingLifts.LieVertices.TransferZero.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.weighted {R G I A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] {ρ : Higher.Rep R G A}
+  {σ : (i : I) → Higher.Rep R G (N i)} (D : Higher.Components ρ σ) (χ : G →* Rˣ) :
+  Higher.Components (Norms.twist ρ χ) fun i => Norms.twist (σ i) χ
+'CommutingLifts.LieVertices.TransferZero.weighted' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.family {R G I A : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup A]
+  [Module R A] {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] {ρ : Higher.Rep R G A}
+  {σ : (i : I) → Higher.Rep R G (N i)} (D : Higher.Components ρ σ) {q : R} [Finite I]
+  (h : ∀ (i : I), Higher.HasFactors q q (Norms.Tate (σ i))) : Higher.HasFactors q q (Norms.Tate ρ)
+'CommutingLifts.LieVertices.TransferZero.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.summand {R G A : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup A]
+  [Module R A] {ρ : Higher.Rep R G A} {q : R} [IsLocalRing R] (P : Subgroup G) (hi : IsUnit ↑P.index)
+  (h : Higher.HasFactors q q (Norms.Tate (Norms.sub ρ P))) : Higher.HasFactors q q (Norms.Tate ρ)
+'CommutingLifts.LieVertices.TransferZero.summand' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.none {R G A : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup A]
+  [Module R A] {ρ : Higher.Rep R G A} {q : R} (h : Norms.fixed ρ ≤ LinearMap.range (Representation.norm ρ)) :
+  Higher.HasFactors q q (Norms.Tate ρ)
+'CommutingLifts.LieVertices.TransferZero.none' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.inside {R G A : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup A]
+  [Module R A] {ρ : Higher.Rep R G A} {q : R} (h : LinearMap.range (Representation.norm ρ) = q • Norms.fixed ρ) :
+  Norms.image ρ = Cohomology.Adjacent.multiples q (Cohomology.box R ↥(Norms.fixed ρ))
+'CommutingLifts.LieVertices.TransferZero.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.scalar {R G A : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup A]
+  [Module R A] {ρ : Higher.Rep R G A} {q : R} (h : LinearMap.range (Representation.norm ρ) = q • Norms.fixed ρ) :
+  Norms.Tate ρ ≃ₗ[R] Higher.Reduction q ↥(Norms.fixed ρ)
+'CommutingLifts.LieVertices.TransferZero.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.free {R A : Type} [CommRing R] [AddCommGroup A] [Module R A] [Module.Free R A]
+  [Module.Finite R A] (q : R) : Higher.HasFactors q q (Higher.Reduction q A)
+'CommutingLifts.LieVertices.TransferZero.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.uniform {R G A : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup A]
+  [Module R A] {ρ : Higher.Rep R G A} [Module.Free R ↥(Norms.fixed ρ)] [Module.Finite R ↥(Norms.fixed ρ)] {q : R}
+  (h : LinearMap.range (Representation.norm ρ) = q • Norms.fixed ρ) : Higher.HasFactors q q (Norms.Tate ρ)
+'CommutingLifts.LieVertices.TransferZero.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.Factor {R : Type} [CommRing R] (p m : ℕ) (q : R) : Prop
+'CommutingLifts.LieVertices.TransferZero.Factor' does not depend on any axioms
+CommutingLifts.LieVertices.TransferZero.ordinary {R G : Type} [CommRing R] [IsDomain R] [CharZero R] [Group G]
+  [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] (h : Source.Elementary G p) :
+  Norms.fixed (h.translation R) ≤ LinearMap.range (h.translation R).norm
+'CommutingLifts.LieVertices.TransferZero.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.affine {R G : Type} [CommRing R] [IsDomain R] [CharZero R] [Group G] [Fintype G]
+  {p m : ℕ} [Fact (Nat.Prime p)] {q : R} (hq : TransferZero.Factor p m q) (h : Source.Elementary G p) (χ : G →* Rˣ)
+  (hc : ∀ (g : G), χ g ^ m = 1) : Higher.HasFactors q q (Norms.Tate (Norms.twist (h.translation R) χ))
+'CommutingLifts.LieVertices.TransferZero.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.fill {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Higher.Rep R G M) : M ≃ₗ[R] ↥(IndFixed.invariants ρ (MonoidHom.id G))
+'CommutingLifts.LieVertices.TransferZero.fill' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.fill_move {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Higher.Rep R G M) (g : G) (x : M) :
+  (TransferZero.fill ρ) ((ρ g) x) = ((IndFixed.deflate ρ (MonoidHom.id G) ⋯) g) ((TransferZero.fill ρ) x)
+'CommutingLifts.LieVertices.TransferZero.fill_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.relabel {R G J M : Type} [CommRing R] [Group G] [Group J] [Fintype J]
+  [AddCommGroup M] [Module R M] {p : ℕ} [Fact (Nat.Prime p)] (ρ : Higher.Rep R G M) (i : J →* G)
+  (d : Deflation.SupportedCopies p (MonoidHom.comp (IndFixed.deflate ρ (MonoidHom.id G) ⋯) i)) :
+  Deflation.SupportedCopies p (MonoidHom.comp ρ i)
+'CommutingLifts.LieVertices.TransferZero.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.restrictions {J : Type} [Group J] [Fintype J] {p : ℕ} [Fact (Nat.Prime p)]
+  {n : ℕ} {H : Subgroup (Dynkin.Sn n)} (R : Type) [CommRing R] [IsDomain R] [IsLocalRing R] [CharZero R]
+  (hp : ¬IsUnit ↑p) (hn : 1 ≤ n) (i : J →* ↥H) (hi : Function.Injective ⇑i) (hj : IsPGroup p J) :
+  Deflation.SupportedCopies p (MonoidHom.comp (Spread.model R H) i)
+'CommutingLifts.LieVertices.TransferZero.restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.induced_affine {R G : Type} [CommRing R] [IsDomain R] [CharZero R] [Group G]
+  [Fintype G] {p m : ℕ} [Fact (Nat.Prime p)] {q : R} (χ : G →* Rˣ) (hc : ∀ (g : G), χ g ^ m = 1)
+  (hq : TransferZero.Factor p m q) {V : Subgroup G} (h : Source.Elementary (↥V) p) :
+  Higher.HasFactors q q (Norms.Tate (Norms.globalTwist (h.translation R) χ))
+'CommutingLifts.LieVertices.TransferZero.induced_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.supported {R G : Type} [CommRing R] [IsDomain R] [CharZero R] [Group G]
+  [Fintype G] {p m : ℕ} [Fact (Nat.Prime p)] {q : R} {M : Type} [AddCommGroup M] [Module R M] {ρ : Higher.Rep R G M}
+  (χ : G →* Rˣ) (hc : ∀ (g : G), χ g ^ m = 1) (hq : TransferZero.Factor p m q) (d : Deflation.SupportedCopies p ρ) :
+  Higher.HasFactors q q (Norms.Tate (Norms.twist ρ χ))
+'CommutingLifts.LieVertices.TransferZero.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.sylow {R G : Type} [CommRing R] [IsDomain R] [CharZero R] [Group G] [Fintype G]
+  {p m : ℕ} [Fact (Nat.Prime p)] {q : R} {V : Type} [AddCommGroup V] [Module R V] [IsLocalRing R] (hp : ¬IsUnit ↑p)
+  (hq : TransferZero.Factor p m q) (ρ : Higher.Rep R G V) (χ : G →* Rˣ) (hc : ∀ (g : G), χ g ^ m = 1) (P : Sylow p G)
+  (hs : Deflation.SupportedCopies p (Norms.sub ρ ↑P)) : Higher.HasFactors q q (Norms.Tate (Norms.twist ρ χ))
+'CommutingLifts.LieVertices.TransferZero.sylow' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.restriction {R : Type} [CommRing R] [IsDomain R] [CharZero R] {p m : ℕ}
+  [Fact (Nat.Prime p)] {q : R} [IsLocalRing R] {n : ℕ} (hp : ¬IsUnit ↑p) (hq : TransferZero.Factor p m q) (hn : 1 ≤ n)
+  (H : Subgroup (Dynkin.Sn n)) (χ : ↥H →* Rˣ) (hc : ∀ (g : ↥H), χ g ^ m = 1) :
+  Higher.HasFactors q q (Norms.Tate (Norms.twist (Norms.sub (Smith.lieRep R n) H) χ))
+'CommutingLifts.LieVertices.TransferZero.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.move {R G M V X : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [AddCommGroup V] [Module R V] [MulAction G X] {ρ : Higher.Rep R G M} (b : Higher.Monomial ρ X) (σ : Higher.Rep R G V)
+  (g : G) (x : X) (f : M →ₗ[R] V) :
+  (((Representation.linHom ρ σ) g) f) (b.basis (g • x)) = ↑(b.c g x)⁻¹ • (σ g) (f (b.basis x))
+'CommutingLifts.LieVertices.TransferZero.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.fibres {R G M V X : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [AddCommGroup V] [Module R V] [MulAction G X] {ρ : Higher.Rep R G M} (b : Higher.Monomial ρ X)
+  (σ : Higher.Rep R G V) :
+  Higher.Fibres (Representation.linHom ρ σ) fun x =>
+    Norms.twist (Norms.sub σ (MulAction.stabilizer G x)) (b.character x)
+'CommutingLifts.LieVertices.TransferZero.fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.induced_of {R G V : Type} [CommRing R] [Group G] [AddCommGroup V] [Module R V]
+  [Fintype G] {q : R} {P : Subgroup G} {τ : Higher.Rep R (↥P) V} (h : Higher.HasFactors q q (Norms.Tate τ)) :
+  Higher.HasFactors q q (Norms.Tate (Norms.act τ))
+'CommutingLifts.LieVertices.TransferZero.induced_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.from_points {R G M V X : Type} [CommRing R] [Group G] [AddCommGroup M]
+  [Module R M] [AddCommGroup V] [Module R V] [MulAction G X] {ρ : Higher.Rep R G M} (b : Higher.Monomial ρ X)
+  (σ : Higher.Rep R G V) [Fintype G] {q : R} [Finite X]
+  (h :
+    ∀ (x : X),
+      Higher.HasFactors q q (Norms.Tate (Norms.twist (Norms.sub σ (MulAction.stabilizer G x)) (b.character x)))) :
+  Higher.HasFactors q q (Norms.Tate (Representation.linHom ρ σ))
+'CommutingLifts.LieVertices.TransferZero.from_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.dual_type {R M X : Type} [CommRing R] [IsDomain R] [CharZero R] [IsLocalRing R]
+  [AddCommGroup M] [Module R M] {n p m : ℕ} [Fact (Nat.Prime p)] [Fintype X] [MulAction (Dynkin.Sn n) X]
+  {ρ : Higher.Rep R (Dynkin.Sn n) M} (b : Higher.Monomial ρ X) {q : R} (hp : ¬IsUnit ↑p)
+  (hq : TransferZero.Factor p m q) (hn : 1 ≤ n) (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) :
+  Higher.HasFactors q q
+    ↥(Submodule.torsion R
+        (Module.Dual R M ⧸ (LinearMap.dualMap ((Representation.asAlgebraHom ρ) (Smith.element R n))).range))
+'CommutingLifts.LieVertices.TransferZero.dual_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.local_type {R M X : Type} [CommRing R] [IsDomain R] [CharZero R] [IsLocalRing R]
+  [AddCommGroup M] [Module R M] {n p m : ℕ} [Fact (Nat.Prime p)] [Fintype X] [MulAction (Dynkin.Sn n) X]
+  {ρ : Higher.Rep R (Dynkin.Sn n) M} (b : Higher.Monomial ρ X) {q : R} (hp : ¬IsUnit ↑p)
+  (hq : TransferZero.Factor p m q) (hn : 1 ≤ n) (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1)
+  [IsPrincipalIdealRing R] :
+  Higher.HasFactors q q
+    ↥(Submodule.torsion R (M ⧸ LinearMap.range ((Representation.asAlgebraHom ρ) (Smith.element R n))))
+'CommutingLifts.LieVertices.TransferZero.local_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.uniform_copies {R M X : Type} [CommRing R] [IsDomain R] [CharZero R]
+  [IsLocalRing R] [AddCommGroup M] [Module R M] {n p m : ℕ} [Fact (Nat.Prime p)] [Fintype X] [MulAction (Dynkin.Sn n) X]
+  {ρ : Higher.Rep R (Dynkin.Sn n) M} (b : Higher.Monomial ρ X) {q : R} (hp : ¬IsUnit ↑p)
+  (hq : TransferZero.Factor p m q) (hn : 1 ≤ n) (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1)
+  [IsPrincipalIdealRing R] :
+  ∃ d,
+    Nonempty
+      (↥(Submodule.torsion R (M ⧸ LinearMap.range ((Representation.asAlgebraHom ρ) (Smith.element R n)))) ≃ₗ[R]
+        Fin d → R ⧸ Ideal.span {q})
+'CommutingLifts.LieVertices.TransferZero.uniform_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.no_torsion {R M X : Type} [CommRing R] [IsDomain R] [CharZero R] [IsLocalRing R]
+  [AddCommGroup M] [Module R M] {n p m : ℕ} [Fact (Nat.Prime p)] [Fintype X] [MulAction (Dynkin.Sn n) X]
+  {ρ : Higher.Rep R (Dynkin.Sn n) M} (b : Higher.Monomial ρ X) (hp : ¬IsUnit ↑p) (hn : 1 ≤ n)
+  (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) [IsPrincipalIdealRing R] (hd : ¬p ∣ m) :
+  Submodule.torsion R (M ⧸ LinearMap.range ((Representation.asAlgebraHom ρ) (Smith.element R n))) = ⊥
+'CommutingLifts.LieVertices.TransferZero.no_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.stripped_free {R M X : Type} [CommRing R] [IsDomain R] [CharZero R]
+  [IsLocalRing R] [AddCommGroup M] [Module R M] {n p m : ℕ} [Fact (Nat.Prime p)] [Fintype X] [MulAction (Dynkin.Sn n) X]
+  {ρ : Higher.Rep R (Dynkin.Sn n) M} (b : Higher.Monomial ρ X) (hp : ¬IsUnit ↑p) (hn : 1 ≤ n)
+  (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) [IsPrincipalIdealRing R] (hm : m ≠ 0) :
+  Submodule.torsion R
+      (M ⧸
+        LinearMap.range ((CycleCount.poweredRep b (CycleCount.stripExponent p m)).asAlgebraHom (Smith.element R n))) =
+    ⊥
+'CommutingLifts.LieVertices.TransferZero.stripped_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.residue_char {R : Type} [CommRing R] [IsLocalRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] (hp : ¬IsUnit ↑p) : CharP (IsLocalRing.ResidueField R) p
+'CommutingLifts.LieVertices.TransferZero.residue_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.nonunit_root {R : Type} [CommRing R] [IsLocalRing R] {p : ℕ}
+  [Fact (Nat.Prime p)] (hp : ¬IsUnit ↑p) {ζ : R} (hζ : IsPrimitiveRoot ζ p) : ¬IsUnit (1 - ζ)
+'CommutingLifts.LieVertices.TransferZero.nonunit_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TransferZero.local_count {R : Type} [CommRing R] [IsLocalRing R] {p : ℕ} [Fact (Nat.Prime p)]
+  (hp : ¬IsUnit ↑p) {M X : Type} [IsDomain R] [CharZero R] [IsPrincipalIdealRing R] [AddCommGroup M] [Module R M]
+  {n m : ℕ} [Fintype X] [MulAction (Dynkin.Sn n) X] {ρ : Higher.Rep R (Dynkin.Sn n) M} (b : Higher.Monomial ρ X)
+  (hn : 1 ≤ n) (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) {K : Type} [Field K] [CharZero K] [Algebra R K]
+  {ξ : K} (hK : Function.Injective ⇑(algebraMap R K)) (hξ : IsPrimitiveRoot ξ n) (hm : m ≠ 0) {ζ : R}
+  (hζ : IsPrimitiveRoot ζ p) :
+  Nonempty
+    (↥(Submodule.torsion R (M ⧸ LinearMap.range ((Representation.asAlgebraHom ρ) (Smith.element R n)))) ≃ₗ[R]
+      Fin (CycleCount.loss b ξ p) → R ⧸ Ideal.span {1 - ζ})
+'CommutingLifts.LieVertices.TransferZero.local_count' depends on axioms: [propext, Classical.choice, Quot.sound]

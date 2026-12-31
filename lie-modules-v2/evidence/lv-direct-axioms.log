@@ -1,0 +1,66 @@
+CommutingLifts.LieVertices.Word.Frame.covers {n m : ℕ} {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n}
+  (F : Word.Frame P z m) : (F.base ++ List.map (⇑z) F.base).Perm (Word.standard n)
+'CommutingLifts.LieVertices.Word.Frame.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.positive {n m : ℕ} {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n}
+  (F : Word.Frame P z m) : 1 ≤ n
+'CommutingLifts.LieVertices.Word.Frame.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.trans_onto {n m : ℕ} {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n}
+  (F : Word.Frame P z m) {v : List (Dynkin.Letter n)} (hv : (v ++ List.map (⇑z) v).Perm (Word.standard n)) :
+  ∃ g, F.trans g = v
+'CommutingLifts.LieVertices.Word.Frame.trans_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.quotient_sides {n m : ℕ} {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n}
+  (F : Word.Frame P z m) (g h : ↥(NormGroup P)) :
+  (Actual.toWeyl P) g = (Actual.toWeyl P) h ↔ F.trans h = F.trans g ∨ F.trans h = List.map (⇑z) (F.trans g)
+'CommutingLifts.LieVertices.Word.Frame.quotient_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.injective {K : Type} [Field K] {n m : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {z : Dynkin.Sn n} (F : Word.Frame P z m) : Function.Injective ⇑F.code
+'CommutingLifts.LieVertices.Word.Frame.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.translate {K : Type} [Field K] {n m : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {z : Dynkin.Sn n} (F : Word.Frame P z m) (g : ↥(NormGroup P)) (r : MonoidAlgebra K (Actual.Weyl P)) :
+  F.code ((MonoidAlgebra.of K (Actual.Weyl P)) ((Actual.toWeyl P) g) * r) = (Word.subst ⇑↑g) (F.code r)
+'CommutingLifts.LieVertices.Word.Frame.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.on_cyclic {K : Type} [Field K] {n m : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {z : Dynkin.Sn n} (F : Word.Frame P z m) (g : ↥(NormGroup P)) :
+  (Word.Frame.includeTarget K F) (Word.Frame.cyclic K F g) =
+    Word.comb K (F.trans g) + Word.comb K (List.map (⇑z) (F.trans g))
+'CommutingLifts.LieVertices.Word.Frame.on_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.image {K : Type} [Field K] {n m : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {z : Dynkin.Sn n} (F : Word.Frame P z m) [CharP K 2] : (Word.Frame.record K z).range = (Word.Frame.model K F).range
+'CommutingLifts.LieVertices.Word.Frame.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.extract_kernel {K : Type} [Field K] {n m : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {z : Dynkin.Sn n} (F : Word.Frame P z m) [CharP K 2] :
+  Differential.boundaries (Actual.Involution.delta K (↥(Dynkin.lie K n)) z) = (Word.Frame.extract K F).ker
+'CommutingLifts.LieVertices.Word.Frame.extract_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.extract_onto {K : Type} [Field K] {n m : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {z : Dynkin.Sn n} (F : Word.Frame P z m) [CharP K 2] : Function.Surjective ⇑(Word.Frame.extract K F)
+'CommutingLifts.LieVertices.Word.Frame.extract_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.extract_action {K : Type} [Field K] {n m : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {z : Dynkin.Sn n} (F : Word.Frame P z m) [CharP K 2] (g : ↥(NormGroup P))
+  (x : ↥(LinearMap.ker (Actual.Involution.delta K (↥(Dynkin.lie K n)) z))) :
+  (Word.Frame.extract K F) ⟨((Actual.act K (Dynkin.Sn n) ↥(Dynkin.lie K n)) ↑g) ↑x, ⋯⟩ =
+    ((Actual.act K (Actual.Weyl P) ↥(Word.Frame.target K F)) ((Actual.toWeyl P) g)) ((Word.Frame.extract K F) x)
+'CommutingLifts.LieVertices.Word.Frame.extract_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.algebra {n m : ℕ} {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n} (K : Type)
+  [Field K] [CharP K 2] (F : Word.Frame P z m) :
+  Brauer P (Module.End K ↥(Dynkin.lie K n)) ≃+* Module.End K ↥(Word.Frame.target K F)
+'CommutingLifts.LieVertices.Word.Frame.algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.equivariant {K : Type} [Field K] {n m : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  {z : Dynkin.Sn n} (F : Word.Frame P z m) [CharP K 2] (g : ↥(NormGroup P))
+  (u : Brauer P (Module.End K ↥(Dynkin.lie K n))) :
+  (Word.Frame.algebra K F) ((normalAct g) u) = (Actual.toWeyl P) g • (Word.Frame.algebra K F) u
+'CommutingLifts.LieVertices.Word.Frame.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.eight_inclusion : Actual.eightPairs.includeBlocks = Actual.inclusion
+'CommutingLifts.LieVertices.Actual.eight_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.sixteen_comparison (K : Type) [Field K] [CharP K 2] : Actual.FlagComparison K
+'CommutingLifts.LieVertices.Actual.sixteen_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.sixteen_norm (K : Type) [Field K] [CharP K 2] :
+  ∃ z, InNorm z ∧ IsIdempotentElem z ∧ z ≠ 0 ∧ z ≠ 1
+'CommutingLifts.LieVertices.Actual.sixteen_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.sixteen_not_unique (K : Type) [Field K] [CharP K 2] {ι : Type} [Fintype ι]
+  (e : ι → ↥(invariantRing (Dynkin.Sn 16) (Actual.globalEnd K))) (hprim : ∀ (i : ι), Primitive (e i))
+  (hsum : ∑ i, e i = 1) : ∃ i j, i ≠ j ∧ ¬Traced ⊥ (e i) ∧ ¬Traced ⊥ (e j)
+'CommutingLifts.LieVertices.Actual.sixteen_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.sixteen_splits (K : Type) [Field K] [CharP K 2]
+  {U V : Submodule (Dynkin.GroupRing K 16) ↥(Dynkin.lie K 16)} (h : IsCompl U V)
+  (hp : Module.Projective (Dynkin.GroupRing K 16) ↥V) : Actual.Decomposable (Dynkin.GroupRing K 16) ↥U
+'CommutingLifts.LieVertices.Actual.sixteen_splits' depends on axioms: [propext, Classical.choice, Quot.sound]

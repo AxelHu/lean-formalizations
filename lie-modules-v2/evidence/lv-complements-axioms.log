@@ -1,0 +1,53 @@
+CommutingLifts.LieVertices.Flags.Layer.glue {D : Type} [PartialOrder D] {l r : D} {I : Type}
+  {hit : I → Flags.Chain l r → Prop} [Fintype D] (unique : ∀ {i j : I} {x : Flags.Chain l r}, hit i x → hit j x → i = j)
+  (up : ∀ {i : I} {x y : Flags.Chain l r}, hit i x → ↑x ⊆ ↑y → hit i y) (a : Flags.Layer (Flags.Layer.Miss hit))
+  (b : (i : I) → Flags.Layer (hit i)) : Flags.Rule l r
+'CommutingLifts.LieVertices.Flags.Layer.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Cut.recover {D : Type} [PartialOrder D] {l r m : D} (x : Flags.Chain l r)
+  (h : m ∈ ↑x) : Flags.Cut.concat (Flags.Cut.lower x h) (Flags.Cut.upper x h) = x
+'CommutingLifts.LieVertices.Flags.Cut.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Cut.rank_cut {D : Type} [PartialOrder D] {l r m : D} (x : Flags.Chain l r)
+  (h : m ∈ ↑x) : Flags.rank x = Flags.rank (Flags.Cut.lower x h) + Flags.rank (Flags.Cut.upper x h)
+'CommutingLifts.LieVertices.Flags.Cut.rank_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Cut.product_critical {D : Type} [PartialOrder D] {l r m : D} (a : Flags.Rule l m)
+  (b : Flags.Rule m r) (x : Flags.Chain l r) (hx : m ∈ ↑x) :
+  (Flags.Cut.product a b).point x hx = none ↔
+    a.point (Flags.Cut.lower x hx) = none ∧ b.point (Flags.Cut.upper x hx) = none
+'CommutingLifts.LieVertices.Flags.Cut.product_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Gap.find {D : Type} [Lattice D] {l r z : D} {x : Flags.Chain l r} [Fintype D]
+  (hl : l ≤ z) (hr : z ≤ r) (hx : Flags.EmptyPart l z r x) : ∃ b a, Flags.Gap z x a b
+'CommutingLifts.LieVertices.Flags.Gap.find' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Gap.through {D : Type} [Lattice D] {l r z : D} {x : Flags.Chain l r} {a b : D}
+  (g : Flags.Gap z x a b) (i : D) (hi : i ∈ ↑x) : i ≤ a ∨ Flags.Gap.pivot z a b ≤ i
+'CommutingLifts.LieVertices.Flags.Gap.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Gap.keep {D : Type} [Lattice D] {l r z : D} {x y : Flags.Chain l r} {a b : D}
+  (g : Flags.Gap z x a b) (h : Flags.Flip (Flags.Gap.pivot z a b) x y) : Flags.Gap z y a b
+'CommutingLifts.LieVertices.Flags.Gap.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Gap.can_toggle {D : Type} [Lattice D] {l r z : D} {x : Flags.Chain l r} {a b : D}
+  (g : Flags.Gap z x a b) : ∃ y, Flags.Flip (Flags.Gap.pivot z a b) x y
+'CommutingLifts.LieVertices.Flags.Gap.can_toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Gap.order {D : Type} [Lattice D] {l r z : D} {x y : Flags.Chain l r} {a b : D}
+  (g : Flags.Gap z x a b) [Fintype D] {c e : D} (j : Flags.Gap z y c e) (h : ↑x ⊆ ↑y) :
+  Flags.Gap.code a b ≤ Flags.Gap.code c e ∧ (Flags.Gap.code a b = Flags.Gap.code c e → b = e ∧ a = c)
+'CommutingLifts.LieVertices.Flags.Gap.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Gap.voidLayer {D : Type} [Lattice D] {l r z : D} [Fintype D] (hl : l ≤ z)
+  (hr : z ≤ r) : Flags.Layer (Flags.EmptyPart l z r)
+'CommutingLifts.LieVertices.Flags.Gap.voidLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Complement.critical {D : Type} [Lattice D] {l r z : D} (hl : l ≤ z) (hr : z ≤ r)
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) (A : (y : Flags.Complement l z r) → Flags.Rule l ↑y)
+  (B : (y : Flags.Complement l z r) → Flags.Rule (↑y) r) [Fintype D] (x : Flags.Chain l r) {y : Flags.Complement l z r}
+  (hy : Flags.hits y x) :
+  (Flags.Complement.glue hl hr anti A B).point x = none ↔
+    (A y).point (Flags.Cut.lower x hy) = none ∧ (B y).point (Flags.Cut.upper x hy) = none
+'CommutingLifts.LieVertices.Flags.Complement.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Complement.concentration {D : Type} [Lattice D] {l r z : D} (hl : l ≤ z) (hr : z ≤ r)
+  (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t) (A : (y : Flags.Complement l z r) → Flags.Rule l ↑y)
+  (B : (y : Flags.Complement l z r) → Flags.Rule (↑y) r) [Fintype D] {n : ℤ} (t : Flags.Complement l z r → ℤ)
+  (ha : ∀ (y : Flags.Complement l z r), (A y).Single (t y))
+  (hb : ∀ (y : Flags.Complement l z r), (B y).Single (n - t y)) : (Flags.Complement.glue hl hr anti A B).Single n
+'CommutingLifts.LieVertices.Flags.Complement.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Complement.factors {D : Type} [Lattice D] {l r z : D} [Fintype D] (hl : l ≤ z)
+  (hr : z ≤ r) (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t)
+  (A : (y : Flags.Complement l z r) → Flags.Rule l ↑y) (B : (y : Flags.Complement l z r) → Flags.Rule (↑y) r) :
+  (y : Flags.Complement l z r) × (A y).cells × (B y).cells ≃ (Flags.Complement.glue hl hr anti A B).cells
+'CommutingLifts.LieVertices.Flags.Complement.factors' depends on axioms: [propext, Classical.choice, Quot.sound]

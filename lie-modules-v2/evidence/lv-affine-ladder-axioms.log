@@ -1,0 +1,224 @@
+CommutingLifts.LieVertices.Recurring.standard (V : Type) [AddCommGroup V] : Flags.Flat.Shift (Multiplicative V) V
+'CommutingLifts.LieVertices.Recurring.standard' depends on axioms: [Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V] [Module (ZMod p) V]
+  (U : Submodule (ZMod p) V) : Type
+'CommutingLifts.LieVertices.Recurring.Axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.exists_axis {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] (U : Submodule (ZMod p) V) (hu : Module.finrank (ZMod p) ↥U = 1) : Nonempty (Recurring.Axis U)
+'CommutingLifts.LieVertices.Recurring.Axis.exists_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.W {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V] [Module (ZMod p) V]
+  (U : Submodule (ZMod p) V) : Type
+'CommutingLifts.LieVertices.Recurring.Axis.W' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.sectionMap {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) : (V ⧸ U) ≃ₗ[ZMod p] ↥a.H
+'CommutingLifts.LieVertices.Recurring.Axis.sectionMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.join {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) : (V ⧸ U) × ZMod p ≃ V
+'CommutingLifts.LieVertices.Recurring.Axis.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.shift {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) :
+  Flags.Flat.Shift (Recurring.Axis.W U × Higher.PrimeLine.B p) V
+'CommutingLifts.LieVertices.Recurring.Axis.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.regular {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) : Function.Bijective a.shift.move
+'CommutingLifts.LieVertices.Recurring.Axis.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.push {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U)
+  (g : Recurring.Axis.W U × Higher.PrimeLine.B p) : U.mkQ (a.shift.move g) = Multiplicative.toAdd g.1
+'CommutingLifts.LieVertices.Recurring.Axis.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.Planes {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] (U : Submodule (ZMod p) V) : Type
+'CommutingLifts.LieVertices.Recurring.Axis.Planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.residue {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) (H : Recurring.Axis.Planes U) :
+  ZMod p ≃ₗ[ZMod p] V ⧸ ↑H
+'CommutingLifts.LieVertices.Recurring.Axis.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.graph {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) (H : Recurring.Axis.Planes U) :
+  Recurring.Axis.W U →* Higher.PrimeLine.B p
+'CommutingLifts.LieVertices.Recurring.Axis.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.address {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) (H : Recurring.Axis.Planes U) :
+  Higher.PrimeLine.B p ≃ V ⧸ ↑H
+'CommutingLifts.LieVertices.Recurring.Axis.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.residue_apply {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) (H : Recurring.Axis.Planes U) (x : ZMod p) :
+  (a.residue H) x = (↑H).mkQ ↑(a.vertical x)
+'CommutingLifts.LieVertices.Recurring.Axis.residue_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.transport {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) (H : Recurring.Axis.Planes U)
+  (b : Higher.PrimeLine.B p) (g : Recurring.Axis.W U × Higher.PrimeLine.B p) :
+  (a.address H) (b * (Higher.Line.label (a.graph H)) g) = (a.address H) b + (↑H).mkQ (a.shift.move g⁻¹)
+'CommutingLifts.LieVertices.Recurring.Axis.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.Places {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] (U : Submodule (ZMod p) V) : Type
+'CommutingLifts.LieVertices.Recurring.Axis.Places' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.positions {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) {I : Type}
+  (e : Option I ≃ Recurring.Axis.Planes U) : (_ : Option I) × Higher.PrimeLine.B p ≃ Recurring.Axis.Places U
+'CommutingLifts.LieVertices.Recurring.Axis.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.distribute {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) {I : Type}
+  (e : Option I ≃ Recurring.Axis.Planes U) (R A : Type) [CommRing R] [AddCommGroup A] [Module R A] :
+  (Recurring.Axis.Places U → A) ≃ₗ[R] Higher.Line.Families I (Higher.PrimeLine.B p) A
+'CommutingLifts.LieVertices.Recurring.Axis.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.distribute_apply {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) {I : Type}
+  (e : Option I ≃ Recurring.Axis.Planes U) (R A : Type) [CommRing R] [AddCommGroup A] [Module R A]
+  (x : Recurring.Axis.Places U → A) (i : Option I) (b : Higher.PrimeLine.B p) :
+  (a.distribute e R A) x i b = x ⟨e i, (a.address (e i)) b⟩
+'CommutingLifts.LieVertices.Recurring.Axis.distribute_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.distribute_sum {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) {I : Type}
+  (e : Option I ≃ Recurring.Axis.Planes U) (R A : Type) [CommRing R] [AddCommGroup A] [Module R A] [Fintype I]
+  [Fintype (Recurring.Axis.Places U)] (x : Recurring.Axis.Places U → A) :
+  (Higher.Line.aug R I (Higher.PrimeLine.B p) A) ((a.distribute e R A) x) = ∑ j, x j
+'CommutingLifts.LieVertices.Recurring.Axis.distribute_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.others {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) : Type
+'CommutingLifts.LieVertices.Recurring.Axis.others' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.index {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) : Option a.others ≃ Recurring.Axis.Planes U
+'CommutingLifts.LieVertices.Recurring.Axis.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.on_quotient {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] [Finite V] (R : Type) [CommRing R] {U : Submodule (ZMod p) V} (a : Recurring.Axis U)
+  (g : Recurring.Axis.W U × Higher.PrimeLine.B p) :
+  (Relative.Affine.rep p R (Relative.Affine.pushShift p a.shift U.mkQ)) g =
+    (Relative.Affine.rep p R (Recurring.standard (V ⧸ U))) g.1
+'CommutingLifts.LieVertices.Recurring.Axis.on_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.sequence {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] [Finite V] (R : Type) [CommRing R] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) {I : Type}
+  [Fintype I] (e : Option I ≃ Recurring.Axis.Planes U) (hu : Module.finrank (ZMod p) ↥U = 1) :
+  Higher.Line.Sequence (fun i => a.graph (e i)) (Relative.Affine.rep p R (Recurring.standard (V ⧸ U)))
+    (Relative.Affine.rep p R a.shift)
+'CommutingLifts.LieVertices.Recurring.Axis.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.count {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] [Finite V] {U : Submodule (ZMod p) V} {I : Type} [Fintype I]
+  (e : Option I ≃ Recurring.Axis.Planes U) (hu : Module.finrank (ZMod p) ↥U = 1) :
+  Fintype.card I + 1 = Fintype.card (Higher.PrimeLine.B p) ^ Module.finrank (ZMod p) (V ⧸ U)
+'CommutingLifts.LieVertices.Recurring.Axis.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.Axis.step {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] [Finite V] (R : Type) [CommRing R] {U : Submodule (ZMod p) V} (a : Recurring.Axis U) {m : ℕ}
+  (hu : Module.finrank (ZMod p) ↥U = 1) (hv : Module.finrank (ZMod p) (V ⧸ U) = m + 1)
+  (d : Higher.Ladder R (Higher.PrimeLine.B p) (Relative.Affine.rep p R (Recurring.standard (V ⧸ U))) m) :
+  Higher.Ladder R (Higher.PrimeLine.B p) (Relative.Affine.rep p R a.shift) (m + 1)
+'CommutingLifts.LieVertices.Recurring.Axis.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.shiftEquiv {V : Type} [AddCommGroup V] {G J : Type} [CommGroup G] [CommGroup J]
+  (s : Flags.Flat.Shift G V) (t : Flags.Flat.Shift J V) (hs : Function.Bijective s.move)
+  (ht : Function.Bijective t.move) : G ≃* J
+'CommutingLifts.LieVertices.Recurring.shiftEquiv' depends on axioms: [Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.exchange {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {G J : Type} [CommGroup G] [CommGroup J] (R : Type) [CommRing R] [Finite V]
+  (s : Flags.Flat.Shift G V) (t : Flags.Flat.Shift J V) (hs : Function.Bijective s.move)
+  (ht : Function.Bijective t.move) : Higher.Relabel (Relative.Affine.rep p R s) (Relative.Affine.rep p R t)
+'CommutingLifts.LieVertices.Recurring.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.begin_at_one {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] {G : Type} [CommGroup G] (R : Type) [CommRing R] [Finite V] (s : Flags.Flat.Shift G V)
+  (hs : Function.Bijective s.move) (h : Module.finrank (ZMod p) V = 1) :
+  Nonempty (Higher.Ladder R (Higher.PrimeLine.B p) (Relative.Affine.rep p R s) 0)
+'CommutingLifts.LieVertices.Recurring.begin_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.ladder {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V] [Module (ZMod p) V]
+  [Finite V] (R : Type) [CommRing R] {G : Type} [CommGroup G] (s : Flags.Flat.Shift G V)
+  (hs : Function.Bijective s.move) {m : ℕ} (h : Module.finrank (ZMod p) V = m + 1) :
+  Nonempty (Higher.Ladder R (Higher.PrimeLine.B p) (Relative.Affine.rep p R s) m)
+'CommutingLifts.LieVertices.Recurring.ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Recurring.listed {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V] [Module (ZMod p) V]
+  [Finite V] (R : Type) [CommRing R] {G : Type} [CommGroup G] (s : Flags.Flat.Shift G V)
+  (hs : Function.Bijective s.move) :
+  Higher.Listed (Higher.PrimeLine.B p) (Relative.Affine.rep p R s) (Module.finrank (ZMod p) V)
+'CommutingLifts.LieVertices.Recurring.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.listed {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (R : Type) [CommRing R] :
+  Higher.Listed (Higher.PrimeLine.B p) (h.translation R) (Flags.Flat.Shift.height p G)
+'CommutingLifts.LieVertices.Source.Elementary.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.by_form {p n : ℕ} [hp : Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  {I : Type} [Finite I] {Q : I → Subgroup ↥T} (h : ∀ (i : I), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p)
+  {R : Type} [CommRing R] (D : LieLattice.Form h R) :
+  Higher.ByRestriction (Higher.PrimeLine.B p) (Norms.sub (Smith.lieRep R n) T)
+'CommutingLifts.LieVertices.LieLattice.by_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.local_sources {p n : ℕ} [hp : Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  (hn : 1 ≤ n) (ht : IsPGroup p ↥T) :
+  Higher.ByRestriction (Higher.PrimeLine.B p) (Norms.sub (Smith.lieRep (Smith.Zp p) n) T)
+'CommutingLifts.LieVertices.LieLattice.local_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.elementary_torsion {p n : ℕ} [hp : Fact (Nat.Prime p)]
+  {T : Subgroup (Dynkin.Sn n)} (hn : 1 ≤ n) (ht : IsPGroup p ↥T) (i : ℕ)
+  (x : Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) T) (i + 1)) : p • x = 0
+'CommutingLifts.LieVertices.LieLattice.elementary_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.squarefree {n : ℕ} (hn : 1 ≤ n) (H : Subgroup (Dynkin.Sn n)) (i : ℕ) :
+  Squarefree (AddMonoid.exponent (Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) H) (i + 1)))
+'CommutingLifts.LieVertices.LieLattice.squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.symmetric_squarefree {n : ℕ} (hn : 1 ≤ n) (i : ℕ) :
+  Squarefree (AddMonoid.exponent (Higher.GroupH (Smith.lieRep ℤ n) (i + 1)))
+'CommutingLifts.LieVertices.LieLattice.symmetric_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.series {G : Type} [Group G] [Fintype G] {p : ℕ} [hp : Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (K : Type) [Field K] [CharP K p] :
+  Higher.Series.gen (Higher.Series.dim (h.translation K)) = Higher.Series.P p (Flags.Flat.Shift.height p G)
+'CommutingLifts.LieVertices.Source.Elementary.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.flag_series {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [hp : Fact (Nat.Prime p)] (h : Source.Elementary G p) (K : Type) [Field K] [CharP K p] :
+  Higher.Series.gen (Higher.Series.dim (h.rep K)) = Higher.Series.P p (Flags.Flat.Shift.height p G)
+'CommutingLifts.LieVertices.Source.Elementary.flag_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.ladder {G : Type} [Group G] [Fintype G] {p : ℕ} [hp : Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (R : Type) [CommRing R] {a : ℕ} (ha : Flags.Flat.Shift.height p G = a + 1) :
+  Nonempty (Higher.Ladder R (Higher.PrimeLine.B p) (h.translation R) a)
+'CommutingLifts.LieVertices.Source.Elementary.ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.ordinary {G : Type} [Group G] [Fintype G] {p : ℕ} [hp : Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (R : Type) [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [CharZero R] {a : ℕ}
+  (ha : Flags.Flat.Shift.height p G = a + 1) : Nonempty (Higher.Series.Plain (h.translation R) p (a + 1) ↑p)
+'CommutingLifts.LieVertices.Source.Elementary.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.twisted {G : Type} [Group G] [Fintype G] {p : ℕ} [hp : Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (R : Type) [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [CharZero R] {a : ℕ}
+  (ha : Flags.Flat.Shift.height p G = a + 1) (χ : G →* Rˣ) (hn : χ ≠ 1) :
+  ∃ ζ,
+    ζ (Higher.PrimeLine.s p) ≠ 1 ∧
+      Nonempty
+        (Higher.Series.Twist (Higher.twistBy (h.translation R) χ) p a (Higher.Character.q ζ (Higher.PrimeLine.s p)))
+'CommutingLifts.LieVertices.Source.Elementary.twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.first {n : ℕ} (hn : 1 ≤ n) (H : Subgroup (Dynkin.Sn n)) :
+  Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) H) 1 ≃ₗ[ℤ]
+    LieLattice.SumAt fun q =>
+      Module.finrank (ZMod q) ↥(Higher.fixedSub (Norms.sub (Smith.lieRep (ZMod q) n) H)) -
+        Module.finrank ℚ ↥(Higher.fixedSub (Norms.sub (Smith.lieRep ℚ n) H))
+'CommutingLifts.LieVertices.LieLattice.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.young {n : ℕ} {D : Type} [Fintype D] [DecidableEq D] (hn : 1 ≤ n)
+  (f : Dynkin.Letter n → D) (a : D → ℕ) (ha : ∀ (d : D), {i | f i = d}.card = a d) :
+  Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) (Young.subgroup f)) 1 ≃ₗ[ℤ] LieLattice.SumAt (LieLattice.youngFormula a n)
+'CommutingLifts.LieVertices.LieLattice.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.composition {n : ℕ} {D : Type} [Fintype D] [DecidableEq D] (hn : 1 ≤ n)
+  (a : D → ℕ) (h : ∑ d, a d = n) :
+  ∃ f,
+    (∀ (d : D), {i | f i = d}.card = a d) ∧
+      Nonempty
+        (Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) (Young.subgroup f)) 1 ≃ₗ[ℤ]
+          LieLattice.SumAt (LieLattice.youngFormula a n))
+'CommutingLifts.LieVertices.LieLattice.composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.symmetric {n : ℕ} (hn : 1 ≤ n) :
+  Higher.GroupH (Smith.lieRep ℤ n) 1 ≃ₗ[ℤ] LieLattice.SumAt (LieLattice.powerIndicator n)
+'CommutingLifts.LieVertices.LieLattice.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.prime_power {n p : ℕ} (hp : Nat.Prime p) {k : ℕ} (hk : 0 < k) (h : n = p ^ k) :
+  Higher.GroupH (Smith.lieRep ℤ n) 1 ≃ₗ[ℤ] ZMod p
+'CommutingLifts.LieVertices.LieLattice.prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.not_prime_power {n : ℕ} (hn : 1 ≤ n)
+  (h : ∀ (q : Nat.Primes), ¬∃ j, 0 < j ∧ n = ↑q ^ j) : Subsingleton (Higher.GroupH (Smith.lieRep ℤ n) 1)
+'CommutingLifts.LieVertices.LieLattice.not_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.field_series {n p : ℕ} [Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  {I : Type} [Fintype I] {Q : I → Subgroup ↥T} (h : ∀ (i : I), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p)
+  (K : Type) [Field K] [CharP K p] (D : LieLattice.Form h K) :
+  Higher.Series.gen (Higher.Series.dim (Norms.sub (Smith.lieRep K n) T)) =
+    ∑ i, Higher.Series.P p (Flags.Flat.Shift.height p ↥(Q i))
+'CommutingLifts.LieVertices.LieLattice.field_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.collect_series {n p : ℕ} {T : Subgroup (Dynkin.Sn n)} {I : Type} [Fintype I]
+  {Q : I → Subgroup ↥T} (h : ∀ (i : I), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) :
+  ∑ i, Higher.Series.P p (Flags.Flat.Shift.height p ↥(Q i)) =
+    ∑ V ∈ Counting.classes p (↥T) (Dynkin.Letter n),
+      ↑(Counting.multiplicity Q V) * Higher.Series.P p (Flags.Flat.Shift.height p ↥V)
+'CommutingLifts.LieVertices.LieLattice.collect_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.frequency (p n : ℕ) [Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  (V : Subgroup ↥T) : ℕ
+'CommutingLifts.LieVertices.LieLattice.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.modular {n p : ℕ} [Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)} (K : Type)
+  [Field K] [CharP K p] (hn : 1 ≤ n) (ht : IsPGroup p ↥T) :
+  Higher.Series.gen (Higher.Series.dim (Norms.sub (Smith.lieRep K n) T)) =
+    ∑ V ∈ Counting.classes p (↥T) (Dynkin.Letter n),
+      ↑(LieLattice.frequency p n V) * Higher.Series.P p (Flags.Flat.Shift.height p ↥V)
+'CommutingLifts.LieVertices.LieLattice.modular' depends on axioms: [propext, Classical.choice, Quot.sound]

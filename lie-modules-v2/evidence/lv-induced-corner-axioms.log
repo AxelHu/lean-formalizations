@@ -1,0 +1,430 @@
+CommutingLifts.LieVertices.InducedCorner.Data (K : Type) [Field K] {G : Type} [Group G] (P H : Subgroup G)
+  (S D T : Type) [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] : Type
+'CommutingLifts.LieVertices.InducedCorner.Data' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.mk {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (le : P ≤ H) (π : ↥H →* D) (ker : ∀ (h : ↥H), π h = 1 ↔ ↑h ∈ P) (l : D → ↥H)
+  (lift_eq : ∀ (d : D), π (l d) = d) (σ : Representation K (↥H) S)
+  (extendsP : ∀ (p : ↥P) (s : S), (σ ((Subgroup.inclusion le) p)) s = (MonoidAlgebra.of K ↥P) p • s)
+  (τ : Representation K D T) (i : T →ₗ[K] D → K) (j : (D → K) →ₗ[K] T) (split : ∀ (t : T), j (i t) = t)
+  (move_i : ∀ (d : D) (t : T) (x : D), i ((τ d) t) x = i t (d⁻¹ * x))
+  (move_j : ∀ (d : D) (w : D → K), (j fun x => w (d⁻¹ * x)) = (τ d) (j w)) : InducedCorner.Data K P H S D T
+'CommutingLifts.LieVertices.InducedCorner.Data.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.le {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (self : InducedCorner.Data K P H S D T) : P ≤ H
+'CommutingLifts.LieVertices.InducedCorner.Data.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.π {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (self : InducedCorner.Data K P H S D T) : ↥H →* D
+'CommutingLifts.LieVertices.InducedCorner.Data.π' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.ker {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (self : InducedCorner.Data K P H S D T) (h : ↥H) : self.π h = 1 ↔ ↑h ∈ P
+'CommutingLifts.LieVertices.InducedCorner.Data.ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.l {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (self : InducedCorner.Data K P H S D T) : D → ↥H
+'CommutingLifts.LieVertices.InducedCorner.Data.l' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.lift_eq {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (self : InducedCorner.Data K P H S D T) (d : D) : self.π (self.l d) = d
+'CommutingLifts.LieVertices.InducedCorner.Data.lift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.σ {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (self : InducedCorner.Data K P H S D T) : Representation K (↥H) S
+'CommutingLifts.LieVertices.InducedCorner.Data.σ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.extendsP {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (self : InducedCorner.Data K P H S D T) (p : ↥P) (s : S) :
+  (self.σ ((Subgroup.inclusion ⋯) p)) s = (MonoidAlgebra.of K ↥P) p • s
+'CommutingLifts.LieVertices.InducedCorner.Data.extendsP' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.τ {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (self : InducedCorner.Data K P H S D T) : Representation K D T
+'CommutingLifts.LieVertices.InducedCorner.Data.τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.i {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (self : InducedCorner.Data K P H S D T) : T →ₗ[K] D → K
+'CommutingLifts.LieVertices.InducedCorner.Data.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.j {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (self : InducedCorner.Data K P H S D T) : (D → K) →ₗ[K] T
+'CommutingLifts.LieVertices.InducedCorner.Data.j' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.split {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (self : InducedCorner.Data K P H S D T) (t : T) : self.j (self.i t) = t
+'CommutingLifts.LieVertices.InducedCorner.Data.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.move_i {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (self : InducedCorner.Data K P H S D T) (d : D) (t : T) (x : D) :
+  self.i ((self.τ d) t) x = self.i t (d⁻¹ * x)
+'CommutingLifts.LieVertices.InducedCorner.Data.move_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.move_j {K : Type} [Field K] {G : Type} [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (self : InducedCorner.Data K P H S D T) (d : D) (w : D → K) :
+  (self.j fun x => w (d⁻¹ * x)) = (self.τ d) (self.j w)
+'CommutingLifts.LieVertices.InducedCorner.Data.move_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.tensorRep {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) :
+  Representation K (↥H) (TensorProduct K S T)
+'CommutingLifts.LieVertices.InducedCorner.Data.tensorRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.tensorRep_pure {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (h : ↥H) (s : S) (t : T) :
+  (A.tensorRep h) (s ⊗ₜ[K] t) = (A.σ h) s ⊗ₜ[K] (A.τ (A.π h)) t
+'CommutingLifts.LieVertices.InducedCorner.Data.tensorRep_pure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.value {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (F : ↥(Actual.indSpace K H A.tensorRep.asModule))
+  (g : G) : TensorProduct K S T
+'CommutingLifts.LieVertices.InducedCorner.Data.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.value_mul {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T)
+  (F : ↥(Actual.indSpace K H A.tensorRep.asModule)) (g : G) (h : ↥H) :
+  A.value F (g * ↑h) = (A.tensorRep h⁻¹) (A.value F g)
+'CommutingLifts.LieVertices.InducedCorner.Data.value_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.value_shift {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (z : G)
+  (F : ↥(Actual.indSpace K H A.tensorRep.asModule)) (g : G) : A.value (Actual.shift z F) g = A.value F (z⁻¹ * g)
+'CommutingLifts.LieVertices.InducedCorner.Data.value_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.tensor_cancel {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (h : ↥H) (u : TensorProduct K S T) :
+  (A.tensorRep h⁻¹) ((A.tensorRep h) u) = u
+'CommutingLifts.LieVertices.InducedCorner.Data.tensor_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.sigma_cancel {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (h : ↥H) (s : S) :
+  (A.σ h) ((A.σ h⁻¹) s) = s
+'CommutingLifts.LieVertices.InducedCorner.Data.sigma_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.map_inclusion {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (p : ↥P) :
+  A.π ((Subgroup.inclusion ⋯) p) = 1
+'CommutingLifts.LieVertices.InducedCorner.Data.map_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.contract {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (d : D) : TensorProduct K S T →ₗ[K] S
+'CommutingLifts.LieVertices.InducedCorner.Data.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.contract_pure {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (d : D) (s : S) (t : T) :
+  (A.contract d) (s ⊗ₜ[K] t) = A.i t d • s
+'CommutingLifts.LieVertices.InducedCorner.Data.contract_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.contract_move {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (h : ↥H) (d : D)
+  (u : TensorProduct K S T) : (A.contract d) ((A.tensorRep h) u) = (A.σ h) ((A.contract ((A.π h)⁻¹ * d)) u)
+'CommutingLifts.LieVertices.InducedCorner.Data.contract_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.contract_inclusion {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (p : ↥P) (u : TensorProduct K S T) :
+  (A.contract 1) ((A.tensorRep ((Subgroup.inclusion ⋯) p)) u) = (MonoidAlgebra.of K ↥P) p • (A.contract 1) u
+'CommutingLifts.LieVertices.InducedCorner.Data.contract_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.contract_lift {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (d : D) (u : TensorProduct K S T) :
+  (A.σ (A.l d)) ((A.contract 1) ((A.tensorRep (A.l d)⁻¹) u)) = (A.contract d) u
+'CommutingLifts.LieVertices.InducedCorner.Data.contract_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.atom {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [DecidableEq D] (d : D) : T
+'CommutingLifts.LieVertices.InducedCorner.Data.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.coeff {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [DecidableEq D] (d : D) : K
+'CommutingLifts.LieVertices.InducedCorner.Data.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.atom_move {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [DecidableEq D] (c d : D) :
+  (A.τ c) (A.atom d) = A.atom (c * d)
+'CommutingLifts.LieVertices.InducedCorner.Data.atom_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.resolve {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [DecidableEq D] [Fintype D] (t : T) :
+  ∑ d, A.i t d • A.atom d = t
+'CommutingLifts.LieVertices.InducedCorner.Data.resolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.tensor_resolve {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [DecidableEq D] [Fintype D]
+  (u : TensorProduct K S T) : ∑ d, (A.contract d) u ⊗ₜ[K] A.atom d = u
+'CommutingLifts.LieVertices.InducedCorner.Data.tensor_resolve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.transport {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (f : ↥(Actual.indSpace K P S)) (g : G)
+  (h : ↥H) : S
+'CommutingLifts.LieVertices.InducedCorner.Data.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.transport_right {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (f : ↥(Actual.indSpace K P S)) (g : G)
+  (h : ↥H) (p : ↥P) : A.transport f g (h * (Subgroup.inclusion ⋯) p) = A.transport f g h
+'CommutingLifts.LieVertices.InducedCorner.Data.transport_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.transport_eq {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (f : ↥(Actual.indSpace K P S)) (g : G)
+  {u v : ↥H} (he : A.π u = A.π v) : A.transport f g u = A.transport f g v
+'CommutingLifts.LieVertices.InducedCorner.Data.transport_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.transport_move {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (f : ↥(Actual.indSpace K P S)) (g : G)
+  (h : ↥H) (d : D) : (A.σ h) (A.transport f (g * ↑h) (A.l d)) = A.transport f g (A.l (A.π h * d))
+'CommutingLifts.LieVertices.InducedCorner.Data.transport_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.transport_shift {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (z : G) (f : ↥(Actual.indSpace K P S))
+  (g : G) (h : ↥H) : A.transport (Actual.shift z f) g h = A.transport f (z⁻¹ * g) h
+'CommutingLifts.LieVertices.InducedCorner.Data.transport_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.transport_lift {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (f : ↥(Actual.indSpace K P S)) (g : G)
+  (d : D) (h : ↥H) (he : A.π h = d) : A.transport f g (A.l d) = (A.σ h) (↑f (g * ↑h))
+'CommutingLifts.LieVertices.InducedCorner.Data.transport_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.assemble {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  (f : ↥(Actual.indSpace K P S)) (g : G) : TensorProduct K S T
+'CommutingLifts.LieVertices.InducedCorner.Data.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.assemble_add {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  (f f' : ↥(Actual.indSpace K P S)) (g : G) : A.assemble (f + f') g = A.assemble f g + A.assemble f' g
+'CommutingLifts.LieVertices.InducedCorner.Data.assemble_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.assemble_smul {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] (r : K)
+  (f : ↥(Actual.indSpace K P S)) (g : G) : A.assemble (r • f) g = r • A.assemble f g
+'CommutingLifts.LieVertices.InducedCorner.Data.assemble_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.assemble_move {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  (f : ↥(Actual.indSpace K P S)) (g : G) (h : ↥H) : (A.tensorRep h) (A.assemble f (g * ↑h)) = A.assemble f g
+'CommutingLifts.LieVertices.InducedCorner.Data.assemble_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.assemble_mul {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  (f : ↥(Actual.indSpace K P S)) (g : G) (h : ↥H) : A.assemble f (g * ↑h) = (A.tensorRep h⁻¹) (A.assemble f g)
+'CommutingLifts.LieVertices.InducedCorner.Data.assemble_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.descend {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] :
+  ↥(Actual.indSpace K P S) →ₗ[K] ↥(Actual.indSpace K H A.tensorRep.asModule)
+'CommutingLifts.LieVertices.InducedCorner.Data.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.value_descend {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  (f : ↥(Actual.indSpace K P S)) (g : G) : A.value (A.descend f) g = A.assemble f g
+'CommutingLifts.LieVertices.InducedCorner.Data.value_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.descend_shift {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] (z : G)
+  (f : ↥(Actual.indSpace K P S)) : A.descend (Actual.shift z f) = Actual.shift z (A.descend f)
+'CommutingLifts.LieVertices.InducedCorner.Data.descend_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.embed {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) :
+  ↥(Actual.indSpace K H A.tensorRep.asModule) →ₗ[K] ↥(Actual.indSpace K P S)
+'CommutingLifts.LieVertices.InducedCorner.Data.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.embed_apply {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T)
+  (F : ↥(Actual.indSpace K H A.tensorRep.asModule)) (g : G) : ↑(A.embed F) g = (A.contract 1) (A.value F g)
+'CommutingLifts.LieVertices.InducedCorner.Data.embed_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.embed_shift {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (z : G)
+  (F : ↥(Actual.indSpace K H A.tensorRep.asModule)) : A.embed (Actual.shift z F) = Actual.shift z (A.embed F)
+'CommutingLifts.LieVertices.InducedCorner.Data.embed_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.transport_embed {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T)
+  (F : ↥(Actual.indSpace K H A.tensorRep.asModule)) (g : G) (d : D) :
+  A.transport (A.embed F) g (A.l d) = (A.contract d) (A.value F g)
+'CommutingLifts.LieVertices.InducedCorner.Data.transport_embed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.descend_embed {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  (F : ↥(Actual.indSpace K H A.tensorRep.asModule)) : A.descend (A.embed F) = F
+'CommutingLifts.LieVertices.InducedCorner.Data.descend_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.embed_injective {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] :
+  Function.Injective ⇑A.embed
+'CommutingLifts.LieVertices.InducedCorner.Data.embed_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.descend_surjective {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] :
+  Function.Surjective ⇑A.descend
+'CommutingLifts.LieVertices.InducedCorner.Data.descend_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.proj {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] :
+  Module.End K ↥(Actual.indSpace K P S)
+'CommutingLifts.LieVertices.InducedCorner.Data.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.coeff_eq {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [DecidableEq D] (d : D) :
+  A.coeff d = A.i (A.j (Pi.single d 1)) 1
+'CommutingLifts.LieVertices.InducedCorner.Data.coeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.proj_apply {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  (f : ↥(Actual.indSpace K P S)) (g : G) : ↑(A.proj f) g = ∑ d, A.coeff d • (A.σ (A.l d)) (↑f (g * ↑(A.l d)))
+'CommutingLifts.LieVertices.InducedCorner.Data.proj_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.proj_apply_section {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] (r : D → ↥H)
+  (hr : ∀ (d : D), A.π (r d) = d) (f : ↥(Actual.indSpace K P S)) (g : G) :
+  ↑(A.proj f) g = ∑ d, A.coeff d • (A.σ (r d)) (↑f (g * ↑(r d)))
+'CommutingLifts.LieVertices.InducedCorner.Data.proj_apply_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.proj_shift {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] (z : G)
+  (f : ↥(Actual.indSpace K P S)) : A.proj (Actual.shift z f) = Actual.shift z (A.proj f)
+'CommutingLifts.LieVertices.InducedCorner.Data.proj_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.proj_embed {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  (F : ↥(Actual.indSpace K H A.tensorRep.asModule)) : A.proj (A.embed F) = A.embed F
+'CommutingLifts.LieVertices.InducedCorner.Data.proj_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.proj_proj {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  (f : ↥(Actual.indSpace K P S)) : A.proj (A.proj f) = A.proj f
+'CommutingLifts.LieVertices.InducedCorner.Data.proj_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.proj_idempotent {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] :
+  IsIdempotentElem A.proj
+'CommutingLifts.LieVertices.InducedCorner.Data.proj_idempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.range_eq {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] :
+  LinearMap.range A.proj = A.embed.range
+'CommutingLifts.LieVertices.InducedCorner.Data.range_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.mem_range_iff {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  {f : ↥(Actual.indSpace K P S)} : f ∈ LinearMap.range A.proj ↔ A.proj f = f
+'CommutingLifts.LieVertices.InducedCorner.Data.mem_range_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.shift_mem_range {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] (z : G)
+  {f : ↥(Actual.indSpace K P S)} (hf : f ∈ LinearMap.range A.proj) : Actual.shift z f ∈ LinearMap.range A.proj
+'CommutingLifts.LieVertices.InducedCorner.Data.shift_mem_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.rangeShift {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] (z : G)
+  (f : ↥(LinearMap.range A.proj)) : ↥(LinearMap.range A.proj)
+'CommutingLifts.LieVertices.InducedCorner.Data.rangeShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.rangeShift_val {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] (z : G)
+  (f : ↥(LinearMap.range A.proj)) : ↑(A.rangeShift z f) = Actual.shift z ↑f
+'CommutingLifts.LieVertices.InducedCorner.Data.rangeShift_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] :
+  ↥(LinearMap.range A.proj) ≃ₗ[K] ↥(Actual.indSpace K H A.tensorRep.asModule)
+'CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv_apply {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  (f : ↥(LinearMap.range A.proj)) : A.rangeEquiv f = A.descend ↑f
+'CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv_symm_apply {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  (F : ↥(Actual.indSpace K H A.tensorRep.asModule)) : ↑(A.rangeEquiv.symm F) = A.embed F
+'CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv_shift {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] (z : G)
+  (f : ↥(LinearMap.range A.proj)) : A.rangeEquiv (A.rangeShift z f) = Actual.shift z (A.rangeEquiv f)
+'CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv_symm_shift {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] (z : G)
+  (F : ↥(Actual.indSpace K H A.tensorRep.asModule)) :
+  A.rangeEquiv.symm (Actual.shift z F) = A.rangeShift z (A.rangeEquiv.symm F)
+'CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv_symm_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv_proj {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  (f : ↥(Actual.indSpace K P S)) : A.rangeEquiv ((LinearMap.rangeRestrict A.proj) f) = A.descend f
+'CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv_proj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv_value {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  (f : ↥(LinearMap.range A.proj)) (g : G) :
+  A.value (A.rangeEquiv f) g = ∑ d, (A.σ (A.l d)) (↑↑f (g * ↑(A.l d))) ⊗ₜ[K] A.atom d
+'CommutingLifts.LieVertices.InducedCorner.Data.rangeEquiv_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.cosetEquiv {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) :
+  ↥(Actual.indSpace K H A.tensorRep.asModule) ≃ₗ[K] G ⧸ H → TensorProduct K S T
+'CommutingLifts.LieVertices.InducedCorner.Data.cosetEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.induced_finrank {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Finite (G ⧸ H)] :
+  Module.finrank K ↥(Actual.indSpace K H A.tensorRep.asModule) = H.index * (Module.finrank K S * Module.finrank K T)
+'CommutingLifts.LieVertices.InducedCorner.Data.induced_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.range_finrank {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Finite (G ⧸ H)] [Fintype D]
+  [DecidableEq D] : Module.finrank K ↥(LinearMap.range A.proj) = H.index * (Module.finrank K S * Module.finrank K T)
+'CommutingLifts.LieVertices.InducedCorner.Data.range_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.InducedCorner.Data.range_finrank_card {K G : Type} [Field K] [Group G] {P H : Subgroup G}
+  {S D T : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  [Group D] [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D]
+  [Fintype (G ⧸ H)] :
+  Module.finrank K ↥(LinearMap.range A.proj) = Fintype.card (G ⧸ H) * (Module.finrank K S * Module.finrank K T)
+'CommutingLifts.LieVertices.InducedCorner.Data.range_finrank_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

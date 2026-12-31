@@ -1,0 +1,46 @@
+CommutingLifts.LieVertices.Flags.Send.differential {D : Type} [PartialOrder D] {l r : D} {E : Type} [PartialOrder E]
+  {u v : E} (f : D ↪o E) (fl : f l = u) (fr : f r = v) (K : Type) [Field K] (x y : Flags.Chain l r) :
+  Flags.coboundary K u v (Flags.Send.send f fl fr x) (Flags.Send.send f fl fr y) = Flags.coboundary K l r x y
+'CommutingLifts.LieVertices.Flags.Send.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Send.range {D : Type} [PartialOrder D] {l r : D} {E : Type} [PartialOrder E] {u v : E}
+  (f : D ↪o E) (fl : f l = u) (fr : f r = v) (y : Flags.Chain u v) (h : ∀ i ∈ ↑y, ∃ a, f a = i) :
+  ∃ x, Flags.Send.send f fl fr x = y
+'CommutingLifts.LieVertices.Flags.Send.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Send.single {D : Type} [PartialOrder D] {l r : D} {E : Type} [PartialOrder E] {u v : E}
+  (f : D ↪o E) (fl : f l = u) (fr : f r = v) (full : ∀ (i : E), u ≤ i → i ≤ v → ∃ a, f a = i) (a : Flags.Rule l r)
+  {n : ℤ} (h : a.Single n) : (Flags.Send.rule f fl fr full a).Single n
+'CommutingLifts.LieVertices.Flags.Send.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Send.biject {D : Type} [PartialOrder D] {l r : D} {E : Type} [PartialOrder E] {u v : E}
+  (f : D ↪o E) (fl : f l = u) (fr : f r = v) (full : ∀ (i : E), u ≤ i → i ≤ v → ∃ a, f a = i) (a : Flags.Rule l r) :
+  a.cells ≃ (Flags.Send.rule f fl fr full a).cells
+'CommutingLifts.LieVertices.Flags.Send.biject' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Symmetry.fixes_flag {D G : Type} [Group G] [Lattice D] [BoundedOrder D]
+  [Flags.Symmetry G D] (g : G) (x : Flags.Full D) : g • x = x ↔ ∀ i ∈ ↑x, (Flags.Symmetry.relabel g) i = i
+'CommutingLifts.LieVertices.Flags.Symmetry.fixes_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Symmetry.fixed {G : Type} [Group G] (P : Subgroup G) (D : Type) [Lattice D]
+  [BoundedOrder D] [Flags.Symmetry G D] :
+  Flags.Full ↥(Flags.Symmetry.stable P D) ≃ ↑(MulAction.fixedPoints (↥P) (Flags.Full D))
+'CommutingLifts.LieVertices.Flags.Symmetry.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Symmetry.fixed_matrix {D G : Type} [Group G] [Lattice D] [BoundedOrder D]
+  [Flags.Symmetry G D] (P : Subgroup G) (K : Type) [Field K] (x y : Flags.Full ↥(Flags.Symmetry.stable P D)) :
+  Flags.coboundary K ⊥ ⊤ ↑((Flags.Symmetry.fixed P D) x) ↑((Flags.Symmetry.fixed P D) y) = Flags.coboundary K ⊥ ⊤ x y
+'CommutingLifts.LieVertices.Flags.Symmetry.fixed_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Morse.Matching.transfer {X Y K : Type} [Field K] {w : X → ℤ} {v : Y → ℤ} {d : Matrix X X K}
+  {e : Matrix Y Y K} {n : ℤ} (a : Morse.Matching w d n) (f : X ≃ Y) (hw : ∀ (i : X), v (f i) = w i)
+  (hd : ∀ (i j : X), e (f i) (f j) = d i j) : Morse.Matching v e n
+'CommutingLifts.LieVertices.Morse.Matching.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Morse.Matching.transfer_critical {X Y K : Type} [Field K] {w : X → ℤ} {v : Y → ℤ}
+  {d : Matrix X X K} {e : Matrix Y Y K} {n : ℤ} (a : Morse.Matching w d n) (f : X ≃ Y) (hw : ∀ (i : X), v (f i) = w i)
+  (hd : ∀ (i j : X), e (f i) (f j) = d i j) (x : X) : (a.transfer f hw hd).Critical (f x) ↔ a.Critical x
+'CommutingLifts.LieVertices.Morse.Matching.transfer_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Symmetry.restricted_matching {D G : Type} [Group G] [Lattice D] [BoundedOrder D]
+  [Flags.Symmetry G D] (K : Type) [Field K] {Q : Subgroup G} (a : Flags.Rule ⊥ ⊤) {n : ℤ} (ha : a.Single n) :
+  Morse.Matching (fun i => -Flags.rank ↑i) (FlagAction.restriction Q (Flags.Symmetry.mat D K)) (-n)
+'CommutingLifts.LieVertices.Flags.Symmetry.restricted_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Symmetry.comparison {D G : Type} [Group G] [Lattice D] [BoundedOrder D]
+  [Flags.Symmetry G D] [Fintype D] {P : Subgroup G} (K : Type) [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : IsPGroup p ↥P) [Fintype G] (loc : ∀ Q ≤ P, Flags.Symmetry.Admits ↥(Flags.Symmetry.stable Q D)) :
+  Nonempty (Actual.Model K P (FlagAction.outer ⋯ ⋯).asModule (FlagAction.inner hp ⋯ ⋯).asModule)
+'CommutingLifts.LieVertices.Flags.Symmetry.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

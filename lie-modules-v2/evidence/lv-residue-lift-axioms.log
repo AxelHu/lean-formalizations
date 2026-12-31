@@ -1,0 +1,208 @@
+CommutingLifts.LieVertices.HomotopyLift.Z {R X : Type} [CommRing R] [Fintype X] (d : Matrix X X R) : Submodule R (X → R)
+'CommutingLifts.LieVertices.HomotopyLift.Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.boundaries {R X : Type} [CommRing R] [Fintype X] (d : Matrix X X R) :
+  Submodule R ↥(HomotopyLift.Z d)
+'CommutingLifts.LieVertices.HomotopyLift.boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.H {R X : Type} [CommRing R] [Fintype X] (d : Matrix X X R) : Type
+'CommutingLifts.LieVertices.HomotopyLift.H' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.q {R X : Type} [CommRing R] [Fintype X] (d : Matrix X X R) :
+  ↥(HomotopyLift.Z d) →ₗ[R] HomotopyLift.H d
+'CommutingLifts.LieVertices.HomotopyLift.q' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.closes {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) (x : X → R) :
+  r.mulVec x ∈ HomotopyLift.Z d
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.sectionMap {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) : HomotopyLift.H d →ₗ[R] X → R
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.sectionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.proj {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) : (X → R) →ₗ[R] HomotopyLift.H d
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.section_at {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) (v : ↥(HomotopyLift.Z d)) :
+  c.sectionMap ((HomotopyLift.q d) v) = r.mulVec ↑v
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.section_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.proj_at {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) (x : X → R) :
+  c.proj x = (HomotopyLift.q d) ⟨r.mulVec x, ⋯⟩
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.proj_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.on_cycles {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) (v : ↥(HomotopyLift.Z d)) :
+  c.proj ↑v = (HomotopyLift.q d) v
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.on_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.left {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) (x : HomotopyLift.H d) :
+  c.proj (c.sectionMap x) = x
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.onto {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) : Function.Surjective ⇑c.proj
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.projective {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) : Module.Projective R (HomotopyLift.H d)
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.projective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.finite {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) : Module.Finite R (HomotopyLift.H d)
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.free {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) [IsLocalRing R] :
+  Module.Free R (HomotopyLift.H d)
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.entries {R X : Type} [CommRing R] (S : Type) [CommRing S] [Algebra R S] :
+  (X → R) →ₗ[R] X → S
+'CommutingLifts.LieVertices.HomotopyLift.entries' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.over {R X : Type} [CommRing R] [Fintype X] [DecidableEq X] (S : Type)
+  [CommRing S] [Algebra R S] (d : Matrix X X R) : Matrix X X S
+'CommutingLifts.LieVertices.HomotopyLift.over' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.mul_vector {R X : Type} [CommRing R] [Fintype X] [DecidableEq X] (S : Type)
+  [CommRing S] [Algebra R S] (d : Matrix X X R) (x : X → R) :
+  (HomotopyLift.over S d).mulVec ((HomotopyLift.entries S) x) = (HomotopyLift.entries S) (d.mulVec x)
+'CommutingLifts.LieVertices.HomotopyLift.mul_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.onZ {R X : Type} [CommRing R] [Fintype X] [DecidableEq X] (S : Type)
+  [CommRing S] [Algebra R S] (d : Matrix X X R) : ↥(HomotopyLift.Z d) →ₗ[R] ↥(HomotopyLift.Z (HomotopyLift.over S d))
+'CommutingLifts.LieVertices.HomotopyLift.onZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.onH {R X : Type} [CommRing R] [Fintype X] [DecidableEq X] (S : Type)
+  [CommRing S] [Algebra R S] (d : Matrix X X R) : HomotopyLift.H d →ₗ[R] HomotopyLift.H (HomotopyLift.over S d)
+'CommutingLifts.LieVertices.HomotopyLift.onH' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.onH_at {R X : Type} [CommRing R] [Fintype X] {d : Matrix X X R} [DecidableEq X]
+  (S : Type) [CommRing S] [Algebra R S] (v : ↥(HomotopyLift.Z d)) :
+  (HomotopyLift.onH S d) ((HomotopyLift.q d) v) = (HomotopyLift.q (HomotopyLift.over S d)) ((HomotopyLift.onZ S d) v)
+'CommutingLifts.LieVertices.HomotopyLift.onH_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.section_base {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ}
+  [Fintype X] {d r : Matrix X X R} [DecidableEq X] (S : Type) [CommRing S] [Algebra R S]
+  (c : HomotopyLift.Contraction w d n r) (x : HomotopyLift.H d) :
+  ⋯.sectionMap ((HomotopyLift.onH S d) x) = (HomotopyLift.entries S) (c.sectionMap x)
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.section_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.proj_base {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (S : Type) [CommRing S] [Algebra R S] (c : HomotopyLift.Contraction w d n r)
+  (x : X → R) : ⋯.proj ((HomotopyLift.entries S) x) = (HomotopyLift.onH S d) (c.proj x)
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.proj_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.base {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (S : Type) [CommRing S] [Algebra R S] (c : HomotopyLift.Contraction w d n r) :
+  IsBaseChange S (HomotopyLift.onH S d)
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.rotate {X G : Type} [Group G] [MulAction G X] (R : Type) [CommRing R] (g : G) :
+  Module.End R (X → R)
+'CommutingLifts.LieVertices.HomotopyLift.rotate' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.rotation {R X : Type} [CommRing R] [Fintype X] {d : Matrix X X R} {G : Type}
+  [Group G] [MulAction G X] (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) (g : G) (x : X → R) :
+  d.mulVec ((HomotopyLift.rotate R g) x) = (HomotopyLift.rotate R g) (d.mulVec x)
+'CommutingLifts.LieVertices.HomotopyLift.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.move {R X : Type} [CommRing R] [Fintype X] {d : Matrix X X R} {G : Type}
+  [Group G] [MulAction G X] (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) (g : G) :
+  Module.End R ↥(HomotopyLift.Z d)
+'CommutingLifts.LieVertices.HomotopyLift.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.action {R X : Type} [CommRing R] [Fintype X] {d : Matrix X X R} {G : Type}
+  [Group G] [MulAction G X] (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) :
+  Representation R G (HomotopyLift.H d)
+'CommutingLifts.LieVertices.HomotopyLift.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.action_at {R X : Type} [CommRing R] [Fintype X] {d : Matrix X X R} {G : Type}
+  [Group G] [MulAction G X] (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) (g : G) (v : ↥(HomotopyLift.Z d)) :
+  ((HomotopyLift.action hd) g) ((HomotopyLift.q d) v) = (HomotopyLift.q d) ((HomotopyLift.move hd g) v)
+'CommutingLifts.LieVertices.HomotopyLift.action_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.over_stable {R X : Type} [CommRing R] [Fintype X] {d : Matrix X X R} {G : Type}
+  [Group G] [MulAction G X] (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) [DecidableEq X] (S : Type)
+  [CommRing S] [Algebra R S] (g : G) (i j : X) : HomotopyLift.over S d (g • i) (g • j) = HomotopyLift.over S d i j
+'CommutingLifts.LieVertices.HomotopyLift.over_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.move_base {R X : Type} [CommRing R] [Fintype X] {d : Matrix X X R} {G : Type}
+  [Group G] [MulAction G X] (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) [DecidableEq X] (S : Type)
+  [CommRing S] [Algebra R S] (g : G) (v : HomotopyLift.H d) :
+  (HomotopyLift.onH S d) (((HomotopyLift.action hd) g) v) = ((HomotopyLift.action ⋯) g) ((HomotopyLift.onH S d) v)
+'CommutingLifts.LieVertices.HomotopyLift.move_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell (G R X : Type) [CommRing R] [Group G] [Fintype X] [DecidableEq X]
+  [MulAction G X] : Type
+'CommutingLifts.LieVertices.HomotopyLift.Cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.rep {R X G : Type} [CommRing R] [Group G] [Fintype X] [DecidableEq X]
+  [MulAction G X] (a : HomotopyLift.Cell G R X) : Representation R G (HomotopyLift.H a.d)
+'CommutingLifts.LieVertices.HomotopyLift.Cell.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.system {R X G : Type} [CommRing R] [Group G] [Fintype X] [DecidableEq X]
+  [MulAction G X] (a : HomotopyLift.Cell G R X) (S : Type) [Field S] [Algebra R S] : Box.System G S X
+'CommutingLifts.LieVertices.HomotopyLift.Cell.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.realize {X G : Type} [Group G] [Fintype X] [DecidableEq X] [MulAction G X]
+  {S : Type} [Field S] (b : Box.System G S X) : OrbitRank.Affords b (HomotopyLift.action ⋯)
+'CommutingLifts.LieVertices.HomotopyLift.Cell.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.identification {R X G : Type} [CommRing R] [Group G] [Fintype X]
+  [DecidableEq X] [MulAction G X] (a : HomotopyLift.Cell G R X) (S : Type) [Field S] [Algebra R S] :
+  OrbitRank.Affords (a.system S) (HomotopyLift.action ⋯)
+'CommutingLifts.LieVertices.HomotopyLift.Cell.identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.contraction {R X G : Type} [CommRing R] [Group G] [Fintype X]
+  [DecidableEq X] [MulAction G X] (a : HomotopyLift.Cell G R X) {K : Type} [Field K] [Algebra R K]
+  [IsLocalHom (algebraMap R K)] (hf : Function.Surjective ⇑(algebraMap R K)) {n : ℤ}
+  (hc : Cancellation.Concentrated a.w (HomotopyLift.over K a.d) n) :
+  ∃ r, HomotopyLift.Contraction a.w a.d n r ∧ IsIdempotentElem r
+'CommutingLifts.LieVertices.HomotopyLift.Cell.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.regular {R X G : Type} [CommRing R] [Group G] [Fintype X] [DecidableEq X]
+  [MulAction G X] (a : HomotopyLift.Cell G R X) {K : Type} [Field K] [Algebra R K] [IsLocalHom (algebraMap R K)]
+  (hf : Function.Surjective ⇑(algebraMap R K)) {n : ℤ} (hc : Cancellation.Concentrated a.w (HomotopyLift.over K a.d) n)
+  [IsLocalRing R] : Module.Free R (HomotopyLift.H a.d) ∧ Module.Finite R (HomotopyLift.H a.d)
+'CommutingLifts.LieVertices.HomotopyLift.Cell.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.arbitrary {R X G : Type} [CommRing R] [Group G] [Fintype X] [DecidableEq X]
+  [MulAction G X] (a : HomotopyLift.Cell G R X) {K : Type} [Field K] [Algebra R K] [IsLocalHom (algebraMap R K)]
+  (hf : Function.Surjective ⇑(algebraMap R K)) {n : ℤ} (hc : Cancellation.Concentrated a.w (HomotopyLift.over K a.d) n)
+  (S : Type) [CommRing S] [Algebra R S] : IsBaseChange S (HomotopyLift.onH S a.d)
+'CommutingLifts.LieVertices.HomotopyLift.Cell.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.concentrated {R X G : Type} [CommRing R] [Group G] [Fintype X]
+  [DecidableEq X] [MulAction G X] (a : HomotopyLift.Cell G R X) {K : Type} [Field K] [Algebra R K]
+  [IsLocalHom (algebraMap R K)] (hf : Function.Surjective ⇑(algebraMap R K)) {n : ℤ}
+  (hc : Cancellation.Concentrated a.w (HomotopyLift.over K a.d) n) (S : Type) [Field S] [Algebra R S] :
+  Cancellation.Concentrated (a.system S).w (a.system S).d n
+'CommutingLifts.LieVertices.HomotopyLift.Cell.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.residue {X G : Type} [Group G] [Fintype X] [DecidableEq X] [MulAction G X]
+  {p : ℕ} [Fact (Nat.Prime p)] (a : HomotopyLift.Cell G (Smith.Zp p) X) : Box.System G (ZMod p) X
+'CommutingLifts.LieVertices.HomotopyLift.Cell.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.special {X G : Type} [Group G] [Fintype X] [DecidableEq X] [MulAction G X]
+  {p : ℕ} [Fact (Nat.Prime p)] (a : HomotopyLift.Cell G (Smith.Zp p) X) :
+  Representation (ZMod p) G (HomotopyLift.H (HomotopyLift.over (ZMod p) a.d))
+'CommutingLifts.LieVertices.HomotopyLift.Cell.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.fiber {X G : Type} [Group G] [Fintype X] [DecidableEq X] [MulAction G X]
+  {p : ℕ} [Fact (Nat.Prime p)] (a : HomotopyLift.Cell G (Smith.Zp p) X) (S : Type) [Field S] [Algebra (Smith.Zp p) S]
+  {n : ℤ} (h : a.residue.At ⊥ n) : Descent.Fiber a.rep (HomotopyLift.action ⋯) (HomotopyLift.onH S a.d)
+'CommutingLifts.LieVertices.HomotopyLift.Cell.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.lift {X G : Type} [Group G] [Fintype X] [DecidableEq X] [MulAction G X]
+  {p : ℕ} [Fact (Nat.Prime p)] (a : HomotopyLift.Cell G (Smith.Zp p) X) {Y : Type} [Fintype Y] [DecidableEq Y]
+  [MulAction G Y] [Fintype G] (gp : IsPGroup p G) (b : HomotopyLift.Cell G (Smith.Zp p) Y) {s : Subgroup G → ℤ}
+  (h : ∀ (P : Subgroup G), a.residue.At P (s P) ∧ b.residue.At P (s P))
+  (u : HomotopyLift.H (HomotopyLift.over (ZMod p) a.d) →ₗ[ZMod p] HomotopyLift.H (HomotopyLift.over (ZMod p) b.d))
+  (hu : u ∈ MapLift.hom a.special b.special) :
+  ∃ z ∈ MapLift.hom a.rep b.rep,
+    ∀ (x : HomotopyLift.H a.d), u ((HomotopyLift.onH (ZMod p) a.d) x) = (HomotopyLift.onH (ZMod p) b.d) (z x)
+'CommutingLifts.LieVertices.HomotopyLift.Cell.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.equiv {X G : Type} [Group G] [Fintype X] [DecidableEq X] [MulAction G X]
+  {p : ℕ} [Fact (Nat.Prime p)] (a : HomotopyLift.Cell G (Smith.Zp p) X) {Y : Type} [Fintype Y] [DecidableEq Y]
+  [MulAction G Y] [Fintype G] (gp : IsPGroup p G) (b : HomotopyLift.Cell G (Smith.Zp p) Y) {s : Subgroup G → ℤ}
+  (h : ∀ (P : Subgroup G), a.residue.At P (s P) ∧ b.residue.At P (s P))
+  (u : HomotopyLift.H (HomotopyLift.over (ZMod p) a.d) ≃ₗ[ZMod p] HomotopyLift.H (HomotopyLift.over (ZMod p) b.d))
+  (hu : ↑u ∈ MapLift.hom a.special b.special) :
+  ∃ z,
+    ↑z ∈ MapLift.hom a.rep b.rep ∧
+      ∀ (x : HomotopyLift.H a.d), u ((HomotopyLift.onH (ZMod p) a.d) x) = (HomotopyLift.onH (ZMod p) b.d) (z x)
+'CommutingLifts.LieVertices.HomotopyLift.Cell.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.graded {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) (hd : HomotopyLift.Degree w (-1) d) :
+  ∃ h, HomotopyLift.Degree w 1 h ∧ r + (d * h + h * d) = 1
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.supported {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) (v : HomotopyLift.H d) (i : X)
+  (e : w i ≠ n) : c.sectionMap v i = 0
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.elsewhere {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  {d r : Matrix X X R} [DecidableEq X] (c : HomotopyLift.Contraction w d n r) (v : ↥(HomotopyLift.Z d))
+  (hv : ∀ (i : X), w i = n → ↑v i = 0) : ↑v ∈ d.mulVecLin.range
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.elsewhere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.rational (p : ℕ) [Fact (Nat.Prime p)] : Algebra (Smith.Zp p) ℚ
+'CommutingLifts.LieVertices.HomotopyLift.Cell.rational' depends on axioms: [propext, Classical.choice, Quot.sound]

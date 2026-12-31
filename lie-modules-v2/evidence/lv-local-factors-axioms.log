@@ -1,0 +1,55 @@
+CommutingLifts.LieVertices.Flags.Chart.upper {D P : Type} [Lattice D] [OrderTop D] [Group P] {l : D}
+  (c : Flags.Chart P l) (free : c.sub l = ⊥) : Subgroup P ↪o D
+'CommutingLifts.LieVertices.Flags.Chart.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Chart.unique {D P : Type} [Lattice D] [OrderTop D] [Group P] {l : D}
+  (c : Flags.Chart P l) (free : c.sub l = ⊥) {y : D} (hy : l ≤ y) (V : Subgroup P) (h : c.sub y = V) :
+  (c.upper free) V = y
+'CommutingLifts.LieVertices.Flags.Chart.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.free_block {G X : Type} [Group G] [MulAction G X] {P : Subgroup G} {p : ℕ}
+  (a : X) (support : Flags.Partition.Supported P X p) (y : Flags.Partition.Sections P X) :
+  (Flags.Partition.chart a y).sub ↑y = ⊥
+'CommutingLifts.LieVertices.Flags.Partition.free_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.independent {G X : Type} [Group G] [MulAction G X] {P : Subgroup G} (a : X)
+  (y : Flags.Partition.Sections P X) (s : Flags.Partition.Inv P X) (hs : ↑y ≤ s) (ab : ∀ (g h : ↥P), g * h = h * g)
+  (b : X) : Flags.Partition.block a s = Flags.Partition.block b s
+'CommutingLifts.LieVertices.Flags.Partition.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Complement.uniform {D : Type} [Lattice D] [Fintype D] {l z r : D} {K : Type} [Field K]
+  (hl : l ≤ z) (hr : z ≤ r) (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t)
+  (A : (y : Flags.Complement l z r) → Flags.Rule l ↑y) (B : (y : Flags.Complement l z r) → Flags.Rule (↑y) r)
+  {t : Flags.Complement l z r → ℤ} {n : ℤ} (ha : ∀ (y : Flags.Complement l z r), (A y).Single (t y))
+  (hb : ∀ (y : Flags.Complement l z r), (B y).Single (n - t y)) {U V : Type} [AddCommGroup U] [Module K U]
+  [AddCommGroup V] [Module K V] (a : (y : Flags.Complement l z r) → U ≃ₗ[K] Flags.Cut.H K l ↑y)
+  (b : (y : Flags.Complement l z r) → V ≃ₗ[K] Flags.Cut.H K (↑y) r) :
+  ∃ e,
+    ∀ (y : Flags.Complement l z r) (x : U) (v : V), e (Pi.single y (x ⊗ₜ[K] v)) = (Flags.Cut.pair ((a y) x)) ((b y) v)
+'CommutingLifts.LieVertices.Flags.Complement.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.factors {G X : Type} [Group G] [MulAction G X] {P : Subgroup G} {p : ℕ}
+  [Fintype X] [Fintype G] (K : Type) [Field K] [Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) (a : X)
+  (s : Flags.Partition.Supported P X p) :
+  ∃ e,
+    ∀ (y : Flags.Partition.Sections P X) (x : Flags.Partition.OrbitCoh K P X) (v : Flags.Partition.Building K ↥P),
+      e (Pi.single y (x ⊗ₜ[K] v)) =
+        (Flags.Cut.pair ((Flags.Partition.leftSide K y) x)) ((Flags.Partition.rightSide K a s y) v)
+'CommutingLifts.LieVertices.Flags.Partition.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.conjugation {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  (g : ↥(NormGroup P)) (h : ↥P) (x : X) : (P.normalizerMonoidHom g) h • ↑g • x = ↑g • h • x
+'CommutingLifts.LieVertices.Flags.Partition.Normal.conjugation' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.slots {G : Type} [Group G] (P : Subgroup G) (X : Type)
+  [MulAction G X] : ↥(NormGroup P) →* Equiv.Perm (Flags.Partition.Index P X)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.permute {G : Type} [Group G] (P : Subgroup G) (X : Type)
+  [MulAction G X] : ↥(NormGroup P) →* Equiv.Perm (Flags.Partition.Sections P X)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.onLower {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  (g : ↥(NormGroup P)) (y : Flags.Partition.Sections P X) (v : Setoid (Flags.Partition.Index P X)) :
+  (Flags.Partition.Normal.stable X g) ((Flags.Partition.lower y) v) =
+    (Flags.Partition.lower (((Flags.Partition.Normal.permute P X) g) y))
+      ((Flags.Partition.translate ((Flags.Partition.Normal.slots P X) g)) v)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.onLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.onUpper {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  {p : ℕ} (g : ↥(NormGroup P)) (y : Flags.Partition.Sections P X) (a : X) (s : Flags.Partition.Supported P X p)
+  (V : Subgroup ↥P) :
+  (Flags.Partition.Normal.stable X g) ((Flags.Partition.upper a s y) V) =
+    (Flags.Partition.upper a s (((Flags.Partition.Normal.permute P X) g) y))
+      ((Flags.Partition.Normal.onSubgroups (P.normalizerMonoidHom g)) V)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.onUpper' depends on axioms: [propext, Classical.choice, Quot.sound]

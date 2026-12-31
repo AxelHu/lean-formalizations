@@ -1,0 +1,159 @@
+CommutingLifts.LieVertices.Packed.Tab5p5r5.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab5p5r5.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab5p5r5.generators : List (Packed.Mat (ZMod 5) 1)
+'CommutingLifts.LieVertices.Packed.Tab5p5r5.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r5.g (i : ℕ) : Packed.Mat (ZMod 5) 1
+'CommutingLifts.LieVertices.Packed.Tab5p5r5.g' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r5.q : Packed.Factors (Packed.Mat (ZMod 5) 1)
+'CommutingLifts.LieVertices.Packed.Tab5p5r5.q' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r5.s : Packed.Seed (Packed.Mat (ZMod 5) 1)
+'CommutingLifts.LieVertices.Packed.Tab5p5r5.s' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r5.adjacent : Packed.coxeter (Packed.modular 5 1) 1 5 Packed.Tab5p5r5.g = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r5.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r5.tip :
+  Packed.Tab5p5r5.s.test (Packed.modular 5 1) 1 5 Packed.Tab5p5r5.g
+      (Packed.columns (Packed.modular 5 1) 1 Packed.Tab5p5r5.g Packed.Tab5p5r5.u.profile 5) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab5p5r5.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r5.rk :
+  Packed.Tab5p5r5.q.test (Packed.modular 5 1) 1 0 (Packed.ds (Packed.modular 5 1) 1 Packed.Tab5p5r5.g 4) = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r5.rk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r5.zero :
+  Packed.Tab5p5r5.u.missing.all (Packed.absent (Packed.modular 5 1) 1 5 Packed.Tab5p5r5.g) = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r5.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r5.ok (K : Type) [Field K] [CharP K 5] :
+  Packed.Entry.Correct K 5 Packed.Tab5p5r5.u
+'CommutingLifts.LieVertices.Packed.Tab5p5r5.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r41.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab5p5r41.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab5p5r41.generators : List (Packed.Mat (ZMod 5) 3)
+'CommutingLifts.LieVertices.Packed.Tab5p5r41.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r41.g (i : ℕ) : Packed.Mat (ZMod 5) 3
+'CommutingLifts.LieVertices.Packed.Tab5p5r41.g' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r41.q : Packed.Factors (Packed.Mat (ZMod 5) 3)
+'CommutingLifts.LieVertices.Packed.Tab5p5r41.q' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r41.s : Packed.Seed (Packed.Mat (ZMod 5) 3)
+'CommutingLifts.LieVertices.Packed.Tab5p5r41.s' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r41.adjacent : Packed.coxeter (Packed.modular 5 3) 3 5 Packed.Tab5p5r41.g = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r41.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r41.tip :
+  Packed.Tab5p5r41.s.test (Packed.modular 5 3) 3 5 Packed.Tab5p5r41.g
+      (Packed.columns (Packed.modular 5 3) 3 Packed.Tab5p5r41.g Packed.Tab5p5r41.u.profile 5) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab5p5r41.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r41.rk :
+  Packed.Tab5p5r41.q.test (Packed.modular 5 3) 3 0 (Packed.ds (Packed.modular 5 3) 3 Packed.Tab5p5r41.g 4) = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r41.rk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r41.zero :
+  Packed.Tab5p5r41.u.missing.all (Packed.absent (Packed.modular 5 3) 3 5 Packed.Tab5p5r41.g) = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r41.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r41.ok (K : Type) [Field K] [CharP K 5] :
+  Packed.Entry.Correct K 5 Packed.Tab5p5r41.u
+'CommutingLifts.LieVertices.Packed.Tab5p5r41.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r32.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab5p5r32.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab5p5r32.generators : List (Packed.Mat (ZMod 5) 5)
+'CommutingLifts.LieVertices.Packed.Tab5p5r32.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r32.g (i : ℕ) : Packed.Mat (ZMod 5) 5
+'CommutingLifts.LieVertices.Packed.Tab5p5r32.g' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r32.q : Packed.Factors (Packed.Mat (ZMod 5) 5)
+'CommutingLifts.LieVertices.Packed.Tab5p5r32.q' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r32.s : Packed.Seed (Packed.Mat (ZMod 5) 5)
+'CommutingLifts.LieVertices.Packed.Tab5p5r32.s' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r32.adjacent : Packed.coxeter (Packed.modular 5 5) 5 5 Packed.Tab5p5r32.g = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r32.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r32.tip :
+  Packed.Tab5p5r32.s.test (Packed.modular 5 5) 5 5 Packed.Tab5p5r32.g
+      (Packed.columns (Packed.modular 5 5) 5 Packed.Tab5p5r32.g Packed.Tab5p5r32.u.profile 5) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab5p5r32.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r32.rk :
+  Packed.Tab5p5r32.q.test (Packed.modular 5 5) 5 1 (Packed.ds (Packed.modular 5 5) 5 Packed.Tab5p5r32.g 4) = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r32.rk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r32.zero :
+  Packed.Tab5p5r32.u.missing.all (Packed.absent (Packed.modular 5 5) 5 5 Packed.Tab5p5r32.g) = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r32.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r32.ok (K : Type) [Field K] [CharP K 5] :
+  Packed.Entry.Correct K 5 Packed.Tab5p5r32.u
+'CommutingLifts.LieVertices.Packed.Tab5p5r32.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r311.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab5p5r311.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab5p5r311.generators : List (Packed.Mat (ZMod 5) 3)
+'CommutingLifts.LieVertices.Packed.Tab5p5r311.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r311.g (i : ℕ) : Packed.Mat (ZMod 5) 3
+'CommutingLifts.LieVertices.Packed.Tab5p5r311.g' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r311.q : Packed.Factors (Packed.Mat (ZMod 5) 3)
+'CommutingLifts.LieVertices.Packed.Tab5p5r311.q' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r311.s : Packed.Seed (Packed.Mat (ZMod 5) 3)
+'CommutingLifts.LieVertices.Packed.Tab5p5r311.s' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r311.adjacent :
+  Packed.coxeter (Packed.modular 5 3) 3 5 Packed.Tab5p5r311.g = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r311.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r311.tip :
+  Packed.Tab5p5r311.s.test (Packed.modular 5 3) 3 5 Packed.Tab5p5r311.g
+      (Packed.columns (Packed.modular 5 3) 3 Packed.Tab5p5r311.g Packed.Tab5p5r311.u.profile 5) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab5p5r311.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r311.rk :
+  Packed.Tab5p5r311.q.test (Packed.modular 5 3) 3 1 (Packed.ds (Packed.modular 5 3) 3 Packed.Tab5p5r311.g 4) = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r311.rk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r311.zero :
+  Packed.Tab5p5r311.u.missing.all (Packed.absent (Packed.modular 5 3) 3 5 Packed.Tab5p5r311.g) = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r311.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r311.ok (K : Type) [Field K] [CharP K 5] :
+  Packed.Entry.Correct K 5 Packed.Tab5p5r311.u
+'CommutingLifts.LieVertices.Packed.Tab5p5r311.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r221.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab5p5r221.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab5p5r221.generators : List (Packed.Mat (ZMod 5) 5)
+'CommutingLifts.LieVertices.Packed.Tab5p5r221.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r221.g (i : ℕ) : Packed.Mat (ZMod 5) 5
+'CommutingLifts.LieVertices.Packed.Tab5p5r221.g' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r221.q : Packed.Factors (Packed.Mat (ZMod 5) 5)
+'CommutingLifts.LieVertices.Packed.Tab5p5r221.q' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r221.s : Packed.Seed (Packed.Mat (ZMod 5) 5)
+'CommutingLifts.LieVertices.Packed.Tab5p5r221.s' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r221.adjacent :
+  Packed.coxeter (Packed.modular 5 5) 5 5 Packed.Tab5p5r221.g = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r221.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r221.tip :
+  Packed.Tab5p5r221.s.test (Packed.modular 5 5) 5 5 Packed.Tab5p5r221.g
+      (Packed.columns (Packed.modular 5 5) 5 Packed.Tab5p5r221.g Packed.Tab5p5r221.u.profile 5) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab5p5r221.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r221.rk :
+  Packed.Tab5p5r221.q.test (Packed.modular 5 5) 5 1 (Packed.ds (Packed.modular 5 5) 5 Packed.Tab5p5r221.g 4) = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r221.rk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r221.zero :
+  Packed.Tab5p5r221.u.missing.all (Packed.absent (Packed.modular 5 5) 5 5 Packed.Tab5p5r221.g) = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r221.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r221.ok (K : Type) [Field K] [CharP K 5] :
+  Packed.Entry.Correct K 5 Packed.Tab5p5r221.u
+'CommutingLifts.LieVertices.Packed.Tab5p5r221.ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r2111.u : Packed.Entry
+'CommutingLifts.LieVertices.Packed.Tab5p5r2111.u' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Tab5p5r2111.generators : List (Packed.Mat (ZMod 5) 1)
+'CommutingLifts.LieVertices.Packed.Tab5p5r2111.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r2111.g (i : ℕ) : Packed.Mat (ZMod 5) 1
+'CommutingLifts.LieVertices.Packed.Tab5p5r2111.g' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r2111.q : Packed.Factors (Packed.Mat (ZMod 5) 1)
+'CommutingLifts.LieVertices.Packed.Tab5p5r2111.q' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r2111.s : Packed.Seed (Packed.Mat (ZMod 5) 1)
+'CommutingLifts.LieVertices.Packed.Tab5p5r2111.s' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r2111.adjacent :
+  Packed.coxeter (Packed.modular 5 1) 1 5 Packed.Tab5p5r2111.g = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r2111.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r2111.tip :
+  Packed.Tab5p5r2111.s.test (Packed.modular 5 1) 1 5 Packed.Tab5p5r2111.g
+      (Packed.columns (Packed.modular 5 1) 1 Packed.Tab5p5r2111.g Packed.Tab5p5r2111.u.profile 5) =
+    true
+'CommutingLifts.LieVertices.Packed.Tab5p5r2111.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r2111.rk :
+  Packed.Tab5p5r2111.q.test (Packed.modular 5 1) 1 0 (Packed.ds (Packed.modular 5 1) 1 Packed.Tab5p5r2111.g 4) = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r2111.rk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r2111.zero :
+  Packed.Tab5p5r2111.u.missing.all (Packed.absent (Packed.modular 5 1) 1 5 Packed.Tab5p5r2111.g) = true
+'CommutingLifts.LieVertices.Packed.Tab5p5r2111.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Tab5p5r2111.ok (K : Type) [Field K] [CharP K 5] :
+  Packed.Entry.Correct K 5 Packed.Tab5p5r2111.u
+'CommutingLifts.LieVertices.Packed.Tab5p5r2111.ok' depends on axioms: [propext, Classical.choice, Quot.sound]

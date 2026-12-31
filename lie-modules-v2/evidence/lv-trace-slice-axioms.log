@@ -1,0 +1,118 @@
+CommutingLifts.LieVertices.Regular.Layer.factors {G H : Type} [Group G] [Group H] (L : Regular.Layer G H) :
+  H × ↥L.U ≃ ↥L.stage
+'CommutingLifts.LieVertices.Regular.Layer.factors' depends on axioms: [propext]
+CommutingLifts.LieVertices.Regular.Layer.perm {G H : Type} [Group G] [Group H] (L : Regular.Layer G H) (h : H) :
+  Equiv.Perm ↥L.U
+'CommutingLifts.LieVertices.Regular.Layer.perm' depends on axioms: [propext]
+CommutingLifts.LieVertices.Regular.Layer.sum_stage {G H M : Type} [Group G] [Group H] (L : Regular.Layer G H)
+  [AddCommGroup M] [DistribMulAction G M] [Fintype G] [Fintype H] (x : M) : ∑ g, ↑g • x = ∑ u, ↑u • ∑ h, L.inc h • x
+'CommutingLifts.LieVertices.Regular.Layer.sum_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Layer.inc_norm {G H M : Type} [Group G] [Group H] (L : Regular.Layer G H)
+  [AddCommGroup M] [DistribMulAction G M] [Fintype G] [Fintype H] (x : M) : ∃ b, ∑ h, L.inc h • b = ∑ g, g • x
+'CommutingLifts.LieVertices.Regular.Layer.inc_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.ascent {G K Y : Type} [Group G] [Field K] [AddCommGroup Y] [Module K Y]
+  [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [Fintype G] (V : Subgroup G)
+  (unit : ↑V.index ≠ 0) (b : ↥(invariantRing G (Module.End K Y))) (x : Module.End K Y) (h : ∑ v, ↑v • x = ↑b) :
+  Traced ⊥ b
+'CommutingLifts.LieVertices.Regular.ascent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Slice.read_fixed {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] (D : Regular.Slice K G H Y Z)
+  (z : Z) : D.atBase (D.fixed z) = z
+'CommutingLifts.LieVertices.Regular.Slice.read_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Slice.generate_fixed {G H K Z Y : Type} [Group G] [Group H] [Field K]
+  [AddCommGroup Y] [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z]
+  [Module K Z] [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G]
+  (D : Regular.Slice K G H Y Z) {y : Y} (h : ∀ (g : ↥D.U), ((Actual.act K G Y) ↑g) y = y) : D.fixed (D.atBase y) = y
+'CommutingLifts.LieVertices.Regular.Slice.generate_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Slice.inc_action {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] (D : Regular.Slice K G H Y Z)
+  (h : H) (f : ↥D.U → Z) : ((Actual.act K G Y) (D.inc h)) (D.unfoldMap f) = D.unfoldMap (D.move h f)
+'CommutingLifts.LieVertices.Regular.Slice.inc_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Slice.compress_inc {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] (D : Regular.Slice K G H Y Z)
+  (h : H) (b : Module.End K Y) : D.compress (D.inc h • b) = h • D.compress b
+'CommutingLifts.LieVertices.Regular.Slice.compress_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Slice.reduce {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] (D : Regular.Slice K G H Y Z) :
+  ↥(invariantRing G (Module.End K Y)) →+* ↥(invariantRing H (Module.End K Z))
+'CommutingLifts.LieVertices.Regular.Slice.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Slice.reflects {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] (D : Regular.Slice K G H Y Z)
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥D.U) {e : ↥(invariantRing G (Module.End K Y))}
+  (he : IsIdempotentElem e) (hz : D.reduce e = 0) : e = 0
+'CommutingLifts.LieVertices.Regular.Slice.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Slice.surjective {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] (D : Regular.Slice K G H Y Z)
+  (hs : D.Spreads) : Function.Surjective ⇑D.reduce
+'CommutingLifts.LieVertices.Regular.Slice.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Slice.isolate_total {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] (D : Regular.Slice K G H Y Z)
+  (f : ↥(invariantRing H (Module.End K Z))) (b : ↥(invariantRing G (Module.End K Y)))
+  (h : ∀ (z : Z), ↑b (D.entry z) = D.entry (↑f z)) : ∑ u, ↑u • D.isolate ↑f = ↑b
+'CommutingLifts.LieVertices.Regular.Slice.isolate_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Slice.down_trace {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] (D : Regular.Slice K G H Y Z)
+  [Fintype H] (b : ↥(invariantRing G (Module.End K Y))) (hb : Traced ⊥ b) : Traced ⊥ (D.reduce b)
+'CommutingLifts.LieVertices.Regular.Slice.down_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Slice.up_trace {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] (D : Regular.Slice K G H Y Z)
+  [Fintype H] (unit : ↑D.stage.index ≠ 0) (hs : D.Spreads) (f : ↥(invariantRing H (Module.End K Z))) (hf : Traced ⊥ f) :
+  ∃ b, D.reduce b = f ∧ Traced ⊥ b
+'CommutingLifts.LieVertices.Regular.Slice.up_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Slice.primitive {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] (D : Regular.Slice K G H Y Z)
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥D.U) (hs : D.Spreads) [StablePowers (Module.End K Y)]
+  {e : ↥(invariantRing G (Module.End K Y))} (he : Primitive e) : Primitive (D.reduce e)
+'CommutingLifts.LieVertices.Regular.Slice.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Slice.same_iff {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] (D : Regular.Slice K G H Y Z)
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥D.U) (hs : D.Spreads) [StablePowers (Module.End K Y)]
+  {e f : ↥(invariantRing G (Module.End K Y))} (he : Primitive e) (hf : Primitive f) :
+  Same (D.reduce e) (D.reduce f) ↔ Same e f
+'CommutingLifts.LieVertices.Regular.Slice.same_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Slice.trace_iff {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] (D : Regular.Slice K G H Y Z)
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥D.U) (hs : D.Spreads) [StablePowers (Module.End K Y)]
+  {e : ↥(invariantRing G (Module.End K Y))} [Fintype H] (unit : ↑D.stage.index ≠ 0) (he : Primitive e) :
+  Traced ⊥ (D.reduce e) ↔ Traced ⊥ e
+'CommutingLifts.LieVertices.Regular.Slice.trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Good.project {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {D : Regular.Slice K G H Y Z} [StablePowers (Module.End K Y)] {ι : Type} [Fintype ι]
+  (d : Actual.Parts K G Y ι) (c : Regular.Good p D) : Actual.Parts K H Z ι
+'CommutingLifts.LieVertices.Regular.Good.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Good.projects {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {D : Regular.Slice K G H Y Z} (c : Regular.Good p D) [StablePowers (Module.End K Y)] {ι : Type}
+  [Fintype ι] (d : Actual.Parts K G Y ι) [Fintype H] : (Regular.Good.project d c).Projects ≃ d.Projects
+'CommutingLifts.LieVertices.Regular.Good.projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Good.same {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {D : Regular.Slice K G H Y Z} (c : Regular.Good p D) [StablePowers (Module.End K Y)] {ι : Type}
+  [Fintype ι] (d : Actual.Parts K G Y ι) (i j : ι) :
+  Nonempty (↥((Regular.Good.project d c).summand i) ≃ₗ[MonoidAlgebra K H] ↥((Regular.Good.project d c).summand j)) ↔
+    Nonempty (↥(d.summand i) ≃ₗ[MonoidAlgebra K G] ↥(d.summand j))
+'CommutingLifts.LieVertices.Regular.Good.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Regular.Good.projective_iff {G H K Z Y : Type} [Group G] [Group H] [Field K] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K G) Y] [IsScalarTower K (MonoidAlgebra K G) Y] [AddCommGroup Z] [Module K Z]
+  [Module (MonoidAlgebra K H) Z] [IsScalarTower K (MonoidAlgebra K H) Z] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {D : Regular.Slice K G H Y Z} (c : Regular.Good p D) [StablePowers (Module.End K Y)] {ι : Type}
+  [Fintype ι] (d : Actual.Parts K G Y ι) [Fintype H] (i : ι) :
+  Module.Projective (MonoidAlgebra K H) ↥((Regular.Good.project d c).summand i) ↔
+    Module.Projective (MonoidAlgebra K G) ↥(d.summand i)
+'CommutingLifts.LieVertices.Regular.Good.projective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,69 @@
+CommutingLifts.LieVertices.Flags.Ranked.match_top {D : Type} [Lattice D] [OrderBot D] (r : D → ℕ)
+  (strict : StrictMono r) [Fintype D] (zero : r ⊥ = 0) (s : Flags.Ranked.Steps r) (x : D) : ∃ d, d.Single ↑(r x)
+'CommutingLifts.LieVertices.Flags.Ranked.match_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.whole {R V : Type} [Field R] [AddCommGroup V] [Module R V] :
+  Flags.Flat.level ⊤ = Module.finrank R V + 1
+'CommutingLifts.LieVertices.Flags.Flat.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.increasing {R V : Type} [Field R] [AddCommGroup V] [Module R V]
+  [FiniteDimensional R V] : StrictMono Flags.Flat.level
+'CommutingLifts.LieVertices.Flags.Flat.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.increment {R V : Type} [Field R] [AddCommGroup V] [Module R V]
+  [FiniteDimensional R V] {x : V} (A : AffineSubspace R V) (hx : x ∉ A) :
+  Flags.Flat.level A + 1 = Flags.Flat.level (A ⊔ {x})
+'CommutingLifts.LieVertices.Flags.Flat.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.matching {R V : Type} [Field R] [AddCommGroup V] [Module R V]
+  [FiniteDimensional R V] [Finite V] : ∃ d, d.Single (↑(Module.finrank R V) + 1)
+'CommutingLifts.LieVertices.Flags.Flat.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.mem_translate {V : Type} [AddCommGroup V] (R : Type) [Field R] [Module R V]
+  {x y : V} {A : AffineSubspace R V} : y ∈ Flags.Flat.Shift.translate R x A ↔ y - x ∈ A
+'CommutingLifts.LieVertices.Flags.Flat.Shift.mem_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.directions {V G : Type} [AddCommGroup V] [Group G]
+  (s : Flags.Flat.Shift G V) (R : Type) [Field R] [Module R V] (P : Subgroup G) (A : s.fixed R P) {x : V}
+  (hx : x ∈ ↑A) : s.span R P ≤ (↑A).direction
+'CommutingLifts.LieVertices.Flags.Flat.Shift.directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.exhaustive {V G : Type} [AddCommGroup V] [Group G]
+  (s : Flags.Flat.Shift G V) (R : Type) [Field R] [Module R V] (P : Subgroup G) (A : s.fixed R P) :
+  ∃ B, s.pull R P B = A
+'CommutingLifts.LieVertices.Flags.Flat.Shift.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.quotient {V G : Type} [AddCommGroup V] [Group G] (s : Flags.Flat.Shift G V)
+  (R : Type) [Field R] [Module R V] (P : Subgroup G) : AffineSubspace R (V ⧸ s.span R P) ≃o s.fixed R P
+'CommutingLifts.LieVertices.Flags.Flat.Shift.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Symmetry.lift_mat {D G B : Type} [Group G] [Lattice D] [BoundedOrder D]
+  [Flags.Symmetry G D] [Lattice B] [BoundedOrder B] {P : Subgroup G} (e : B ≃o ↥(Flags.Symmetry.stable P D)) (K : Type)
+  [Field K] (x y : Flags.Full B) :
+  FlagAction.restriction P (Flags.Symmetry.mat D K) ((Flags.Symmetry.lift e) x) ((Flags.Symmetry.lift e) y) =
+    Flags.Symmetry.mat B K x y
+'CommutingLifts.LieVertices.Flags.Symmetry.lift_mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Symmetry.transfer_action {D G B : Type} [Group G] [Lattice D] [BoundedOrder D]
+  [Flags.Symmetry G D] [Lattice B] [BoundedOrder B] {P : Subgroup G} (e : B ≃o ↥(Flags.Symmetry.stable P D)) (K : Type)
+  [Field K] [Fintype B] [Fintype D] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (grp : IsPGroup p ↥P) (g : ↥(NormGroup P))
+  (a : B ≃o B)
+  (comm : ∀ (i : B), (Flags.Symmetry.relabel ↑g) ((Flags.Symmetry.embedding e) i) = (Flags.Symmetry.embedding e) (a i))
+  (v : Flags.Cut.H K ⊥ ⊤) :
+  ((FlagAction.inner grp ⋯ ⋯) ((Actual.toWeyl P) g)) ((Flags.Symmetry.transfer e K) v) =
+    (Flags.Symmetry.transfer e K) ((Flags.Send.byIso K a ⋯ ⋯) v)
+'CommutingLifts.LieVertices.Flags.Symmetry.transfer_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.fixed_degree {V G : Type} [AddCommGroup V] [Group G]
+  (s : Flags.Flat.Shift G V) (R : Type) [Field R] [Module R V] (P : Subgroup G) [Finite V] :
+  ∃ a, a.Single (↑(Module.finrank R (V ⧸ s.span R P)) + 1)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.fixed_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.model {V G : Type} [AddCommGroup V] [Group G] (s : Flags.Flat.Shift G V)
+  (R : Type) [Field R] [Module R V] [Finite V] (K : Type) [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [Fintype G]
+  {P : Subgroup G} (grp : IsPGroup p ↥P) :
+  Nonempty (Actual.Model K P (s.rho R K).asModule (s.localRep R K grp).asModule)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.read {V G : Type} [AddCommGroup V] [Group G] (s : Flags.Flat.Shift G V)
+  (R : Type) [Field R] [Module R V] (P : Subgroup G) [Finite V] (K : Type) [Field K] :
+  Flags.Flat.Shift.coflags R (V ⧸ s.span R P) K ≃ₗ[K] s.localSpace R P K
+'CommutingLifts.LieVertices.Flags.Flat.Shift.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.diagram {V G : Type} [AddCommGroup V] [Group G] (s : Flags.Flat.Shift G V)
+  (R : Type) [Field R] [Module R V] (P : Subgroup G) (g : G) (A : AffineSubspace R (V ⧸ s.span R P)) :
+  Flags.Flat.Shift.translate R (s.move g) ↑(s.pull R P A) =
+    ↑(s.pull R P (Flags.Flat.Shift.translate R ((s.span R P).mkQ (s.move g)) A))
+'CommutingLifts.LieVertices.Flags.Flat.Shift.diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.residual {V G : Type} [AddCommGroup V] [Group G] (s : Flags.Flat.Shift G V)
+  (R : Type) [Field R] [Module R V] [Finite V] (K : Type) [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {P : Subgroup G} (grp : IsPGroup p ↥P) (g : ↥(NormGroup P)) (v : Flags.Flat.Shift.coflags R (V ⧸ s.span R P) K) :
+  ((s.localRep R K grp) ((Actual.toWeyl P) g)) ((s.read R P K) v) =
+    (s.read R P K) ((Flags.Send.byIso K (Flags.Flat.Shift.shift R ((s.span R P).mkQ (s.move ↑g))) ⋯ ⋯) v)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.residual' depends on axioms: [propext, Classical.choice, Quot.sound]

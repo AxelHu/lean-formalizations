@@ -1,0 +1,145 @@
+CommutingLifts.LieVertices.Box.System.cut_rep {G X K : Type} [Group G] [Field K] [Fintype X] [MulAction G X]
+  (a : Box.System G K X) [DecidableEq X] (T : Subgroup G) : Nonempty (Actual.Restriction K T a.space (a.cut T).space)
+'CommutingLifts.LieVertices.Box.System.cut_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.at_cut {G X K : Type} [Group G] [Field K] [Fintype X] [MulAction G X]
+  (a : Box.System G K X) {T : Subgroup G} [DecidableEq X] (V : Subgroup ↥T) {n : ℤ}
+  (h : a.At (Subgroup.map T.subtype V) n) : (a.cut T).At V n
+'CommutingLifts.LieVertices.Box.System.at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.cut_space {G X K : Type} [Group G] [Field K] [Fintype X] [MulAction G X]
+  (a : Box.System G K X) {T : Subgroup G} [DecidableEq X] (V : Subgroup ↥T) :
+  Differential.Homology (FlagAction.lin (FlagAction.restriction (Subgroup.map T.subtype V) a.d)) ≃ₗ[K]
+    Differential.Homology (FlagAction.lin (FlagAction.restriction V (a.cut T).d))
+'CommutingLifts.LieVertices.Box.System.cut_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.Slope.cut {G X K : Type} [Group G] [Field K] [Fintype X] [MulAction G X]
+  (a : Box.System G K X) [DecidableEq X] {p : ℕ} {k : ℤ} (h : a.Slope p k) (T : Subgroup G) : (a.cut T).Slope p k
+'CommutingLifts.LieVertices.Box.System.Slope.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.affine_top {G X K : Type} [Group G] [Field K] [Fintype X] [MulAction G X]
+  (a : Box.System G K X) [DecidableEq X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [Fintype G] {k : ℤ} {U : Type}
+  [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U]
+  (e : Source.Elementary G p) (h : a.Slope p k) (r : Actual.Retract (MonoidAlgebra K G) a.space U)
+  (hi : Actual.Indecomposable (MonoidAlgebra K G) U) (hv : Actual.Vertex K ⊤ U) :
+  Nonempty (U ≃ₗ[MonoidAlgebra K G] e.affine K)
+'CommutingLifts.LieVertices.Box.System.affine_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.affine_induction {G X K : Type} [Group G] [Field K] [Fintype X] [MulAction G X]
+  (a : Box.System G K X) {T : Subgroup G} [DecidableEq X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [Fintype G] {k : ℤ}
+  {U : Type} [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U]
+  (e : Source.Elementary (↥T) p) (h : a.Slope p k) (r : Actual.Retract (MonoidAlgebra K G) a.space U)
+  (hi : Actual.Indecomposable (MonoidAlgebra K G) U) (hv : Actual.Vertex K T U) : Actual.InInduction K T U (e.affine K)
+'CommutingLifts.LieVertices.Box.System.affine_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.affine_sum {G X K : Type} [Group G] [Field K] [Fintype X] [MulAction G X]
+  (a : Box.System G K X) [DecidableEq X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [Fintype G] {k : ℤ}
+  (e : Source.Elementary G p) (h : a.Slope p k) {ι : Type} [Fintype ι] (d : Actual.Parts K G a.space ι) :
+  ∃ Q,
+    (∀ (i : ι), Actual.Vertex K (Q i) ↥(d.summand i)) ∧
+      (∀ (i : ι), ∃ (h : Source.Elementary (↥(Q i)) p), Marks.Whole K (Q i) (↥(d.summand i)) (h.affine K)) ∧
+        ∀ (i : ι) (V : Subgroup G),
+          Marks.Value K V (↥(d.summand i))
+            (Nat.card ↑(MulAction.fixedPoints (↥V) (G ⧸ Q i)) *
+              Flags.Flat.size p (Flags.Flat.Shift.height p ↥(Q i) - Flags.Flat.Shift.height p ↥V))
+'CommutingLifts.LieVertices.Box.System.affine_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.table {K : Type} [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {T : Subgroup (Dynkin.Sn n)} {M : Type} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K ↥T) M]
+  [IsScalarTower K (MonoidAlgebra K ↥T) M] {ι : Type} [Fintype ι] (gp : IsPGroup p ↥T)
+  (r : Actual.Restriction K T (↥(Dynkin.lie K n)) M) (d : Actual.Parts K (↥T) M ι) (hn : 1 ≤ n) : ∃ Q, Marks.Table d p Q
+'CommutingLifts.LieVertices.Marks.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.Table.multiplicity {K : Type} [Field K] {n p : ℕ} [Fact (Nat.Prime p)]
+  {T : Subgroup (Dynkin.Sn n)} {M : Type} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K ↥T) M]
+  [IsScalarTower K (MonoidAlgebra K ↥T) M] {ι : Type} [Fintype ι] {d : Actual.Parts K (↥T) M ι} {Q : ι → Subgroup ↥T}
+  (a : Marks.Table d p Q) {V : Subgroup ↥T} (hv : Flags.Partition.Supported V (Dynkin.Letter n) p) :
+  Counting.multiplicity Q V =
+    (Counting.localSize p n (Flags.Flat.Shift.height p ↥V) -
+        (p - 1) * (Counting.nextLevel p (Dynkin.Letter n) V).card *
+          Counting.localSize p n (Flags.Flat.Shift.height p ↥V + 1)) /
+      Nat.card (Actual.Weyl V)
+'CommutingLifts.LieVertices.Marks.Table.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.Table.size_of {K : Type} [Field K] {n p : ℕ} [Fact (Nat.Prime p)]
+  {T : Subgroup (Dynkin.Sn n)} {M : Type} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K ↥T) M]
+  [IsScalarTower K (MonoidAlgebra K ↥T) M] {ι : Type} [Fintype ι] {d : Actual.Parts K (↥T) M ι} {Q : ι → Subgroup ↥T}
+  (a : Marks.Table d p Q) (i : ι) :
+  Module.finrank K ↥(d.summand i) = (Q i).index * Flags.Flat.size p (Flags.Flat.Shift.height p ↥(Q i))
+'CommutingLifts.LieVertices.Marks.Table.size_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.has_table {K : Type} [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {T : Subgroup (Dynkin.Sn n)} {M : Type} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K ↥T) M]
+  [IsScalarTower K (MonoidAlgebra K ↥T) M] (gp : IsPGroup p ↥T) (r : Actual.Restriction K T (↥(Dynkin.lie K n)) M)
+  (hn : 1 ≤ n) : ∃ ι x d Q, Marks.Table d p Q
+'CommutingLifts.LieVertices.Marks.has_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.restriction_table {n p : ℕ} [Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  (gp : IsPGroup p ↥T) (K : Type) [Field K] [CharP K p] (hn : 1 ≤ n) : ∃ ι x d Q, Marks.Table d p Q
+'CommutingLifts.LieVertices.Marks.restriction_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.Table.tail {K : Type} [Field K] {n p : ℕ} [Fact (Nat.Prime p)]
+  {T : Subgroup (Dynkin.Sn n)} {M : Type} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K ↥T) M]
+  [IsScalarTower K (MonoidAlgebra K ↥T) M] {ι : Type} [Fintype ι] {d : Actual.Parts K (↥T) M ι} {Q : ι → Subgroup ↥T}
+  (a : Marks.Table d p Q) (hn : 1 ≤ n) (b : ℕ) :
+  (∑ i, if b ≤ Flags.Flat.Shift.height p ↥(Q i) then Module.finrank K ↥(d.summand i) else 0) =
+    Counting.actionCount p b (↥T) (Dynkin.Letter n) * Counting.orbitFactor p n b
+'CommutingLifts.LieVertices.Marks.Table.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.Table.law {K : Type} [Field K] {n p : ℕ} [Fact (Nat.Prime p)]
+  {T : Subgroup (Dynkin.Sn n)} {M : Type} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K ↥T) M]
+  [IsScalarTower K (MonoidAlgebra K ↥T) M] {ι : Type} [Fintype ι] {d : Actual.Parts K (↥T) M ι} {Q : ι → Subgroup ↥T}
+  (a : Marks.Table d p Q) (hn : 1 ≤ n) {j : ℕ} (C : Counting.Chain p n j) {F : Subgroup ↥T → Prop}
+  (hF : Counting.Stable F) :
+  Counting.probability {g | F (C.observed T g)} =
+    ↑(∑ i, if F (Q i) then Module.finrank K ↥(d.summand i) else 0) / ↑(n - 1).factorial
+'CommutingLifts.LieVertices.Marks.Table.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.value_cut {G X K : Type} [Group G] [Field K] [Fintype X] [MulAction G X]
+  (a : Box.System G K X) [DecidableEq X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [Fintype G] {k : ℤ} (h : a.Slope p k)
+  (gp : IsPGroup p G) (T : Subgroup G) (V : Subgroup ↥T) :
+  Marks.Value K V (a.cut T).space
+    (Module.finrank K (Differential.Homology (FlagAction.lin (FlagAction.restriction (Subgroup.map T.subtype V) a.d))))
+'CommutingLifts.LieVertices.Box.System.value_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.cut_copies {G X K : Type} [Group G] [Field K] [Fintype X] [MulAction G X]
+  (a : Box.System G K X) {T : Subgroup G} [DecidableEq X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [Fintype G] {k : ℤ}
+  (h : a.Slope p k) (gp : IsPGroup p G) (e : Source.Elementary (↥T) p) (y : ℕ → ℕ)
+  (dim :
+    ∀ (P : Subgroup G),
+      Module.finrank K (Differential.Homology (FlagAction.lin (FlagAction.restriction P a.d))) =
+        y (Flags.Flat.Shift.height p ↥P))
+  {ι : Type} [Fintype ι] (d : Actual.Parts K (↥T) (a.cut T).space ι) :
+  ∃ Q,
+    (∀ (i : ι), Actual.Vertex K (Q i) ↥(d.summand i)) ∧
+      (∀ (i : ι), ∃ (h : Source.Elementary (↥(Q i)) p), Marks.Whole K (Q i) (↥(d.summand i)) (h.affine K)) ∧
+        Counting.Copies p (↥T) Q y
+'CommutingLifts.LieVertices.Box.System.cut_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.restriction {G : Type} [Group G] [Fintype G] (T : Subgroup G) {p : ℕ}
+  [Fact (Nat.Prime p)] (e : Source.Elementary G p) (K : Type) [Field K] :
+  Nonempty (Actual.Restriction K T (e.affine K) (Source.Elementary.sectionSpace T e K))
+'CommutingLifts.LieVertices.Source.Elementary.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.profile {G : Type} [Group G] [Fintype G] (T : Subgroup G) {p : ℕ}
+  [Fact (Nat.Prime p)] (e : Source.Elementary G p) (K : Type) [Field K] [CharP K p] {ι : Type} [Fintype ι]
+  (d : Actual.Parts K (↥T) (Source.Elementary.sectionSpace T e K) ι) :
+  ∃ Q,
+    (∀ (i : ι), Actual.Vertex K (Q i) ↥(d.summand i)) ∧
+      (∀ (i : ι), ∃ (h : Source.Elementary (↥(Q i)) p), Marks.Whole K (Q i) (↥(d.summand i)) (h.affine K)) ∧
+        Counting.Copies p (↥T) Q fun j => Flags.Flat.size p (Flags.Flat.Shift.height p G - j)
+'CommutingLifts.LieVertices.Source.Elementary.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.caps {G X K : Type} [Group G] [Fintype G] [MulAction G X] [Field K] {p : ℕ}
+  [Fact (Nat.Prime p)] {ι : Type} [Fintype ι] {Q : ι → Subgroup G} {M : Type} [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {y : ℕ → ℕ} [FiniteDimensional K M]
+  (d : Actual.Parts K G M ι) (ht : Flags.Partition.Supported ⊤ X p)
+  (hv : ∀ (i : ι), Actual.Vertex K (Q i) ↥(d.summand i)) (h : Counting.Copies p X Q y) :
+  Fintype.card (d.Occurs ⊤) = y (Flags.Flat.Shift.height p G)
+'CommutingLifts.LieVertices.Marks.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.copies {G : Type} [Group G] [Fintype G] (T : Subgroup G) {p : ℕ}
+  [Fact (Nat.Prime p)] (e : Source.Elementary G p) (K : Type) [Field K] [CharP K p] {ι : Type} [Fintype ι]
+  (d : Actual.Parts K (↥T) (Source.Elementary.sectionSpace T e K) ι) (lt : T < ⊤) :
+  ∃ Q,
+    (∀ (i : ι), Actual.Vertex K (Q i) ↥(d.summand i)) ∧
+      (∀ (i : ι), ∃ (h : Source.Elementary (↥(Q i)) p), Marks.Whole K (Q i) (↥(d.summand i)) (h.affine K)) ∧
+        ∀ (V : Subgroup ↥T),
+          Fintype.card { i // Q i = V } =
+            (p ^ (Flags.Flat.Shift.height p G - Flags.Flat.Shift.height p ↥T) - 1) *
+              Flags.Flat.size p (Flags.Flat.Shift.height p G - Flags.Flat.Shift.height p ↥V - 1)
+'CommutingLifts.LieVertices.Source.Elementary.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.top {G : Type} [Group G] [Fintype G] (T : Subgroup G) {p : ℕ}
+  [Fact (Nat.Prime p)] (e : Source.Elementary G p) (K : Type) [Field K] [CharP K p] {ι : Type} [Fintype ι]
+  (d : Actual.Parts K (↥T) (Source.Elementary.sectionSpace T e K) ι) :
+  Fintype.card (d.Occurs ⊤) = Flags.Flat.size p (Flags.Flat.Shift.height p G - Flags.Flat.Shift.height p ↥T) ∧
+    ∃ (f : Source.Elementary (↥T) p), ∀ (i : d.Occurs ⊤), Nonempty (↥(d.summand ↑i) ≃ₗ[MonoidAlgebra K ↥T] f.affine K)
+'CommutingLifts.LieVertices.Source.Elementary.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.lie_caps {K : Type} [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {T : Subgroup (Dynkin.Sn n)} {M : Type} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K ↥T) M]
+  [IsScalarTower K (MonoidAlgebra K ↥T) M] {ι : Type} [Fintype ι] (r : Actual.Restriction K T (↥(Dynkin.lie K n)) M)
+  (d : Actual.Parts K (↥T) M ι) (hn : 1 ≤ n) (s : Flags.Partition.Supported ⊤ (Dynkin.Letter n) p) :
+  Fintype.card (d.Occurs ⊤) = Counting.localSize p n (Flags.Flat.Shift.height p ↥T) ∧
+    ∃ (f : Source.Elementary (↥T) p), ∀ (i : d.Occurs ⊤), Nonempty (↥(d.summand ↑i) ≃ₗ[MonoidAlgebra K ↥T] f.affine K)
+'CommutingLifts.LieVertices.Marks.lie_caps' depends on axioms: [propext, Classical.choice, Quot.sound]

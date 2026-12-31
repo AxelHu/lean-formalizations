@@ -1,0 +1,24 @@
+CommutingLifts.LieVertices.Actual.projective_split {K G M N : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup N] [Module K N]
+  [Module (MonoidAlgebra K G) N] [IsScalarTower K (MonoidAlgebra K G) N] (i : M →ₗ[MonoidAlgebra K G] N)
+  (hinj : Function.Injective ⇑i) (hp : Module.Projective (MonoidAlgebra K G) M) : ∃ r, ∀ (x : M), r (i x) = x
+'CommutingLifts.LieVertices.Actual.projective_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.proper_idempotent {K G : Type} [Field K] [Group G] [Fintype G]
+  {I : Submodule (MonoidAlgebra K G) (MonoidAlgebra K G)} {x : MonoidAlgebra K G} (hx : I = MonoidAlgebra K G ∙ x)
+  (U : Submodule (MonoidAlgebra K G) ↥I) (hne : U ≠ ⊥) (hproper : U ≠ ⊤)
+  (hp : Module.Projective (MonoidAlgebra K G) ↥U) : ∃ e ∈ I, IsIdempotentElem e ∧ e ≠ 0 ∧ x * e ≠ x
+'CommutingLifts.LieVertices.Actual.proper_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.faithful_blocks {n m : ℕ} {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n}
+  (F : Word.Frame P z m) : Function.Injective ⇑F.includeBlocks
+'CommutingLifts.LieVertices.Word.Frame.faithful_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.induced_norm {n m : ℕ} {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n}
+  (F : Word.Frame P z m) {K : Type} [Field K] [CharP K 2] (T : Submodule (Dynkin.GroupRing K m) ↥(Dynkin.lie K m))
+  (hne : T ≠ ⊥) (hproper : T ≠ ⊤) (hp : Module.Projective (Dynkin.GroupRing K m) ↥T) :
+  ∃ a, InNorm a ∧ IsIdempotentElem a ∧ a ≠ 0 ∧ a ≠ 1
+'CommutingLifts.LieVertices.Word.Frame.induced_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.doubles {n m : ℕ} {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n}
+  (F : Word.Frame P z m) {K : Type} [Field K] [CharP K 2] (T : Submodule (Dynkin.GroupRing K m) ↥(Dynkin.lie K m))
+  (hne : T ≠ ⊥) (hproper : T ≠ ⊤) (hp : Module.Projective (Dynkin.GroupRing K m) ↥T)
+  {U V : Submodule (Dynkin.GroupRing K n) ↥(Dynkin.lie K n)} (h : IsCompl U V)
+  (hv : Module.Projective (Dynkin.GroupRing K n) ↥V) : Actual.Decomposable (Dynkin.GroupRing K n) ↥U
+'CommutingLifts.LieVertices.Word.Frame.doubles' depends on axioms: [propext, Classical.choice, Quot.sound]

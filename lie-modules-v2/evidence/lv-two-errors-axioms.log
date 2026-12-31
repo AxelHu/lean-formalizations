@@ -1,0 +1,138 @@
+CommutingLifts.LieVertices.HomotopyLift.Degree {R X : Type} [CommRing R] (w : X → ℤ) (j : ℤ) (x : Matrix X X R) : Prop
+'CommutingLifts.LieVertices.HomotopyLift.Degree' does not depend on any axioms
+CommutingLifts.LieVertices.HomotopyLift.Rows {R X : Type} [CommRing R] (w : X → ℤ) (j : ℤ) (x : Matrix X X R) : Prop
+'CommutingLifts.LieVertices.HomotopyLift.Rows' does not depend on any axioms
+CommutingLifts.LieVertices.HomotopyLift.Degree.add {R X : Type} [CommRing R] {w : X → ℤ} {j : ℤ} {x y : Matrix X X R}
+  (hx : HomotopyLift.Degree w j x) (hy : HomotopyLift.Degree w j y) : HomotopyLift.Degree w j (x + y)
+'CommutingLifts.LieVertices.HomotopyLift.Degree.add' does not depend on any axioms
+CommutingLifts.LieVertices.HomotopyLift.Degree.sub {R X : Type} [CommRing R] {w : X → ℤ} {j : ℤ} {x y : Matrix X X R}
+  (hx : HomotopyLift.Degree w j x) (hy : HomotopyLift.Degree w j y) : HomotopyLift.Degree w j (x - y)
+'CommutingLifts.LieVertices.HomotopyLift.Degree.sub' depends on axioms: [propext]
+CommutingLifts.LieVertices.HomotopyLift.Degree.one {R X : Type} [CommRing R] {w : X → ℤ} [DecidableEq X] :
+  HomotopyLift.Degree w 0 1
+'CommutingLifts.LieVertices.HomotopyLift.Degree.one' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Degree.mul {R X : Type} [CommRing R] {w : X → ℤ} {j k : ℤ} {x y : Matrix X X R}
+  [Fintype X] (hx : HomotopyLift.Degree w j x) (hy : HomotopyLift.Degree w k y) : HomotopyLift.Degree w (j + k) (x * y)
+'CommutingLifts.LieVertices.HomotopyLift.Degree.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Rows.mul {R X : Type} [CommRing R] {w : X → ℤ} {j : ℤ} {x : Matrix X X R}
+  [Fintype X] (hx : HomotopyLift.Rows w j x) (y : Matrix X X R) : HomotopyLift.Rows w j (x * y)
+'CommutingLifts.LieVertices.HomotopyLift.Rows.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Degree.left {R X : Type} [CommRing R] {w : X → ℤ} {j k : ℤ} {x y : Matrix X X R}
+  [Fintype X] (hx : HomotopyLift.Degree w j x) (hy : HomotopyLift.Rows w k y) : HomotopyLift.Rows w (k + j) (x * y)
+'CommutingLifts.LieVertices.HomotopyLift.Degree.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Degree.inverse {R X : Type} [CommRing R] {w : X → ℤ} {x z : Matrix X X R}
+  [Fintype X] [DecidableEq X] (hx : HomotopyLift.Degree w 0 x) (hz : x * z = 1) (hz' : z * x = 1) :
+  HomotopyLift.Degree w 0 z
+'CommutingLifts.LieVertices.HomotopyLift.Degree.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.miss {A : Type} [Ring A] (d h : A) : A
+'CommutingLifts.LieVertices.HomotopyLift.miss' does not depend on any axioms
+CommutingLifts.LieVertices.HomotopyLift.unitTest {A : Type} [Ring A] (d h e : A) : A
+'CommutingLifts.LieVertices.HomotopyLift.unitTest' does not depend on any axioms
+CommutingLifts.LieVertices.HomotopyLift.miss_commutes {A : Type} [Ring A] {d : A} (sq : d * d = 0) (h : A) :
+  d * HomotopyLift.miss d h = HomotopyLift.miss d h * d
+'CommutingLifts.LieVertices.HomotopyLift.miss_commutes' does not depend on any axioms
+CommutingLifts.LieVertices.HomotopyLift.miss_product {A : Type} [Ring A] {d : A} (sq : d * d = 0) (h k : A) :
+  HomotopyLift.miss d h * HomotopyLift.miss d k = HomotopyLift.miss d (h + HomotopyLift.miss d h * k)
+'CommutingLifts.LieVertices.HomotopyLift.miss_product' depends on axioms: [propext]
+CommutingLifts.LieVertices.HomotopyLift.test_difference {A : Type} [Ring A] {d : A} (sq : d * d = 0) (h e : A) :
+  HomotopyLift.unitTest d h e * d - d * HomotopyLift.unitTest d h e = e * d - d * e
+'CommutingLifts.LieVertices.HomotopyLift.test_difference' depends on axioms: [propext]
+CommutingLifts.LieVertices.HomotopyLift.switch {A : Type} [Ring A] {d h e z : A} (sq : d * d = 0)
+  (hz : HomotopyLift.unitTest d h e * z = 1) (hz' : z * HomotopyLift.unitTest d h e = 1) :
+  d * z - z * d = z * (e * d - d * e) * z
+'CommutingLifts.LieVertices.HomotopyLift.switch' depends on axioms: [propext]
+CommutingLifts.LieVertices.HomotopyLift.right_error {A : Type} [Ring A] {d h e z : A} (sq : d * d = 0)
+  (hz : HomotopyLift.unitTest d h e * z = 1) (hz' : z * HomotopyLift.unitTest d h e = 1) :
+  HomotopyLift.miss d (h * z) = e * z + h * z * e * d * z - h * z * d * e * z
+'CommutingLifts.LieVertices.HomotopyLift.right_error' depends on axioms: [propext]
+CommutingLifts.LieVertices.HomotopyLift.left_error {A : Type} [Ring A] {d h e z : A} (sq : d * d = 0)
+  (hz : HomotopyLift.unitTest d h e * z = 1) (hz' : z * HomotopyLift.unitTest d h e = 1) :
+  HomotopyLift.miss d (z * h) = z * e - z * e * d * z * h + z * d * e * z * h
+'CommutingLifts.LieVertices.HomotopyLift.left_error' depends on axioms: [propext]
+CommutingLifts.LieVertices.HomotopyLift.zero_weight {R X : Type} [CommRing R] {w : X → ℤ} [Fintype X] [DecidableEq X]
+  {d h e : Matrix X X R} (sd : HomotopyLift.Degree w (-1) d) (sh : HomotopyLift.Degree w 1 h)
+  (se : HomotopyLift.Degree w 0 e) : HomotopyLift.Degree w 0 (HomotopyLift.unitTest d h e)
+'CommutingLifts.LieVertices.HomotopyLift.zero_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.inverse_weight {R X : Type} [CommRing R] {w : X → ℤ} [Fintype X] [DecidableEq X]
+  {d h e z : Matrix X X R} (sd : HomotopyLift.Degree w (-1) d) (sh : HomotopyLift.Degree w 1 h)
+  (se : HomotopyLift.Degree w 0 e) (hz : HomotopyLift.unitTest d h e * z = 1)
+  (hz' : z * HomotopyLift.unitTest d h e = 1) : HomotopyLift.Degree w 0 z
+'CommutingLifts.LieVertices.HomotopyLift.inverse_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.right_weight {R X : Type} [CommRing R] {w : X → ℤ} [Fintype X] [DecidableEq X]
+  {d h e z : Matrix X X R} (sd : HomotopyLift.Degree w (-1) d) (sh : HomotopyLift.Degree w 1 h)
+  (se : HomotopyLift.Degree w 0 e) (hz : HomotopyLift.unitTest d h e * z = 1)
+  (hz' : z * HomotopyLift.unitTest d h e = 1) : HomotopyLift.Degree w 0 (HomotopyLift.miss d (h * z))
+'CommutingLifts.LieVertices.HomotopyLift.right_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.left_weight {R X : Type} [CommRing R] {w : X → ℤ} [Fintype X] [DecidableEq X]
+  {d h e z : Matrix X X R} (sd : HomotopyLift.Degree w (-1) d) (sh : HomotopyLift.Degree w 1 h)
+  (se : HomotopyLift.Degree w 0 e) (hz : HomotopyLift.unitTest d h e * z = 1)
+  (hz' : z * HomotopyLift.unitTest d h e = 1) : HomotopyLift.Degree w 0 (HomotopyLift.miss d (z * h))
+'CommutingLifts.LieVertices.HomotopyLift.left_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.right_below {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  [DecidableEq X] {d h e z : Matrix X X R} (sd : HomotopyLift.Degree w (-1) d) (sh : HomotopyLift.Degree w 1 h)
+  (se : HomotopyLift.Degree w 0 e) (he : HomotopyLift.Rows w n e) (sq : d * d = 0)
+  (hz : HomotopyLift.unitTest d h e * z = 1) (hz' : z * HomotopyLift.unitTest d h e = 1) (i l : X) (hi : w i < n) :
+  HomotopyLift.miss d (h * z) i l = 0
+'CommutingLifts.LieVertices.HomotopyLift.right_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.left_above {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  [DecidableEq X] {d h e z : Matrix X X R} (sd : HomotopyLift.Degree w (-1) d) (sh : HomotopyLift.Degree w 1 h)
+  (se : HomotopyLift.Degree w 0 e) (he : HomotopyLift.Rows w n e) (sq : d * d = 0)
+  (hz : HomotopyLift.unitTest d h e * z = 1) (hz' : z * HomotopyLift.unitTest d h e = 1) (i l : X) (hi : n < w i) :
+  HomotopyLift.miss d (z * h) i l = 0
+'CommutingLifts.LieVertices.HomotopyLift.left_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.isolate {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  [DecidableEq X] {d h e z : Matrix X X R} (sd : HomotopyLift.Degree w (-1) d) (sh : HomotopyLift.Degree w 1 h)
+  (se : HomotopyLift.Degree w 0 e) (he : HomotopyLift.Rows w n e) (sq : d * d = 0)
+  (hz : HomotopyLift.unitTest d h e * z = 1) (hz' : z * HomotopyLift.unitTest d h e = 1) (i l : X)
+  (hn : (HomotopyLift.miss d (h * z) * HomotopyLift.miss d (z * h)) i l ≠ 0) : w i = n ∧ w l = n
+'CommutingLifts.LieVertices.HomotopyLift.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction {R X : Type} [CommRing R] [Fintype X] [DecidableEq X] (w : X → ℤ)
+  (d : Matrix X X R) (n : ℤ) (r : Matrix X X R) : Prop
+'CommutingLifts.LieVertices.HomotopyLift.Contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.cube {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  [DecidableEq X] {d r : Matrix X X R} (c : HomotopyLift.Contraction w d n r) : r * r * r = r * r
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.normal {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  [DecidableEq X] {d r : Matrix X X R} (c : HomotopyLift.Contraction w d n r) (sq : d * d = 0) :
+  HomotopyLift.Contraction w d n (r * r) ∧ IsIdempotentElem (r * r)
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.concentrated_error {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  [DecidableEq X] {d : Matrix X X R} (sd : HomotopyLift.Degree w (-1) d) (sq : d * d = 0) {t : Matrix X X R}
+  (h : ∀ (i l : X), HomotopyLift.miss d t i l ≠ 0 → w i = n ∧ w l = n) :
+  HomotopyLift.Contraction w d n (HomotopyLift.miss d t)
+'CommutingLifts.LieVertices.HomotopyLift.concentrated_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.retract {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  [DecidableEq X] {d h e : Matrix X X R} (sd : HomotopyLift.Degree w (-1) d) (sh : HomotopyLift.Degree w 1 h)
+  (se : HomotopyLift.Degree w 0 e) (he : HomotopyLift.Rows w n e) (sq : d * d = 0)
+  (hu : IsUnit (HomotopyLift.unitTest d h e)) : ∃ r, HomotopyLift.Contraction w d n r
+'CommutingLifts.LieVertices.HomotopyLift.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.change {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  [DecidableEq X] {d r : Matrix X X R} (c : HomotopyLift.Contraction w d n r) {S : Type} [CommRing S] (f : R →+* S) :
+  HomotopyLift.Contraction w (f.mapMatrix d) n (f.mapMatrix r)
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Contraction.field {X : Type} {w : X → ℤ} {n : ℤ} [Fintype X] [DecidableEq X]
+  {K : Type} [Field K] {a b : Matrix X X K} (c : HomotopyLift.Contraction w a n b) : Box.Pin w a n b
+'CommutingLifts.LieVertices.HomotopyLift.Contraction.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.lifts {R X : Type} [CommRing R] [Fintype X] [DecidableEq X] {K : Type} [Field K]
+  (f : R →+* K) {x : Matrix X X K} (hf : Function.Surjective ⇑f) :
+  ∃ y, f.mapMatrix y = x ∧ ∀ (i l : X), x i l = 0 → y i l = 0
+'CommutingLifts.LieVertices.HomotopyLift.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.mapped_step {R X : Type} [CommRing R] {w : X → ℤ} [Fintype X] [DecidableEq X]
+  {d : Matrix X X R} {K : Type} [Field K] (f : R →+* K) (hd : HomotopyLift.Degree w (-1) d) :
+  Cancellation.Step w (f.mapMatrix d)
+'CommutingLifts.LieVertices.HomotopyLift.mapped_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.prepare {X : Type} {w : X → ℤ} {n : ℤ} [Fintype X] [DecidableEq X] {K : Type}
+  [Field K] {b : Matrix X X K} (hd : Cancellation.Step w b) (sq : b * b = 0) (hc : Cancellation.Concentrated w b n) :
+  ∃ t r,
+    HomotopyLift.Degree w 1 t ∧ HomotopyLift.Degree w 0 r ∧ HomotopyLift.Rows w n r ∧ HomotopyLift.unitTest b t r = 1
+'CommutingLifts.LieVertices.HomotopyLift.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.split {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X] [DecidableEq X]
+  {d : Matrix X X R} {K : Type} [Field K] (f : R →+* K) [IsLocalHom f] (hf : Function.Surjective ⇑f)
+  (hd : HomotopyLift.Degree w (-1) d) (sq : d * d = 0) (hc : Cancellation.Concentrated w (f.mapMatrix d) n) :
+  ∃ r, HomotopyLift.Contraction w d n r ∧ IsIdempotentElem r
+'CommutingLifts.LieVertices.HomotopyLift.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.all_fields {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X]
+  [DecidableEq X] {d : Matrix X X R} {K : Type} [Field K] (f : R →+* K) [IsLocalHom f] (hf : Function.Surjective ⇑f)
+  (hd : HomotopyLift.Degree w (-1) d) (sq : d * d = 0) (hc : Cancellation.Concentrated w (f.mapMatrix d) n) {L : Type}
+  [Field L] (g : R →+* L) : Cancellation.Concentrated w (g.mapMatrix d) n
+'CommutingLifts.LieVertices.HomotopyLift.all_fields' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,52 @@
+CommutingLifts.LieVertices.Flags.Rule.clean_class {D : Type} [PartialOrder D] {l r : D} {K : Type} [Field K]
+  (a : Flags.Rule l r) [Fintype D] {n : ℤ} (ha : a.Single n) (u : Flags.Cut.H K l r) :
+  ∃ f, a.Clean ↑f ∧ (Flags.Cut.q K) f = u
+'CommutingLifts.LieVertices.Flags.Rule.clean_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Complement.clean {D : Type} [Lattice D] [Fintype D] {l z r : D} {K : Type} [Field K]
+  (hl : l ≤ z) (hr : z ≤ r) (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t)
+  (A : (y : Flags.Complement l z r) → Flags.Rule l ↑y) (B : (y : Flags.Complement l z r) → Flags.Rule (↑y) r)
+  (y : Flags.Complement l z r) {f : Flags.Chain l ↑y → K} {g : Flags.Chain (↑y) r → K} (hf : (A y).Clean f)
+  (hg : (B y).Clean g) : (Flags.Complement.glue hl hr anti A B).Clean (Flags.Cut.stitch f g)
+'CommutingLifts.LieVertices.Flags.Complement.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Complement.at_joint {D : Type} [Lattice D] [Fintype D] {l z r : D} {K : Type} [Field K]
+  (hl : l ≤ z) (hr : z ≤ r) (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t)
+  (A : (y : Flags.Complement l z r) → Flags.Rule l ↑y) (B : (y : Flags.Complement l z r) → Flags.Rule (↑y) r)
+  {t : Flags.Complement l z r → ℤ} {n : ℤ} (ha : ∀ (y : Flags.Complement l z r), (A y).Single (t y))
+  (hb : ∀ (y : Flags.Complement l z r), (B y).Single (n - t y)) (y : Flags.Complement l z r) (f : Flags.Cut.H K l ↑y)
+  (g : Flags.Cut.H K (↑y) r) (x : (A y).cells) (v : (B y).cells) :
+  ((Flags.Complement.glue hl hr anti A B).coordinates K ⋯) ((Flags.Cut.pair f) g)
+      (Flags.Complement.combine hl hr anti A B ⟨y, (x, v)⟩) =
+    ((A y).coordinates K ⋯) f x * ((B y).coordinates K ⋯) g v
+'CommutingLifts.LieVertices.Flags.Complement.at_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Complement.off_joint {D : Type} [Lattice D] [Fintype D] {l z r : D} {K : Type}
+  [Field K] (hl : l ≤ z) (hr : z ≤ r) (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t)
+  (A : (y : Flags.Complement l z r) → Flags.Rule l ↑y) (B : (y : Flags.Complement l z r) → Flags.Rule (↑y) r)
+  {t : Flags.Complement l z r → ℤ} {n : ℤ} (ha : ∀ (y : Flags.Complement l z r), (A y).Single (t y))
+  (hb : ∀ (y : Flags.Complement l z r), (B y).Single (n - t y)) {y a : Flags.Complement l z r} (hne : y ≠ a)
+  (f : Flags.Cut.H K l ↑y) (g : Flags.Cut.H K (↑y) r) (x : (A a).cells) (v : (B a).cells) :
+  ((Flags.Complement.glue hl hr anti A B).coordinates K ⋯) ((Flags.Cut.pair f) g)
+      (Flags.Complement.combine hl hr anti A B ⟨a, (x, v)⟩) =
+    0
+'CommutingLifts.LieVertices.Flags.Complement.off_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Complement.block_tmul {D : Type} [Lattice D] [Fintype D] {l z r : D} {K : Type}
+  [Field K] (A : (y : Flags.Complement l z r) → Flags.Rule l ↑y) (B : (y : Flags.Complement l z r) → Flags.Rule (↑y) r)
+  {t : Flags.Complement l z r → ℤ} {n : ℤ} (ha : ∀ (y : Flags.Complement l z r), (A y).Single (t y))
+  (hb : ∀ (y : Flags.Complement l z r), (B y).Single (n - t y)) (y : Flags.Complement l z r) (f : Flags.Cut.H K l ↑y)
+  (g : Flags.Cut.H K (↑y) r) (x : (A y).cells) (v : (B y).cells) :
+  (Flags.Complement.block A B K y ⋯ ⋯) (f ⊗ₜ[K] g) (x, v) = ((A y).coordinates K ⋯) f x * ((B y).coordinates K ⋯) g v
+'CommutingLifts.LieVertices.Flags.Complement.block_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Complement.assembly {D : Type} [Lattice D] [Fintype D] {l z r : D} (hl : l ≤ z)
+  (hr : z ≤ r) (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t)
+  (A : (y : Flags.Complement l z r) → Flags.Rule l ↑y) (B : (y : Flags.Complement l z r) → Flags.Rule (↑y) r)
+  {t : Flags.Complement l z r → ℤ} {n : ℤ} (K : Type) [Field K] (a : ∀ (y : Flags.Complement l z r), (A y).Single (t y))
+  (b : ∀ (y : Flags.Complement l z r), (B y).Single (n - t y)) :
+  ((y : Flags.Complement l z r) → Flags.Complement.Piece K y) ≃ₗ[K] Flags.Cut.H K l r
+'CommutingLifts.LieVertices.Flags.Complement.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Complement.assembly_single {D : Type} [Lattice D] [Fintype D] {l z r : D} {K : Type}
+  [Field K] (hl : l ≤ z) (hr : z ≤ r) (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t)
+  (A : (y : Flags.Complement l z r) → Flags.Rule l ↑y) (B : (y : Flags.Complement l z r) → Flags.Rule (↑y) r)
+  {t : Flags.Complement l z r → ℤ} {n : ℤ} (ha : ∀ (y : Flags.Complement l z r), (A y).Single (t y))
+  (hb : ∀ (y : Flags.Complement l z r), (B y).Single (n - t y)) (y : Flags.Complement l z r) (f : Flags.Cut.H K l ↑y)
+  (g : Flags.Cut.H K (↑y) r) :
+  (Flags.Complement.assembly hl hr anti A B K ha hb) (Pi.single y (f ⊗ₜ[K] g)) = (Flags.Cut.pair f) g
+'CommutingLifts.LieVertices.Flags.Complement.assembly_single' depends on axioms: [propext, Classical.choice, Quot.sound]

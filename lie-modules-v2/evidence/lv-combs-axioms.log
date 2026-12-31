@@ -1,0 +1,34 @@
+CommutingLifts.LieVertices.Flags.Short.zero {D : Type} [PartialOrder D] (i : D) : ⋯.rule.Single 0
+'CommutingLifts.LieVertices.Flags.Short.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Short.one {D : Type} [PartialOrder D] {l r : D} (h : Flags.Short l r) (hne : l ≠ r) :
+  h.rule.Single 1
+'CommutingLifts.LieVertices.Flags.Short.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.pair_short {X : Type} {a b : X} (h : b ≠ a) :
+  Flags.Short ⊥ (Setoid.ker (Flags.Partition.contract h))
+'CommutingLifts.LieVertices.Flags.Partition.pair_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.rooted {X : Type} {a b : X} (h : b ≠ a) {s : Setoid (Flags.Partition.Tail b)}
+  (hs : Flags.Partition.Spine (Flags.Partition.contract h a) s) :
+  Flags.Partition.Spine a ((Flags.Partition.pull (Flags.Partition.contract h) ⋯) s)
+'CommutingLifts.LieVertices.Flags.Partition.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.determined {X : Type} {a : X} (s : Flags.Partition.Partners a)
+  {b : Flags.Partition.Tail a} (hb : ↑s a ↑b) : s = Flags.Partition.link a b
+'CommutingLifts.LieVertices.Flags.Partition.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.partners {X : Type} [Nontrivial X] (a : X) :
+  Flags.Partition.Tail a ≃ Flags.Partition.Partners a
+'CommutingLifts.LieVertices.Flags.Partition.partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Complement.count {D : Type} [Lattice D] [Fintype D] {l z r : D} (hl : l ≤ z)
+  (hr : z ≤ r) (anti : ∀ (y t : Flags.Complement l z r), ↑y ≤ ↑t → y = t)
+  (A : (y : Flags.Complement l z r) → Flags.Rule l ↑y) (B : (y : Flags.Complement l z r) → Flags.Rule (↑y) r) {m n : ℕ}
+  (ha : ∀ (y : Flags.Complement l z r), Fintype.card (A y).cells = m)
+  (hb : ∀ (y : Flags.Complement l z r), Fintype.card (B y).cells = n) :
+  Fintype.card (Flags.Complement.glue hl hr anti A B).cells = Fintype.card (Flags.Complement l z r) * (m * n)
+'CommutingLifts.LieVertices.Flags.Complement.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.mate_size {X : Type} [Fintype X] [Nontrivial X] (a : X) :
+  Fintype.card (Flags.Partition.Partners a) = Fintype.card X - 1
+'CommutingLifts.LieVertices.Flags.Partition.mate_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.step {X : Type} [Fintype X] [Nontrivial X] (a : X)
+  (small : ∀ (b : X) (h : b ≠ a), ∃ r, Flags.Partition.Target (Flags.Partition.contract h a) r) :
+  ∃ r, Flags.Partition.Target a r
+'CommutingLifts.LieVertices.Flags.Partition.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.rooted_basis {X : Type} [Fintype X] (a : X) : ∃ r, Flags.Partition.Target a r
+'CommutingLifts.LieVertices.Flags.Partition.rooted_basis' depends on axioms: [propext, Classical.choice, Quot.sound]

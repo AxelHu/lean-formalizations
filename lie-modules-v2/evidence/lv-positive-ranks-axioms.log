@@ -1,0 +1,140 @@
+CommutingLifts.LieVertices.LieLattice.remove_localization {p : ℕ} [hp : Fact (Nat.Prime p)] {A L : Type}
+  [AddCommGroup A] [AddCommGroup L] (f : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl f]
+  (ha : ∀ (x : A), p • x = 0) : A ≃ₗ[ℤ] L
+'CommutingLifts.LieVertices.LieLattice.remove_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.positive_local {p n : ℕ} [hp : Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  (hn : 1 ≤ n) (ht : IsPGroup p ↥T) (s : ℕ) :
+  Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) T) (s + 1) ≃ₗ[ℤ]
+    Higher.GroupH (Norms.sub (Smith.lieRep (Smith.Zp p) n) T) (s + 1)
+'CommutingLifts.LieVertices.LieLattice.positive_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.identify_residues {p : ℕ} [hp : Fact (Nat.Prime p)] {A L : Type} [AddCommGroup A]
+  [AddCommGroup L] [Module (Smith.Zp p) L] (f : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl f] :
+  Higher.Reduction (↑p) A ≃ₗ[ℤ] Higher.Reduction (↑p) L
+'CommutingLifts.LieVertices.LieLattice.identify_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.local_residue (p : ℕ) [Fact (Nat.Prime p)] :
+  Higher.Reduction (↑p) (Smith.Zp p) ≃ₗ[ℤ] ZMod p
+'CommutingLifts.LieVertices.LieLattice.local_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.contribution (p a : ℕ) : Higher.Series.PS
+'CommutingLifts.LieVertices.LieLattice.RankProfile.contribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.copies (p a n : ℕ) : ℕ
+'CommutingLifts.LieVertices.LieLattice.RankProfile.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.zero (p : ℕ) : LieLattice.RankProfile.contribution p 0 = 0
+'CommutingLifts.LieVertices.LieLattice.RankProfile.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.law_at {p : ℕ} {R G A : Type} [CommRing R] [Group G] [AddCommGroup A]
+  [Module R A] {ρ : Higher.Rep R G A} {a : ℕ} {q : R} (l : Higher.Series.Plain ρ p a q) :
+  LieLattice.RankProfile.contribution p a = Higher.Series.positive l.f ∧ Higher.Series.positive l.g = 0
+'CommutingLifts.LieVertices.LieLattice.RankProfile.law_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.amounts {p : ℕ} {R G A : Type} [CommRing R] [Group G] [AddCommGroup A]
+  [Module R A] {ρ : Higher.Rep R G A} {a : ℕ} {q : R} (l : Higher.Series.Plain ρ p a q) (s : ℕ) :
+  LieLattice.RankProfile.copies p a s = l.f s
+'CommutingLifts.LieVertices.LieLattice.RankProfile.amounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.coefficient {p : ℕ} {R G A : Type} [CommRing R] [Group G]
+  [AddCommGroup A] [Module R A] {ρ : Higher.Rep R G A} {a : ℕ} {q : R} (l : Higher.Series.Plain ρ p a q) (s : ℕ) :
+  (PowerSeries.coeff (s + 1)) (LieLattice.RankProfile.contribution p a) = ↑(LieLattice.RankProfile.copies p a s)
+'CommutingLifts.LieVertices.LieLattice.RankProfile.coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.remaining {p : ℕ} {R G A : Type} [CommRing R] [Group G]
+  [AddCommGroup A] [Module R A] {ρ : Higher.Rep R G A} {a : ℕ} {q : R} (l : Higher.Series.Plain ρ p a q) (s : ℕ) :
+  l.g s = 0
+'CommutingLifts.LieVertices.LieLattice.RankProfile.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.law_iso {p : ℕ} {R G A : Type} [CommRing R] [Group G] [AddCommGroup A]
+  [Module R A] {ρ : Higher.Rep R G A} {a : ℕ} {q : R} (s : ℕ) (l : Higher.Series.Plain ρ p a q) :
+  Higher.GroupH ρ (s + 1) ≃ₗ[R] Fin (LieLattice.RankProfile.copies p a s) → Higher.Reduction (↑p) R
+'CommutingLifts.LieVertices.LieLattice.RankProfile.law_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.initial {p : ℕ} {R G A : Type} [CommRing R] [Group G] [AddCommGroup A]
+  [Module R A] {ρ : Higher.Rep R G A} {a : ℕ} {q : R} (l : Higher.Series.Plain ρ p a q) :
+  LieLattice.RankProfile.copies p a 0 = Higher.Series.count p a
+'CommutingLifts.LieVertices.LieLattice.RankProfile.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.source {p : ℕ} [hp : Fact (Nat.Prime p)] {G : Type} [Group G]
+  [Fintype G] (h : Source.Elementary G p) (R : Type) [CommRing R] [CharZero R] [IsDomain R] [IsPrincipalIdealRing R] :
+  Higher.Series.Plain (h.translation R) p (Flags.Flat.Shift.height p G) ↑p
+'CommutingLifts.LieVertices.LieLattice.RankProfile.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.elementary (p a : ℕ) [Fact (Nat.Prime p)] :
+  Source.Elementary (Counting.Coordinates p a) p
+'CommutingLifts.LieVertices.LieLattice.RankProfile.elementary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.full (p a : ℕ) [h : Fact (Nat.Prime p)] :
+  LieLattice.RankProfile.contribution p a = Higher.Series.positive (LieLattice.RankProfile.copies p a) ∧
+    LieLattice.RankProfile.copies p a 0 = Higher.Series.count p a
+'CommutingLifts.LieVertices.LieLattice.RankProfile.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.read (p a s : ℕ) [Fact (Nat.Prime p)] :
+  (PowerSeries.coeff (s + 1)) (LieLattice.RankProfile.contribution p a) = ↑(LieLattice.RankProfile.copies p a s)
+'CommutingLifts.LieVertices.LieLattice.RankProfile.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.source_iso {p : ℕ} [hp : Fact (Nat.Prime p)] {G : Type} [Group G]
+  [Fintype G] (h : Source.Elementary G p) (s : ℕ) :
+  Higher.GroupH (h.translation ℤ) (s + 1) ≃ₗ[ℤ]
+    Fin (LieLattice.RankProfile.copies p (Flags.Flat.Shift.height p G) s) → ZMod p
+'CommutingLifts.LieVertices.LieLattice.RankProfile.source_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.local_iso {p : ℕ} [hp : Fact (Nat.Prime p)] {G : Type} [Group G]
+  [Fintype G] (h : Source.Elementary G p) (s : ℕ) :
+  Higher.GroupH (h.translation (Smith.Zp p)) (s + 1) ≃ₗ[ℤ]
+    Fin (LieLattice.RankProfile.copies p (Flags.Flat.Shift.height p G) s) → ZMod p
+'CommutingLifts.LieVertices.LieLattice.RankProfile.local_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.by_source {p n : ℕ} [hp : Fact (Nat.Prime p)]
+  {T : Subgroup (Dynkin.Sn n)} {I : Type} [Fintype I] {Q : I → Subgroup ↥T}
+  (h : ∀ (i : I), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) (hn : 1 ≤ n) (ht : IsPGroup p ↥T)
+  (D : LieLattice.Form h (Smith.Zp p)) (s : ℕ) :
+  Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) T) (s + 1) ≃ₗ[ℤ]
+    Fin (∑ i, LieLattice.RankProfile.copies p (Flags.Flat.Shift.height p ↥(Q i)) s) → ZMod p
+'CommutingLifts.LieVertices.LieLattice.RankProfile.by_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.combine {p n : ℕ} {T : Subgroup (Dynkin.Sn n)} {I : Type} [Fintype I]
+  {Q : I → Subgroup ↥T} (h : ∀ (i : I), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) (u : ℕ → ℕ) :
+  ∑ i, u (Flags.Flat.Shift.height p ↥(Q i)) =
+    ∑ V ∈ Counting.classes p (↥T) (Dynkin.Letter n), Counting.multiplicity Q V * u (Flags.Flat.Shift.height p ↥V)
+'CommutingLifts.LieVertices.LieLattice.RankProfile.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.tally (p n : ℕ) [Fact (Nat.Prime p)] (T : Subgroup (Dynkin.Sn n))
+  (u : ℕ → ℕ) : ℕ
+'CommutingLifts.LieVertices.LieLattice.RankProfile.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.aggregate {p n : ℕ} [hp : Fact (Nat.Prime p)]
+  {T : Subgroup (Dynkin.Sn n)} {I : Type} [Fintype I] {Q : I → Subgroup ↥T}
+  (h : ∀ (i : I), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p)
+  (hc : Counting.Copies p (Dynkin.Letter n) Q (Counting.localSize p n)) (u : ℕ → ℕ) :
+  ∑ i, u (Flags.Flat.Shift.height p ↥(Q i)) = LieLattice.RankProfile.tally p n T u
+'CommutingLifts.LieVertices.LieLattice.RankProfile.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.series_iso {p n : ℕ} [hp : Fact (Nat.Prime p)]
+  {T : Subgroup (Dynkin.Sn n)} (hn : 1 ≤ n) (ht : IsPGroup p ↥T) (s : ℕ) :
+  Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) T) (s + 1) ≃ₗ[ℤ]
+    Fin (LieLattice.RankProfile.tally p n T fun b => LieLattice.RankProfile.copies p b s) → ZMod p
+'CommutingLifts.LieVertices.LieLattice.RankProfile.series_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.first_iso {p n : ℕ} [hp : Fact (Nat.Prime p)]
+  {T : Subgroup (Dynkin.Sn n)} (hn : 1 ≤ n) (ht : IsPGroup p ↥T) :
+  Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) T) 1 ≃ₗ[ℤ]
+    Fin (LieLattice.RankProfile.tally p n T (Higher.Series.count p)) → ZMod p
+'CommutingLifts.LieVertices.LieLattice.RankProfile.first_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.by_rank {n : ℕ} {T : Subgroup (Dynkin.Sn n)} {I : Type} [Fintype I]
+  (p m : ℕ) (Q : I → Subgroup ↥T) (u : ℕ → ℕ) (hb : ∀ (i : I), Flags.Flat.Shift.height p ↥(Q i) ≤ m) :
+  ∑ i, u (Flags.Flat.Shift.height p ↥(Q i)) = ∑ b ∈ Finset.range (m + 1), Counting.copiesAt p Q b * u b
+'CommutingLifts.LieVertices.LieLattice.RankProfile.by_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.bound {p n : ℕ} [hp : Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  {I : Type} {Q : I → Subgroup ↥T} (h : ∀ (i : I), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) (hn : 1 ≤ n)
+  (i : I) : Flags.Flat.Shift.height p ↥(Q i) ≤ n.factorization p
+'CommutingLifts.LieVertices.LieLattice.RankProfile.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.digit_tally {p n : ℕ} [hp : Fact (Nat.Prime p)] (hn : 1 ≤ n)
+  (S : Sylow p (Dynkin.Sn n)) (u : ℕ → ℕ) :
+  LieLattice.RankProfile.tally p n (↑S) u =
+    ∑ b ∈ Finset.range (n.factorization p + 1), (Counting.digitRow p n b).2.1 * u b
+'CommutingLifts.LieVertices.LieLattice.RankProfile.digit_tally' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.prime_tally {p : ℕ} [hp : Fact (Nat.Prime p)] {i : ℕ}
+  (S : Sylow p (Dynkin.Sn (p ^ i))) (u : ℕ → ℕ) :
+  LieLattice.RankProfile.tally p (p ^ i) (↑S) u = ∑ b ∈ Finset.range (i + 1), (Counting.primeRow p i b).2.1 * u b
+'CommutingLifts.LieVertices.LieLattice.RankProfile.prime_tally' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.sixteen_rank (S : Sylow 2 (Dynkin.Sn 16)) :
+  LieLattice.RankProfile.tally 2 16 (↑S) (Higher.Series.count 2) = 16585
+'CommutingLifts.LieVertices.LieLattice.RankProfile.sixteen_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.sixteen (S : Sylow 2 (Dynkin.Sn 16)) :
+  Higher.GroupH (Norms.sub (Smith.lieRep ℤ 16) ↑S) 1 ≃ₗ[ℤ] Fin 16585 → ZMod 2
+'CommutingLifts.LieVertices.LieLattice.RankProfile.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]

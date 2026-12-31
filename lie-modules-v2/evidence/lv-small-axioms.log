@@ -1,0 +1,481 @@
+CommutingLifts.LieVertices.Small.append_atom {A K : Type} [CommRing K] (x : Word.W K A) (a : A) :
+  Small.bracketWords (x * Word.letterWord K [a]) =
+    Word.bracket (Small.bracketWords x) (Word.letterWord K [a]) + (Word.atWord []) x • Word.letterWord K [a]
+'CommutingLifts.LieVertices.Small.append_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.empty_comb {A K : Type} [CommRing K] (l : List A) :
+  (Word.atWord []) (Word.comb K l) = 0
+'CommutingLifts.LieVertices.Small.empty_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.right_comb {A K : Type} [CommRing K] (l : List A) (x : Word.W K A)
+  (hx : (Word.atWord []) x = 0) :
+  Small.bracketWords (x * Word.comb K l) = Word.bracket (Small.bracketWords x) (Word.comb K l) ∧
+    (Word.atWord []) (x * Word.comb K l) = 0
+'CommutingLifts.LieVertices.Small.right_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.comb_scalar {A K : Type} [CommRing K] (l : List A) :
+  Small.bracketWords (Word.comb K l) = l.length • Word.comb K l
+'CommutingLifts.LieVertices.Small.comb_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.dynkin_square {n : ℕ} (K : Type) [Field K] (hn : 1 ≤ n) :
+  Dynkin.omegaElement K n * Dynkin.omegaElement K n = ↑n • Dynkin.omegaElement K n
+'CommutingLifts.LieVertices.Small.dynkin_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.subgroup_divides {G K : Type} [Group G] [Fintype G] [Field K] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] (P : Subgroup G) (hp : IsPGroup p ↥P)
+  (J : Submodule (MonoidAlgebra K G) (MonoidAlgebra K G)) (hJ : Module.Projective (MonoidAlgebra K G) ↥J) :
+  Nat.card ↥P ∣ Module.finrank K ↥J
+'CommutingLifts.LieVertices.Small.subgroup_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.sylow_divides {G K : Type} [Group G] [Fintype G] [Field K] (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP K p] (J : Submodule (MonoidAlgebra K G) (MonoidAlgebra K G)) (hJ : Module.Projective (MonoidAlgebra K G) ↥J) :
+  p ^ (Nat.card G).factorization p ∣ Module.finrank K ↥J
+'CommutingLifts.LieVertices.Small.sylow_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.dimension {n : ℕ} (K : Type) [Field K] (hn : 1 ≤ n) :
+  Module.finrank K ↥(Dynkin.lie K n) = (n - 1).factorial
+'CommutingLifts.LieVertices.Small.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.projective_iff {n : ℕ} (K : Type) [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (hn : 1 ≤ n) : Module.Projective (Dynkin.GroupRing K n) ↥(Dynkin.lie K n) ↔ ¬p ∣ n
+'CommutingLifts.LieVertices.Small.projective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.small_sylow {n p : ℕ} (hp : Nat.Prime p) (hn : 1 ≤ n) (ht : n ≤ 4) (hd : p ∣ n) :
+  (n - 1).factorial < p ^ n.factorial.factorization p
+'CommutingLifts.LieVertices.Small.small_sylow' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.summand_bound {n : ℕ} (K : Type) [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (hn : 1 ≤ n) {J : Submodule (Dynkin.GroupRing K n) (Dynkin.GroupRing K n)} (hj : J ≤ Dynkin.lie K n)
+  (ht : Nontrivial ↥J) (hp : Module.Projective (Dynkin.GroupRing K n) ↥J) :
+  p ^ n.factorial.factorization p ≤ (n - 1).factorial
+'CommutingLifts.LieVertices.Small.summand_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.has_projective_iff {n : ℕ} (K : Type) [Field K] (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP K p] (hn : 1 ≤ n) : HasProjective (Dynkin.lie K n) ↔ ¬p ∣ n ∨ 5 ≤ n
+'CommutingLifts.LieVertices.Small.has_projective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.entry_split {A K B V : Type} [Ring A] [Field K] [Algebra K A] [Ring B] [AddCommGroup V]
+  [Module K V] [StablePowers A] (ρ : A →ₐ[K] Module.End K V) (ψ : A →+* B) {w g : A} {x : V} {c : K} (hx : x ≠ 0)
+  (hc : c ≠ 0) (he : (ρ (g * w)) x = c • x) (hg : ψ g = 0) (hw : ψ w ≠ 0) : Actual.Decomposable A ↥(A ∙ w)
+'CommutingLifts.LieVertices.Small.entry_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.point_nonzero (K : Type) [Field K] {n : ℕ} (hn : 2 ≤ n) :
+  (Dynkin.pointRep K n) (Dynkin.omegaElement K n) ≠ 0
+'CommutingLifts.LieVertices.Small.point_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.char_two_split (K : Type) [Field K] {n : ℕ} [CharP K 2] (hn : 5 ≤ n) (ho : ¬2 ∣ n) :
+  Actual.Decomposable (Dynkin.GroupRing K n) ↥(Dynkin.lie K n)
+'CommutingLifts.LieVertices.Small.char_two_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.cycle_succ {n j : ℕ} (hj : 1 ≤ j) (hn : j + 1 ≤ n) :
+  Dynkin.cycle n (j + 1) = Dynkin.letterSwap n j (j + 1) * Dynkin.cycle n j
+'CommutingLifts.LieVertices.Small.cycle_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.signed_step (K : Type) [Field K] {n m : ℕ} (hm : m + 2 ≤ n) (k : ℕ) :
+  ((Small.signed K n) (Dynkin.omegaAux K n (m + 1))) (Small.atom K k) =
+    ((Small.signed K n) (Dynkin.omegaAux K n m)) (Small.atom K k) -
+      (-1) ^ (m + 1) • ((Small.signed K n) (Dynkin.omegaAux K n m)) (Small.atom K (Dynkin.turn (m + 2) k))
+'CommutingLifts.LieVertices.Small.signed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.signed_first (K : Type) [Field K] {n : ℕ} (hn : 3 ≤ n) :
+  ((Small.signed K n) (Dynkin.omegaElement K n)) (Small.atom K 1) = Small.triple K
+'CommutingLifts.LieVertices.Small.signed_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.signed_triple (K : Type) [Field K] {n : ℕ} (hn : 3 ≤ n) :
+  ((Small.signed K n) (Dynkin.omegaElement K n)) (Small.triple K) = ↑n • Small.triple K
+'CommutingLifts.LieVertices.Small.signed_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.signed_split_of_five (K : Type) [Field K] {n : ℕ} (hn : 5 ≤ n) (h₂ : 2 ≠ 0)
+  (hk : ↑n ≠ 0) : Actual.Decomposable (Dynkin.GroupRing K n) ↥(Dynkin.lie K n)
+'CommutingLifts.LieVertices.Small.signed_split_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.signed_split_four (K : Type) [Field K] (h₂ : 2 ≠ 0) :
+  Actual.Decomposable (Dynkin.GroupRing K 4) ↥(Dynkin.lie K 4)
+'CommutingLifts.LieVertices.Small.signed_split_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.cyclic_scalar {K A M : Type} [Field K] [Ring A] [Algebra K A] [AddCommGroup M]
+  [Module K M] [Module A M] [IsScalarTower K A M] [FiniteDimensional K M] [Nontrivial M] {v : M}
+  (hv : ∀ (y : M), ∃ a, a • v = y) (E : Submodule K M) (hd : Module.finrank K ↥E ≤ 1)
+  (he : ∀ (f : Module.End A M), f v ∈ E) (f : Module.End A M) : ∃ c, ∀ (x : M), f x = c • x
+'CommutingLifts.LieVertices.Small.cyclic_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.cyclic_two {A M : Type} [Ring A] [AddCommGroup M] [Module A M] [Nontrivial M]
+  (K : Type) [Field K] [Algebra K A] [Module K M] [IsScalarTower K A M] [FiniteDimensional K M]
+  (hd : Module.finrank K M = 2) {v : M} (hv : ∀ (y : M), ∃ a, a • v = y) (t : A) (ht : t • v = 0) (u : M)
+  (hu : t • u ≠ 0) : Actual.Indecomposable A M
+'CommutingLifts.LieVertices.Small.cyclic_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.third (K : Type) [Field K] :
+  Actual.Indecomposable (Dynkin.GroupRing K 3) ↥(Dynkin.lie K 3)
+'CommutingLifts.LieVertices.Small.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.tiny (K : Type) [Field K] {n : ℕ} (hn : 1 ≤ n) (ht : n ≤ 3) :
+  Actual.Indecomposable (Dynkin.GroupRing K n) ↥(Dynkin.lie K n)
+'CommutingLifts.LieVertices.Small.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.label_thresholds (K : Type) [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] {n : ℕ}
+  (hn : 1 ≤ n) :
+  (p ∣ n → (HasProjective (Dynkin.lie K n) ↔ 5 ≤ n)) ∧
+    (¬p ∣ n →
+      Module.Projective (Dynkin.GroupRing K n) ↥(Dynkin.lie K n) ∧
+        (Actual.Indecomposable (Dynkin.GroupRing K n) ↥(Dynkin.lie K n) ↔ n ≤ 3))
+'CommutingLifts.LieVertices.Small.label_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Family.sum_primitive {A ι : Type} [Ring A] [Fintype ι] {e : A}
+  (d : Actual.Decomposition e ι) (S : Finset ι) : Primitive (∑ i ∈ S, d.p i) ↔ S.card = 1
+'CommutingLifts.LieVertices.Small.Family.sum_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Family.hit {A ι : Type} [Ring A] [Fintype ι] {e : A} (d : Actual.Decomposition e ι)
+  [StablePowers A] {S : Finset ι} {z : A} (hz : Primitive z) (h : Inside (∑ i ∈ S, d.p i) z) : ∃ i ∈ S, Same z (d.p i)
+'CommutingLifts.LieVertices.Small.Family.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.occurrence_of_projector {K G M ι : Type} [Field K] [Group G] [Fintype G]
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι]
+  (d : Actual.Parts K G M ι) [FiniteDimensional K M] {u : ↥(invariantRing G (Module.End K M))} (hu : IsIdempotentElem u)
+  (hne : u ≠ 0) (ht : Traced ⊥ u) {S : Finset ι} (hs : Inside (∑ i ∈ S, d.p i) u) :
+  ∃ i ∈ S, Module.Projective (MonoidAlgebra K G) ↥(d.summand i)
+'CommutingLifts.LieVertices.Small.occurrence_of_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.occurrence_of_retract {K G M ι : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι]
+  (d : Actual.Parts K G M ι) [FiniteDimensional K M] {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] (s : Actual.Retract (MonoidAlgebra K G) M U)
+  (hne : Nontrivial U) (hp : Module.Projective (MonoidAlgebra K G) U) : Nonempty d.Projects
+'CommutingLifts.LieVertices.Small.occurrence_of_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.project_occurs {K G ι : Type} [Field K] [Group G] [Fintype ι] [Fintype G]
+  {I : Submodule (MonoidAlgebra K G) (MonoidAlgebra K G)} (d : Actual.Parts K G (↥I) ι) :
+  Nonempty d.Projects ↔ HasProjective I
+'CommutingLifts.LieVertices.Small.project_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.project_one {K G M ι : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι] (d : Actual.Parts K G M ι)
+  (hp : Module.Projective (MonoidAlgebra K G) M) :
+  Fintype.card d.Projects = 1 ↔ Actual.Indecomposable (MonoidAlgebra K G) M
+'CommutingLifts.LieVertices.Small.project_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Selected.projectiveFreePart_iff {K G M ι : Type} [Field K] [Group G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι]
+  (d : Actual.Parts K G M ι) :
+  Actual.Indecomposable (MonoidAlgebra K G) ↥(Small.Selected.projectiveFreePart d) ↔
+    Fintype.card (Small.Selected.Nonprojects d) = 1
+'CommutingLifts.LieVertices.Small.Selected.projectiveFreePart_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Small.Selected.selected_decomposition {K G M ι : Type} [Field K] [Group G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι]
+  (d : Actual.Parts K G M ι) [Fintype G] [FiniteDimensional K M] :
+  IsCompl (Small.Selected.projectivePart d) (Small.Selected.projectiveFreePart d) ∧
+    Module.Projective (MonoidAlgebra K G) ↥(Small.Selected.projectivePart d) ∧
+      (∀ (U : Submodule (MonoidAlgebra K G) ↥(Small.Selected.projectiveFreePart d)),
+          Module.Projective (MonoidAlgebra K G) ↥U → ¬Nontrivial ↥U) ∧
+        (Actual.Indecomposable (MonoidAlgebra K G) ↥(Small.Selected.projectiveFreePart d) ↔
+          Fintype.card (Small.Selected.Nonprojects d) = 1)
+'CommutingLifts.LieVertices.Small.Selected.selected_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Small.table_iff {p n d m : ℕ} (hp : Nat.Prime p) (hd : 1 ≤ d) (hm : 1 ≤ m)
+  (hn : n = p ^ d * m) : Small.table p n d m ↔ m ≤ 3 ∧ ∀ (i : ℕ), 1 ≤ i → i < d → p ^ i * m < 5
+'CommutingLifts.LieVertices.Small.table_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.label_table {n d m : ℕ} (K : Type) [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (hd : 1 ≤ d) (hm : 1 ≤ m) (hpm : ¬p ∣ m) (hn : n = p ^ d * m) :
+  Small.table p n d m ↔
+    Actual.Indecomposable (Dynkin.GroupRing K m) ↥(Dynkin.lie K m) ∧
+      ∀ (i : ℕ), 1 ≤ i → i < d → ¬HasProjective (Dynkin.lie K (p ^ i * m))
+'CommutingLifts.LieVertices.Small.label_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.vertex_card_le {G A : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {e : ↥(invariantRing G A)} {P Q : Subgroup G} (he : IsIdempotentElem e) (hp : AtVertex P e) (hq : Traced Q e) :
+  Nat.card ↥P ≤ Nat.card ↥Q
+'CommutingLifts.LieVertices.Small.vertex_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.exists_vertex {G A : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {e : ↥(invariantRing G A)} [StablePowers A] (he : Primitive e) : ∃ P, AtVertex P e
+'CommutingLifts.LieVertices.Small.exists_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.vertex_conjugate {G A : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {e : ↥(invariantRing G A)} {P Q : Subgroup G} (g : G) (hg : ∀ (x : G), x ∈ P ↔ g⁻¹ * x * g ∈ Q) [StablePowers A]
+  (he : Primitive e) (hp : AtVertex P e) : AtVertex Q e
+'CommutingLifts.LieVertices.Small.vertex_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.vertex_p_group {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP K p] {e : ↥(invariantRing G (Module.End K M))} (he : IsIdempotentElem e) {P : Subgroup G} (hp : AtVertex P e) :
+  IsPGroup p ↥P
+'CommutingLifts.LieVertices.Small.vertex_p_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Representatives.occurrences {K G M ι τ : Type} [Field K] [Group G] [Fintype G]
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι]
+  (d : Actual.Parts K G M ι) (P : τ → Subgroup G) [FiniteDimensional K M] (hn : ∀ (a : τ), P a ≠ ⊥) (p : ℕ)
+  [Fact (Nat.Prime p)] [CharP K p] (hi : Function.Injective fun a => Nat.card ↥(P a))
+  (hc : Small.Representatives.Covers d P p) : (a : τ) × d.Occurs (P a) ≃ Small.Selected.Nonprojects d
+'CommutingLifts.LieVertices.Small.Representatives.occurrences' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Small.Row.one {K X : Type} [Field K] {t : ℕ} [Fintype X] (h : Small.Row K t X)
+  (hp : Module.Projective (Dynkin.GroupRing K t) ↥(Dynkin.lie K t)) :
+  Fintype.card X = 1 ↔ Actual.Indecomposable (Dynkin.GroupRing K t) ↥(Dynkin.lie K t)
+'CommutingLifts.LieVertices.Small.Row.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.count_rows {d : ℕ} {K G M ι : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι]
+  (P : Fin d → Subgroup G) [FiniteDimensional K M] (D : Actual.Parts K G M ι) (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (ho : ∀ (i : Fin d), Nat.card ↥(P i) = p ^ (d - ↑i)) (hc : Small.Representatives.Covers D P p) :
+  Fintype.card (Small.Selected.Nonprojects D) = ∑ i, Fintype.card (D.Occurs (P i))
+'CommutingLifts.LieVertices.Small.count_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.projective_free_table {n d m : ℕ} {K ι : Type} [Field K] [Fintype ι]
+  (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (hd : 1 ≤ d)
+  (hm : 1 ≤ m) (hpm : ¬p ∣ m) (hn : n = p ^ d * m) (Q : Fin d → Subgroup (Dynkin.Sn n))
+  (ho : ∀ (i : Fin d), Nat.card ↥(Q i) = p ^ (d - ↑i)) (hc : Small.Representatives.Covers D Q p)
+  (hr : ∀ (i : Fin d), Small.Row K (p ^ ↑i * m) (D.Occurs (Q i))) :
+  Actual.Indecomposable (Dynkin.GroupRing K n) ↥(Small.Selected.projectiveFreePart D) ↔ Small.table p n d m
+'CommutingLifts.LieVertices.Small.projective_free_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.large_split (K : Type) [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] {n : ℕ}
+  (hn : 5 ≤ n) : Actual.Decomposable (Dynkin.GroupRing K n) ↥(Dynkin.lie K n)
+'CommutingLifts.LieVertices.Small.large_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.large_has_projective (K : Type) [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  {n : ℕ} (hn : 5 ≤ n) : HasProjective (Dynkin.lie K n)
+'CommutingLifts.LieVertices.Small.large_has_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Row.of_model {K G M ι : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι] {p m : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G} [FiniteDimensional K M] (D : Actual.Parts K G M ι)
+  (q : Fibre.Section (Actual.Weyl P) (Dynkin.Sn m)) (hq : q.Elementary p)
+  (c : Actual.Model K P M ↥(MonoidAlgebra K (Actual.Weyl P) ∙ (Fibre.Section.up K q) (Dynkin.omegaElement K m))) :
+  Small.Row K m (D.Occurs P)
+'CommutingLifts.LieVertices.Small.Row.of_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.pair_row {K ι : Type} [Field K] [CharP K 2] [Fintype ι] {n m : ℕ}
+  {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n} (F : Word.Frame P z m)
+  (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) : Small.Row K m (D.Occurs P)
+'CommutingLifts.LieVertices.Small.pair_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.exists_frame {n m : ℕ} (hm : 1 ≤ m) (hn : n = 2 * m) :
+  ∃ P z, Nonempty (Word.Frame P z m)
+'CommutingLifts.LieVertices.Small.exists_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.frame_norm {n m : ℕ} {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n}
+  (F : Word.Frame P z m) (K : Type) [Field K] [CharP K 2] (hm : 5 ≤ m) :
+  ∃ u, InNorm u ∧ IsIdempotentElem u ∧ u ≠ 0 ∧ u ≠ 1
+'CommutingLifts.LieVertices.Small.frame_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.even_splits (K : Type) [Field K] [CharP K 2] {n : ℕ} (hn : 10 ≤ n) (hd : 2 ∣ n)
+  {U V : Submodule (Dynkin.GroupRing K n) ↥(Dynkin.lie K n)} (h : IsCompl U V)
+  (hp : Module.Projective (Dynkin.GroupRing K n) ↥V) : Actual.Decomposable (Dynkin.GroupRing K n) ↥U
+'CommutingLifts.LieVertices.Small.even_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.even_projective_free_splits (K : Type) [Field K] [CharP K 2] {n : ℕ} (hn : 10 ≤ n)
+  (hd : 2 ∣ n) {ι : Type} [Fintype ι] (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) :
+  Actual.Decomposable (Dynkin.GroupRing K n) ↥(Small.Selected.projectiveFreePart D)
+'CommutingLifts.LieVertices.Small.even_projective_free_splits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Small.FreeAction.orbit_product {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (h : Flags.Partition.Supported P (Dynkin.Letter n) p) :
+  Nat.card ↥P * Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) = n
+'CommutingLifts.LieVertices.Small.FreeAction.orbit_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.FreeAction.conjugate {n p : ℕ} [Fact (Nat.Prime p)] {P Q : Subgroup (Dynkin.Sn n)}
+  (h : Flags.Partition.Supported P (Dynkin.Letter n) p) (h' : Flags.Partition.Supported Q (Dynkin.Letter n) p)
+  (he : Nat.card ↥P = Nat.card ↥Q) : ∃ u, ∀ (x : Dynkin.Sn n), x ∈ Q ↔ u⁻¹ * x * u ∈ P
+'CommutingLifts.LieVertices.Small.FreeAction.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.actual_coverage {K ι : Type} [Field K] [Fintype ι] {n p d m : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hm : 1 ≤ m) (hpm : ¬p ∣ m) (hn : n = p ^ d * m)
+  (Q : Fin d → Subgroup (Dynkin.Sn n)) (ho : ∀ (i : Fin d), Nat.card ↥(Q i) = p ^ (d - ↑i))
+  (hs : ∀ (i : Fin d), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) : Small.Representatives.Covers D Q p
+'CommutingLifts.LieVertices.Small.actual_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.table_from_comparisons {K ι : Type} [Field K] [Fintype ι] {n p d m : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hd : 1 ≤ d) (hm : 1 ≤ m)
+  (hpm : ¬p ∣ m) (hn : n = p ^ d * m) (Q : Fin d → Subgroup (Dynkin.Sn n))
+  (ho : ∀ (i : Fin d), Nat.card ↥(Q i) = p ^ (d - ↑i))
+  (hs : ∀ (i : Fin d), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p)
+  (hr : ∀ (i : Fin d), Small.Row K (p ^ ↑i * m) (D.Occurs (Q i))) :
+  Actual.Indecomposable (Dynkin.GroupRing K n) ↥(Small.Selected.projectiveFreePart D) ↔ Small.table p n d m
+'CommutingLifts.LieVertices.Small.table_from_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.twice_odd {n m : ℕ} {K ι : Type} [Field K] [CharP K 2] [Fintype ι]
+  (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hm : 1 ≤ m) (ho : ¬2 ∣ m) (hn : n = 2 * m) :
+  Actual.Indecomposable (Dynkin.GroupRing K n) ↥(Small.Selected.projectiveFreePart D) ↔ m ≤ 3
+'CommutingLifts.LieVertices.Small.twice_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.six_indecomposable {K ι : Type} [Field K] [CharP K 2] [Fintype ι]
+  (D : Actual.Parts K (Dynkin.Sn 6) (↥(Dynkin.lie K 6)) ι) :
+  Actual.Indecomposable (Dynkin.GroupRing K 6) ↥(Small.Selected.projectiveFreePart D)
+'CommutingLifts.LieVertices.Small.six_indecomposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.complement_bound {D P : Type} [Lattice D] [OrderTop D] [Fintype D] [Group P]
+  [Finite P] {l z : D} (c : Flags.Chart P l) {p : ℕ} [hp : Fact (Nat.Prime p)] (grp : IsPGroup p P) (hl : l ≤ z)
+  (hz : IsCoatom (c.sub z)) {a : ℕ} (ha : (c.sub l).index = p ^ (a + 1)) : Fintype.card (Flags.Complement l z ⊤) ≤ p ^ a
+'CommutingLifts.LieVertices.Small.Bounds.complement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.chart_bound {D P : Type} [Lattice D] [OrderTop D] [Fintype D] [Group P]
+  [Finite P] {l : D} (c : Flags.Chart P l) {p : ℕ} [hp : Fact (Nat.Prime p)] (grp : IsPGroup p P) {a : ℕ}
+  (ha : (c.sub l).index = p ^ a) :
+  ∃ r, r.Single (Flags.Chart.rank p (c.sub l)) ∧ Fintype.card r.cells ≤ Small.Bounds.stair p a
+'CommutingLifts.LieVertices.Small.Bounds.chart_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.sections_bound {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (h : Flags.Partition.Supported P (Dynkin.Letter n) p) (a : Dynkin.Letter n) :
+  Fintype.card (Flags.Partition.Sections P (Dynkin.Letter n)) ≤
+    Nat.card ↥P ^ (Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) - 1)
+'CommutingLifts.LieVertices.Small.Bounds.sections_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.local_bound {n p a : ℕ} [Fact (Nat.Prime p)] {P : Subgroup (Dynkin.Sn n)}
+  (grp : IsPGroup p ↥P) (K : Type) [Field K] [CharP K p] (hn : 1 ≤ n)
+  (h : Flags.Partition.Supported P (Dynkin.Letter n) p) (ha : Nat.card ↥P = p ^ a) :
+  Module.finrank K (Flags.Partition.localRep K grp).asModule ≤
+    Nat.card ↥P ^ (Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) - 1) *
+      ((Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) - 1).factorial * Small.Bounds.stair p a)
+'CommutingLifts.LieVertices.Small.Bounds.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.FreeAction.assemble_surjective {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (h : Flags.Partition.Supported P (Dynkin.Letter n) p) : Function.Surjective (Small.FreeAction.assemble h)
+'CommutingLifts.LieVertices.Small.FreeAction.assemble_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Small.FreeAction.weyl_order {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (h : Flags.Partition.Supported P (Dynkin.Letter n) p) (hn : 1 ≤ n) :
+  Nat.card (Actual.Weyl P) =
+    Nat.card (MulAut ↥P) *
+      (Nat.card ↥P ^ (Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) - 1) *
+        (Nat.card (Flags.Partition.Index P (Dynkin.Letter n))).factorial)
+'CommutingLifts.LieVertices.Small.FreeAction.weyl_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.shear_divides {p : ℕ} {W : Type} [AddCommGroup W] [Module (ZMod p) W] :
+  Nat.card W * Nat.card (AddAut W) ∣ Nat.card (AddAut (ZMod p × W))
+'CommutingLifts.LieVertices.Small.Bounds.shear_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.weyl_divisor {p : ℕ} [Fact (Nat.Prime p)] {n a : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (hn : 1 ≤ n) (h : Flags.Partition.Supported P (Dynkin.Letter n) p) (ha : Nat.card ↥P = p ^ a) :
+  Small.Bounds.stair p a *
+      (Nat.card ↥P ^ (Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) - 1) *
+        (Nat.card (Flags.Partition.Index P (Dynkin.Letter n))).factorial) ∣
+    Nat.card (Actual.Weyl P)
+'CommutingLifts.LieVertices.Small.Bounds.weyl_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.ppower_divides {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [FiniteDimensional K M] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] {a : ℕ} (hdiv : p ^ a ∣ Nat.card G) (h : Module.Projective (MonoidAlgebra K G) M) :
+  p ^ a ∣ Module.finrank K M
+'CommutingLifts.LieVertices.Small.Bounds.ppower_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.projective_count {K G M ι : Type} [Field K] [Group G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι]
+  (D : Actual.Parts K G M ι) [FiniteDimensional K M] [Fintype G] {p a : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (h : p ^ a ∣ Nat.card G) : p ^ a * Fintype.card D.Projects ≤ Module.finrank K M
+'CommutingLifts.LieVertices.Small.Bounds.projective_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.occurrence_bound {K ι : Type} [Field K] [Fintype ι] {n p t : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup (Dynkin.Sn n)} (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι)
+  (grp : IsPGroup p ↥P) (hn : 1 ≤ n) (hs : Flags.Partition.Supported P (Dynkin.Letter n) p)
+  (ht : Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) = t) :
+  p ^ t.factorial.factorization p * Fintype.card (D.Occurs P) ≤ (t - 1).factorial
+'CommutingLifts.LieVertices.Small.Bounds.occurrence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.thin_unique {K ι : Type} [Field K] [Fintype ι] {n p t : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {P : Subgroup (Dynkin.Sn n)} (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι)
+  (grp : IsPGroup p ↥P) (hn : 1 ≤ n) (hs : Flags.Partition.Supported P (Dynkin.Letter n) p)
+  (ht : Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) = t) (h : t ≤ 2) : Subsingleton (D.Occurs P)
+'CommutingLifts.LieVertices.Small.Bounds.thin_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.thin_empty {K ι : Type} [Field K] [Fintype ι] {n p t : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {P : Subgroup (Dynkin.Sn n)} (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι)
+  (grp : IsPGroup p ↥P) (hn : 1 ≤ n) (hs : Flags.Partition.Supported P (Dynkin.Letter n) p)
+  (ht : Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) = t) (h : t ≤ 4) (hd : p ∣ t) : IsEmpty (D.Occurs P)
+'CommutingLifts.LieVertices.Small.Bounds.thin_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.forced_order {K ι : Type} [Field K] [Fintype ι] {n p d m : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup (Dynkin.Sn n)} (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι)
+  (hm : 1 ≤ m) (hpm : ¬p ∣ m) (hn : n = p ^ d * m) (ht : p ^ (d - 1) * m ≤ 4) (grp : IsPGroup p ↥P) (hbot : P ≠ ⊥)
+  (ho : D.Occurs P) :
+  Flags.Partition.Supported P (Dynkin.Letter n) p ∧
+    Nat.card ↥P = p ^ d ∧ Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) = m
+'CommutingLifts.LieVertices.Small.Bounds.forced_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.top_of_nonproject {K ι : Type} [Field K] [Fintype ι] {n p d m : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hm : 1 ≤ m) (hpm : ¬p ∣ m)
+  (hn : n = p ^ d * m) (ht : p ^ (d - 1) * m ≤ 4) (i : Small.Selected.Nonprojects D) :
+  ∃ P,
+    IsPGroup p ↥P ∧
+      Flags.Partition.Supported P (Dynkin.Letter n) p ∧
+        Nat.card ↥P = p ^ d ∧
+          Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) = m ∧ Actual.Vertex K P ↥(D.summand ↑i)
+'CommutingLifts.LieVertices.Small.Bounds.top_of_nonproject' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.small_indecomposable {K ι : Type} [Field K] [Fintype ι] {n p d m : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hm : 1 ≤ m) (hpm : ¬p ∣ m)
+  (hn : n = p ^ d * m) (ht : p ^ (d - 1) * m ≤ 4) (hd : 1 ≤ d) (hl : m ≤ 2) :
+  Actual.Indecomposable (Dynkin.GroupRing K n) ↥(Small.Selected.projectiveFreePart D)
+'CommutingLifts.LieVertices.Small.Bounds.small_indecomposable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Small.prime_indecomposable {K ι : Type} [Field K] [Fintype ι] {p : ℕ}
+  [hp : Fact (Nat.Prime p)] [CharP K p] (D : Actual.Parts K (Dynkin.Sn p) (↥(Dynkin.lie K p)) ι) :
+  Actual.Indecomposable (Dynkin.GroupRing K p) ↥(Small.Selected.projectiveFreePart D)
+'CommutingLifts.LieVertices.Small.prime_indecomposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.double_prime_indecomposable {K ι : Type} [Field K] [Fintype ι] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] (hp : ¬p ∣ 2) (D : Actual.Parts K (Dynkin.Sn (p * 2)) (↥(Dynkin.lie K (p * 2))) ι) :
+  Actual.Indecomposable (Dynkin.GroupRing K (p * 2)) ↥(Small.Selected.projectiveFreePart D)
+'CommutingLifts.LieVertices.Small.double_prime_indecomposable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Small.four_indecomposable {K ι : Type} [Field K] [Fintype ι] [CharP K 2]
+  (D : Actual.Parts K (Dynkin.Sn 4) (↥(Dynkin.lie K 4)) ι) :
+  Actual.Indecomposable (Dynkin.GroupRing K 4) ↥(Small.Selected.projectiveFreePart D)
+'CommutingLifts.LieVertices.Small.four_indecomposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.eight_indecomposable {K ι : Type} [Field K] [Fintype ι] [CharP K 2]
+  (D : Actual.Parts K (Dynkin.Sn 8) (↥(Dynkin.lie K 8)) ι) :
+  Actual.Indecomposable (Dynkin.GroupRing K 8) ↥(Small.Selected.projectiveFreePart D)
+'CommutingLifts.LieVertices.Small.eight_indecomposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.nine_indecomposable {K ι : Type} [Field K] [Fintype ι] [CharP K 3]
+  (D : Actual.Parts K (Dynkin.Sn 9) (↥(Dynkin.lie K 9)) ι) :
+  Actual.Indecomposable (Dynkin.GroupRing K 9) ↥(Small.Selected.projectiveFreePart D)
+'CommutingLifts.LieVertices.Small.nine_indecomposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.even_iff {K ι : Type} [Field K] [Fintype ι] {n : ℕ} [CharP K 2]
+  (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hn : 1 ≤ n) (hd : 2 ∣ n) :
+  Actual.Indecomposable (Dynkin.GroupRing K n) ↥(Small.Selected.projectiveFreePart D) ↔ n = 2 ∨ n = 4 ∨ n = 6 ∨ n = 8
+'CommutingLifts.LieVertices.Small.even_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.adjoin_outside {P : Type} [CommGroup P] {p : ℕ} [hp : Fact (Nat.Prime p)]
+  (hexp : ∀ (g : P), g ^ p = 1) {L H : Subgroup P} (hl : L ≤ H) (hne : H ≠ ⊤) : ∃ Y, L ≤ Y ∧ ¬Y ≤ H ∧ Y ⊓ H = L
+'CommutingLifts.LieVertices.Small.Bounds.adjoin_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.positive_cut {P : Type} [CommGroup P] {p : ℕ} [hp : Fact (Nat.Prime p)]
+  {D : Type} [Lattice D] [OrderTop D] {l z : D} (c : Flags.Chart P l) (hexp : ∀ (g : P), g ^ p = 1) (hl : l ≤ z)
+  (hz : IsCoatom (c.sub z)) : Nonempty (Flags.Complement l z ⊤)
+'CommutingLifts.LieVertices.Small.Bounds.positive_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.positive_chart {D P : Type} [Lattice D] [OrderTop D] [Fintype D] [CommGroup P]
+  [Finite P] {l : D} (c : Flags.Chart P l) {p : ℕ} [hp : Fact (Nat.Prime p)] (grp : IsPGroup p P) {a : ℕ}
+  (hexp : ∀ (g : P), g ^ p = 1) (ha : (c.sub l).index = p ^ a) :
+  ∃ r, r.Single (Flags.Chart.rank p (c.sub l)) ∧ Nonempty r.cells
+'CommutingLifts.LieVertices.Small.Bounds.positive_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.local_nonzero {n p : ℕ} [Fact (Nat.Prime p)] {P : Subgroup (Dynkin.Sn n)}
+  (grp : IsPGroup p ↥P) (K : Type) [Field K] [CharP K p] (hs : Flags.Partition.Supported P (Dynkin.Letter n) p)
+  (ha : Nat.card ↥P = n) : Nontrivial (Flags.Partition.localRep K grp).asModule
+'CommutingLifts.LieVertices.Small.Bounds.local_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.regular_occurs {K ι : Type} [Field K] [Fintype ι] {n p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {P : Subgroup (Dynkin.Sn n)} (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι)
+  (grp : IsPGroup p ↥P) (hs : Flags.Partition.Supported P (Dynkin.Letter n) p) (ha : Nat.card ↥P = n) :
+  Nonempty (D.Occurs P)
+'CommutingLifts.LieVertices.Small.Bounds.regular_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.regular_once {K ι : Type} [Field K] [Fintype ι] {n p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {P : Subgroup (Dynkin.Sn n)} (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι)
+  (hs : Flags.Partition.Supported P (Dynkin.Letter n) p) (ha : Nat.card ↥P = n) : Fintype.card (D.Occurs P) = 1
+'CommutingLifts.LieVertices.Small.Bounds.regular_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.FreeAction.regular {n d p : ℕ} [hp : Fact (Nat.Prime p)] (hn : n = p ^ d) :
+  ∃ P, Flags.Partition.Supported P (Dynkin.Letter n) p ∧ Nat.card ↥P = n
+'CommutingLifts.LieVertices.Small.FreeAction.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.regular_row {n d p : ℕ} [Fact (Nat.Prime p)] {K ι : Type} [Field K] [CharP K p]
+  [Fintype ι] (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hn : n = p ^ d) :
+  ∃ P, Flags.Partition.Supported P (Dynkin.Letter n) p ∧ Nat.card ↥P = n ∧ Fintype.card (D.Occurs P) = 1
+'CommutingLifts.LieVertices.Small.regular_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.transitive_once {K ι : Type} [Field K] [Fintype ι] {n d p : ℕ}
+  (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) [hp : Fact (Nat.Prime p)] [CharP K p] (hn : n = p ^ d) :
+  ∃! i, Small.TransitiveVertex D i
+'CommutingLifts.LieVertices.Small.transitive_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.transitive_iff_power {K ι : Type} [Field K] [Fintype ι] {n : ℕ}
+  (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (hn : 1 ≤ n) :
+  (∃ i, Small.TransitiveVertex D i) ↔ ∃ d, n = p ^ d
+'CommutingLifts.LieVertices.Small.transitive_iff_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.supported_flags {n p : ℕ} [Fact (Nat.Prime p)] {P : Subgroup (Dynkin.Sn n)}
+  (grp : IsPGroup p ↥P) (hs : Flags.Partition.Supported P (Dynkin.Letter n) p) (u : Dynkin.Letter n) :
+  ∃ r, r.Single (Flags.Partition.degree p P u) ∧ Nonempty r.cells
+'CommutingLifts.LieVertices.Small.Bounds.supported_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.supported_nonzero {n p : ℕ} [Fact (Nat.Prime p)] {P : Subgroup (Dynkin.Sn n)}
+  (grp : IsPGroup p ↥P) (K : Type) [Field K] [CharP K p] (hs : Flags.Partition.Supported P (Dynkin.Letter n) p)
+  (hn : 1 ≤ n) : Nontrivial (Flags.Partition.localRep K grp).asModule
+'CommutingLifts.LieVertices.Small.Bounds.supported_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.FreeAction.free_copies {n m d p : ℕ} [Fact (Nat.Prime p)] (hm : 1 ≤ m)
+  (hn : n = p ^ d * m) : ∃ Q, Flags.Partition.Supported Q (Dynkin.Letter n) p ∧ Nat.card ↥Q = p ^ d
+'CommutingLifts.LieVertices.Small.FreeAction.free_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.brauer_support {n p : ℕ} [hp : Fact (Nat.Prime p)] {P : Subgroup (Dynkin.Sn n)}
+  (K : Type) [Field K] [CharP K p] (hn : 1 ≤ n) (grp : IsPGroup p ↥P) :
+  Nontrivial (Brauer P (Module.End K ↥(Dynkin.lie K n))) ↔ Flags.Partition.Supported P (Dynkin.Letter n) p
+'CommutingLifts.LieVertices.Small.Bounds.brauer_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.Bounds.highest_occurs {K ι : Type} [Field K] [Fintype ι] {n d m p : ℕ}
+  [hp : Fact (Nat.Prime p)] [CharP K p] {P : Subgroup (Dynkin.Sn n)}
+  (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hm : 1 ≤ m) (hpm : ¬p ∣ m) (hn : n = p ^ d * m)
+  (hs : Flags.Partition.Supported P (Dynkin.Letter n) p) (ha : Nat.card ↥P = p ^ d) : Nonempty (D.Occurs P)
+'CommutingLifts.LieVertices.Small.Bounds.highest_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.highest_vertex {K ι : Type} [Field K] [Fintype ι] {n d m p : ℕ}
+  [hp : Fact (Nat.Prime p)] [CharP K p] (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hm : 1 ≤ m)
+  (hpm : ¬p ∣ m) (hn : n = p ^ d * m) :
+  ∃ Q i, Flags.Partition.Supported Q (Dynkin.Letter n) p ∧ Nat.card ↥Q = p ^ d ∧ Actual.Vertex K Q ↥(D.summand i)
+'CommutingLifts.LieVertices.Small.highest_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.two_orders {K G M ι : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [FiniteDimensional K M]
+  [Fintype ι] (D : Actual.Parts K G M ι) {P Q : Subgroup G} (hp : P ≠ ⊥) (hq : Q ≠ ⊥) (hne : Nat.card ↥P ≠ Nat.card ↥Q)
+  (hc : Nonempty (D.Occurs P)) (hd : Nonempty (D.Occurs Q)) :
+  ¬Actual.Indecomposable (MonoidAlgebra K G) ↥(Small.Selected.projectiveFreePart D)
+'CommutingLifts.LieVertices.Small.two_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.lower_order {K ι : Type} [Field K] [Fintype ι] {n p d m : ℕ} [hp : Fact (Nat.Prime p)]
+  [CharP K p] (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hd : 1 < d) (hm : 1 ≤ m) (hpm : ¬p ∣ m)
+  (hn : n = p ^ d * m) {P : Subgroup (Dynkin.Sn n)} (ha : Nat.card ↥P = p) (hc : Nonempty (D.Occurs P)) :
+  ¬Actual.Indecomposable (Dynkin.GroupRing K n) ↥(Small.Selected.projectiveFreePart D)
+'CommutingLifts.LieVertices.Small.lower_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.higher_rank_table {K ι : Type} [Field K] [Fintype ι] {n p d m : ℕ}
+  [hp : Fact (Nat.Prime p)] [CharP K p] (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hd : 1 < d)
+  (hm : 1 ≤ m) (hpm : ¬p ∣ m) (hn : n = p ^ d * m)
+  (hc : 5 ≤ p ^ (d - 1) * m → ∃ P, Nat.card ↥P = p ∧ Nonempty (D.Occurs P)) :
+  Actual.Indecomposable (Dynkin.GroupRing K n) ↥(Small.Selected.projectiveFreePart D) ↔ Small.table p n d m
+'CommutingLifts.LieVertices.Small.higher_rank_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.table_one_row {K ι : Type} [Field K] [Fintype ι] {n p d m : ℕ}
+  [hp : Fact (Nat.Prime p)] [CharP K p] (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hd : 1 ≤ d)
+  (hm : 1 ≤ m) (hpm : ¬p ∣ m) (hn : n = p ^ d * m) {P : Subgroup (Dynkin.Sn n)} (ha : Nat.card ↥P = p)
+  (hr : Small.Row K (p ^ (d - 1) * m) (D.Occurs P)) :
+  Actual.Indecomposable (Dynkin.GroupRing K n) ↥(Small.Selected.projectiveFreePart D) ↔ Small.table p n d m
+'CommutingLifts.LieVertices.Small.table_one_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.order_p_representative {n p d m : ℕ} [hp : Fact (Nat.Prime p)] (hd : 1 ≤ d)
+  (hm : 1 ≤ m) (hn : n = p ^ d * m) :
+  ∃ P,
+    Nat.card ↥P = p ∧
+      Flags.Partition.Supported P (Dynkin.Letter n) p ∧
+        Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) = p ^ (d - 1) * m
+'CommutingLifts.LieVertices.Small.order_p_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.rank_one_suffices {K ι : Type} [Field K] [Fintype ι] {n p d m : ℕ}
+  [hp : Fact (Nat.Prime p)] [CharP K p] (D : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hd : 1 ≤ d)
+  (hm : 1 ≤ m) (hpm : ¬p ∣ m) (hn : n = p ^ d * m)
+  (hr :
+    ∀ (P : Subgroup (Dynkin.Sn n)),
+      Nat.card ↥P = p →
+        Flags.Partition.Supported P (Dynkin.Letter n) p →
+          Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) = p ^ (d - 1) * m →
+            Small.Row K (p ^ (d - 1) * m) (D.Occurs P)) :
+  Actual.Indecomposable (Dynkin.GroupRing K n) ↥(Small.Selected.projectiveFreePart D) ↔ Small.table p n d m
+'CommutingLifts.LieVertices.Small.rank_one_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]

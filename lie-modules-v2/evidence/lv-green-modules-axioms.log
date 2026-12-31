@@ -1,0 +1,145 @@
+CommutingLifts.LieVertices.Green.enlarge {K G M U : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] (r : Actual.Retract (MonoidAlgebra K G) M U)
+  {ι : Type} [Fintype ι] (d : Actual.Parts K G U ι) : Actual.Decomposition r.projector ι
+'CommutingLifts.LieVertices.Green.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.recognized {K G M U : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] (e : ↥(invariantRing G (Module.End K M)))
+  (he : IsIdempotentElem e) (v : ↥(LinearMap.range ↑e) ≃ₗ[K] U)
+  (hv : ∀ (g : G) (x y : ↥(LinearMap.range ↑e)), ↑y = ((Actual.act K G M) g) ↑x → v y = ((Actual.act K G U) g) (v x)) :
+  ∃ r, r.projector = e
+'CommutingLifts.LieVertices.Green.recognized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.transferInput {G A B : Type} [Group G] (H : Subgroup G) [Ring A]
+  [MulSemiringAction G A] [Ring B] [MulSemiringAction (↥H) B] (φ : B ≃+* A)
+  (hφ : ∀ (g : ↥H) (b : B), φ (g • b) = ↑g • φ b) (Q : Subgroup ↥H) :
+  ↥(invariantRing (↥Q) B) ≃+* ↥(invariantRing (↥Q) A)
+'CommutingLifts.LieVertices.Green.transferInput' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Green.send_trace {G A B : Type} [Group G] (H : Subgroup G) [Ring A] [MulSemiringAction G A]
+  [Ring B] [MulSemiringAction (↥H) B] (φ : B ≃+* A) (hφ : ∀ (g : ↥H) (b : B), φ (g • b) = ↑g • φ b) [Fintype ↥H]
+  (Q : Subgroup ↥H) (x : ↥(invariantRing (↥Q) B)) :
+  (Green.fixedTransport H φ hφ) (transfer Q x) = transfer Q ((Green.transferInput H φ hφ Q) x)
+'CommutingLifts.LieVertices.Green.send_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.send_traced {G A B : Type} [Group G] (H : Subgroup G) [Ring A] [MulSemiringAction G A]
+  [Ring B] [MulSemiringAction (↥H) B] (φ : B ≃+* A) (hφ : ∀ (g : ↥H) (b : B), φ (g • b) = ↑g • φ b) [Fintype ↥H]
+  (Q : Subgroup ↥H) (x : ↥(invariantRing (↥H) B)) : Traced Q ((Green.fixedTransport H φ hφ) x) ↔ Traced Q x
+'CommutingLifts.LieVertices.Green.send_traced' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.send_vertex {G A B : Type} [Group G] (H : Subgroup G) [Ring A] [MulSemiringAction G A]
+  [Ring B] [MulSemiringAction (↥H) B] (φ : B ≃+* A) (hφ : ∀ (g : ↥H) (b : B), φ (g • b) = ↑g • φ b) [Fintype ↥H]
+  [StablePowers A] [StablePowers B] (Q : Subgroup ↥H) (x : ↥(invariantRing (↥H) B)) (hx : Primitive x) :
+  AtVertex Q ((Green.fixedTransport H φ hφ) x) ↔ AtVertex Q x
+'CommutingLifts.LieVertices.Green.send_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.switch {K G M U : Type} [Field K] [Group G] {H : Subgroup G} [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K ↥H) U] [IsScalarTower K (MonoidAlgebra K ↥H) U] (c : Actual.Restriction K H M U)
+  (e : ↥(invariantRing (↥H) (Module.End K U))) :
+  ↥(LinearMap.range ↑e) ≃ₗ[K] ↥(LinearMap.range ↑((Green.fixedTransport H c.iso.conjRingEquiv ⋯) e))
+'CommutingLifts.LieVertices.Green.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.on_subgroup {K G M U : Type} [Field K] [Group G] {H : Subgroup G} [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K ↥H) U] [IsScalarTower K (MonoidAlgebra K ↥H) U] (c : Actual.Restriction K H M U) {V : Type}
+  [AddCommGroup V] [Module K V] [Module (MonoidAlgebra K ↥H) V] [IsScalarTower K (MonoidAlgebra K ↥H) V]
+  (f : ↥(invariantRing (↥H) (Module.End K M))) (hf : IsIdempotentElem f) (v : ↥(LinearMap.range ↑f) ≃ₗ[K] V)
+  (hv :
+    ∀ (g : ↥H) (x y : ↥(LinearMap.range ↑f)), ↑y = ((Actual.act K G M) ↑g) ↑x → v y = ((Actual.act K (↥H) V) g) (v x)) :
+  ∃ r, (Green.fixedTransport H c.iso.conjRingEquiv ⋯) r.projector = f
+'CommutingLifts.LieVertices.Green.on_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.take_projection {K G M U : Type} [Field K] [Group G] {H : Subgroup G} [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K ↥H) U] [IsScalarTower K (MonoidAlgebra K ↥H) U] (c : Actual.Restriction K H M U) {V : Type}
+  [AddCommGroup V] [Module K V] [Module (MonoidAlgebra K ↥H) V] [IsScalarTower K (MonoidAlgebra K ↥H) V] {Z : Type}
+  [AddCommGroup Z] [Module K Z] [Module (MonoidAlgebra K G) Z] [IsScalarTower K (MonoidAlgebra K G) Z]
+  (d : Actual.Restriction K H Z V) (s : Actual.Retract (MonoidAlgebra K G) M Z) :
+  (Green.fixedTransport H c.iso.conjRingEquiv ⋯) (c.take d s).projector = (restrict H) s.projector
+'CommutingLifts.LieVertices.Green.take_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Once {G : Type} [Group G] (K : Type) [Field K] [Fintype G] (P : Subgroup G)
+  (U V : Type) [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U]
+  [AddCommGroup V] [Module (MonoidAlgebra K G) V] : Prop
+'CommutingLifts.LieVertices.Green.Once' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Singles {G : Type} [Group G] {A : Type} [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) (x y : ↥(invariantRing G A)) : Prop
+'CommutingLifts.LieVertices.Green.Singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.singles_once {K G M U V : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup V] [Module (MonoidAlgebra K G) V]
+  (r : Actual.Retract (MonoidAlgebra K G) M U) [Fintype G] [StablePowers (Module.End K M)] (P : Subgroup G)
+  (s : Actual.Retract (MonoidAlgebra K G) M V) (h : Green.Singles P r.projector s.projector) : Green.Once K P U V
+'CommutingLifts.LieVertices.Green.singles_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.pull_singles {G A B : Type} [Group G] (H : Subgroup G) [Ring A] [MulSemiringAction G A]
+  [Ring B] [MulSemiringAction (↥H) B] (φ : B ≃+* A) (hφ : ∀ (g : ↥H) (b : B), φ (g • b) = ↑g • φ b) [Fintype ↥H]
+  [StablePowers A] [StablePowers B] (Q : Subgroup ↥H) (x y : ↥(invariantRing (↥H) B))
+  (d : Green.Singles Q ((Green.fixedTransport H φ hφ) x) ((Green.fixedTransport H φ hφ) y)) : Green.Singles Q x y
+'CommutingLifts.LieVertices.Green.pull_singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Outcome {G : Type} [Group G] [Fintype G] (K : Type) [Field K] (P : Subgroup G)
+  (U W V : Type) [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U]
+  [AddCommGroup W] [Module K W] [Module (MonoidAlgebra K ↥(Green.N P)) W]
+  [IsScalarTower K (MonoidAlgebra K ↥(Green.N P)) W] [AddCommGroup V] [Module K V] [Module (MonoidAlgebra K G) V]
+  [IsScalarTower K (MonoidAlgebra K G) V] : Prop
+'CommutingLifts.LieVertices.Green.Outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.changeAmbient {G : Type} [Group G] (K : Type) [Field K] (H : Subgroup G) (M : Type)
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] :
+  ↥(invariantRing (↥H) (Module.End K (Actual.Restriction.restrict K H M))) ≃+* ↥(invariantRing (↥H) (Module.End K M))
+'CommutingLifts.LieVertices.Green.changeAmbient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.outcome {K G M U V : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] [Fintype G] (P : Subgroup G) {W : Type}
+  [AddCommGroup W] [Module K W] [Module (MonoidAlgebra K ↥(Green.N P)) W]
+  [IsScalarTower K (MonoidAlgebra K ↥(Green.N P)) W] [FiniteDimensional K M]
+  (r : Actual.Retract (MonoidAlgebra K G) M U) (s : Actual.Retract (MonoidAlgebra K G) M V)
+  (t : Actual.Retract (MonoidAlgebra K ↥(Green.N P)) (Actual.Restriction.restrict K (Green.N P) M) W)
+  (h : Green.Pair P r.projector ((Green.changeAmbient K (Green.N P) M) t.projector) s.projector) :
+  Green.Outcome K P U W V
+'CommutingLifts.LieVertices.Green.outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.forwardRep {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) :
+  Representation K G ↥(Actual.indSpace K H A.tensorRep.asModule)
+'CommutingLifts.LieVertices.Green.forwardRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.localInduced {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (h : H ≤ NormGroup P) :
+  Representation K ↥(Green.N P) ↥(Actual.indSpace K (H.subgroupOf (Green.N P)) (A.localRep h).asModule)
+'CommutingLifts.LieVertices.Green.localInduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.forward_model {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (M : Type) [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M]
+  [IsScalarTower K (MonoidAlgebra K G) M] (A : InducedCorner.Data K P H S D T) [Fintype D] [DecidableEq D] :
+  ∃ t, t.projector = Green.full M A
+'CommutingLifts.LieVertices.Green.forward_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.supported_model {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (M : Type) [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M]
+  [IsScalarTower K (MonoidAlgebra K G) M] (A : InducedCorner.Data K P H S D T) (h : H ≤ NormGroup P) [Fintype D]
+  [DecidableEq D] : ∃ t, (Green.changeAmbient K (Green.N P) (Green.Ambient K G M P S)) t.projector = Green.near M A h
+'CommutingLifts.LieVertices.Green.supported_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.actual_pair {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (M : Type) [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M]
+  [IsScalarTower K (MonoidAlgebra K G) M] (A : InducedCorner.Data K P H S D T) (h : H ≤ NormGroup P) [Fintype D]
+  [DecidableEq D] [Fintype G] [FiniteDimensional K M] [FiniteDimensional K S] {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U]
+  (r : Actual.Retract (MonoidAlgebra K G) (Green.Ambient K G M P S) U)
+  (pair : Green.Pair P r.projector (Green.near M A h) (Green.full M A)) :
+  Green.Outcome K P U (Green.localInduced A h).asModule (Green.forwardRep A).asModule
+'CommutingLifts.LieVertices.Green.actual_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.CopiesOn {G : Type} [Group G] (K : Type) [Field K] (P : Subgroup G) (S V : Type)
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K ↥(Green.N P)) V] : Prop
+'CommutingLifts.LieVertices.Green.CopiesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.to_function {K G : Type} [Field K] [Group G] {P : Subgroup G} {S : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] (g : G)
+  (v : (Green.inducedRep K P S).asModule) :
+  (Green.inducedRep K P S).asModuleEquiv ((MonoidAlgebra.of K G) g • v) =
+    Actual.shift g ((Green.inducedRep K P S).asModuleEquiv v)
+'CommutingLifts.LieVertices.Green.to_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.recover_rank {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (h : H ≤ NormGroup P) [Fintype D] [DecidableEq D] :
+  Module.finrank K (Green.localInduced A h).asModule = Module.finrank K ↥(LinearMap.range (A.localProj h))
+'CommutingLifts.LieVertices.Green.recover_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.on_translation {K G : Type} [Field K] [Group G] {P H : Subgroup G} {S D T : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Group D]
+  [AddCommGroup T] [Module K T] (A : InducedCorner.Data K P H S D T) (h : H ≤ NormGroup P) [Fintype G] [Fintype D]
+  [DecidableEq D] (hs : InducedCorner.ConjugacyStable K S ⋯) : Green.CopiesOn K P S (Green.localInduced A h).asModule
+'CommutingLifts.LieVertices.Green.on_translation' depends on axioms: [propext, Classical.choice, Quot.sound]

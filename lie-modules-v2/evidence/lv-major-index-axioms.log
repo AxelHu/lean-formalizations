@@ -1,0 +1,287 @@
+CommutingLifts.LieVertices.Kly.atPos {n : ℕ} (g : Dynkin.Sn n) (i : ℕ) : ℕ
+'CommutingLifts.LieVertices.Kly.atPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.one_pos {n : ℕ} (i : ℕ) : Kly.atPos 1 i = i
+'CommutingLifts.LieVertices.Kly.one_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.mul_pos {n : ℕ} (g h : Dynkin.Sn n) (i : ℕ) :
+  Kly.atPos (g * h) i = Kly.atPos g (Kly.atPos h i)
+'CommutingLifts.LieVertices.Kly.mul_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.injective_pos {n : ℕ} (g : Dynkin.Sn n) : Function.Injective (Kly.atPos g)
+'CommutingLifts.LieVertices.Kly.injective_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.pos_mem {n i : ℕ} (g : Dynkin.Sn n) (hi : i ∈ Finset.Icc 1 n) :
+  Kly.atPos g i ∈ Finset.Icc 1 n
+'CommutingLifts.LieVertices.Kly.pos_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.neighbours {n i : ℕ} (g : Dynkin.Sn n) (hi : i ∈ Finset.Ico 1 n) :
+  (1 ≤ Kly.atPos g i ∧ Kly.atPos g i ≤ n) ∧
+    (1 ≤ Kly.atPos g (i + 1) ∧ Kly.atPos g (i + 1) ≤ n) ∧ Kly.atPos g i ≠ Kly.atPos g (i + 1)
+'CommutingLifts.LieVertices.Kly.neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.peak {n : ℕ} (g : Dynkin.Sn n) (i : ℕ) : ℕ
+'CommutingLifts.LieVertices.Kly.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.peak_mem {n i : ℕ} (g : Dynkin.Sn n) (hi : i ∈ Finset.Ico 1 n) :
+  Kly.peak g i ∈ Finset.Ioc 1 n
+'CommutingLifts.LieVertices.Kly.peak_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.raiseAt (j a : ℕ) : ℕ
+'CommutingLifts.LieVertices.Kly.raiseAt' does not depend on any axioms
+CommutingLifts.LieVertices.Kly.rotate_inverse {n i j : ℕ} (h : 1 ≤ j ∧ j ≤ n) (ha : 1 ≤ i) :
+  Kly.atPos (Dynkin.cycle n j)⁻¹ i = Kly.raiseAt j i
+'CommutingLifts.LieVertices.Kly.rotate_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.rotate_left {n i j : ℕ} (h : 1 ≤ j ∧ j ≤ n) (g : Dynkin.Sn n) (hi : 1 ≤ Kly.atPos g i) :
+  Kly.atPos ((Dynkin.cycle n j)⁻¹ * g) i = Kly.raiseAt j (Kly.atPos g i)
+'CommutingLifts.LieVertices.Kly.rotate_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.encode {K : Type} [Field K] {n : ℕ} (f : Dynkin.Sn n → K) : Dynkin.GroupRing K n
+'CommutingLifts.LieVertices.Kly.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.encode_apply {K : Type} [Field K] {n : ℕ} (f : Dynkin.Sn n → K) (g : Dynkin.Sn n) :
+  (Kly.encode f).coeff g = f g
+'CommutingLifts.LieVertices.Kly.encode_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.shift_coeff {K : Type} [Field K] {n : ℕ} (f : Dynkin.GroupRing K n) (u g : Dynkin.Sn n) :
+  (Dynkin.monomial K u * f).coeff g = f.coeff (u⁻¹ * g)
+'CommutingLifts.LieVertices.Kly.shift_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.diff_coeff {K : Type} [Field K] {n : ℕ} (f : Dynkin.GroupRing K n) (u g : Dynkin.Sn n) :
+  ((1 - Dynkin.monomial K u) * f).coeff g = f.coeff g - f.coeff (u⁻¹ * g)
+'CommutingLifts.LieVertices.Kly.diff_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.extract {K : Type} [Field K] {n : ℕ} (m : ℕ) (f b : Dynkin.GroupRing K n)
+  (a : Dynkin.Sn n → K) (h : ∀ (g : Dynkin.Sn n), f.coeff g = b.coeff g * a g)
+  (ha : ∀ (j : ℕ), 2 ≤ j → j ≤ m + 1 → ∀ (g : Dynkin.Sn n), a ((Dynkin.cycle n j)⁻¹ * g) = a g) (g : Dynkin.Sn n) :
+  (Dynkin.omegaAux K n m * f).coeff g = (Dynkin.omegaAux K n m * b).coeff g * a g
+'CommutingLifts.LieVertices.Kly.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.edge {K : Type} [Field K] (q : K) (a b : ℕ) : K
+'CommutingLifts.LieVertices.Kly.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.wordWeight {K : Type} [Field K] {n : ℕ} (q : ℕ → K) (k : ℕ) (g : Dynkin.Sn n) : K
+'CommutingLifts.LieVertices.Kly.wordWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.ascending {K : Type} [Field K] {n : ℕ} (q : ℕ → K) (k : ℕ) (g : Dynkin.Sn n) : K
+'CommutingLifts.LieVertices.Kly.ascending' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.reversed {K : Type} [Field K] {n : ℕ} (q : ℕ → K) (k : ℕ) (g : Dynkin.Sn n) : K
+'CommutingLifts.LieVertices.Kly.reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.difference {K : Type} [Field K] {n : ℕ} (q : ℕ → K) (k : ℕ) (g : Dynkin.Sn n) : K
+'CommutingLifts.LieVertices.Kly.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.stable_edge {K : Type} [Field K] {j k a b : ℕ} (q : K) (hj : 1 ≤ j) (hk : j < k) :
+  (if max (Kly.raiseAt j a) (Kly.raiseAt j b) = k then Kly.edge q (Kly.raiseAt j a) (Kly.raiseAt j b) else 1) =
+    if max a b = k then Kly.edge q a b else 1
+'CommutingLifts.LieVertices.Kly.stable_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.stable_diff {K : Type} [Field K] {n j k : ℕ} (q : ℕ → K) (hj : 1 ≤ j) (hk : j < k)
+  (hn : k ≤ n) (g : Dynkin.Sn n) : Kly.difference q k ((Dynkin.cycle n j)⁻¹ * g) = Kly.difference q k g
+'CommutingLifts.LieVertices.Kly.stable_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.rise_edge {K : Type} [Field K] {k a b : ℕ} (q : K) (ha : 1 ≤ a) (hb : 1 ≤ b)
+  (hab : a ≠ b) :
+  (if max (Kly.raiseAt (k + 1) a) (Kly.raiseAt (k + 1) b) ≤ k + 1 then
+      Kly.edge q (Kly.raiseAt (k + 1) a) (Kly.raiseAt (k + 1) b)
+    else 1) =
+    (if max a b ≤ k then Kly.edge q a b else 1) * if max a b = k + 1 then Kly.edge q b a else 1
+'CommutingLifts.LieVertices.Kly.rise_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.word_step {K : Type} [Field K] {n : ℕ} (q : ℕ → K) (k : ℕ) (g : Dynkin.Sn n) :
+  Kly.wordWeight q (k + 1) g = Kly.wordWeight q k g * Kly.ascending q (k + 1) g
+'CommutingLifts.LieVertices.Kly.word_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.rotated_step {K : Type} [Field K] {n k : ℕ} (q : ℕ → K) (hk : k + 1 ≤ n)
+  (g : Dynkin.Sn n) :
+  Kly.wordWeight q (k + 1) ((Dynkin.cycle n (k + 1))⁻¹ * g) = Kly.wordWeight q k g * Kly.reversed q (k + 1) g
+'CommutingLifts.LieVertices.Kly.rotated_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.weighted {K : Type} [Field K] (n : ℕ) (q : ℕ → K) (k : ℕ) : Dynkin.GroupRing K n
+'CommutingLifts.LieVertices.Kly.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.initial_weight {K : Type} [Field K] {n : ℕ} (q : ℕ → K) (g : Dynkin.Sn n) :
+  Kly.wordWeight q 1 g = 1
+'CommutingLifts.LieVertices.Kly.initial_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.level_product {K : Type} [Field K] {n : ℕ} (q : ℕ → K) (g : Dynkin.Sn n) (m : ℕ)
+  (hm : m < n) :
+  (Dynkin.omegaAux K n m * Kly.weighted n q (m + 1)).coeff g = ∏ k ∈ Finset.Ioc 1 (m + 1), Kly.difference q k g
+'CommutingLifts.LieVertices.Kly.level_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.coeff_product {K : Type} [Field K] {n : ℕ} (hn : 1 ≤ n) (q : ℕ → K) (g : Dynkin.Sn n) :
+  (Dynkin.omegaElement K n * Kly.weighted n q n).coeff g = ∏ k ∈ Finset.Ioc 1 n, Kly.difference q k g
+'CommutingLifts.LieVertices.Kly.coeff_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.all_edges {K : Type} [Field K] {n : ℕ} (q : ℕ → K) (g : Dynkin.Sn n) :
+  (Kly.weighted n q n).coeff g = ∏ i ∈ Finset.Ico 1 n, Kly.edge (q i) (Kly.atPos g i) (Kly.atPos g (i + 1))
+'CommutingLifts.LieVertices.Kly.all_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.rising_identity {n : ℕ} (g : Dynkin.Sn n)
+  (h : ∀ i ∈ Finset.Ico 1 n, Kly.atPos g i < Kly.atPos g (i + 1)) : g = 1
+'CommutingLifts.LieVertices.Kly.rising_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.zero_word {K : Type} [Field K] (n : ℕ) : Kly.weighted n 0 n = 1
+'CommutingLifts.LieVertices.Kly.zero_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.zero_product {K : Type} [Field K] {n : ℕ} (hn : 1 ≤ n) (g : Dynkin.Sn n) :
+  (Dynkin.omegaElement K n).coeff g = ∏ k ∈ Finset.Ioc 1 n, Kly.difference 0 k g
+'CommutingLifts.LieVertices.Kly.zero_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.missing_zero {K : Type} [Field K] {n k : ℕ} (q : ℕ → K) (g : Dynkin.Sn n)
+  (hk : k ∉ Finset.image (Kly.peak g) (Finset.Ico 1 n)) : Kly.difference q k g = 0
+'CommutingLifts.LieVertices.Kly.missing_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.single_edge {K : Type} [Field K] {n : ℕ} (q : ℕ → K) (g : Dynkin.Sn n)
+  (h : Set.InjOn (Kly.peak g) ↑(Finset.Ico 1 n)) {i : ℕ} (hi : i ∈ Finset.Ico 1 n) :
+  Kly.difference q (Kly.peak g i) g =
+    Kly.edge (q i) (Kly.atPos g i) (Kly.atPos g (i + 1)) - Kly.edge (q i) (Kly.atPos g (i + 1)) (Kly.atPos g i)
+'CommutingLifts.LieVertices.Kly.single_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.single_factor {K : Type} [Field K] {n : ℕ} (q : ℕ → K) (g : Dynkin.Sn n)
+  (h : Set.InjOn (Kly.peak g) ↑(Finset.Ico 1 n)) {i : ℕ} (hi : i ∈ Finset.Ico 1 n) :
+  Kly.difference q (Kly.peak g i) g = (1 - q i) * Kly.difference 0 (Kly.peak g i) g
+'CommutingLifts.LieVertices.Kly.single_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.peak_injective {n : ℕ} (g : Dynkin.Sn n)
+  (h : Finset.image (Kly.peak g) (Finset.Ico 1 n) = Finset.Ioc 1 n) : Set.InjOn (Kly.peak g) ↑(Finset.Ico 1 n)
+'CommutingLifts.LieVertices.Kly.peak_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.factor_product {K : Type} [Field K] {n : ℕ} (q : ℕ → K) (g : Dynkin.Sn n) :
+  ∏ k ∈ Finset.Ioc 1 n, Kly.difference q k g =
+    (∏ i ∈ Finset.Ico 1 n, (1 - q i)) * ∏ k ∈ Finset.Ioc 1 n, Kly.difference 0 k g
+'CommutingLifts.LieVertices.Kly.factor_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.descent_action {K : Type} [Field K] {n : ℕ} (hn : 1 ≤ n) (q : ℕ → K) :
+  Dynkin.omegaElement K n * Kly.weighted n q n = (∏ i ∈ Finset.Ico 1 n, (1 - q i)) • Dynkin.omegaElement K n
+'CommutingLifts.LieVertices.Kly.descent_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.identity_peaks (n : ℕ) : Finset.image (Kly.peak 1) (Finset.Ico 1 n) = Finset.Ioc 1 n
+'CommutingLifts.LieVertices.Kly.identity_peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.omega_identity {n : ℕ} (K : Type) [Field K] (hn : 1 ≤ n) :
+  (Dynkin.omegaElement K n).coeff 1 = 1
+'CommutingLifts.LieVertices.Kly.omega_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.peak_edge {K : Type} [Field K] {n a b : ℕ} (q : K) (ha : 1 ≤ a ∧ a ≤ n)
+  (hb : 1 ≤ b ∧ b ≤ n) (hab : a ≠ b) :
+  (Kly.edge q (Kly.raiseAt n a) (Kly.raiseAt n b) * if a = n then q else 1) = Kly.edge q a b * if b = n then q else 1
+'CommutingLifts.LieVertices.Kly.peak_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.first_product {K : Type} [Field K] {n j : ℕ} (q : K) (hq : q ^ n = 1)
+  (hj : j ∈ Finset.Icc 1 n) : (∏ i ∈ Finset.Ico 1 n, if i = j then q ^ i else 1) = q ^ j
+'CommutingLifts.LieVertices.Kly.first_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.second_product {K : Type} [Field K] {n j : ℕ} (q : K) (hj : j ∈ Finset.Icc 1 n) :
+  (∏ i ∈ Finset.Ico 1 n, if i + 1 = j then q ^ i else 1) = q ^ (j - 1)
+'CommutingLifts.LieVertices.Kly.second_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.rotation_identity {K : Type} [Field K] {n : ℕ} (hn : 1 ≤ n) (g : Dynkin.Sn n) (q : K)
+  (hq : q ^ n = 1) :
+  have f := Kly.weighted n (fun i => q ^ i) n;
+  f.coeff ((Dynkin.cycle n n)⁻¹ * g) * q = f.coeff g
+'CommutingLifts.LieVertices.Kly.rotation_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.major {K : Type} [Field K] (n : ℕ) (ξ : K) : Dynkin.GroupRing K n
+'CommutingLifts.LieVertices.Kly.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.factor {K : Type} [Field K] (n : ℕ) (ξ : K) : K
+'CommutingLifts.LieVertices.Kly.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.transform {K : Type} [Field K] (n : ℕ) (ξ : K) : Dynkin.GroupRing K n
+'CommutingLifts.LieVertices.Kly.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.factor_ne_zero {K : Type} [Field K] {n : ℕ} {ξ : K} (hξ : IsPrimitiveRoot ξ n) :
+  Kly.factor n ξ ≠ 0
+'CommutingLifts.LieVertices.Kly.factor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.major_rotation {K : Type} [Field K] {n : ℕ} {ξ : K} (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : Dynkin.monomial K (Dynkin.cycle n n) * Kly.major n ξ = ξ • Kly.major n ξ
+'CommutingLifts.LieVertices.Kly.major_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.dynkin_major {K : Type} [Field K] {n : ℕ} (hn : 1 ≤ n) (ξ : K) :
+  Dynkin.omegaElement K n * Kly.major n ξ = Kly.factor n ξ • Dynkin.omegaElement K n
+'CommutingLifts.LieVertices.Kly.dynkin_major' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.transform_rotation {K : Type} [Field K] {n : ℕ} {ξ : K} (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : Dynkin.monomial K (Dynkin.cycle n n) * Kly.transform n ξ = ξ • Kly.transform n ξ
+'CommutingLifts.LieVertices.Kly.transform_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.dynkin_transform {K : Type} [Field K] {n : ℕ} {ξ : K} (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : Dynkin.omegaElement K n * Kly.transform n ξ = Dynkin.omegaElement K n
+'CommutingLifts.LieVertices.Kly.dynkin_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.major_identity {K : Type} [Field K] (n : ℕ) (ξ : K) : (Kly.major n ξ).coeff 1 = 1
+'CommutingLifts.LieVertices.Kly.major_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.first_orbit {n i : ℕ} (hi : i < n) : Kly.atPos (Dynkin.cycle n n ^ (i + 1)) 1 = n - i
+'CommutingLifts.LieVertices.Kly.first_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.power_nontrivial {n i : ℕ} (hi : 1 ≤ i) (hin : i < n) : Dynkin.cycle n n ^ i ≠ 1
+'CommutingLifts.LieVertices.Kly.power_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.first_returns {n : ℕ} (hn : 1 ≤ n) : Kly.atPos (Dynkin.cycle n n ^ n) 1 = 1
+'CommutingLifts.LieVertices.Kly.first_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.full_period {n : ℕ} (hn : 1 ≤ n) : Dynkin.cycle n n ^ n = 1
+'CommutingLifts.LieVertices.Kly.full_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.cycle_order {n : ℕ} (hn : 1 ≤ n) : orderOf (Dynkin.cycle n n) = n
+'CommutingLifts.LieVertices.Kly.cycle_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.twist {K : Type} [Field K] (n : ℕ) (ξ : K) : Dynkin.GroupRing K n
+'CommutingLifts.LieVertices.Kly.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.average {K : Type} [Field K] (n : ℕ) (ξ : K) : Dynkin.GroupRing K n
+'CommutingLifts.LieVertices.Kly.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.twist_power {K : Type} [Field K] {n : ℕ} {ξ : K} (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : Kly.twist n ξ ^ n = 1
+'CommutingLifts.LieVertices.Kly.twist_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.twist_transform {K : Type} [Field K] {n : ℕ} {ξ : K} (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : Kly.twist n ξ * Kly.transform n ξ = Kly.transform n ξ
+'CommutingLifts.LieVertices.Kly.twist_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.twist_average {K : Type} [Field K] {n : ℕ} {ξ : K} (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : Kly.twist n ξ * Kly.average n ξ = Kly.average n ξ
+'CommutingLifts.LieVertices.Kly.twist_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.average_identity {K : Type} [Field K] {n : ℕ} (hn : 1 ≤ n) (ξ : K) :
+  (Kly.average n ξ).coeff 1 = (↑n)⁻¹
+'CommutingLifts.LieVertices.Kly.average_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.average_fixed {K : Type} [Field K] {n : ℕ} {ξ : K} [CharZero K] (hn : 1 ≤ n)
+  {a : Dynkin.GroupRing K n} (ha : Kly.twist n ξ * a = a) : Kly.average n ξ * a = a
+'CommutingLifts.LieVertices.Kly.average_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.average_idempotent {K : Type} [Field K] {n : ℕ} {ξ : K} [CharZero K] (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : IsIdempotentElem (Kly.average n ξ)
+'CommutingLifts.LieVertices.Kly.average_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.average_transform {K : Type} [Field K] {n : ℕ} {ξ : K} [CharZero K] (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : Kly.average n ξ * Kly.transform n ξ = Kly.transform n ξ
+'CommutingLifts.LieVertices.Kly.average_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.cyclic_coeff {K G : Type} [Field K] [Group G] (a b : MonoidAlgebra K G) :
+  (a * b).coeff 1 = (b * a).coeff 1
+'CommutingLifts.LieVertices.Kly.cyclic_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.regular_trace {K G : Type} [Field K] [Group G] [Fintype G] (x : MonoidAlgebra K G) :
+  (LinearMap.trace K (MonoidAlgebra K G)) (LinearMap.mulLeft K x) = Fintype.card G • x.coeff 1
+'CommutingLifts.LieVertices.Kly.regular_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.idempotent_zero {K G : Type} [Field K] [Group G] [Fintype G] [CharZero K]
+  {x : MonoidAlgebra K G} (h : IsIdempotentElem x) (h₀ : x.coeff 1 = 0) : x = 0
+'CommutingLifts.LieVertices.Kly.idempotent_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.absorb {K G : Type} [Field K] [Group G] [Fintype G] [CharZero K]
+  {w u e : MonoidAlgebra K G} (hw : IsIdempotentElem w) (he : IsIdempotentElem e) (hwu : w * u = w) (heu : e * u = u)
+  (ht : w.coeff 1 = e.coeff 1) : u * w * e = e
+'CommutingLifts.LieVertices.Kly.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.dynkin (K : Type) [Field K] (n : ℕ) : Dynkin.GroupRing K n
+'CommutingLifts.LieVertices.Kly.dynkin' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.dynkin_normalized {K : Type} [Field K] {n : ℕ} {ξ : K} (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : Kly.dynkin K n * Kly.transform n ξ = Kly.dynkin K n
+'CommutingLifts.LieVertices.Kly.dynkin_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.dynkin_identity {n : ℕ} (K : Type) [Field K] (hn : 1 ≤ n) :
+  (Kly.dynkin K n).coeff 1 = (↑n)⁻¹
+'CommutingLifts.LieVertices.Kly.dynkin_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.dynkin_left {n : ℕ} (K : Type) [Field K] [CharZero K] (hn : 1 ≤ n) :
+  Kly.dynkin K n * Dynkin.omegaElement K n = Dynkin.omegaElement K n
+'CommutingLifts.LieVertices.Kly.dynkin_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.dynkin_idempotent {n : ℕ} (K : Type) [Field K] [CharZero K] (hn : 1 ≤ n) :
+  IsIdempotentElem (Kly.dynkin K n)
+'CommutingLifts.LieVertices.Kly.dynkin_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.sandwich {K : Type} [Field K] {n : ℕ} {ξ : K} [CharZero K] (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : Kly.transform n ξ * Kly.dynkin K n * Kly.average n ξ = Kly.average n ξ
+'CommutingLifts.LieVertices.Kly.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.transform_dynkin {K : Type} [Field K] {n : ℕ} {ξ : K} [CharZero K] (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : Kly.transform n ξ * Kly.dynkin K n = Kly.transform n ξ
+'CommutingLifts.LieVertices.Kly.transform_dynkin' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.transform_average {K : Type} [Field K] {n : ℕ} {ξ : K} [CharZero K] (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : Kly.transform n ξ * Kly.average n ξ = Kly.average n ξ
+'CommutingLifts.LieVertices.Kly.transform_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.transform_idempotent {K : Type} [Field K] {n : ℕ} {ξ : K} [CharZero K] (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : IsIdempotentElem (Kly.transform n ξ)
+'CommutingLifts.LieVertices.Kly.transform_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.factor_eq {K : Type} [Field K] {n : ℕ} {ξ : K} [CharZero K] (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : Kly.factor n ξ = ↑n
+'CommutingLifts.LieVertices.Kly.factor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.omega_major {K : Type} [Field K] {n : ℕ} {ξ : K} [CharZero K] (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) : Dynkin.omegaElement K n * Kly.major n ξ = ↑n • Dynkin.omegaElement K n
+'CommutingLifts.LieVertices.Kly.omega_major' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.into_eigenspace.{u_1} {K : Type} [Field K] {M : Type u_1} [AddCommGroup M] [Module K M]
+  {n : ℕ} {ξ : K} (ρ : Representation K (Dynkin.Sn n) M) (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) (x : M) :
+  (ρ.asAlgebraHom (Kly.transform n ξ)) x ∈ Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ
+'CommutingLifts.LieVertices.Kly.into_eigenspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.twist_fixed.{u_1} {K : Type} [Field K] {M : Type u_1} [AddCommGroup M] [Module K M]
+  {n : ℕ} {ξ : K} (ρ : Representation K (Dynkin.Sn n) M) (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) {y : M}
+  (hy : y ∈ Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ) : (ρ.asAlgebraHom (Kly.twist n ξ)) y = y
+'CommutingLifts.LieVertices.Kly.twist_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.dynkin_in_range.{u_1} {K : Type} [Field K] {M : Type u_1} [AddCommGroup M] [Module K M]
+  {n : ℕ} (ρ : Representation K (Dynkin.Sn n) M) (x : M) :
+  (ρ.asAlgebraHom (Kly.dynkin K n)) x ∈ LinearMap.range (ρ.asAlgebraHom (Dynkin.omegaElement K n))
+'CommutingLifts.LieVertices.Kly.dynkin_in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.fixes_eigenspace.{u_1} {K : Type} [Field K] {M : Type u_1} [AddCommGroup M] [Module K M]
+  {n : ℕ} {ξ : K} (ρ : Representation K (Dynkin.Sn n) M) [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) {y : M}
+  (hy : y ∈ Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ) : (ρ.asAlgebraHom (Kly.average n ξ)) y = y
+'CommutingLifts.LieVertices.Kly.fixes_eigenspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.transform_fixes.{u_1} {K : Type} [Field K] {M : Type u_1} [AddCommGroup M] [Module K M]
+  {n : ℕ} {ξ : K} (ρ : Representation K (Dynkin.Sn n) M) [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) {y : M}
+  (hy : y ∈ Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ) : (ρ.asAlgebraHom (Kly.transform n ξ)) y = y
+'CommutingLifts.LieVertices.Kly.transform_fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.transform_range.{u_1} {K : Type} [Field K] {M : Type u_1} [AddCommGroup M] [Module K M]
+  {n : ℕ} {ξ : K} (ρ : Representation K (Dynkin.Sn n) M) [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) :
+  LinearMap.range (ρ.asAlgebraHom (Kly.transform n ξ)) = Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ
+'CommutingLifts.LieVertices.Kly.transform_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.cyclicEquiv.{u_1} {K : Type} [Field K] {M : Type u_1} [AddCommGroup M] [Module K M]
+  {n : ℕ} {ξ : K} (ρ : Representation K (Dynkin.Sn n) M) [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) :
+  ↥(LinearMap.range (ρ.asAlgebraHom (Dynkin.omegaElement K n))) ≃ₗ[K] ↥(Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ)
+'CommutingLifts.LieVertices.Kly.cyclicEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.omega_rank.{u_1} {K : Type} [Field K] {M : Type u_1} [AddCommGroup M] [Module K M]
+  {n : ℕ} {ξ : K} (ρ : Representation K (Dynkin.Sn n) M) [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) :
+  Module.finrank K ↥(LinearMap.range (ρ.asAlgebraHom (Dynkin.omegaElement K n))) =
+    Module.finrank K ↥(Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ)
+'CommutingLifts.LieVertices.Kly.omega_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.cardinal_rank.{u_1} {K : Type} [Field K] {M : Type u_1} [AddCommGroup M] [Module K M]
+  {n : ℕ} {ξ : K} (ρ : Representation K (Dynkin.Sn n) M) [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) :
+  Module.rank K ↥(LinearMap.range (ρ.asAlgebraHom (Dynkin.omegaElement K n))) =
+    Module.rank K ↥(Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ)
+'CommutingLifts.LieVertices.Kly.cardinal_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.smith_rank.{u_1} {K : Type} [Field K] {M : Type u_1} [AddCommGroup M] [Module K M]
+  {n : ℕ} {ξ : K} (ρ : Representation K (Dynkin.Sn n) M) [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) :
+  Module.finrank K ↥(LinearMap.range (ρ.asAlgebraHom (Smith.element K n))) =
+    Module.finrank K ↥(Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ)
+'CommutingLifts.LieVertices.Kly.smith_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

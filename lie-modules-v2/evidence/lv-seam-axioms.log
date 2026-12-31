@@ -1,0 +1,33 @@
+CommutingLifts.LieVertices.Flags.Cut.separation {D : Type} [PartialOrder D] {l m r : D} {x u : Flags.Chain l m}
+  {y v : Flags.Chain m r} (h : Flags.Adds ↑(Flags.Cut.concat x y) ↑(Flags.Cut.concat u v)) :
+  Flags.Adds ↑x ↑u ∧ y = v ∨ x = u ∧ Flags.Adds ↑y ↑v
+'CommutingLifts.LieVertices.Flags.Cut.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Cut.offset {D : Type} [PartialOrder D] {l m r : D} (x : Flags.Chain l m)
+  (y : Flags.Chain m r) {i : D} (h : m < i) :
+  Flags.position (↑(Flags.Cut.concat x y)) i = (↑x).card - 1 + Flags.position (↑y) i
+'CommutingLifts.LieVertices.Flags.Cut.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Cut.incidence_concat {D : Type} [PartialOrder D] {l m r : D} (K : Type) [Field K]
+  (x u : Flags.Chain l m) (y v : Flags.Chain m r) :
+  Flags.incidence K ↑(Flags.Cut.concat u v) ↑(Flags.Cut.concat x y) =
+    (if y = v then Flags.incidence K ↑u ↑x else 0) + if x = u then Flags.Cut.parity K x * Flags.incidence K ↑v ↑y else 0
+'CommutingLifts.LieVertices.Flags.Cut.incidence_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Cut.leibniz {D : Type} [PartialOrder D] {l m r : D} {K : Type} [Field K] [Fintype D]
+  (f : Flags.Chain l m → K) (g : Flags.Chain m r → K) :
+  (Flags.Cut.d K l r) (Flags.Cut.stitch f g) =
+    Flags.Cut.stitch ((Flags.Cut.d K l m) f) g + Flags.Cut.stitch (Flags.Cut.flip f) ((Flags.Cut.d K m r) g)
+'CommutingLifts.LieVertices.Flags.Cut.leibniz' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Cut.flip_d {D : Type} [PartialOrder D] {l r : D} {K : Type} [Field K] [Fintype D]
+  (f : Flags.Chain l r → K) : (Flags.Cut.d K l r) (Flags.Cut.flip f) = -Flags.Cut.flip ((Flags.Cut.d K l r) f)
+'CommutingLifts.LieVertices.Flags.Cut.flip_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Cut.left_boundary {D : Type} [PartialOrder D] {l m r : D} {K : Type} [Field K]
+  [Fintype D] (f : Flags.Chain l m → K) (g : ↥(Flags.Cut.Z K m r)) :
+  Flags.Cut.stitch ((Flags.Cut.d K l m) f) ↑g ∈ LinearMap.range (Flags.Cut.d K l r)
+'CommutingLifts.LieVertices.Flags.Cut.left_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Cut.right_boundary {D : Type} [PartialOrder D] {l m r : D} {K : Type} [Field K]
+  [Fintype D] (f : ↥(Flags.Cut.Z K l m)) (g : Flags.Chain m r → K) :
+  Flags.Cut.stitch (↑f) ((Flags.Cut.d K m r) g) ∈ LinearMap.range (Flags.Cut.d K l r)
+'CommutingLifts.LieVertices.Flags.Cut.right_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Cut.pair_apply {D : Type} [PartialOrder D] {l m r : D} {K : Type} [Field K] [Fintype D]
+  (x : ↥(Flags.Cut.Z K l m)) (y : ↥(Flags.Cut.Z K m r)) :
+  (Flags.Cut.pair ((Flags.Cut.q K) x)) ((Flags.Cut.q K) y) = (Flags.Cut.q K) (Flags.Cut.woven x y)
+'CommutingLifts.LieVertices.Flags.Cut.pair_apply' depends on axioms: [propext, Classical.choice, Quot.sound]

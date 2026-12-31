@@ -1,0 +1,231 @@
+CommutingLifts.LieVertices.LocalBasis.Term.reindexing (T X K : Type) [Group T] [MulAction T X] [Field K] :
+  MulSemiringAction T (X → K)
+'CommutingLifts.LieVertices.LocalBasis.Term.reindexing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.inv (T X K : Type) [Group T] [MulAction T X] [Field K] : Submodule K (X → K)
+'CommutingLifts.LieVertices.LocalBasis.Term.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.readFixed (T X K : Type) [Group T] [MulAction T X] [Field K] :
+  ↥(LocalBasis.Term.inv T X K) →ₗ[K] ↑(MulAction.fixedPoints T X) → K
+'CommutingLifts.LieVertices.LocalBasis.Term.readFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.onto {T X K : Type} [Group T] [MulAction T X] [Field K] :
+  Function.Surjective ⇑(LocalBasis.Term.readFixed T X K)
+'CommutingLifts.LieVertices.LocalBasis.Term.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.traces (T X K : Type) [Group T] [MulAction T X] [Field K] [Fintype T] :
+  Submodule K (X → K)
+'CommutingLifts.LieVertices.LocalBasis.Term.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.contained {T X K : Type} [Group T] [MulAction T X] [Field K] [Fintype T] :
+  LocalBasis.Term.traces T X K ≤ LocalBasis.Term.inv T X K
+'CommutingLifts.LieVertices.LocalBasis.Term.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.kills {T X K : Type} [Group T] [MulAction T X] [Field K] [Fintype T] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p T) (i : ↑(MulAction.fixedPoints T X)) {v : X → K}
+  (hv : v ∈ LocalBasis.Term.traces T X K) : v ↑i = 0
+'CommutingLifts.LieVertices.LocalBasis.Term.kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.reconstruct {T X K : Type} [Group T] [MulAction T X] [Field K] [Fintype T]
+  [Fintype X] (v : ↥(LocalBasis.Term.inv T X K)) (hv : (LocalBasis.Term.readFixed T X K) v = 0) :
+  ↑v ∈ LocalBasis.Term.traces T X K
+'CommutingLifts.LieVertices.LocalBasis.Term.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.denominator (T X K : Type) [Group T] [MulAction T X] [Field K] [Fintype T] :
+  Submodule K ↥(LocalBasis.Term.inv T X K)
+'CommutingLifts.LieVertices.LocalBasis.Term.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.kernel {T X K : Type} [Group T] [MulAction T X] [Field K] [Fintype T]
+  [Fintype X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p T) :
+  LocalBasis.Term.denominator T X K = (LocalBasis.Term.readFixed T X K).ker
+'CommutingLifts.LieVertices.LocalBasis.Term.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.Quot (T X K : Type) [Group T] [MulAction T X] [Field K] [Fintype T] : Type
+'CommutingLifts.LieVertices.LocalBasis.Term.Quot' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.fixedIso {T X K : Type} [Group T] [MulAction T X] [Field K] [Fintype T]
+  [Fintype X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p T) :
+  LocalBasis.Term.Quot T X K ≃ₗ[K] ↑(MulAction.fixedPoints T X) → K
+'CommutingLifts.LieVertices.LocalBasis.Term.fixedIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.on_mk {T X K : Type} [Group T] [MulAction T X] [Field K] [Fintype T]
+  [Fintype X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p T) (v : ↥(LocalBasis.Term.inv T X K)) :
+  (LocalBasis.Term.fixedIso hp) ((LocalBasis.Term.denominator T X K).mkQ v) = (LocalBasis.Term.readFixed T X K) v
+'CommutingLifts.LieVertices.LocalBasis.Term.on_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.Carries {X K Y : Type} (T : Type) [Group T] [MulAction T X] [MulAction T Y]
+  (f : Matrix Y X K) : Prop
+'CommutingLifts.LieVertices.LocalBasis.Term.Carries' does not depend on any axioms
+CommutingLifts.LieVertices.LocalBasis.Term.part {X K Y : Type} (T : Type) [Group T] [MulAction T X] [MulAction T Y]
+  (f : Matrix Y X K) : Matrix (↑(MulAction.fixedPoints T Y)) (↑(MulAction.fixedPoints T X)) K
+'CommutingLifts.LieVertices.LocalBasis.Term.part' depends on axioms: [Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.fixedMap {T X K : Type} [Group T] [MulAction T X] [Field K] {Y : Type}
+  [MulAction T Y] [Fintype X] {f : Matrix Y X K} (h : LocalBasis.Term.Carries T f) :
+  ↥(LocalBasis.Term.inv T X K) →ₗ[K] ↥(LocalBasis.Term.inv T Y K)
+'CommutingLifts.LieVertices.LocalBasis.Term.fixedMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.read_map {T X K : Type} [Group T] [MulAction T X] [Field K] {Y : Type}
+  [MulAction T Y] [Fintype X] {f : Matrix Y X K} (h : LocalBasis.Term.Carries T f) {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p T) (v : ↥(LocalBasis.Term.inv T X K)) :
+  (LocalBasis.Term.readFixed T Y K) ((LocalBasis.Term.fixedMap h) v) =
+    (LocalBasis.Term.part T f).mulVecLin ((LocalBasis.Term.readFixed T X K) v)
+'CommutingLifts.LieVertices.LocalBasis.Term.read_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.maps_traces {T X K : Type} [Group T] [MulAction T X] [Field K] {Y : Type}
+  [MulAction T Y] [Fintype X] {f : Matrix Y X K} (h : LocalBasis.Term.Carries T f) {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p T) [Fintype T] [Fintype Y] :
+  LocalBasis.Term.denominator T X K ≤ Submodule.comap (LocalBasis.Term.fixedMap h) (LocalBasis.Term.denominator T Y K)
+'CommutingLifts.LieVertices.LocalBasis.Term.maps_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.induce {T X K : Type} [Group T] [MulAction T X] [Field K] {Y : Type}
+  [MulAction T Y] [Fintype X] {f : Matrix Y X K} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [Fintype T] [Fintype Y]
+  (h : LocalBasis.Term.Carries T f) (hp : IsPGroup p T) : LocalBasis.Term.Quot T X K →ₗ[K] LocalBasis.Term.Quot T Y K
+'CommutingLifts.LieVertices.LocalBasis.Term.induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.induce_mk {T X K : Type} [Group T] [MulAction T X] [Field K] {Y : Type}
+  [MulAction T Y] [Fintype X] {f : Matrix Y X K} (h : LocalBasis.Term.Carries T f) {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p T) [Fintype T] [Fintype Y] (v : ↥(LocalBasis.Term.inv T X K)) :
+  (LocalBasis.Term.induce h hp) ((LocalBasis.Term.denominator T X K).mkQ v) =
+    (LocalBasis.Term.denominator T Y K).mkQ ((LocalBasis.Term.fixedMap h) v)
+'CommutingLifts.LieVertices.LocalBasis.Term.induce_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.conjugacy {T X K : Type} [Group T] [MulAction T X] [Field K] {Y : Type}
+  [MulAction T Y] [Fintype X] {f : Matrix Y X K} (h : LocalBasis.Term.Carries T f) {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p T) [Fintype T] [Fintype Y] (v : LocalBasis.Term.Quot T X K) :
+  (LocalBasis.Term.fixedIso hp) ((LocalBasis.Term.induce h hp) v) =
+    (LocalBasis.Term.part T f).mulVecLin ((LocalBasis.Term.fixedIso hp) v)
+'CommutingLifts.LieVertices.LocalBasis.Term.conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.detection {T X K : Type} [Group T] [MulAction T X] [Field K] {Y : Type}
+  [MulAction T Y] [Fintype X] {f : Matrix Y X K} (h : LocalBasis.Term.Carries T f) {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p T) [Fintype T] [Fintype Y] :
+  (Function.Injective ⇑(LocalBasis.Term.induce h hp) ↔ Function.Injective ⇑(LocalBasis.Term.part T f).mulVecLin) ∧
+    (Function.Surjective ⇑(LocalBasis.Term.induce h hp) ↔ Function.Surjective ⇑(LocalBasis.Term.part T f).mulVecLin)
+'CommutingLifts.LieVertices.LocalBasis.Term.detection' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.relative {T X K : Type} [Group T] [MulAction T X] [Field K] {Y : Type}
+  [MulAction T Y] [Fintype X] {f : Matrix Y X K} [Fintype T] [Fintype Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : IsPGroup p T) (h : ∀ (a : T) (i : Y) (j : X), f (a • i) (a • j) = f i j) (Q : Subgroup T) :
+  LocalBasis.Term.Quot (↥Q) X K →ₗ[K] LocalBasis.Term.Quot (↥Q) Y K
+'CommutingLifts.LieVertices.LocalBasis.Term.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.injective {T X K : Type} [Group T] [MulAction T X] [Field K] {Y : Type}
+  [MulAction T Y] [Fintype X] {f : Matrix Y X K} [Fintype T] [Fintype Y] [DecidableEq X] [DecidableEq Y] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p T) (h : ∀ (a : T) (i : Y) (j : X), f (a • i) (a • j) = f i j)
+  (hi : ∀ (Q : Subgroup T), Function.Injective ⇑(LocalBasis.Term.relative hp h Q)) :
+  ∃ w, (∀ (g : T) (i : X) (j : Y), w (g • i) (g • j) = w i j) ∧ w * f = 1
+'CommutingLifts.LieVertices.LocalBasis.Term.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.Term.surjective {T X K : Type} [Group T] [MulAction T X] [Field K] {Y : Type}
+  [MulAction T Y] [Fintype X] {f : Matrix Y X K} [Fintype T] [Fintype Y] [DecidableEq X] [DecidableEq Y] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p T) (h : ∀ (a : T) (i : Y) (j : X), f (a • i) (a • j) = f i j)
+  (hi : ∀ (Q : Subgroup T), Function.Surjective ⇑(LocalBasis.Term.relative hp h Q)) :
+  ∃ w, (∀ (g : T) (i : X) (j : Y), w (g • i) (g • j) = w i j) ∧ f * w = 1
+'CommutingLifts.LieVertices.LocalBasis.Term.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChainPass.Chain {K U V : Type} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup V]
+  [Module K V] (d : Module.End K U) (e : Module.End K V) (f : U →ₗ[K] V) : Prop
+'CommutingLifts.LieVertices.ChainPass.Chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChainPass.restrict {K U V : Type} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup V]
+  [Module K V] {d : Module.End K U} {e : Module.End K V} {f : U →ₗ[K] V} (h : ChainPass.Chain d e f) :
+  ↥(LinearMap.ker d) →ₗ[K] ↥(LinearMap.ker e)
+'CommutingLifts.LieVertices.ChainPass.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChainPass.push {K U V : Type} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup V]
+  [Module K V] {d : Module.End K U} {e : Module.End K V} {f : U →ₗ[K] V} (h : ChainPass.Chain d e f) :
+  Differential.Homology d →ₗ[K] Differential.Homology e
+'CommutingLifts.LieVertices.ChainPass.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChainPass.at_cycle {K U V : Type} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup V]
+  [Module K V] {d : Module.End K U} {e : Module.End K V} {f : U →ₗ[K] V} (h : ChainPass.Chain d e f)
+  (x : ↥(LinearMap.ker d)) :
+  (ChainPass.push h) ((Differential.boundaries d).mkQ x) = (Differential.boundaries e).mkQ ((ChainPass.restrict h) x)
+'CommutingLifts.LieVertices.ChainPass.at_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChainPass.factor {K U V W : Type} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup V]
+  [Module K V] [AddCommGroup W] [Module K W] {d : Module.End K U} {e : Module.End K V} {a : Module.End K W}
+  {f : U →ₗ[K] V} {g : V →ₗ[K] W} (hf : ChainPass.Chain d e f) (hg : ChainPass.Chain e a g) {k : U →ₗ[K] W}
+  (hk : ChainPass.Chain d a k) (he : ∀ (x : U), g (f x) = k x) (x : Differential.Homology d) :
+  (ChainPass.push hg) ((ChainPass.push hf) x) = (ChainPass.push hk) x
+'CommutingLifts.LieVertices.ChainPass.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChainPass.square {K U V W : Type} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup V]
+  [Module K V] [AddCommGroup W] [Module K W] {d : Module.End K U} {e : Module.End K V} {a : Module.End K W}
+  {f : U →ₗ[K] V} {g : V →ₗ[K] W} {Z : Type} [AddCommGroup Z] [Module K Z] {b : Module.End K Z} {t : U →ₗ[K] Z}
+  {s : Z →ₗ[K] W} (hf : ChainPass.Chain d e f) (hg : ChainPass.Chain e a g) (ht : ChainPass.Chain d b t)
+  (hs : ChainPass.Chain b a s) (he : ∀ (x : U), g (f x) = s (t x)) (x : Differential.Homology d) :
+  (ChainPass.push hg) ((ChainPass.push hf) x) = (ChainPass.push hs) ((ChainPass.push ht) x)
+'CommutingLifts.LieVertices.ChainPass.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChainPass.retract {K U V : Type} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup V]
+  [Module K V] {d : Module.End K U} {e : Module.End K V} {f : U →ₗ[K] V} {r : V →ₗ[K] U} (hf : ChainPass.Chain d e f)
+  (hr : ChainPass.Chain e d r) (he : ∀ (x : U), r (f x) = x) (x : Differential.Homology d) :
+  (ChainPass.push hr) ((ChainPass.push hf) x) = x
+'CommutingLifts.LieVertices.ChainPass.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChainPass.inverse {K U V : Type} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup V]
+  [Module K V] {d : Module.End K U} {e : Module.End K V} {u : U ≃ₗ[K] V} (h : ChainPass.Chain d e ↑u) :
+  ChainPass.Chain e d ↑u.symm
+'CommutingLifts.LieVertices.ChainPass.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChainPass.equiv {K U V : Type} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup V]
+  [Module K V] {d : Module.End K U} {e : Module.End K V} {u : U ≃ₗ[K] V} (h : ChainPass.Chain d e ↑u) :
+  Differential.Homology d ≃ₗ[K] Differential.Homology e
+'CommutingLifts.LieVertices.ChainPass.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.ChainPass.rep {K U : Type} [Field K] [AddCommGroup U] [Module K U] {d : Module.End K U}
+  {G : Type} [Group G] {ρ : Representation K G U} (hρ : ∀ (g : G), ChainPass.Chain d d (ρ g)) :
+  Representation K G (Differential.Homology d)
+'CommutingLifts.LieVertices.ChainPass.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.delta {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {d : Matrix X X K} [Fintype G] (hb : LocalBasis.Based P ρ) (hp : IsPGroup p ↥P) (hd : ∀ (g : G), d * ρ g = ρ g * d) :
+  Module.End K (LocalBasis.Term.Quot (↥P) X K)
+'CommutingLifts.LieVertices.LocalBasis.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.residualRep {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [Fintype G]
+  (hb : LocalBasis.Based P ρ) (hp : IsPGroup p ↥P) : Representation K (Actual.Weyl P) (LocalBasis.Term.Quot (↥P) X K)
+'CommutingLifts.LieVertices.LocalBasis.residualRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.delta_at {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} (hb : LocalBasis.Based P ρ) {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p ↥P) {d : Matrix X X K} (hd : ∀ (g : G), d * ρ g = ρ g * d) [Fintype G]
+  (x : LocalBasis.Term.Quot (↥P) X K) :
+  (LocalBasis.Term.fixedIso hp) ((LocalBasis.delta hb hp hd) x) =
+    (FlagAction.lin (LocalBasis.cut P d)) ((LocalBasis.Term.fixedIso hp) x)
+'CommutingLifts.LieVertices.LocalBasis.delta_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.residual_at {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} (hb : LocalBasis.Based P ρ) {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p ↥P) [Fintype G] (g : Actual.Weyl P) (x : LocalBasis.Term.Quot (↥P) X K) :
+  (LocalBasis.Term.fixedIso hp) (((LocalBasis.residualRep hb hp) g) x) =
+    (FlagAction.lin ((LocalBasis.weyl hb hp) g)) ((LocalBasis.Term.fixedIso hp) x)
+'CommutingLifts.LieVertices.LocalBasis.residual_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.quotient_action {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} (hb : LocalBasis.Based P ρ) {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p ↥P) [Fintype G] (g : ↥(NormGroup P)) :
+  (LocalBasis.residualRep hb hp) ((Actual.toWeyl P) g) = LocalBasis.Term.induce ⋯ hp
+'CommutingLifts.LieVertices.LocalBasis.quotient_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.delta_square {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} (hb : LocalBasis.Based P ρ) {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p ↥P) {d : Matrix X X K} (hd : ∀ (g : G), d * ρ g = ρ g * d) (sq : d * d = 0) [Fintype G] :
+  LocalBasis.delta hb hp hd * LocalBasis.delta hb hp hd = 0
+'CommutingLifts.LieVertices.LocalBasis.delta_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.on_vectors {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {ρ : G →* Matrix X X K} {d : Matrix X X K} (hd : ∀ (g : G), d * ρ g = ρ g * d) (g : G) :
+  ChainPass.Chain (FlagAction.lin d) (FlagAction.lin d) (FlagAction.lin (ρ g))
+'CommutingLifts.LieVertices.LocalBasis.on_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.delta_commutes {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} (hb : LocalBasis.Based P ρ) {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p ↥P) {d : Matrix X X K} (hd : ∀ (g : G), d * ρ g = ρ g * d) [Fintype G]
+  (g : Actual.Weyl P) :
+  ChainPass.Chain (LocalBasis.delta hb hp hd) (LocalBasis.delta hb hp hd) ((LocalBasis.residualRep hb hp) g)
+'CommutingLifts.LieVertices.LocalBasis.delta_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.termwise {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {d : Matrix X X K} [Fintype G] (hb : LocalBasis.Based P ρ) (hp : IsPGroup p ↥P) (hd : ∀ (g : G), d * ρ g = ρ g * d) :
+  Representation K (Actual.Weyl P) (Differential.Homology (LocalBasis.delta hb hp hd))
+'CommutingLifts.LieVertices.LocalBasis.termwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.after {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {d : Matrix X X K} [Fintype G] (hb : LocalBasis.Based P ρ) (hp : IsPGroup p ↥P) (hd : ∀ (g : G), d * ρ g = ρ g * d) :
+  Differential.Homology (LocalBasis.delta hb hp hd) ≃ₗ[K] Differential.Homology (FlagAction.lin (LocalBasis.cut P d))
+'CommutingLifts.LieVertices.LocalBasis.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.hom_apply {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {ρ : G →* Matrix X X K} {d : Matrix X X K} (hd : ∀ (g : G), d * ρ g = ρ g * d) (sq : d * d = 0) (g : G)
+  (v : Differential.Homology (FlagAction.lin d)) : ((LocalBasis.hom hd sq) g) v = (ChainPass.push ⋯) v
+'CommutingLifts.LieVertices.LocalBasis.hom_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.after_move {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} (hb : LocalBasis.Based P ρ) {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p ↥P) {d : Matrix X X K} (hd : ∀ (g : G), d * ρ g = ρ g * d) (sq : d * d = 0) [Fintype G]
+  (g : Actual.Weyl P) (v : Differential.Homology (LocalBasis.delta hb hp hd)) :
+  ((LocalBasis.localHom hb hp hd sq) g) ((LocalBasis.after hb hp hd) v) =
+    (LocalBasis.after hb hp hd) (((LocalBasis.termwise hb hp hd) g) v)
+'CommutingLifts.LieVertices.LocalBasis.after_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.name {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {d : Matrix X X K} [Fintype G] (hb : LocalBasis.Based P ρ) (hp : IsPGroup p ↥P) (hd : ∀ (g : G), d * ρ g = ρ g * d) :
+  Differential.Homology (FlagAction.lin (LocalBasis.cut P d)) ≃ₗ[K] (LocalBasis.termwise hb hp hd).asModule
+'CommutingLifts.LieVertices.LocalBasis.name' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.actual_action {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} (hb : LocalBasis.Based P ρ) {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p ↥P) {d : Matrix X X K} (hd : ∀ (g : G), d * ρ g = ρ g * d) (sq : d * d = 0) [Fintype G]
+  (g : Actual.Weyl P) :
+  (FlagAction.read ⋯ (LocalBasis.name hb hp hd)) ((LocalBasis.lift ⋯) g) =
+    (Actual.act K (Actual.Weyl P) (LocalBasis.termwise hb hp hd).asModule) g
+'CommutingLifts.LieVertices.LocalBasis.actual_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.termwise_result {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} (hb : LocalBasis.Based P ρ) {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p ↥P) {d : Matrix X X K} (hd : ∀ (g : G), d * ρ g = ρ g * d) (sq : d * d = 0) [Fintype G]
+  {w : X → ℤ} (hw : ∀ (a : ↥P) (i : X), w (a • i) = w i) (step : Cancellation.Step w d)
+  (loc : ∀ (Q : Subgroup ↥P), ∃ n, Cancellation.Concentrated (fun i => w ↑i) (FlagAction.restriction Q d) n) :
+  FlagAction.EndoPermutation K P (LocalBasis.hom hd sq).asModule ∧
+    ∃ c, LocalBasis.Tracks hb hp hd sq (LocalBasis.hom hd sq).asModuleEquiv.symm (LocalBasis.name hb hp hd) c
+'CommutingLifts.LieVertices.LocalBasis.termwise_result' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,61 @@
+CommutingLifts.LieVertices.Green.induction {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {T : Type} [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) (a : Dynkin.Letter n) (b : Green.Frame (Green.labelRep K e T)) :
+  InducedCorner.Data K P B.H (⋯.affine K) (Flags.Partition.Normal.Grid.D P)
+    (TensorProduct K (Flags.Partition.Building K ↥P) T)
+'CommutingLifts.LieVertices.Green.induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.upstairs {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {T : Type} [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) (a : Dynkin.Letter n) (b : Green.Frame (Green.labelRep K e T)) :
+  Representation K (↥B.H) (TensorProduct K (⋯.affine K) (TensorProduct K (Flags.Partition.Building K ↥P) T))
+'CommutingLifts.LieVertices.Green.upstairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.tensor_formula {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {T : Type} [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) (a : Dynkin.Letter n) (b : Green.Frame (Green.labelRep K e T))
+  (h : ↥B.H) (x : ⋯.affine K) (w : Flags.Partition.Building K ↥P) (v : T) :
+  ((Green.upstairs s K e B a b) h) (x ⊗ₜ[K] (w ⊗ₜ[K] v)) =
+    ((Green.extension ⋯ B K) h) x ⊗ₜ[K]
+      (((Flags.Partition.Normal.upperAction K ↥P) (B.π h).1) w ⊗ₜ[K]
+        ((Actual.act K (Dynkin.Sn t) T) (e.permCongrHom (B.π h).2)) v)
+'CommutingLifts.LieVertices.Green.tensor_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.inducedOf {K G S D V : Type} [Field K] [Group G] {U H : Subgroup G} [AddCommGroup S]
+  [Module K S] [Module (MonoidAlgebra K ↥U) S] [IsScalarTower K (MonoidAlgebra K ↥U) S] [Group D] [AddCommGroup V]
+  [Module K V] (A : InducedCorner.Data K U H S D V) : Submodule K (G → A.tensorRep.asModule)
+'CommutingLifts.LieVertices.Green.inducedOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.returnSpace {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {T : Type} [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) (a : Dynkin.Letter n) (b : Green.Frame (Green.labelRep K e T)) :
+  Submodule K (Dynkin.Sn n → (Green.induction s K e B a b).tensorRep.asModule)
+'CommutingLifts.LieVertices.Green.returnSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.greenSpace {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {T : Type} [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) (a : Dynkin.Letter n) (b : Green.Frame (Green.labelRep K e T)) :
+  Submodule K (↥(NormGroup P) → ((Green.induction s K e B a b).localRep ⋯).asModule)
+'CommutingLifts.LieVertices.Green.greenSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.size_prime (p k : ℕ) [hp : Fact (Nat.Prime p)] : ¬p ∣ Flags.Flat.size p k
+'CommutingLifts.LieVertices.Green.size_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.factor_size {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p]
+  [Fintype (Actual.Weyl P)] (hn : 1 ≤ n) :
+  Module.finrank K (⋯.affine K) * Module.finrank K (Flags.Partition.Building K ↥P) = Nat.card (MulAut ↥P)
+'CommutingLifts.LieVertices.Green.factor_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.normalizer_rank {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p] {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {T : Type} [AddCommGroup T] [Module K T]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) [Fintype (Actual.Weyl P)] (hn : 1 ≤ n)
+  (A :
+    InducedCorner.Data K P B.H (⋯.affine K) (Flags.Partition.Normal.Grid.D P)
+      (TensorProduct K (Flags.Partition.Building K ↥P) T)) :
+  Module.finrank K ↥(LinearMap.range (A.localProj ⋯)) =
+    Nat.card ↥P ^ (t - 1) * Nat.card (MulAut ↥P) * Module.finrank K T
+'CommutingLifts.LieVertices.Green.normalizer_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

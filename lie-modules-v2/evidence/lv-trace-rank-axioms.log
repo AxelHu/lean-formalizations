@@ -1,0 +1,216 @@
+CommutingLifts.LieVertices.TraceRank.prime_bound {M ι : Type} [AddCommGroup M] {r p : ℕ} [Fact (Nat.Prime p)]
+  {F : Module.End ℤ M} (s : Module.Basis.SmithNormalForm (LinearMap.range F) ι r) {K : Type} [Field K] [CharP K p]
+  [Fintype ι] (h : r ≤ Fintype.card (Smith.live K s)) : ∃ k, ¬↑p ∣ k ∧ Smith.Bound k (LinearMap.range F)
+'CommutingLifts.LieVertices.TraceRank.prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.bound_of_rank {M ι : Type} [AddCommGroup M] {p : ℕ} [Fact (Nat.Prime p)]
+  {F : Module.End ℤ M} {V W : Type} [AddCommGroup V] [AddCommGroup W] [Module ℚ V] [Module (ZMod p) W] {f : M →ₗ[ℤ] V}
+  {g : M →ₗ[ℤ] W} {S : Module.End ℚ V} {T : Module.End (ZMod p) W} [Fintype ι] (b : Module.Basis ι ℤ M)
+  (hq : Smith.Extension ℚ f) (hp : Smith.Extension (ZMod p) g) (hs : ∀ (x : M), S (f x) = f (F x))
+  (ht : ∀ (x : M), T (g x) = g (F x))
+  (h : Module.finrank ℚ ↥(LinearMap.range S) ≤ Module.finrank (ZMod p) ↥(LinearMap.range T)) :
+  ∃ k, ¬↑p ∣ k ∧ Smith.Bound k (LinearMap.range F)
+'CommutingLifts.LieVertices.TraceRank.bound_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.ambient {n : ℕ} (R : Type) [CommRing R] (P : Subgroup (Dynkin.Sn n)) :
+  Module.End R (Smith.A R (Dynkin.Sn n))
+'CommutingLifts.LieVertices.TraceRank.ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.ambient_apply {n : ℕ} {R : Type} [CommRing R] (P : Subgroup (Dynkin.Sn n))
+  (x : Smith.A R (Dynkin.Sn n)) (v : ↥(Smith.ideal (Smith.element R n)))
+  (hx : (Smith.right (Smith.element R n)) x = ↑v) :
+  (TraceRank.ambient R P) x = ↑((Norms.sub (Smith.lieRep R n) P).norm v)
+'CommutingLifts.LieVertices.TraceRank.ambient_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.ambient_image {n : ℕ} {R : Type} [CommRing R] (P : Subgroup (Dynkin.Sn n))
+  (x : ↥(Smith.ideal (Smith.element R n))) :
+  ↑x ∈ LinearMap.range (TraceRank.ambient R P) ↔ x ∈ LinearMap.range (Norms.sub (Smith.lieRep R n) P).norm
+'CommutingLifts.LieVertices.TraceRank.ambient_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.ambient_equiv {n : ℕ} (R : Type) [CommRing R] (P : Subgroup (Dynkin.Sn n)) :
+  ↥(LinearMap.range (Norms.sub (Smith.lieRep R n) P).norm) ≃ₗ[R] ↥(LinearMap.range (TraceRank.ambient R P))
+'CommutingLifts.LieVertices.TraceRank.ambient_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.ambient_rank {n : ℕ} (R : Type) [CommRing R] (P : Subgroup (Dynkin.Sn n)) :
+  Module.finrank R ↥(LinearMap.range (TraceRank.ambient R P)) =
+    Module.finrank R ↥(LinearMap.range (Norms.sub (Smith.lieRep R n) P).norm)
+'CommutingLifts.LieVertices.TraceRank.ambient_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.cast_left (K : Type) [Field K] {G : Type} [Group G] (g : G) (x : Smith.A ℤ G) :
+  ((Smith.regular K G) g) ((Smith.cast K G) x) = (Smith.cast K G) (((Smith.regular ℤ G) g) x)
+'CommutingLifts.LieVertices.TraceRank.cast_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.ambient_cast (K : Type) [Field K] {n : ℕ} (P : Subgroup (Dynkin.Sn n))
+  (x : Smith.A ℤ (Dynkin.Sn n)) :
+  (TraceRank.ambient K P) ((Smith.cast K (Dynkin.Sn n)) x) = (Smith.cast K (Dynkin.Sn n)) ((TraceRank.ambient ℤ P) x)
+'CommutingLifts.LieVertices.TraceRank.ambient_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.bound_of_comparison {n : ℕ} (P : Subgroup (Dynkin.Sn n)) {p : ℕ}
+  [Fact (Nat.Prime p)]
+  (h :
+    Module.finrank ℚ ↥(LinearMap.range (Norms.sub (Smith.lieRep ℚ n) P).norm) ≤
+      Module.finrank (ZMod p) ↥(LinearMap.range (Norms.sub (Smith.lieRep (ZMod p) n) P).norm)) :
+  ∃ k, ¬↑p ∣ k ∧ Smith.Bound k (LinearMap.range (TraceRank.ambient ℤ P))
+'CommutingLifts.LieVertices.TraceRank.bound_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.norm_of_comparison {n : ℕ} (P : Subgroup (Dynkin.Sn n)) {p : ℕ}
+  [Fact (Nat.Prime p)]
+  (h :
+    Module.finrank ℚ ↥(LinearMap.range (Norms.sub (Smith.lieRep ℚ n) P).norm) ≤
+      Module.finrank (ZMod p) ↥(LinearMap.range (Norms.sub (Smith.lieRep (ZMod p) n) P).norm)) :
+  Norms.fixed (Norms.sub (Smith.lieRep (Smith.Zp p) n) P) ≤
+    LinearMap.range (Norms.sub (Smith.lieRep (Smith.Zp p) n) P).norm
+'CommutingLifts.LieVertices.TraceRank.norm_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.independent_of_images {K M ι : Type} [Field K] [AddCommGroup M] [Module K M]
+  [Fintype ι] (f : ι → Module.End K M) (he : ∀ (i : ι), f i * f i = f i) (ho : ∀ (i j : ι), i ≠ j → f i * f j = 0)
+  (x : ι → M) (hn : ∀ (i : ι), x i ≠ 0) (hx : ∀ (i : ι), x i ∈ LinearMap.range (f i)) : LinearIndependent K x
+'CommutingLifts.LieVertices.TraceRank.independent_of_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.whole_norm {K G U W : Type} [Field K] [Group G] [Fintype G] [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K G) U] {V : Subgroup G} [AddCommGroup W] [Module K W]
+  [Module (MonoidAlgebra K ↥V) W] [IsScalarTower K (MonoidAlgebra K ↥V) W] [Nontrivial U] (h : Marks.Whole K V U W)
+  (hv : Nat.card ↥V = 1) : ∃ x, ∑ g, (MonoidAlgebra.of K G) g • x ≠ 0
+'CommutingLifts.LieVertices.TraceRank.whole_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.acting (K G M : Type) [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] : Representation K G M
+'CommutingLifts.LieVertices.TraceRank.acting' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.parts_rank {K G M ι β : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι] [Fintype β]
+  (d : Actual.Parts K G M ι) [FiniteDimensional K M] (i : β ↪ ι)
+  (h : ∀ (j : β), ∃ x, ∑ g, (MonoidAlgebra.of K G) g • x ≠ 0) :
+  Fintype.card β ≤ Module.finrank K ↥(LinearMap.range (TraceRank.acting K G M).norm)
+'CommutingLifts.LieVertices.TraceRank.parts_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.weyl_bot (G : Type) [Group G] : Nat.card (Actual.Weyl ⊥) = Nat.card G
+'CommutingLifts.LieVertices.TraceRank.weyl_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.zero_count {K M ι : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)]
+  {P : Subgroup (Dynkin.Sn n)} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K ↥P) M]
+  [IsScalarTower K (MonoidAlgebra K ↥P) M] [Fintype ι] {d : Actual.Parts K (↥P) M ι} {Q : ι → Subgroup ↥P}
+  (a : Marks.Table d p Q) :
+  Nat.card ↥P * Counting.multiplicity Q ⊥ +
+      (p - 1) * (Counting.nextLevel p (Dynkin.Letter n) ⊥).card * Counting.localSize p n 1 =
+    (n - 1).factorial
+'CommutingLifts.LieVertices.TraceRank.zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.zero_rank {K M ι : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)]
+  {P : Subgroup (Dynkin.Sn n)} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K ↥P) M]
+  [IsScalarTower K (MonoidAlgebra K ↥P) M] [Fintype ι] {d : Actual.Parts K (↥P) M ι} {Q : ι → Subgroup ↥P}
+  (a : Marks.Table d p Q) [FiniteDimensional K M] :
+  Counting.multiplicity Q ⊥ ≤ Module.finrank K ↥(LinearMap.range (TraceRank.acting K (↥P) M).norm)
+'CommutingLifts.LieVertices.TraceRank.zero_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.table_bound {K M ι : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)]
+  {P : Subgroup (Dynkin.Sn n)} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K ↥P) M]
+  [IsScalarTower K (MonoidAlgebra K ↥P) M] [Fintype ι] {d : Actual.Parts K (↥P) M ι} {Q : ι → Subgroup ↥P}
+  (a : Marks.Table d p Q) [FiniteDimensional K M] :
+  (n - 1).factorial ≤
+    Nat.card ↥P * Module.finrank K ↥(LinearMap.range (TraceRank.acting K (↥P) M).norm) +
+      (p - 1) * (Counting.nextLevel p (Dynkin.Letter n) ⊥).card * Counting.localSize p n 1
+'CommutingLifts.LieVertices.TraceRank.table_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.norm_move {K G M N : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] [AddCommGroup N] [Module K N] {ρ : Representation K G M} {σ : Representation K G N} (e : M ≃ₗ[K] N)
+  (he : ∀ (g : G) (x : M), e ((ρ g) x) = (σ g) (e x)) (x : M) : e (ρ.norm x) = σ.norm (e x)
+'CommutingLifts.LieVertices.TraceRank.norm_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.rangeIso {K G M N : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] [AddCommGroup N] [Module K N] {ρ : Representation K G M} {σ : Representation K G N} (e : M ≃ₗ[K] N)
+  (he : ∀ (g : G) (x : M), e ((ρ g) x) = (σ g) (e x)) : ↥(LinearMap.range ρ.norm) ≃ₗ[K] ↥(LinearMap.range σ.norm)
+'CommutingLifts.LieVertices.TraceRank.rangeIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.restriction_rank {K M : Type} [Field K] [AddCommGroup M] [Module K M] {S U : Type}
+  [Group S] [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K S) U] [IsScalarTower K (MonoidAlgebra K S) U]
+  (P : Subgroup S) [Fintype ↥P] [Module (MonoidAlgebra K ↥P) M] [IsScalarTower K (MonoidAlgebra K ↥P) M]
+  (r : Actual.Restriction K P U M) :
+  Module.finrank K ↥(LinearMap.range (TraceRank.acting K (↥P) M).norm) =
+    Module.finrank K ↥(LinearMap.range (Norms.sub (TraceRank.acting K S U) P).norm)
+'CommutingLifts.LieVertices.TraceRank.restriction_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.same_ideal (K : Type) [Field K] (n : ℕ) :
+  Smith.ideal (Smith.element K n) = Submodule.restrictScalars K (Dynkin.lie K n)
+'CommutingLifts.LieVertices.TraceRank.same_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.lieIso (K : Type) [Field K] (n : ℕ) :
+  ↥(Smith.ideal (Smith.element K n)) ≃ₗ[K] ↥(Dynkin.lie K n)
+'CommutingLifts.LieVertices.TraceRank.lieIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.lieIso_move (K : Type) [Field K] (n : ℕ) (g : Dynkin.Sn n)
+  (x : ↥(Smith.ideal (Smith.element K n))) :
+  (TraceRank.lieIso K n) (((Smith.lieRep K n) g) x) =
+    ((TraceRank.acting K (Dynkin.Sn n) ↥(Dynkin.lie K n)) g) ((TraceRank.lieIso K n) x)
+'CommutingLifts.LieVertices.TraceRank.lieIso_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.lie_rank (K : Type) [Field K] {n : ℕ} (P : Subgroup (Dynkin.Sn n)) :
+  Module.finrank K
+      ↥(LinearMap.range (TraceRank.acting K (↥P) (Actual.Restriction.restrict K P ↥(Dynkin.lie K n))).norm) =
+    Module.finrank K ↥(LinearMap.range (Norms.sub (Smith.lieRep K n) P).norm)
+'CommutingLifts.LieVertices.TraceRank.lie_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.modular_bound {p n : ℕ} [Fact (Nat.Prime p)] {P : Subgroup (Dynkin.Sn n)}
+  (K : Type) [Field K] [CharP K p] (hn : 1 ≤ n) (gp : IsPGroup p ↥P) :
+  (n - 1).factorial ≤
+    Nat.card ↥P * Module.finrank K ↥(LinearMap.range (Norms.sub (Smith.lieRep K n) P).norm) +
+      (p - 1) * (Counting.nextLevel p (Dynkin.Letter n) ⊥).card * Counting.localSize p n 1
+'CommutingLifts.LieVertices.TraceRank.modular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.RankFormula (p n : ℕ) : Prop
+'CommutingLifts.LieVertices.TraceRank.RankFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.of_rank {p n : ℕ} [Fact (Nat.Prime p)] (hn : 1 ≤ n)
+  (h : TraceRank.RankFormula p n) : Smith.ReducedAt p n
+'CommutingLifts.LieVertices.TraceRank.of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.norm_reversed {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] (ρ : Representation K G M) :
+  LinearMap.rangeRestrict ρ.norm ∘ₗ (LinearMap.range ρ.norm).subtype = ↑(Nat.card G) • LinearMap.id
+'CommutingLifts.LieVertices.TraceRank.norm_reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.norm_trace {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] (ρ : Representation K G M) [FiniteDimensional K M] :
+  (LinearMap.trace K M) ρ.norm = ↑(Nat.card G) * ↑(Module.finrank K ↥(LinearMap.range ρ.norm))
+'CommutingLifts.LieVertices.TraceRank.norm_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.sum_trace {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] (ρ : Representation K G M) [FiniteDimensional K M] :
+  ∑ g, (LinearMap.trace K M) (ρ g) = ↑(Nat.card G) * ↑(Module.finrank K ↥(LinearMap.range ρ.norm))
+'CommutingLifts.LieVertices.TraceRank.sum_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.trace_one {n : ℕ} (hn : 1 ≤ n) :
+  (LinearMap.trace ℚ ↥(Smith.ideal (Smith.element ℚ n))) ((Smith.lieRep ℚ n) 1) = ↑(n - 1).factorial
+'CommutingLifts.LieVertices.TraceRank.trace_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.next_is_first {G X : Type} [Group G] [Fintype G] [MulAction G X] (p : ℕ)
+  [hp : Fact (Nat.Prime p)] : Counting.nextLevel p X ⊥ = Counting.stratum p G X 1
+'CommutingLifts.LieVertices.TraceRank.next_is_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.elements_count {G X : Type} [Group G] [Fintype G] [MulAction G X] (p : ℕ)
+  [hp : Fact (Nat.Prime p)] [Nonempty X] :
+  (Counting.freeElements p G X).card = (p - 1) * (Counting.nextLevel p X ⊥).card
+'CommutingLifts.LieVertices.TraceRank.elements_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.free_iff {p : ℕ} [hp : Fact (Nat.Prime p)] {n : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (g : ↥P) (hne : g ≠ 1) :
+  g ∈ Counting.freeElements p (↥P) (Dynkin.Letter n) ↔ orderOf ↑g = p ∧ ∀ (x : Dynkin.Letter n), ↑g x ≠ x
+'CommutingLifts.LieVertices.TraceRank.free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.cyclic_p {p n : ℕ} {P : Subgroup (Dynkin.Sn n)} (gp : IsPGroup p ↥P) (g : ↥P) :
+  IsPGroup p ↥(Subgroup.zpowers ↑g)
+'CommutingLifts.LieVertices.TraceRank.cyclic_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.Away (p n : ℕ) : Prop
+'CommutingLifts.LieVertices.TraceRank.Away' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.CharacterFormula (p n : ℕ) : Prop
+'CommutingLifts.LieVertices.TraceRank.CharacterFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.CharacterFormula.away {p n : ℕ} (h : TraceRank.CharacterFormula p n) :
+  TraceRank.Away p n
+'CommutingLifts.LieVertices.TraceRank.CharacterFormula.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.Away.character {p n : ℕ} (hn : 1 ≤ n) (h : TraceRank.Away p n) :
+  TraceRank.CharacterFormula p n
+'CommutingLifts.LieVertices.TraceRank.Away.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.summand {p n : ℕ} [Fact (Nat.Prime p)] {P : Subgroup (Dynkin.Sn n)} (hn : 1 ≤ n)
+  (h : TraceRank.Away p n) (gp : IsPGroup p ↥P) (g : ↥P) :
+  ((LinearMap.trace ℚ ↥(Smith.ideal (Smith.element ℚ n))) ((Norms.sub (Smith.lieRep ℚ n) P) g) +
+      if g ∈ Counting.freeElements p (↥P) (Dynkin.Letter n) then ↑(Counting.localSize p n 1) else 0) =
+    if g = 1 then ↑(n - 1).factorial else 0
+'CommutingLifts.LieVertices.TraceRank.summand' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.Away.rank {p n : ℕ} [Fact (Nat.Prime p)] (hn : 1 ≤ n) (h : TraceRank.Away p n) :
+  TraceRank.RankFormula p n
+'CommutingLifts.LieVertices.TraceRank.Away.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.of_away {p n : ℕ} [Fact (Nat.Prime p)] (hn : 1 ≤ n) (h : TraceRank.Away p n) :
+  Smith.ReducedAt p n
+'CommutingLifts.LieVertices.TraceRank.of_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.of_trace {p n : ℕ} [Fact (Nat.Prime p)] (hn : 1 ≤ n)
+  (h : TraceRank.CharacterFormula p n) : Smith.ReducedAt p n
+'CommutingLifts.LieVertices.TraceRank.of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.trace_actual {n : ℕ} (g : Dynkin.Sn n) :
+  (LinearMap.trace ℚ ↥(Dynkin.lie ℚ n)) ((Actual.act ℚ (Dynkin.Sn n) ↥(Dynkin.lie ℚ n)) g) =
+    (LinearMap.trace ℚ ↥(Smith.ideal (Smith.element ℚ n))) ((Smith.lieRep ℚ n) g)
+'CommutingLifts.LieVertices.TraceRank.trace_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.actual_one {n : ℕ} (hn : 1 ≤ n) :
+  (LinearMap.trace ℚ ↥(Dynkin.lie ℚ n)) ((Actual.act ℚ (Dynkin.Sn n) ↥(Dynkin.lie ℚ n)) 1) = ↑(n - 1).factorial
+'CommutingLifts.LieVertices.TraceRank.actual_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.of_actual_away {p n : ℕ} [Fact (Nat.Prime p)] (hn : 1 ≤ n)
+  (h :
+    ∀ (g : Dynkin.Sn n),
+      IsPGroup p ↥(Subgroup.zpowers g) →
+        g ≠ 1 →
+          (LinearMap.trace ℚ ↥(Dynkin.lie ℚ n)) ((Actual.act ℚ (Dynkin.Sn n) ↥(Dynkin.lie ℚ n)) g) =
+            if orderOf g = p ∧ ∀ (x : Dynkin.Letter n), g x ≠ x then -↑(Counting.localSize p n 1) else 0) :
+  Smith.ReducedAt p n
+'CommutingLifts.LieVertices.TraceRank.of_actual_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TraceRank.of_actual {p n : ℕ} [Fact (Nat.Prime p)] (hn : 1 ≤ n)
+  (h :
+    ∀ (g : Dynkin.Sn n),
+      IsPGroup p ↥(Subgroup.zpowers g) →
+        (LinearMap.trace ℚ ↥(Dynkin.lie ℚ n)) ((Actual.act ℚ (Dynkin.Sn n) ↥(Dynkin.lie ℚ n)) g) =
+          if g = 1 then ↑(n - 1).factorial
+          else if orderOf g = p ∧ ∀ (x : Dynkin.Letter n), g x ≠ x then -↑(Counting.localSize p n 1) else 0) :
+  Smith.ReducedAt p n
+'CommutingLifts.LieVertices.TraceRank.of_actual' depends on axioms: [propext, Classical.choice, Quot.sound]

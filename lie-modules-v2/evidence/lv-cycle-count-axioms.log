@@ -1,0 +1,441 @@
+CommutingLifts.LieVertices.CycleCount.Orbit (n : ℕ) (X : Type) [MulAction (Dynkin.Sn n) X] : Type
+'CommutingLifts.LieVertices.CycleCount.Orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.orbitOf (n : ℕ) {X : Type} [MulAction (Dynkin.Sn n) X] (x : X) :
+  CycleCount.Orbit n X
+'CommutingLifts.LieVertices.CycleCount.orbitOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.orbit_out {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X]
+  (o : CycleCount.Orbit n X) : CycleCount.orbitOf n (Quotient.out o) = o
+'CommutingLifts.LieVertices.CycleCount.orbit_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.orbit_eq {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {x y : X} :
+  CycleCount.orbitOf n x = CycleCount.orbitOf n y ↔ ∃ i, Dynkin.cycle n n ^ i • y = x
+'CommutingLifts.LieVertices.CycleCount.orbit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.orbit_power {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (x : X) (i : ℕ) :
+  CycleCount.orbitOf n (Dynkin.cycle n n ^ i • x) = CycleCount.orbitOf n x
+'CommutingLifts.LieVertices.CycleCount.orbit_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.from_out {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (x : X) :
+  ∃ i, Dynkin.cycle n n ^ i • Quotient.out (CycleCount.orbitOf n x) = x
+'CommutingLifts.LieVertices.CycleCount.from_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.len {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (o : CycleCount.Orbit n X) : ℕ
+'CommutingLifts.LieVertices.CycleCount.len' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.mult {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (o : CycleCount.Orbit n X) : ℕ
+'CommutingLifts.LieVertices.CycleCount.mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.periods {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (x : X) (i j : ℕ) :
+  Dynkin.cycle n n ^ j • Dynkin.cycle n n ^ i • x = Dynkin.cycle n n ^ i • x ↔ Dynkin.cycle n n ^ j • x = x
+'CommutingLifts.LieVertices.CycleCount.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.len_at {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (x : X) :
+  CycleCount.len (CycleCount.orbitOf n x) = MulAction.period (Dynkin.cycle n n) x
+'CommutingLifts.LieVertices.CycleCount.len_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.len_dvd {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (hn : 1 ≤ n)
+  (o : CycleCount.Orbit n X) : CycleCount.len o ∣ n
+'CommutingLifts.LieVertices.CycleCount.len_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.len_pos {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (hn : 1 ≤ n)
+  (o : CycleCount.Orbit n X) : 0 < CycleCount.len o
+'CommutingLifts.LieVertices.CycleCount.len_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.len_mul {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (hn : 1 ≤ n)
+  (o : CycleCount.Orbit n X) : CycleCount.len o * CycleCount.mult o = n
+'CommutingLifts.LieVertices.CycleCount.len_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.returns {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X]
+  (o : CycleCount.Orbit n X) : Dynkin.cycle n n ^ CycleCount.len o • Quotient.out o = Quotient.out o
+'CommutingLifts.LieVertices.CycleCount.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.minimal {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (o : CycleCount.Orbit n X)
+  {i : ℕ} (hi : 0 < i) (hlt : i < CycleCount.len o) : Dynkin.cycle n n ^ i • Quotient.out o ≠ Quotient.out o
+'CommutingLifts.LieVertices.CycleCount.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.power_injective {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X]
+  (o : CycleCount.Orbit n X) : Function.Injective fun i => Dynkin.cycle n n ^ ↑i • Quotient.out o
+'CommutingLifts.LieVertices.CycleCount.power_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.hit_orbit {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (hn : 1 ≤ n)
+  (o : CycleCount.Orbit n X) (x : X) (hx : CycleCount.orbitOf n x = o) : ∃ i, Dynkin.cycle n n ^ ↑i • Quotient.out o = x
+'CommutingLifts.LieVertices.CycleCount.hit_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.orbitEquiv {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (hn : 1 ≤ n)
+  (o : CycleCount.Orbit n X) : Fin (CycleCount.len o) ≃ ↑(MulAction.orbitRel.Quotient.orbit o)
+'CommutingLifts.LieVertices.CycleCount.orbitEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.len_card {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (hn : 1 ≤ n)
+  (o : CycleCount.Orbit n X) : CycleCount.len o = Nat.card ↑(MulAction.orbitRel.Quotient.orbit o)
+'CommutingLifts.LieVertices.CycleCount.len_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.mult_dvd {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (hn : 1 ≤ n)
+  (o : CycleCount.Orbit n X) : CycleCount.mult o ∣ n
+'CommutingLifts.LieVertices.CycleCount.mult_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.mult_pos {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] (hn : 1 ≤ n)
+  (o : CycleCount.Orbit n X) : 0 < CycleCount.mult o
+'CommutingLifts.LieVertices.CycleCount.mult_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.weight {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type} [CommRing R]
+  [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X)
+  (o : CycleCount.Orbit n X) : Rˣ
+'CommutingLifts.LieVertices.CycleCount.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.weight_apply {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X)
+  (o : CycleCount.Orbit n X) (x : X) (hx : CycleCount.orbitOf n x = o) :
+  b.c (Dynkin.cycle n n ^ CycleCount.len o) x = CycleCount.weight b o
+'CommutingLifts.LieVertices.CycleCount.weight_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.weight_at {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type} [CommRing R]
+  [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) (x : X) :
+  CycleCount.weight b (CycleCount.orbitOf n x) = b.c (Dynkin.cycle n n ^ MulAction.period (Dynkin.cycle n n) x) x
+'CommutingLifts.LieVertices.CycleCount.weight_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.coeff_product {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) (x : X)
+  (i : ℕ) : b.c (Dynkin.cycle n n ^ i) x = ∏ j ∈ Finset.range i, b.c (Dynkin.cycle n n) (Dynkin.cycle n n ^ j • x)
+'CommutingLifts.LieVertices.CycleCount.coeff_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.weight_product {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) (x : X) :
+  CycleCount.weight b (CycleCount.orbitOf n x) =
+    ∏ j ∈ Finset.range (MulAction.period (Dynkin.cycle n n) x), b.c (Dynkin.cycle n n) (Dynkin.cycle n n ^ j • x)
+'CommutingLifts.LieVertices.CycleCount.weight_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.return_action {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X)
+  (o : CycleCount.Orbit n X) (x : X) (hx : CycleCount.orbitOf n x = o) :
+  (τ (Dynkin.cycle n n ^ CycleCount.len o)) (b.basis x) = ↑(CycleCount.weight b o) • b.basis x
+'CommutingLifts.LieVertices.CycleCount.return_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.weight_power {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X)
+  (o : CycleCount.Orbit n X) (i : ℕ) :
+  b.c (Dynkin.cycle n n ^ (CycleCount.len o * i)) (Quotient.out o) = CycleCount.weight b o ^ i
+'CommutingLifts.LieVertices.CycleCount.weight_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.weight_order {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X)
+  (hn : 1 ≤ n) (o : CycleCount.Orbit n X) : CycleCount.weight b o ^ CycleCount.mult o = 1
+'CommutingLifts.LieVertices.CycleCount.weight_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.Admissible {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type}
+  [Field K] [Algebra R K] (ξ : K) (o : CycleCount.Orbit n X) : Prop
+'CommutingLifts.LieVertices.CycleCount.Admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.Good {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type} [CommRing R]
+  [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type} [Field K]
+  [Algebra R K] (ξ : K) : Type
+'CommutingLifts.LieVertices.CycleCount.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.count {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type} [CommRing R]
+  [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type} [Field K]
+  [Algebra R K] [Fintype X] (ξ : K) : ℕ
+'CommutingLifts.LieVertices.CycleCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.admissible_at {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type}
+  [Field K] [Algebra R K] (x : X) (ξ : K) :
+  CycleCount.Admissible b ξ (CycleCount.orbitOf n x) ↔
+    (algebraMap R K) ↑(b.c (Dynkin.cycle n n ^ MulAction.period (Dynkin.cycle n n) x) x) =
+      ξ ^ MulAction.period (Dynkin.cycle n n) x
+'CommutingLifts.LieVertices.CycleCount.admissible_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.return_root {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {K : Type} [Field K]
+  {ξ : K} (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) (o : CycleCount.Orbit n X) :
+  IsPrimitiveRoot (ξ ^ CycleCount.len o) (CycleCount.mult o)
+'CommutingLifts.LieVertices.CycleCount.return_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.admissible_order {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type}
+  [Field K] [Algebra R K] {ξ : K} (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) {o : CycleCount.Orbit n X}
+  (ha : CycleCount.Admissible b ξ o) : IsPrimitiveRoot ((algebraMap R K) ↑(CycleCount.weight b o)) (CycleCount.mult o)
+'CommutingLifts.LieVertices.CycleCount.admissible_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.admissible_divides {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type}
+  [Field K] [Algebra R K] {ξ : K} (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) {m : ℕ}
+  (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) {o : CycleCount.Orbit n X} (ha : CycleCount.Admissible b ξ o) :
+  CycleCount.mult o ∣ m
+'CommutingLifts.LieVertices.CycleCount.admissible_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.admissible_change {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type}
+  [Field K] [Algebra R K] {ξ : K} {N : Type} [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N}
+  (bK : Higher.Monomial ρ X) (hc : ∀ (g : Dynkin.Sn n) (x : X), (algebraMap R K) ↑(b.c g x) = ↑(bK.c g x))
+  (o : CycleCount.Orbit n X) : CycleCount.Admissible b ξ o ↔ ↑(CycleCount.weight bK o) = ξ ^ CycleCount.len o
+'CommutingLifts.LieVertices.CycleCount.admissible_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.twisted {n : ℕ} {K N : Type} [Field K] [AddCommGroup N] [Module K N]
+  (ρ : Representation K (Dynkin.Sn n) N) (ξ : K) : Module.End K N
+'CommutingLifts.LieVertices.CycleCount.twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.vector {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {K N : Type} [Field K]
+  [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X) (ξ : K)
+  (o : CycleCount.Orbit n X) : N
+'CommutingLifts.LieVertices.CycleCount.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.twisted_return {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {K N : Type}
+  [Field K] [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X) {ξ : K}
+  (hξ : ξ ≠ 0) (o : CycleCount.Orbit n X) (ha : ↑(CycleCount.weight bK o) = ξ ^ CycleCount.len o) :
+  (CycleCount.twisted ρ ξ ^ CycleCount.len o) (bK.basis (Quotient.out o)) = bK.basis (Quotient.out o)
+'CommutingLifts.LieVertices.CycleCount.twisted_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.vector_eigen {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {K N : Type} [Field K]
+  [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X) {ξ : K} (hξ : ξ ≠ 0)
+  (o : CycleCount.Orbit n X) (ha : ↑(CycleCount.weight bK o) = ξ ^ CycleCount.len o) :
+  CycleCount.vector bK ξ o ∈ Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ
+'CommutingLifts.LieVertices.CycleCount.vector_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.vector_coord {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {K N : Type} [Field K]
+  [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X) [Fintype X] (ξ : K)
+  (o : CycleCount.Orbit n X) (x : X) :
+  bK.basis.equivFun (CycleCount.vector bK ξ o) x =
+    ∑ i ∈ Finset.range (CycleCount.len o),
+      if Dynkin.cycle n n ^ i • Quotient.out o = x then ξ⁻¹ ^ i * ↑(bK.c (Dynkin.cycle n n ^ i) (Quotient.out o)) else 0
+'CommutingLifts.LieVertices.CycleCount.vector_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.vector_own {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {K N : Type} [Field K]
+  [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X) [Fintype X]
+  (hn : 1 ≤ n) (ξ : K) (o : CycleCount.Orbit n X) : bK.basis.equivFun (CycleCount.vector bK ξ o) (Quotient.out o) = 1
+'CommutingLifts.LieVertices.CycleCount.vector_own' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.vector_other {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {K N : Type} [Field K]
+  [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X) [Fintype X] (ξ : K)
+  (o : CycleCount.Orbit n X) {x : X} (h : CycleCount.orbitOf n x ≠ o) :
+  bK.basis.equivFun (CycleCount.vector bK ξ o) x = 0
+'CommutingLifts.LieVertices.CycleCount.vector_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.eigen_power {n : ℕ} {K N : Type} [Field K] [AddCommGroup N] [Module K N]
+  {ρ : Representation K (Dynkin.Sn n) N} {ξ : K} {v : N} (hv : v ∈ Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ)
+  (i : ℕ) : (ρ (Dynkin.cycle n n ^ i)) v = ξ ^ i • v
+'CommutingLifts.LieVertices.CycleCount.eigen_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.transport {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {K N : Type} [Field K]
+  [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X) {ξ : K} [Fintype X]
+  {v : N} (hv : v ∈ Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ) (x : X) (i : ℕ) :
+  ξ ^ i * bK.basis.equivFun v (Dynkin.cycle n n ^ i • x) = ↑(bK.c (Dynkin.cycle n n ^ i) x) * bK.basis.equivFun v x
+'CommutingLifts.LieVertices.CycleCount.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.vanishes {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {K N : Type} [Field K]
+  [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X) {ξ : K} [Fintype X]
+  {v : N} (hv : v ∈ Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ) (o : CycleCount.Orbit n X)
+  (h : ↑(CycleCount.weight bK o) ≠ ξ ^ CycleCount.len o) : bK.basis.equivFun v (Quotient.out o) = 0
+'CommutingLifts.LieVertices.CycleCount.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.read {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type} [CommRing R]
+  [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} {K N : Type} [Field K] [AddCommGroup N]
+  [Module K N] {ρ : Representation K (Dynkin.Sn n) N} [Fintype X] [Algebra R K] (b : Higher.Monomial τ X)
+  (bK : Higher.Monomial ρ X) (ξ : K) : ↥(Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ) →ₗ[K] CycleCount.Good b ξ → K
+'CommutingLifts.LieVertices.CycleCount.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.read_injective {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X)
+  {K N : Type} [Field K] [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X)
+  {ξ : K} [Fintype X] [Algebra R K] (hξ : ξ ≠ 0)
+  (hc : ∀ (g : Dynkin.Sn n) (x : X), (algebraMap R K) ↑(b.c g x) = ↑(bK.c g x)) :
+  Function.Injective ⇑(CycleCount.read b bK ξ)
+'CommutingLifts.LieVertices.CycleCount.read_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.read_surjective {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X)
+  {K N : Type} [Field K] [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X)
+  {ξ : K} [Fintype X] [Algebra R K] (hn : 1 ≤ n) (hξ : ξ ≠ 0)
+  (hc : ∀ (g : Dynkin.Sn n) (x : X), (algebraMap R K) ↑(b.c g x) = ↑(bK.c g x)) :
+  Function.Surjective ⇑(CycleCount.read b bK ξ)
+'CommutingLifts.LieVertices.CycleCount.read_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.eigencoords {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X)
+  {K N : Type} [Field K] [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X)
+  {ξ : K} [Fintype X] [Algebra R K] (hn : 1 ≤ n) (hξ : ξ ≠ 0)
+  (hc : ∀ (g : Dynkin.Sn n) (x : X), (algebraMap R K) ↑(b.c g x) = ↑(bK.c g x)) :
+  ↥(Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ) ≃ₗ[K] CycleCount.Good b ξ → K
+'CommutingLifts.LieVertices.CycleCount.eigencoords' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.eigenspace_count {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X)
+  {K N : Type} [Field K] [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X)
+  {ξ : K} [Fintype X] [Algebra R K] (hn : 1 ≤ n) (hξ : ξ ≠ 0)
+  (hc : ∀ (g : Dynkin.Sn n) (x : X), (algebraMap R K) ↑(b.c g x) = ↑(bK.c g x)) :
+  Module.finrank K ↥(Module.End.eigenspace (ρ (Dynkin.cycle n n)) ξ) = CycleCount.count b ξ
+'CommutingLifts.LieVertices.CycleCount.eigenspace_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.imageEquiv {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X)
+  {K N : Type} [Field K] [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X)
+  {ξ : K} [Fintype X] [Algebra R K] [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n)
+  (hc : ∀ (g : Dynkin.Sn n) (x : X), (algebraMap R K) ↑(b.c g x) = ↑(bK.c g x)) :
+  ↥(LinearMap.range (ρ.asAlgebraHom (Dynkin.omegaElement K n))) ≃ₗ[K] CycleCount.Good b ξ → K
+'CommutingLifts.LieVertices.CycleCount.imageEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.rank_formula {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X)
+  {K N : Type} [Field K] [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X)
+  {ξ : K} [Fintype X] [Algebra R K] [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n)
+  (hc : ∀ (g : Dynkin.Sn n) (x : X), (algebraMap R K) ↑(b.c g x) = ↑(bK.c g x)) :
+  Module.finrank K ↥(LinearMap.range (ρ.asAlgebraHom (Smith.element K n))) = CycleCount.count b ξ
+'CommutingLifts.LieVertices.CycleCount.rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.field_rank {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {K N : Type} [Field K]
+  [AddCommGroup N] [Module K N] {ρ : Representation K (Dynkin.Sn n) N} (bK : Higher.Monomial ρ X) {ξ : K} [Fintype X]
+  [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) :
+  Module.finrank K ↥(LinearMap.range (ρ.asAlgebraHom (Smith.element K n))) = CycleCount.count bK ξ
+'CommutingLifts.LieVertices.CycleCount.field_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.primeComplement (p m : ℕ) : ℕ
+'CommutingLifts.LieVertices.CycleCount.primeComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.stripExponent (p m : ℕ) : ℕ
+'CommutingLifts.LieVertices.CycleCount.stripExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.complement_pos {m : ℕ} (p : ℕ) (hm : m ≠ 0) : 0 < CycleCount.primeComplement p m
+'CommutingLifts.LieVertices.CycleCount.complement_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.complement_coprime {p m : ℕ} (hp : Nat.Prime p) (hm : m ≠ 0) :
+  p.Coprime (CycleCount.primeComplement p m)
+'CommutingLifts.LieVertices.CycleCount.complement_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.strip_mod {p m : ℕ} (hp : Nat.Prime p) (hm : m ≠ 0) :
+  CycleCount.stripExponent p m ≡ 1 [MOD CycleCount.primeComplement p m]
+'CommutingLifts.LieVertices.CycleCount.strip_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.strip_dvd {m : ℕ} (p : ℕ) (hm : m ≠ 0) :
+  p ^ m.factorization p ∣ CycleCount.stripExponent p m
+'CommutingLifts.LieVertices.CycleCount.strip_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.strip_power.{u_1} {m : ℕ} {A : Type u_1} [Monoid A] {u : A} (p : ℕ) (hm : m ≠ 0)
+  (hu : u ^ m = 1) : (u ^ CycleCount.stripExponent p m) ^ CycleCount.primeComplement p m = 1
+'CommutingLifts.LieVertices.CycleCount.strip_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.stripped_order.{u_1} {p m : ℕ} {A : Type u_1} [Monoid A] {u : A}
+  (hp : Nat.Prime p) (hm : m ≠ 0) (hu : u ^ m = 1) : p.Coprime (orderOf (u ^ CycleCount.stripExponent p m))
+'CommutingLifts.LieVertices.CycleCount.stripped_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.strip_fixed.{u_1} {p m d : ℕ} {A : Type u_1} [Monoid A] {u : A} (hp : Nat.Prime p)
+  (hm : m ≠ 0) (hu : u ^ m = 1) (hd : u ^ d = 1) (hpd : ¬p ∣ d) : u ^ CycleCount.stripExponent p m = u
+'CommutingLifts.LieVertices.CycleCount.strip_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.residue_power.{u_1} {p m : ℕ} {F : Type u_1} [CommRing F] [IsReduced F]
+  [Fact (Nat.Prime p)] [CharP F p] (hm : m ≠ 0) {x : F} (hx : x ^ m = 1) : x ^ CycleCount.stripExponent p m = x
+'CommutingLifts.LieVertices.CycleCount.residue_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.poweredRep {G R M X : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  [MulAction G X] {τ : Representation R G M} (b : Higher.Monomial τ X) (e : ℕ) : Representation R G M
+'CommutingLifts.LieVertices.CycleCount.poweredRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.powered {G R M X : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  [MulAction G X] {τ : Representation R G M} (b : Higher.Monomial τ X) (e : ℕ) :
+  Higher.Monomial (CycleCount.poweredRep b e) X
+'CommutingLifts.LieVertices.CycleCount.powered' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.stripped {G R M X : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  [MulAction G X] {τ : Representation R G M} (b : Higher.Monomial τ X) (p m : ℕ) :
+  Higher.Monomial (CycleCount.poweredRep b (CycleCount.stripExponent p m)) X
+'CommutingLifts.LieVertices.CycleCount.stripped' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.powered_coeff {G R M X : Type} [Group G] [CommRing R] [AddCommGroup M]
+  [Module R M] [MulAction G X] {τ : Representation R G M} (b : Higher.Monomial τ X) (e : ℕ) (g : G) (x : X) :
+  (CycleCount.powered b e).c g x = b.c g x ^ e
+'CommutingLifts.LieVertices.CycleCount.powered_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.stripped_basis {G R M X : Type} [Group G] [CommRing R] [AddCommGroup M]
+  [Module R M] [MulAction G X] {τ : Representation R G M} (b : Higher.Monomial τ X) (p m : ℕ) :
+  (CycleCount.stripped b p m).basis = b.basis
+'CommutingLifts.LieVertices.CycleCount.stripped_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.stripped_coeff {G R M X : Type} [Group G] [CommRing R] [AddCommGroup M]
+  [Module R M] [MulAction G X] {τ : Representation R G M} (b : Higher.Monomial τ X) (p m : ℕ) (g : G) (x : X) :
+  (CycleCount.stripped b p m).c g x = b.c g x ^ CycleCount.stripExponent p m
+'CommutingLifts.LieVertices.CycleCount.stripped_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.stripped_power {G R M X : Type} [Group G] [CommRing R] [AddCommGroup M]
+  [Module R M] [MulAction G X] {τ : Representation R G M} (b : Higher.Monomial τ X) {m : ℕ} (p : ℕ) (hm : m ≠ 0)
+  (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1) (g : G) (x : X) :
+  (CycleCount.stripped b p m).c g x ^ CycleCount.primeComplement p m = 1
+'CommutingLifts.LieVertices.CycleCount.stripped_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.stripped_coprime {G R M X : Type} [Group G] [CommRing R] [AddCommGroup M]
+  [Module R M] [MulAction G X] {τ : Representation R G M} (b : Higher.Monomial τ X) {p m : ℕ} (hp : Nat.Prime p)
+  (hm : m ≠ 0) (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1) (g : G) (x : X) :
+  p.Coprime (orderOf ((CycleCount.stripped b p m).c g x))
+'CommutingLifts.LieVertices.CycleCount.stripped_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.residue_coeff.{u_1} {G R M X : Type} [Group G] [CommRing R] [AddCommGroup M]
+  [Module R M] [MulAction G X] {τ : Representation R G M} (b : Higher.Monomial τ X) {p m : ℕ} {F : Type u_1}
+  [CommRing F] [IsReduced F] [Fact (Nat.Prime p)] [CharP F p] (φ : R →+* F) (hm : m ≠ 0)
+  (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1) (g : G) (x : X) : φ ↑((CycleCount.stripped b p m).c g x) = φ ↑(b.c g x)
+'CommutingLifts.LieVertices.CycleCount.residue_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.baseRep {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  (S : Type) [CommRing S] [Algebra R S] (τ : Representation R G M) : Representation S G (TensorProduct R S M)
+'CommutingLifts.LieVertices.CycleCount.baseRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.base_apply {G R M : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  {τ : Representation R G M} (S : Type) [CommRing S] [Algebra R S] (g : G) :
+  (CycleCount.baseRep S τ) g = LinearMap.baseChange S (τ g)
+'CommutingLifts.LieVertices.CycleCount.base_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.base {G R M X : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  [MulAction G X] {τ : Representation R G M} (b : Higher.Monomial τ X) (S : Type) [CommRing S] [Algebra R S] :
+  Higher.Monomial (CycleCount.baseRep S τ) X
+'CommutingLifts.LieVertices.CycleCount.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.base_coeff {G R M X : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  [MulAction G X] {τ : Representation R G M} (b : Higher.Monomial τ X) (S : Type) [CommRing S] [Algebra R S] (g : G)
+  (x : X) : (algebraMap R S) ↑(b.c g x) = ↑((CycleCount.base b S).c g x)
+'CommutingLifts.LieVertices.CycleCount.base_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.base_move {G R M X : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  [MulAction G X] {τ : Representation R G M} (b : Higher.Monomial τ X) (S : Type) [CommRing S] [Algebra R S] (g : G)
+  (x : X) :
+  ((CycleCount.baseRep S τ) g) ((Module.Basis.baseChange S b.basis) x) =
+    (algebraMap R S) ↑(b.c g x) • (Module.Basis.baseChange S b.basis) (g • x)
+'CommutingLifts.LieVertices.CycleCount.base_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.residue_rep {G R M X : Type} [Group G] [CommRing R] [AddCommGroup M] [Module R M]
+  [MulAction G X] {τ : Representation R G M} (b : Higher.Monomial τ X) (S : Type) [CommRing S] [Algebra R S] {p m : ℕ}
+  [Fact (Nat.Prime p)] [CharP S p] [IsReduced S] (hm : m ≠ 0) (hc : ∀ (g : G) (x : X), b.c g x ^ m = 1) :
+  CycleCount.baseRep S (CycleCount.poweredRep b (CycleCount.stripExponent p m)) = CycleCount.baseRep S τ
+'CommutingLifts.LieVertices.CycleCount.residue_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.base_initial {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] {n : ℕ}
+  (τ : Representation R (Dynkin.Sn n) M) (S : Type) [CommRing S] [Algebra R S] (i : ℕ) :
+  (CycleCount.baseRep S τ).asAlgebraHom (Smith.initialProduct S n i) =
+    LinearMap.baseChange S (τ.asAlgebraHom (Smith.initialProduct R n i))
+'CommutingLifts.LieVertices.CycleCount.base_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.base_element {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] {n : ℕ}
+  (τ : Representation R (Dynkin.Sn n) M) (S : Type) [CommRing S] [Algebra R S] :
+  (CycleCount.baseRep S τ).asAlgebraHom (Smith.element S n) =
+    LinearMap.baseChange S (τ.asAlgebraHom (Smith.element R n))
+'CommutingLifts.LieVertices.CycleCount.base_element' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.residue_element {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] {n : ℕ}
+  {τ : Representation R (Dynkin.Sn n) M} (S : Type) [CommRing S] [Algebra R S] {X : Type} [MulAction (Dynkin.Sn n) X]
+  (b : Higher.Monomial τ X) {p m : ℕ} [Fact (Nat.Prime p)] [CharP S p] [IsReduced S] (hm : m ≠ 0)
+  (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) :
+  LinearMap.baseChange S ((CycleCount.poweredRep b (CycleCount.stripExponent p m)).asAlgebraHom (Smith.element R n)) =
+    LinearMap.baseChange S (τ.asAlgebraHom (Smith.element R n))
+'CommutingLifts.LieVertices.CycleCount.residue_element' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.tensor_rank {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] {n : ℕ}
+  {τ : Representation R (Dynkin.Sn n) M} {X : Type} [MulAction (Dynkin.Sn n) X] (b : Higher.Monomial τ X) [Fintype X]
+  {K : Type} [Field K] [CharZero K] [Algebra R K] {ξ : K} (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) :
+  Module.finrank K ↥(LinearMap.range ((CycleCount.baseRep K τ).asAlgebraHom (Smith.element K n))) = CycleCount.count b ξ
+'CommutingLifts.LieVertices.CycleCount.tensor_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.operator_rank {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] {n : ℕ}
+  {τ : Representation R (Dynkin.Sn n) M} {X : Type} [MulAction (Dynkin.Sn n) X] (b : Higher.Monomial τ X) [Fintype X]
+  {K : Type} [Field K] [CharZero K] [Algebra R K] {ξ : K} (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) :
+  Module.finrank K ↥(LinearMap.baseChange K (τ.asAlgebraHom (Smith.element R n))).range = CycleCount.count b ξ
+'CommutingLifts.LieVertices.CycleCount.operator_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.Lost {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type} [CommRing R]
+  [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type} [Field K]
+  [Algebra R K] (ξ : K) (p : ℕ) : Type
+'CommutingLifts.LieVertices.CycleCount.Lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.loss {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type} [CommRing R]
+  [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type} [Field K]
+  [Algebra R K] [Fintype X] (ξ : K) (p : ℕ) : ℕ
+'CommutingLifts.LieVertices.CycleCount.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.strip_weight {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {p m : ℕ}
+  (hn : 1 ≤ n) (hp : Nat.Prime p) (hm : m ≠ 0) (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1)
+  {o : CycleCount.Orbit n X} (h : ¬p ∣ CycleCount.mult o) :
+  CycleCount.weight (CycleCount.stripped b p m) o = CycleCount.weight b o
+'CommutingLifts.LieVertices.CycleCount.strip_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.stripped_iff {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type}
+  [Field K] [Algebra R K] {ξ : K} {p m : ℕ} (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) (hp : Nat.Prime p) (hm : m ≠ 0)
+  (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) (o : CycleCount.Orbit n X) :
+  CycleCount.Admissible (CycleCount.stripped b p m) ξ o ↔ CycleCount.Admissible b ξ o ∧ ¬p ∣ CycleCount.mult o
+'CommutingLifts.LieVertices.CycleCount.stripped_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.partition {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type} [CommRing R]
+  [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type} [Field K]
+  [Algebra R K] {ξ : K} {p m : ℕ} (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) (hp : Nat.Prime p) (hm : m ≠ 0)
+  (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) :
+  CycleCount.Good b ξ ≃ CycleCount.Good (CycleCount.stripped b p m) ξ ⊕ CycleCount.Lost b ξ p
+'CommutingLifts.LieVertices.CycleCount.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.count_split {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type}
+  [Field K] [Algebra R K] {ξ : K} {p m : ℕ} [Fintype X] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) (hp : Nat.Prime p)
+  (hm : m ≠ 0) (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) :
+  CycleCount.count b ξ = CycleCount.count (CycleCount.stripped b p m) ξ + CycleCount.loss b ξ p
+'CommutingLifts.LieVertices.CycleCount.count_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.loss_good {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type} [CommRing R]
+  [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type} [Field K]
+  [Algebra R K] [Fintype X] (ξ : K) (p : ℕ) : CycleCount.loss b ξ p = Fintype.card { o // p ∣ CycleCount.mult ↑o }
+'CommutingLifts.LieVertices.CycleCount.loss_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.loss_zero {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type} [CommRing R]
+  [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type} [Field K]
+  [Algebra R K] {ξ : K} {p m : ℕ} [Fintype X] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n)
+  (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) (h : ¬p ∣ m) : CycleCount.loss b ξ p = 0
+'CommutingLifts.LieVertices.CycleCount.loss_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.operatorEquiv {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type}
+  [Field K] [Algebra R K] {ξ : K} [Fintype X] [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n) :
+  ↥(LinearMap.baseChange K (τ.asAlgebraHom (Smith.element R n))).range ≃ₗ[K] CycleCount.Good b ξ → K
+'CommutingLifts.LieVertices.CycleCount.operatorEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.splitCoordinates (A B K : Type) [Field K] : (A ⊕ B → K) ≃ₗ[K] (A → K) × (B → K)
+'CommutingLifts.LieVertices.CycleCount.splitCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.operatorPartition {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type}
+  [Field K] [Algebra R K] {ξ : K} {p m : ℕ} [Fintype X] [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n)
+  (hp : Nat.Prime p) (hm : m ≠ 0) (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) :
+  ↥(LinearMap.baseChange K (τ.asAlgebraHom (Smith.element R n))).range ≃ₗ[K]
+    ↥(LinearMap.baseChange K
+            ((CycleCount.poweredRep b (CycleCount.stripExponent p m)).asAlgebraHom (Smith.element R n))).range ×
+      (CycleCount.Lost b ξ p → K)
+'CommutingLifts.LieVertices.CycleCount.operatorPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.rank_split {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type}
+  [Field K] [Algebra R K] {ξ : K} {p m : ℕ} [Fintype X] [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n)
+  (hp : Nat.Prime p) (hm : m ≠ 0) (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) :
+  Module.finrank K ↥(LinearMap.baseChange K (τ.asAlgebraHom (Smith.element R n))).range =
+    Module.finrank K
+        ↥(LinearMap.baseChange K
+              ((CycleCount.poweredRep b (CycleCount.stripExponent p m)).asAlgebraHom (Smith.element R n))).range +
+      CycleCount.loss b ξ p
+'CommutingLifts.LieVertices.CycleCount.rank_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.rank_difference {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type}
+  [Field K] [Algebra R K] {ξ : K} {p m : ℕ} [Fintype X] [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n)
+  (hp : Nat.Prime p) (hm : m ≠ 0) (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) :
+  Module.finrank K ↥(LinearMap.baseChange K (τ.asAlgebraHom (Smith.element R n))).range -
+      Module.finrank K
+        ↥(LinearMap.baseChange K
+              ((CycleCount.poweredRep b (CycleCount.stripExponent p m)).asAlgebraHom (Smith.element R n))).range =
+    CycleCount.loss b ξ p
+'CommutingLifts.LieVertices.CycleCount.rank_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycleCount.tensor_split {n : ℕ} {X : Type} [MulAction (Dynkin.Sn n) X] {R M : Type}
+  [CommRing R] [AddCommGroup M] [Module R M] {τ : Representation R (Dynkin.Sn n) M} (b : Higher.Monomial τ X) {K : Type}
+  [Field K] [Algebra R K] {ξ : K} {p m : ℕ} [Fintype X] [CharZero K] (hn : 1 ≤ n) (hξ : IsPrimitiveRoot ξ n)
+  (hp : Nat.Prime p) (hm : m ≠ 0) (hc : ∀ (g : Dynkin.Sn n) (x : X), b.c g x ^ m = 1) :
+  Module.finrank K ↥(LinearMap.range ((CycleCount.baseRep K τ).asAlgebraHom (Smith.element K n))) =
+    Module.finrank K
+        ↥(LinearMap.range
+            ((CycleCount.baseRep K (CycleCount.poweredRep b (CycleCount.stripExponent p m))).asAlgebraHom
+              (Smith.element K n))) +
+      CycleCount.loss b ξ p
+'CommutingLifts.LieVertices.CycleCount.tensor_split' depends on axioms: [propext, Classical.choice, Quot.sound]

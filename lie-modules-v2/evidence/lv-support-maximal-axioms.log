@@ -1,0 +1,43 @@
+CommutingLifts.LieVertices.Support.small_in_group {G A : Type} [Group G] [Ring A] [MulSemiringAction G A]
+  {P Q : Subgroup G} {x : A} (h : Q ≤ P) (hs : CommutingLifts.LieVertices.Small Q x) :
+  CommutingLifts.LieVertices.Small (Q.subgroupOf P) x
+'CommutingLifts.LieVertices.Support.small_in_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Support.downward {K G A : Type} [Field K] [Group G] [Fintype G] [Ring A] [Module K A]
+  [MulSemiringAction G A] {P Q : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {X : Type} [Fintype X]
+  (b : Module.Basis X K A) (perm : ∀ (g : ↥P) (i : X), ∃ j, g • b i = b j)
+  (scale : ∀ (g : ↥P) (c : K) (a : A), g • c • a = c • g • a) (hp : IsPGroup p ↥P) (h : Q ≤ P) {x : A}
+  (hx : ∀ (g : ↥P), g • x = x) (hs : CommutingLifts.LieVertices.Small Q x) : CommutingLifts.LieVertices.Small P x
+'CommutingLifts.LieVertices.Support.downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Support.below {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {P Q : Subgroup G} (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP K p] {e : ↥(invariantRing G (Module.End K M))} (hi : IsIdempotentElem e) (hq : AtVertex Q e)
+  (b : FlagAction.EndoPermutation K Q M) (le : P ≤ Q) : (localize P) e ≠ 0
+'CommutingLifts.LieVertices.Support.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Support.above {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {P : Subgroup G}
+  {e : ↥(invariantRing G (Module.End K M))} [StablePowers (Module.End K M)] (hi : Primitive e)
+  (h : (localize P) e ≠ 0) : ∃ Q, P ≤ Q ∧ AtVertex Q e
+'CommutingLifts.LieVertices.Support.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Support.at_iff {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {P : Subgroup G} (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP K p] {e : ↥(invariantRing G (Module.End K M))} [StablePowers (Module.End K M)]
+  (perm : ∀ (Q : Subgroup G), IsPGroup p ↥Q → FlagAction.EndoPermutation K Q M) (hi : Primitive e) :
+  (localize P) e ≠ 0 ↔ ∃ Q, P ≤ Q ∧ AtVertex Q e
+'CommutingLifts.LieVertices.Support.at_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Support.maximal {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  [StablePowers (Module.End K M)] {ι : Type} [Fintype ι] (d : Actual.Parts K G M ι)
+  (perm : ∀ (Q : Subgroup G), IsPGroup p ↥Q → FlagAction.EndoPermutation K Q M) (P : Subgroup G) :
+  Nontrivial (Brauer P (Module.End K M)) ↔ ∃ i Q, P ≤ Q ∧ Actual.Vertex K Q ↥(d.summand i)
+'CommutingLifts.LieVertices.Support.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Support.local_module {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {P : Subgroup G} (p : ℕ)
+  [Fact (Nat.Prime p)] [CharP K p] {ι : Type} [Fintype ι] [FiniteDimensional K M] (d : Actual.Parts K G M ι)
+  (perm : ∀ (Q : Subgroup G), IsPGroup p ↥Q → FlagAction.EndoPermutation K Q M) {Y : Type} [AddCommGroup Y] [Module K Y]
+  (c : Brauer P (Module.End K M) ≃+* Module.End K Y) : Nontrivial Y ↔ ∃ i Q, P ≤ Q ∧ Actual.Vertex K Q ↥(d.summand i)
+'CommutingLifts.LieVertices.Support.local_module' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Support.lie_support {K : Type} [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] {ι : Type}
+  [Fintype ι] {n : ℕ} (hn : 1 ≤ n) (P : Subgroup (Dynkin.Sn n))
+  (d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) :
+  Flags.Partition.Supported P (Dynkin.Letter n) p ↔ ∃ i Q, P ≤ Q ∧ Actual.Vertex K Q ↥(d.summand i)
+'CommutingLifts.LieVertices.Support.lie_support' depends on axioms: [propext, Classical.choice, Quot.sound]

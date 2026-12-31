@@ -1,0 +1,229 @@
+CommutingLifts.LieVertices.Green.Cells.position {G X : Type} [Group G] (P : Subgroup G) [MulAction (↥P) X] (g : G)
+  (x : X) : Bundle.Cell P X
+'CommutingLifts.LieVertices.Green.Cells.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.position_rep {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  (i : G ⧸ P) (x : X) : Green.Cells.position P (rep i) x = { slot := i, label := x }
+'CommutingLifts.LieVertices.Green.Cells.position_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.position_mul {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X] (g : G)
+  (p : ↥P) (x : X) : Green.Cells.position P (g * ↑p) x = Green.Cells.position P g (p • x)
+'CommutingLifts.LieVertices.Green.Cells.position_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.position_left {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  (g h : G) (x : X) : Green.Cells.position P (g * h) x = g • Green.Cells.position P h x
+'CommutingLifts.LieVertices.Green.Cells.position_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn {G : Type} [Group G] {P : Subgroup G} (h : ↥(NormGroup P)) (X : Type)
+  [MulAction (↥P) X] : Type
+'CommutingLifts.LieVertices.Green.Cells.Turn' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.send {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) (v : Bundle.Cell P X) : Bundle.Cell P X
+'CommutingLifts.LieVertices.Green.Cells.Turn.send' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.send_pos {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) (g : G) (x : X) :
+  b.send (Green.Cells.position P g x) = Green.Cells.position P (g * (↑h)⁻¹) (b.τ x)
+'CommutingLifts.LieVertices.Green.Cells.Turn.send_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.send_commute {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) (g : G) (v : Bundle.Cell P X) : b.send (g • v) = g • b.send v
+'CommutingLifts.LieVertices.Green.Cells.Turn.send_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.onto {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) : Function.Surjective b.send
+'CommutingLifts.LieVertices.Green.Cells.Turn.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.permute {G X : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) [Finite G] [Finite X] : Equiv.Perm (Bundle.Cell P X)
+'CommutingLifts.LieVertices.Green.Cells.Turn.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.same_slot {G : Type} [Group G] {P : Subgroup G} {h : ↥(NormGroup P)}
+  (i j : G ⧸ P) : ↑(rep i * (↑h)⁻¹) = ↑(rep j * (↑h)⁻¹) ↔ i = j
+'CommutingLifts.LieVertices.Green.Cells.Turn.same_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.preserves {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] (a : Box.System (↥P) K X) {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X)
+  (hd : ∀ (x y : X), a.d (b.τ x) (b.τ y) = a.d x y) (v w : Bundle.Cell P X) :
+  (Bundle.induced a).d (b.permute v) (b.permute w) = (Bundle.induced a).d v w
+'CommutingLifts.LieVertices.Green.Cells.Turn.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.globalCycle {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] (a : Box.System (↥P) K X) {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X)
+  (hd : ∀ (x y : X), a.d (b.τ x) (b.τ y) = a.d x y) : ↥(Differential.cycles (Bundle.induced a).d)
+'CommutingLifts.LieVertices.Green.Cells.Turn.globalCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.Turn.commutes {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] (a : Box.System (↥P) K X) {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X)
+  (hd : ∀ (x y : X), a.d (b.τ x) (b.τ y) = a.d x y) (g : G) (x y : Bundle.Cell P X) :
+  ↑(Green.Cells.Turn.globalCycle a b hd) (g • x) (g • y) = ↑(Green.Cells.Turn.globalCycle a b hd) x y
+'CommutingLifts.LieVertices.Green.Cells.Turn.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.sample {X Z : Type} (K : Type) [Field K] (key : X → Z) : (Z → K) →ₗ[K] X → K
+'CommutingLifts.LieVertices.Green.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Window {X Z K : Type} [Field K] [Fintype X] [Fintype Z] [DecidableEq X] [DecidableEq Z]
+  (D : Matrix Z Z K) (d : Matrix X X K) : Type
+'CommutingLifts.LieVertices.Green.Window' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.permutation_at {X K : Type} [Field K] [Fintype X] [DecidableEq X] (s : Equiv.Perm X)
+  (v : X → K) (i : X) : (FlagAction.lin (FlagAction.perm K s)) v (s i) = v i
+'CommutingLifts.LieVertices.Green.permutation_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Window.eval {X Z K : Type} [Field K] [Fintype X] [Fintype Z] [DecidableEq X]
+  [DecidableEq Z] {d : Matrix X X K} {D : Matrix Z Z K} (w : Green.Window D d) (sq : D * D = 0) (sd : d * d = 0)
+  {S : Type} [AddCommGroup S] [Module K S] (e : Differential.Homology (FlagAction.lin d) ≃ₗ[K] S) :
+  Differential.Homology (FlagAction.lin D) →ₗ[K] S
+'CommutingLifts.LieVertices.Green.Window.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Window.cycle {X Z K : Type} [Field K] [Fintype X] [Fintype Z] [DecidableEq X]
+  [DecidableEq Z] {d : Matrix X X K} {D : Matrix Z Z K} (w : Green.Window D d) {v : Z → K}
+  (h : (FlagAction.lin D) v = 0) : (FlagAction.lin d) ((Green.sample K w.key) v) = 0
+'CommutingLifts.LieVertices.Green.Window.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Window.eval_cycle {X Z K : Type} [Field K] [Fintype X] [Fintype Z] [DecidableEq X]
+  [DecidableEq Z] {d : Matrix X X K} {D : Matrix Z Z K} (w : Green.Window D d) (sq : D * D = 0) (sd : d * d = 0)
+  {S : Type} [AddCommGroup S] [Module K S] (e : Differential.Homology (FlagAction.lin d) ≃ₗ[K] S) {v : Z → K}
+  (h : (FlagAction.lin D) v = 0) :
+  (w.eval sq sd e) ((Green.retractAt sq).π v) = e ((Green.retractAt sd).π ((Green.sample K w.key) v))
+'CommutingLifts.LieVertices.Green.Window.eval_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Window.transport {X Z K : Type} [Field K] [Fintype X] [Fintype Z] [DecidableEq X]
+  [DecidableEq Z] {d : Matrix X X K} {D : Matrix Z Z K} (w : Green.Window D d) (sq : D * D = 0) (sd : d * d = 0)
+  {S : Type} [AddCommGroup S] [Module K S] (e : Differential.Homology (FlagAction.lin d) ≃ₗ[K] S) (u : Green.Window D d)
+  (σ : Equiv.Perm Z) (τ : Equiv.Perm X) (hs : ∀ (i j : Z), D (σ i) (σ j) = D i j)
+  (ht : ∀ (i j : X), d (τ i) (τ j) = d i j) (he : ∀ (x : X), σ (w.key x) = u.key (τ x))
+  (v : Differential.Homology (FlagAction.lin D)) :
+  (u.eval sq sd e)
+      (((FlagAction.read sq (LinearEquiv.refl K (Differential.Homology (FlagAction.lin D))))
+          (FlagAction.cyclePerm σ hs))
+        v) =
+    ((FlagAction.read sd e) (FlagAction.cyclePerm τ ht)) ((w.eval sq sd e) v)
+'CommutingLifts.LieVertices.Green.Window.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Window.one {X Z K : Type} [Field K] [Fintype X] [Fintype Z] [DecidableEq X]
+  [DecidableEq Z] {d : Matrix X X K} {D : Matrix Z Z K} {I : Type} [Fintype I] (b : Bundle.Blocks D fun x => d)
+  (i : I) : Green.Window D d
+'CommutingLifts.LieVertices.Green.Window.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Window.family {X Z K : Type} [Field K] [Fintype X] [Fintype Z] [DecidableEq X]
+  [DecidableEq Z] {d : Matrix X X K} {D : Matrix Z Z K} {I S : Type} [Fintype I] [AddCommGroup S] [Module K S]
+  (sq : D * D = 0) (sd : d * d = 0) (e : Differential.Homology (FlagAction.lin d) ≃ₗ[K] S)
+  (b : Bundle.Blocks D fun x => d) : Differential.Homology (FlagAction.lin D) ≃ₗ[K] I → S
+'CommutingLifts.LieVertices.Green.Window.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Window.family_apply {X Z K : Type} [Field K] [Fintype X] [Fintype Z] [DecidableEq X]
+  [DecidableEq Z] {d : Matrix X X K} {D : Matrix Z Z K} {I S : Type} [Fintype I] [AddCommGroup S] [Module K S]
+  (sq : D * D = 0) (sd : d * d = 0) (e : Differential.Homology (FlagAction.lin d) ≃ₗ[K] S)
+  (b : Bundle.Blocks D fun x => d) (i : I) (v : Differential.Homology (FlagAction.lin D)) :
+  (Green.Window.family sq sd e b) v i = ((Green.Window.one b i).eval sq sd e) v
+'CommutingLifts.LieVertices.Green.Window.family_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Window.equal {X Z K : Type} [Field K] [Fintype X] [Fintype Z] [DecidableEq X]
+  [DecidableEq Z] {d : Matrix X X K} {D : Matrix Z Z K} {w u : Green.Window D d} (h : ∀ (x : X), w.key x = u.key x) :
+  w = u
+'CommutingLifts.LieVertices.Green.Window.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Window.changed {X Z K : Type} [Field K] [Fintype X] [Fintype Z] [DecidableEq X]
+  [DecidableEq Z] {d : Matrix X X K} {D : Matrix Z Z K} (w : Green.Window D d) (τ : Equiv.Perm X)
+  (ht : ∀ (i j : X), d (τ i) (τ j) = d i j) : Green.Window D d
+'CommutingLifts.LieVertices.Green.Window.changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Window.change_eval {X Z K : Type} [Field K] [Fintype X] [Fintype Z] [DecidableEq X]
+  [DecidableEq Z] {d : Matrix X X K} {D : Matrix Z Z K} {S : Type} [AddCommGroup S] [Module K S] (sq : D * D = 0)
+  (sd : d * d = 0) (e : Differential.Homology (FlagAction.lin d) ≃ₗ[K] S) (w : Green.Window D d) (τ : Equiv.Perm X)
+  (ht : ∀ (i j : X), d (τ i) (τ j) = d i j) (v : Differential.Homology (FlagAction.lin D)) :
+  ((w.changed τ ht).eval sq sd e) v = ((FlagAction.read sd e) (FlagAction.cyclePerm τ ht)) ((w.eval sq sd e) v)
+'CommutingLifts.LieVertices.Green.Window.change_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.atG {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X] [Fintype G]
+  [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) (g : G) : Green.Window (Bundle.induced a).d a.d
+'CommutingLifts.LieVertices.Green.Cells.atG' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.atG_key {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X] [Fintype G]
+  [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) (g : G) (x : X) :
+  (Green.Cells.atG a g).key x = Green.Cells.position P g x
+'CommutingLifts.LieVertices.Green.Cells.atG_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.coord {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X] [Fintype G]
+  [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) (g : G) : Differential.Homology (FlagAction.lin (Bundle.induced a).d) →ₗ[K] S
+'CommutingLifts.LieVertices.Green.Cells.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.coord_rep {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) (i : G ⧸ P) (u : (Bundle.induced a).H) :
+  (Green.Cells.coord a e (rep i)) u = (Green.Window.family ⋯ ⋯ e (Bundle.big a)) u i
+'CommutingLifts.LieVertices.Green.Cells.coord_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.coord_cell {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) (g : G) (p : ↥P) (u : (Bundle.induced a).H) :
+  (Green.Cells.coord a e (g * ↑p)) u =
+    ((FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm p⁻¹) ⋯)) ((Green.Cells.coord a e g) u)
+'CommutingLifts.LieVertices.Green.Cells.coord_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.coord_left {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) (s g : G) (u : (Bundle.induced a).H) :
+  (Green.Cells.coord a e (s * g))
+      (((FlagAction.read ⋯ (LinearEquiv.refl K (Differential.Homology (FlagAction.lin (Bundle.induced a).d))))
+          (FlagAction.cyclePerm (MulAction.toPerm s) ⋯))
+        u) =
+    (Green.Cells.coord a e g) u
+'CommutingLifts.LieVertices.Green.Cells.coord_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.coord_right {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) (hd : ∀ (x y : X), a.d (b.τ x) (b.τ y) = a.d x y)
+  (g : G) (u : (Bundle.induced a).H) :
+  (Green.Cells.coord a e g)
+      (((FlagAction.read ⋯ (LinearEquiv.refl K (Differential.Homology (FlagAction.lin (Bundle.induced a).d))))
+          (Green.Cells.Turn.globalCycle a b hd))
+        u) =
+    ((FlagAction.read ⋯ e) (FlagAction.cyclePerm b.τ hd)) ((Green.Cells.coord a e (g * ↑h)) u)
+'CommutingLifts.LieVertices.Green.Cells.coord_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.signal_mem {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] (χ : G →* K)
+  (v : (Bundle.induced a).H)
+  (he :
+    ∀ (p : ↥P), (FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm p) ⋯) = χ ↑p • (Actual.act K (↥P) S) p) :
+  (fun g => χ g • (Green.Cells.coord a e g) v) ∈ Actual.indSpace K P S
+'CommutingLifts.LieVertices.Green.Cells.signal_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.signal {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X] [Fintype G]
+  [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] (χ : G →* K)
+  (he :
+    ∀ (p : ↥P), (FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm p) ⋯) = χ ↑p • (Actual.act K (↥P) S) p) :
+  (Bundle.induced a).H →ₗ[K] ↥(Actual.indSpace K P S)
+'CommutingLifts.LieVertices.Green.Cells.signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.columns {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X] [Fintype G]
+  [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) : (Bundle.induced a).H ≃ₗ[K] G ⧸ P → S
+'CommutingLifts.LieVertices.Green.Cells.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.bijective {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] (χ : G →* K)
+  (hs : ∀ (u : G), χ u * χ u = 1)
+  (he :
+    ∀ (p : ↥P), (FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm p) ⋯) = χ ↑p • (Actual.act K (↥P) S) p) :
+  Function.Bijective ⇑(Green.Cells.signal a e χ he)
+'CommutingLifts.LieVertices.Green.Cells.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.globalMap {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] (χ : G →* K)
+  (hs : ∀ (u : G), χ u * χ u = 1)
+  (he :
+    ∀ (p : ↥P), (FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm p) ⋯) = χ ↑p • (Actual.act K (↥P) S) p) :
+  (Bundle.induced a).H ≃ₗ[K] ↥(Actual.indSpace K P S)
+'CommutingLifts.LieVertices.Green.Cells.globalMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.global_apply {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] (χ : G →* K)
+  (hs : ∀ (u : G), χ u * χ u = 1)
+  (he :
+    ∀ (p : ↥P), (FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm p) ⋯) = χ ↑p • (Actual.act K (↥P) S) p)
+  (x : (Bundle.induced a).H) (g : G) : ↑((Green.Cells.globalMap a e χ hs he) x) g = χ g • (Green.Cells.coord a e g) x
+'CommutingLifts.LieVertices.Green.Cells.global_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.conjugates {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] (χ : G →* K)
+  (hs : ∀ (u : G), χ u * χ u = 1)
+  (he :
+    ∀ (p : ↥P), (FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm p) ⋯) = χ ↑p • (Actual.act K (↥P) S) p)
+  (z : ↥(Differential.cycles (Bundle.induced a).d)) (x : (Bundle.induced a).H) (g : G) :
+  ↑(((FlagAction.read ⋯ (Green.Cells.globalMap a e χ hs he)) z) ((Green.Cells.globalMap a e χ hs he) x)) g =
+    χ g •
+      (Green.Cells.coord a e g)
+        (((FlagAction.read ⋯ (LinearEquiv.refl K (Differential.Homology (FlagAction.lin (Bundle.induced a).d)))) z) x)
+'CommutingLifts.LieVertices.Green.Cells.conjugates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.global_left {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] (χ : G →* K)
+  (hs : ∀ (u : G), χ u * χ u = 1)
+  (he :
+    ∀ (p : ↥P), (FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm p) ⋯) = χ ↑p • (Actual.act K (↥P) S) p)
+  (u : G) (v : ↥(Actual.indSpace K P S)) :
+  ((FlagAction.read ⋯ (Green.Cells.globalMap a e χ hs he)) (FlagAction.cyclePerm (MulAction.toPerm u) ⋯)) v =
+    χ u • Actual.shift u v
+'CommutingLifts.LieVertices.Green.Cells.global_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.global_right {G X K : Type} [Group G] {P : Subgroup G} [MulAction (↥P) X]
+  [Fintype G] [Fintype X] [Field K] [DecidableEq X] (a : Box.System (↥P) K X) {S : Type} [AddCommGroup S] [Module K S]
+  (e : a.H ≃ₗ[K] S) [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] (χ : G →* K)
+  (hs : ∀ (u : G), χ u * χ u = 1)
+  (he :
+    ∀ (p : ↥P), (FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm p) ⋯) = χ ↑p • (Actual.act K (↥P) S) p)
+  {h : ↥(NormGroup P)} (b : Green.Cells.Turn h X) (hd : ∀ (x y : X), a.d (b.τ x) (b.τ y) = a.d x y) (α : Module.End K S)
+  (ha : (FlagAction.read ⋯ e) (FlagAction.cyclePerm b.τ hd) = χ ↑h • α) (v : ↥(Actual.indSpace K P S)) (g : G) :
+  ↑(((FlagAction.read ⋯ (Green.Cells.globalMap a e χ hs he)) (Green.Cells.Turn.globalCycle a b hd)) v) g =
+    α (↑v (g * ↑h))
+'CommutingLifts.LieVertices.Green.Cells.global_right' depends on axioms: [propext, Classical.choice, Quot.sound]

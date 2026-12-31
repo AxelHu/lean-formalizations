@@ -1,0 +1,136 @@
+CommutingLifts.LieVertices.SplitSym.expand_charmatrix {E I : Type} [Field E] {p : ℕ} [Fact (Nat.Prime p)] [CharP E p]
+  [Fintype I] [DecidableEq I] [Nonempty I] (M : Matrix I I E) :
+  (Polynomial.expand E p).mapMatrix (M ^ p).charmatrix = M.charmatrix ^ p
+'CommutingLifts.LieVertices.SplitSym.expand_charmatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.charpoly_pow_p {E I : Type} [Field E] {p : ℕ} [Fact (Nat.Prime p)] [CharP E p]
+  [Fintype I] [DecidableEq I] (M : Matrix I I E) : (M ^ p).charpoly = Polynomial.map (frobenius E p) M.charpoly
+'CommutingLifts.LieVertices.SplitSym.charpoly_pow_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.trace_matrix_pow_p {E I : Type} [Field E] {p : ℕ} [Fact (Nat.Prime p)] [CharP E p]
+  [Fintype I] [DecidableEq I] (M : Matrix I I E) : (M ^ p).trace = M.trace ^ p
+'CommutingLifts.LieVertices.SplitSym.trace_matrix_pow_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.trace_pow_p {E V : Type} [Field E] {p : ℕ} [Fact (Nat.Prime p)] [CharP E p]
+  [AddCommGroup V] [Module E V] [FiniteDimensional E V] (f : Module.End E V) :
+  (LinearMap.trace E V) (f ^ p) = (LinearMap.trace E V) f ^ p
+'CommutingLifts.LieVertices.SplitSym.trace_pow_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.trace_pow_iterate {E V : Type} [Field E] {p : ℕ} [Fact (Nat.Prime p)] [CharP E p]
+  [AddCommGroup V] [Module E V] [FiniteDimensional E V] (f : Module.End E V) (m : ℕ) :
+  (LinearMap.trace E V) (f ^ p ^ m) = (LinearMap.trace E V) f ^ p ^ m
+'CommutingLifts.LieVertices.SplitSym.trace_pow_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.cycleType_coprime {I : Type} [Fintype I] [DecidableEq I] (g : Equiv.Perm I) {d : ℕ}
+  (hd : d.Coprime (orderOf g)) : (g ^ d).cycleType = g.cycleType
+'CommutingLifts.LieVertices.SplitSym.cycleType_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.conjugate_coprime {I : Type} [Fintype I] (g : Equiv.Perm I) {d : ℕ}
+  (hd : d.Coprime (orderOf g)) : IsConj (g ^ d) g
+'CommutingLifts.LieVertices.SplitSym.conjugate_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.order_decrease {G : Type} {p : ℕ} [Fact (Nat.Prime p)] [Group G] [Finite G] (g : G)
+  (h : p ∣ orderOf g) : orderOf (g ^ p) < orderOf g
+'CommutingLifts.LieVertices.SplitSym.order_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.trace_conjugate {E V G : Type} [Field E] [AddCommGroup V] [Module E V] [Group G]
+  (ρ : G →* Module.End E V) {g h : G} (hgh : IsConj g h) : (LinearMap.trace E V) (ρ g) = (LinearMap.trace E V) (ρ h)
+'CommutingLifts.LieVertices.SplitSym.trace_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.trace_fixed {I E V : Type} [Fintype I] {p : ℕ} [Fact (Nat.Prime p)] [Field E]
+  [CharP E p] [AddCommGroup V] [Module E V] [FiniteDimensional E V] (ρ : Equiv.Perm I →* Module.End E V)
+  (g : Equiv.Perm I) : (LinearMap.trace E V) (ρ g) ^ p = (LinearMap.trace E V) (ρ g)
+'CommutingLifts.LieVertices.SplitSym.trace_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.fixed_nat {E : Type} {p : ℕ} [Fact (Nat.Prime p)] [Field E] [CharP E p] {x : E}
+  (h : x ^ p = x) : ∃ n, ↑n = x
+'CommutingLifts.LieVertices.SplitSym.fixed_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.PrimeAlgebra (p : ℕ) (I : Type) : Type
+'CommutingLifts.LieVertices.SplitSym.PrimeAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.prime_smul {I : Type} {p : ℕ} [Fact (Nat.Prime p)] (c : ZMod p)
+  (u : SplitSym.PrimeAlgebra p I) : c • u = c.val • u
+'CommutingLifts.LieVertices.SplitSym.prime_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.trace_nat {I E V : Type} [Fintype I] {p : ℕ} [Fact (Nat.Prime p)] [Field E]
+  [CharP E p] [AddCommGroup V] [Module E V] [FiniteDimensional E V] (ρ : SplitSym.PrimeAlgebra p I →+* Module.End E V)
+  (u : SplitSym.PrimeAlgebra p I) : ∃ m, ↑m = (LinearMap.trace E V) (ρ u)
+'CommutingLifts.LieVertices.SplitSym.trace_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.unit_pair (E V : Type) [Field E] [AddCommGroup V] [Module E V]
+  [FiniteDimensional E V] [Nontrivial V] : ∃ s c, c s = 1
+'CommutingLifts.LieVertices.SplitSym.unit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.trace_onto (E V : Type) [Field E] [AddCommGroup V] [Module E V]
+  [FiniteDimensional E V] [Nontrivial V] : Function.Surjective ⇑(LinearMap.trace E V)
+'CommutingLifts.LieVertices.SplitSym.trace_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.prime_scalars {I E V : Type} [Fintype I] {p : ℕ} [Fact (Nat.Prime p)] [Field E]
+  [CharP E p] [AddCommGroup V] [Module E V] [FiniteDimensional E V] [Nontrivial V]
+  (ρ : SplitSym.PrimeAlgebra p I →+* Module.End E V) (hρ : Function.Surjective ⇑ρ) (x : E) : ∃ m, ↑m = x
+'CommutingLifts.LieVertices.SplitSym.prime_scalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.prime_finite (p : ℕ) [Fact (Nat.Prime p)] (I : Type) [Fintype I] :
+  Finite (SplitSym.PrimeAlgebra p I)
+'CommutingLifts.LieVertices.SplitSym.prime_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.prime_char (p : ℕ) [Fact (Nat.Prime p)] (I : Type) :
+  CharP (SplitSym.PrimeAlgebra p I) p
+'CommutingLifts.LieVertices.SplitSym.prime_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.end_finite (R V : Type) [Ring R] [AddCommGroup V] [Module R V] [Finite V] :
+  Finite (Module.End R V)
+'CommutingLifts.LieVertices.SplitSym.end_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.end_char {p : ℕ} [Fact (Nat.Prime p)] (R V : Type) [Ring R] [CharP R p]
+  [AddCommGroup V] [Module R V] [IsSimpleModule R V] : CharP (Module.End R V) p
+'CommutingLifts.LieVertices.SplitSym.end_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.prime_split (p : ℕ) [Fact (Nat.Prime p)] (I V : Type) [Fintype I] [AddCommGroup V]
+  [Module (SplitSym.PrimeAlgebra p I) V] [IsSimpleModule (SplitSym.PrimeAlgebra p I) V] [Finite V]
+  (f : Module.End (SplitSym.PrimeAlgebra p I) V) : ∃ n, ↑n = f
+'CommutingLifts.LieVertices.SplitSym.prime_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.prime_line (p : ℕ) [Fact (Nat.Prime p)] (I V : Type) [Fintype I] [AddCommGroup V]
+  [Module (SplitSym.PrimeAlgebra p I) V] [IsSimpleModule (SplitSym.PrimeAlgebra p I) V] [Finite V] :
+  ∃ r s, s ≠ 0 ∧ r • s = s ∧ ∀ (v : V), ∃ m, r • v = m • s
+'CommutingLifts.LieVertices.SplitSym.prime_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.finite_simple_submodule (A V : Type) [Ring A] [Finite A] [AddCommGroup V]
+  [Module A V] [Nontrivial V] : ∃ S, Finite ↥S ∧ IsSimpleModule A ↥S
+'CommutingLifts.LieVertices.SplitSym.finite_simple_submodule' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.orbit_line (p : ℕ) [Fact (Nat.Prime p)] (I V : Type) [Fintype I] [AddCommGroup V]
+  [Module (SplitSym.PrimeAlgebra p I) V] [Nontrivial V] :
+  ∃ r s, s ≠ 0 ∧ r • s = s ∧ ∀ (t : SplitSym.PrimeAlgebra p I), ∃ m, r • t • s = m • s
+'CommutingLifts.LieVertices.SplitSym.orbit_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.extendCoeffs (p : ℕ) [Fact (Nat.Prime p)] (I K : Type) [Field K] [CharP K p] :
+  SplitSym.PrimeAlgebra p I →+* MonoidAlgebra K (Equiv.Perm I)
+'CommutingLifts.LieVertices.SplitSym.extendCoeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.extendCoeffs_of {p : ℕ} [Fact (Nat.Prime p)] {I K : Type} [Field K] [CharP K p]
+  (g : Equiv.Perm I) :
+  (SplitSym.extendCoeffs p I K) ((MonoidAlgebra.of (ZMod p) (Equiv.Perm I)) g) = (MonoidAlgebra.of K (Equiv.Perm I)) g
+'CommutingLifts.LieVertices.SplitSym.extendCoeffs_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.extended_line {I K D : Type} [Fintype I] [Field K] [AddCommGroup D] [Module K D]
+  [Module (MonoidAlgebra K (Equiv.Perm I)) D] [IsScalarTower K (MonoidAlgebra K (Equiv.Perm I)) D] (p : ℕ)
+  [Fact (Nat.Prime p)] [CharP K p] [Nontrivial D] :
+  ∃ r s, s ≠ 0 ∧ r • s = s ∧ ∀ (t : MonoidAlgebra K (Equiv.Perm I)), ∃ a, r • t • s = a • s
+'CommutingLifts.LieVertices.SplitSym.extended_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.projecting_line {I K D : Type} [Fintype I] [Field K] [AddCommGroup D] [Module K D]
+  [Module (MonoidAlgebra K (Equiv.Perm I)) D] [IsScalarTower K (MonoidAlgebra K (Equiv.Perm I)) D]
+  [IsSimpleModule (MonoidAlgebra K (Equiv.Perm I)) D] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] :
+  ∃ r s, s ≠ 0 ∧ r • s = s ∧ ∀ (y : D), ∃ a, r • y = a • s
+'CommutingLifts.LieVertices.SplitSym.projecting_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.scalar_end {I K D : Type} [Fintype I] [Field K] [AddCommGroup D] [Module K D]
+  [Module (MonoidAlgebra K (Equiv.Perm I)) D] [IsScalarTower K (MonoidAlgebra K (Equiv.Perm I)) D]
+  [IsSimpleModule (MonoidAlgebra K (Equiv.Perm I)) D] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (h : Module.End (MonoidAlgebra K (Equiv.Perm I)) D) : ∃ a, ∀ (y : D), h y = a • y
+'CommutingLifts.LieVertices.SplitSym.scalar_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.simple_split (K : Type) [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (n : ℕ)
+  (D : Type) [AddCommGroup D] [Module K D] [Module (Dynkin.GroupRing K n) D] [IsScalarTower K (Dynkin.GroupRing K n) D]
+  [IsSimpleModule (Dynkin.GroupRing K n) D] (h : Module.End (Dynkin.GroupRing K n) D) : ∃ a, ∀ (y : D), h y = a • y
+'CommutingLifts.LieVertices.SplitSym.simple_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.local_rank {K ι : Type} [Field K] [Fintype ι] {t : ℕ} (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP K p] {T D : Type} [AddCommGroup T] [Module K T] [Module (Dynkin.GroupRing K t) T]
+  [IsScalarTower K (Dynkin.GroupRing K t) T] [AddCommGroup D] [Module K D] [Module (Dynkin.GroupRing K t) D]
+  [IsScalarTower K (Dynkin.GroupRing K t) D] [IsSimpleModule (Dynkin.GroupRing K t) D]
+  {f : T →ₗ[Dynkin.GroupRing K t] D} (hf : Actual.Head.Cover f)
+  (b : Actual.Parts K (Dynkin.Sn t) (↥(Dynkin.lie K t)) ι) :
+  Fintype.card (b.Copies T) = Module.finrank K ↥(LinearMap.range ((Algebra.lsmul K K D) (Dynkin.omegaElement K t)))
+'CommutingLifts.LieVertices.SplitSym.local_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.multiplicity {K ι : Type} [Field K] [Fintype ι] {n t : ℕ}
+  {P : Subgroup (Dynkin.Sn n)} {d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι} (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP K p] (a : Catalogue.ListAt t P d) {T D : Type} [AddCommGroup T] [Module K T] [Module (Dynkin.GroupRing K t) T]
+  [IsScalarTower K (Dynkin.GroupRing K t) T] [AddCommGroup D] [Module K D] [Module (Dynkin.GroupRing K t) D]
+  [IsScalarTower K (Dynkin.GroupRing K t) D] [IsSimpleModule (Dynkin.GroupRing K t) D]
+  {f : T →ₗ[Dynkin.GroupRing K t] D} (hf : Actual.Head.Cover f) :
+  Fintype.card { i // Nonempty (↥(a.label ↑i) ≃ₗ[Dynkin.GroupRing K t] T) } =
+    Module.finrank K ↥(LinearMap.range ((Algebra.lsmul K K D) (Dynkin.omegaElement K t)))
+'CommutingLifts.LieVertices.SplitSym.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.SplitSym.exists_rank {K ι : Type} [Field K] [Fintype ι] {n t : ℕ}
+  {P : Subgroup (Dynkin.Sn n)} {d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι} (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP K p] (a : Catalogue.ListAt t P d) (D : Type) [AddCommGroup D] [Module K D] [Module (Dynkin.GroupRing K t) D]
+  [IsScalarTower K (Dynkin.GroupRing K t) D] [IsSimpleModule (Dynkin.GroupRing K t) D] :
+  ∃ T,
+    Actual.Indecomposable (Dynkin.GroupRing K t) ↥T ∧
+      (∃ f, Actual.Head.Cover f) ∧
+        Fintype.card { i // Nonempty (↥(a.label ↑i) ≃ₗ[Dynkin.GroupRing K t] ↥T) } =
+          Module.finrank K ↥(LinearMap.range ((Algebra.lsmul K K D) (Dynkin.omegaElement K t)))
+'CommutingLifts.LieVertices.SplitSym.exists_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,105 @@
+CommutingLifts.LieVertices.Flags.Boolean.counted {X : Type} {A : Set X} [Fintype X] (n : ℕ) (eq : A.ncard = n) :
+  ∃ d, d.Single ↑n ∧ Fintype.card d.cells = 1
+'CommutingLifts.LieVertices.Flags.Boolean.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Boolean.line {X : Type} [Fintype X] (K : Type) [Field K] :
+  Module.finrank K (Differential.Homology (FlagAction.lin (Flags.Symmetry.mat (Set X) K))) = 1
+'CommutingLifts.LieVertices.Flags.Boolean.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Boolean.quotient {X G : Type} [Group G] [MulAction G X] (P : Subgroup G) :
+  Set (Flags.Partition.Index P X) ≃o ↥(Flags.Symmetry.stable P (Set X))
+'CommutingLifts.LieVertices.Flags.Boolean.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Boolean.top {X G : Type} [Group G] [MulAction G X] (P : Subgroup G) [Fintype X] :
+  ∃ a, a.Single ↑(Nat.card (Flags.Partition.Index P X))
+'CommutingLifts.LieVertices.Flags.Boolean.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Symmetry.co_degree {G D : Type} [Group G] [Lattice D] [BoundedOrder D] [Fintype D]
+  [Flags.Symmetry G D] (K : Type) [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G}
+  (gp : IsPGroup p ↥P) {n : ℤ} (a : Flags.Rule ⊥ ⊤) (ha : a.Single n) : (Flags.Symmetry.up G D K).At P (-n)
+'CommutingLifts.LieVertices.Flags.Symmetry.co_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Symmetry.chain_degree {G D : Type} [Group G] [Lattice D] [BoundedOrder D] [Fintype D]
+  [Flags.Symmetry G D] (K : Type) [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G}
+  (gp : IsPGroup p ↥P) {n : ℤ} (a : Flags.Rule ⊥ ⊤) (ha : a.Single n) : (Flags.Symmetry.down G D K).At P n
+'CommutingLifts.LieVertices.Flags.Symmetry.chain_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Boolean.orbits {G X : Type} [Group G] [MulAction G X] [Fintype X] (K : Type) [Field K]
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G} (gp : IsPGroup p ↥P) :
+  (Flags.Symmetry.up G (Set X) K).At P (-↑(Fintype.card (Flags.Partition.Index P X)))
+'CommutingLifts.LieVertices.Flags.Boolean.orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.orbits {G X : Type} [Group G] [MulAction G X] [Fintype X] (K : Type)
+  [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G} (gp : IsPGroup p ↥P) [Finite G] (x : X)
+  (free : ∀ (g : G) (y : X), g • y = y → g = 1) :
+  (Flags.Symmetry.up G (Setoid X) K).At P
+    (-(↑(Fintype.card (Flags.Partition.Index P X)) - 1 + ↑(Nat.log p (Nat.card ↥P))))
+'CommutingLifts.LieVertices.Flags.Partition.orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.chains_at {G : Type} [Group G] (K : Type) [Field K] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G} (gp : IsPGroup p ↥P) {V : Type} [AddCommGroup V] [Finite V]
+  [Module (ZMod p) V] (s : Flags.Flat.Shift G V) [Finite G] (h : Function.Bijective s.move) :
+  (Flags.Symmetry.down G (AffineSubspace (ZMod p) V) K).At P
+    (↑(Flags.Flat.Shift.height p G) - ↑(Flags.Flat.Shift.height p ↥P) + 1)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.chains_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.matching_degrees {G X V : Type} [Group G] [Fintype G] [MulAction G X]
+  [Fintype X] (K : Type) [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [AddCommGroup V] [Module (ZMod p) V]
+  [Finite V] (s : Flags.Flat.Shift G V) (reg : Function.Bijective s.move) (gp : IsPGroup p G) (x : X)
+  (free : ∀ (g : G) (y : X), g • y = y → g = 1) (Q : Subgroup G) :
+  ∃ n, (Flags.Symmetry.up G (Setoid X) K).At Q n ∧ (Flags.Flat.Shift.adjusted K s X).At Q n
+'CommutingLifts.LieVertices.Flags.Flat.Shift.matching_degrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.without_line {G V : Type} [Group G] [Fintype G] (K : Type) [Field K] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] [AddCommGroup V] [Module (ZMod p) V] [Finite V] (s : Flags.Flat.Shift G V)
+  (reg : Function.Bijective s.move) (gp : IsPGroup p G) (X : Type) [Fintype X] [MulAction G X] :
+  Nonempty ((s.homology K).asModule ≃ₗ[MonoidAlgebra K G] (Flags.Flat.Shift.adjusted K s X).space)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.without_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.cap {G V U X : Type} [Group G] [Fintype G] [MulAction G X] [Fintype X] (K : Type)
+  [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U]
+  [IsScalarTower K (MonoidAlgebra K G) U] (gp : IsPGroup p G) [AddCommGroup V] [Module (ZMod p) V] [Finite V]
+  (s : Flags.Flat.Shift G V) (reg : Function.Bijective s.move) (x : X) (free : ∀ (g : G) (y : X), g • y = y → g = 1)
+  (r : Actual.Retract (MonoidAlgebra K G) (Source.part G X K) U) (hu : Actual.Indecomposable (MonoidAlgebra K G) U)
+  (hv : Actual.Vertex K ⊤ U) : Nonempty (U ≃ₗ[MonoidAlgebra K G] (s.homology K).asModule)
+'CommutingLifts.LieVertices.Source.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.identify {G U X : Type} [Group G] [Fintype G] [MulAction G X] [Fintype X]
+  (K : Type) [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] (h : Source.Elementary G p) (x : X)
+  (free : ∀ (g : G) (y : X), g • y = y → g = 1) (r : Actual.Retract (MonoidAlgebra K G) (Source.part G X K) U)
+  (hu : Actual.Indecomposable (MonoidAlgebra K G) U) (hv : Actual.Vertex K ⊤ U) :
+  Nonempty (U ≃ₗ[MonoidAlgebra K G] h.affine K)
+'CommutingLifts.LieVertices.Source.Elementary.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.no_sign (K : Type) [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {P : Subgroup (Dynkin.Sn n)} (gp : IsPGroup p ↥P) (g : ↥P) : Flags.Partition.Path.twist K ↑g = 1
+'CommutingLifts.LieVertices.Source.no_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.realized (K : Type) [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {P : Subgroup (Dynkin.Sn n)} (gp : IsPGroup p ↥P) (hn : 1 ≤ n) :
+  Nonempty (Actual.Restriction K P (↥(Dynkin.lie K n)) (Source.part (↥P) (Dynkin.Letter n) K))
+'CommutingLifts.LieVertices.Source.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Restriction.canonical {G : Type} [Group G] (K : Type) [Field K] (P : Subgroup G)
+  (U : Type) [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] :
+  Actual.Restriction K P U (Actual.Restriction.restrict K P U)
+'CommutingLifts.LieVertices.Actual.Restriction.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Restriction.take {K G U V A B : Type} [Field K] [Group G] {P : Subgroup G}
+  [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup V]
+  [Module K V] [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] [AddCommGroup A] [Module K A]
+  [Module (MonoidAlgebra K ↥P) A] [IsScalarTower K (MonoidAlgebra K ↥P) A] [AddCommGroup B] [Module K B]
+  [Module (MonoidAlgebra K ↥P) B] [IsScalarTower K (MonoidAlgebra K ↥P) B] (c : Actual.Restriction K P U A)
+  (d : Actual.Restriction K P V B) (r : Actual.Retract (MonoidAlgebra K G) U V) :
+  Actual.Retract (MonoidAlgebra K ↥P) A B
+'CommutingLifts.LieVertices.Actual.Restriction.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Restriction.named {K G U A : Type} [Field K] [Group G] {P : Subgroup G}
+  [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup A]
+  [Module K A] [Module (MonoidAlgebra K ↥P) A] [IsScalarTower K (MonoidAlgebra K ↥P) A] {S : Type} [AddCommGroup S]
+  [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] [Fintype G] [Fintype ↥P]
+  [FiniteDimensional K U] [FiniteDimensional K A] (c : Actual.Restriction K P U A)
+  (identify :
+    ∀ (W : Submodule (MonoidAlgebra K ↥P) A) (a : Actual.Retract (MonoidAlgebra K ↥P) A ↥W),
+      Actual.Indecomposable (MonoidAlgebra K ↥P) ↥W → Actual.Vertex K ⊤ ↥W → Nonempty (↥W ≃ₗ[MonoidAlgebra K ↥P] S))
+  (hu : Actual.Indecomposable (MonoidAlgebra K G) U) (hv : Actual.Vertex K P U) :
+  Nonempty (Actual.Retract (MonoidAlgebra K ↥P) A S) ∧ Actual.InInduction K P U S
+'CommutingLifts.LieVertices.Actual.Restriction.named' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.source (K : Type) [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {P : Subgroup (Dynkin.Sn n)} (gp : IsPGroup p ↥P) {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K (Dynkin.Sn n)) U] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn n)) U] (hn : 1 ≤ n)
+  (r : Actual.Retract (MonoidAlgebra K (Dynkin.Sn n)) (↥(Dynkin.lie K n)) U)
+  (hi : Actual.Indecomposable (MonoidAlgebra K (Dynkin.Sn n)) U) (hv : Actual.Vertex K P U) :
+  (∀ (g : ↥P) (x : Dynkin.Letter n), g • x = x → g = 1) ∧
+    ∃ (h : Source.Elementary (↥P) p),
+      Actual.Indecomposable (MonoidAlgebra K ↥P) (h.affine K) ∧
+        Actual.Vertex K ⊤ (h.affine K) ∧
+          Nonempty (Actual.Retract (MonoidAlgebra K ↥P) (Actual.Restriction.restrict K P U) (h.affine K)) ∧
+            Actual.InInduction K P U (h.affine K)
+'CommutingLifts.LieVertices.Source.source' depends on axioms: [propext, Classical.choice, Quot.sound]

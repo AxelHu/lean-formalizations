@@ -1,0 +1,4 @@
+Five moves agree on 120 words and 240 integral coordinates.
+All 57600 entries of the ordered product agree. A^2 = 6 A.
+Orbit counts by (length, exponent) [((1, 1), 1), ((1, 5), 1), ((2, 2), 1), ((2, 4), 1), ((3, 3), 2), ((6, 0), 18)]
+Full Smith diagonal (value, multiplicity) [(0, 196), (1, 38), (2, 4), (6, 2)]

@@ -1,0 +1,171 @@
+CommutingLifts.LieVertices.Green.from_bot {G X K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [MulAction G X]
+  (a : Box.System G K X) {n : ℤ} (h : Cancellation.Concentrated a.w a.d n) : a.At ⊥ n
+'CommutingLifts.LieVertices.Green.from_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.front {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] [MulAction G X] [MulAction G Y] (a : Box.System G K X) (b : Box.System G K Y) {n m : ℤ}
+  (ca : a.At ⊥ n) (cb : b.At ⊥ m) (ha : Module.finrank K a.H = 1) (χ : G → K)
+  (he : ∀ (g : G) (x : Differential.Homology (FlagAction.lin a.d)), (a.rep g) x = χ g • x) {Z : Type} [AddCommGroup Z]
+  [Module K Z] (e : b.H ≃ₗ[K] Z) :
+  ∃ f, ∀ (g : G), (FlagAction.read ⋯ f) (FlagAction.cyclePerm (MulAction.toPerm g) ⋯) = χ g • e.conj (b.rep g)
+'CommutingLifts.LieVertices.Green.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.character (K X : Type) [Field K] [Fintype X] [DecidableEq X] : Equiv.Perm X →* K
+'CommutingLifts.LieVertices.Green.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.fibre {X : Type} [Fintype X] {P : Subgroup (Equiv.Perm X)} {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary (↥P) p) (K : Type) [Field K] :
+  Box.System (↥P) K (Flags.Full (Set X) × Flags.Full (AffineSubspace (ZMod p) (Additive ↥P)))
+'CommutingLifts.LieVertices.Green.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.fibre_left {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary (↥P) p) (B : Flags.Partition.Normal.Grid P X) (u : ↥P)
+  (v : Flags.Full (Set X) × Flags.Full (AffineSubspace (ZMod p) (Additive ↥P))) : (Subgroup.inclusion ⋯) u • v = u • v
+'CommutingLifts.LieVertices.Green.fibre_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.fibre_diff {X : Type} [Fintype X] {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary (↥P) p) (B : Flags.Partition.Normal.Grid P X) (K : Type) [Field K]
+  (g : ↥B.H) (x y : Flags.Full (Set X) × Flags.Full (AffineSubspace (ZMod p) (Additive ↥P))) :
+  (Green.fibre h K).d (g • x) (g • y) = (Green.fibre h K).d x y
+'CommutingLifts.LieVertices.Green.fibre_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.sign_value {X : Type} [Fintype X] [DecidableEq X] {P : Subgroup (Equiv.Perm X)}
+  (B : Flags.Partition.Normal.Grid P X) (K : Type) [Field K] (g : ↥B.H) (x : (Flags.Symmetry.up (↥B.H) (Set X) K).H) :
+  ((Flags.Symmetry.up (↥B.H) (Set X) K).rep g) x = (Green.character K X) ↑g • x
+'CommutingLifts.LieVertices.Green.sign_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.fibre_action {X : Type} [Fintype X] [DecidableEq X] {P : Subgroup (Equiv.Perm X)}
+  {p : ℕ} [Fact (Nat.Prime p)] (h : Source.Elementary (↥P) p) (B : Flags.Partition.Normal.Grid P X) (K : Type) [Field K]
+  [CharP K p] :
+  ∃ e,
+    ∀ (g : ↥B.H),
+      (FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm g) ⋯) =
+        (Green.character K X) ↑g • (Green.extension h B K) g
+'CommutingLifts.LieVertices.Green.fibre_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.below_supported {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) {Q : Subgroup (Equiv.Perm X)} (l : Q ≤ P) : Flags.Partition.Supported Q X p
+'CommutingLifts.LieVertices.Green.below_supported' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Green.within_supported {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) (V : Subgroup ↥P) : Flags.Partition.Supported V X p
+'CommutingLifts.LieVertices.Green.within_supported' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Green.same_orbits {X : Type} [Fintype X] {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  (s : Flags.Partition.Supported P X p) {Q : Subgroup (Equiv.Perm X)} (l : Q ≤ P)
+  (i : ↑(MulAction.fixedPoints (↥Q) (Equiv.Perm X ⧸ P))) :
+  Fintype.card (Flags.Partition.Index (Bundle.seen i) X) = Fintype.card (Flags.Partition.Index Q X)
+'CommutingLifts.LieVertices.Green.same_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.degrees {X : Type} [Fintype X] [DecidableEq X] {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary (↥P) p) (K : Type) [Field K] [CharP K p]
+  (s : Flags.Partition.Supported P X p) (x : X) (Q : Subgroup (Equiv.Perm X)) :
+  Q ≤ P → ∃ n, (Flags.Symmetry.up (Equiv.Perm X) (Setoid X) K).At Q n ∧ (Bundle.induced (Green.fibre h K)).At Q n
+'CommutingLifts.LieVertices.Green.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.ends (D : Type) [Lattice D] [BoundedOrder D] : Flags.Full D
+'CommutingLifts.LieVertices.Green.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.fixed_ends {D G : Type} [Lattice D] [BoundedOrder D] [Group G] [Flags.Symmetry G D]
+  (g : G) : g • Green.ends D = Green.ends D
+'CommutingLifts.LieVertices.Green.fixed_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.flat_end {G V R : Type} [Group G] [AddCommGroup V] [Field R] [Module R V]
+  (s : Flags.Flat.Shift G V) (hs : Function.Surjective s.move) (v : Flags.Full (AffineSubspace R V)) :
+  (∀ (g : G), g • v = v) → v = Green.ends (AffineSubspace R V)
+'CommutingLifts.LieVertices.Green.flat_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.bool_restrict {X : Type} {P : Subgroup (Equiv.Perm X)} (g : ↥P)
+  (v : Flags.Full (Set X)) : g • v = ↑g • v
+'CommutingLifts.LieVertices.Green.bool_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.delete {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary (↥P) p) :
+  ↑(MulAction.fixedPoints (↥P) (Flags.Full (Set X))) ≃
+    ↑(MulAction.fixedPoints (↥⊤) (Flags.Full (Set X) × Flags.Full (AffineSubspace (ZMod p) (Additive ↥P))))
+'CommutingLifts.LieVertices.Green.delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.delete_entry {X : Type} [Fintype X] {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary (↥P) p) (K : Type) [Field K]
+  (i j : ↑(MulAction.fixedPoints (↥P) (Flags.Full (Set X)))) :
+  FlagAction.restriction ⊤ (Green.fibre h K).d ((Green.delete h) i) ((Green.delete h) j) =
+    BooleanSign.fixedMatrix P X K i j
+'CommutingLifts.LieVertices.Green.delete_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.integer_line (K : Type) [Field K] {Y : Type} [Fintype Y] [DecidableEq Y]
+  {d : Matrix Y Y K} (sq : d * d = 0) (e : Differential.Homology (FlagAction.lin d) ≃ₗ[K] K) (f : Equiv.Perm Y)
+  (hf : ∀ (i j : Y), d (f i) (f j) = d i j) (z : ℤ) (hz : ↑(Move.hom f hf) = z • LinearMap.id) (x : K) :
+  ((FlagAction.read sq e) (FlagAction.cyclePerm f hf)) x = ↑z * x
+'CommutingLifts.LieVertices.Green.integer_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.orbitSign {X : Type} [Fintype X] {P : Subgroup (Equiv.Perm X)}
+  (B : Flags.Partition.Normal.Grid P X) (K : Type) [Field K] (g : ↥B.H) : K
+'CommutingLifts.LieVertices.Green.orbitSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.fibreTurn {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary (↥P) p) (B : Flags.Partition.Normal.Grid P X) (g : ↥B.H) :
+  Green.Cells.Turn ((Subgroup.inclusion ⋯) g) (Flags.Full (Set X) × Flags.Full (AffineSubspace (ZMod p) (Additive ↥P)))
+'CommutingLifts.LieVertices.Green.fibreTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.fixed_square_turn {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary (↥P) p) (B : Flags.Partition.Normal.Grid P X) (g : ↥B.H)
+  (x : ↑(MulAction.fixedPoints (↥P) (Flags.Full (Set X)))) :
+  (Green.fibreTurn h B g).onFibre ((Green.delete h) x) =
+    (Green.delete h) (((FlagAction.weylHom P (Flags.Full (Set X))) ((Actual.toWeyl P) ((Subgroup.inclusion ⋯) g))) x)
+'CommutingLifts.LieVertices.Green.fixed_square_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.fixed_sign {X : Type} [Fintype X] {P : Subgroup (Equiv.Perm X)} {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary (↥P) p) (B : Flags.Partition.Normal.Grid P X) (K : Type) [Field K]
+  [CharP K p] :
+  ∃ m,
+    ∀ (g : ↥B.H) (x : K),
+      ((FlagAction.read ⋯ m) (FlagAction.cyclePerm (Green.fibreTurn h B g).onFibre ⋯)) x = Green.orbitSign B K g * x
+'CommutingLifts.LieVertices.Green.fixed_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.actual_model {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p]
+  [Fintype (Actual.Weyl P)] (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) (a : Dynkin.Letter n) :
+  ∃ c, Green.Aligned c ∧ Green.ReadsAll ⋯ (Green.extension ⋯ B K) (Green.orbitSign B K) c
+'CommutingLifts.LieVertices.Green.actual_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.paired {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p] {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {T : Type} [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) (a : Dynkin.Letter n) [Nonempty (Dynkin.Letter t)] (ht : 1 ≤ t)
+  (r : Actual.Retract (MonoidAlgebra K (Dynkin.Sn t)) (↥(Dynkin.lie K t)) T) [Fintype (Actual.Weyl P)]
+  [Finite (Flags.Partition.Sections P (Dynkin.Letter n))]
+  {D : Regular.Slice K (Actual.Weyl P) (Dynkin.Sn t) (Flags.Partition.localRep K grp).asModule ↥(Dynkin.lie K t)}
+  {w : Flags.Partition.Building K ↥P} (hd : D.entry = Flags.Partition.Normal.entry grp s K e B ht a w)
+  (gd : Regular.Good p D) {U : Type} [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K (Dynkin.Sn n)) U]
+  [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn n)) U]
+  (u : Actual.Retract (MonoidAlgebra K (Dynkin.Sn n)) (↥(Dynkin.lie K n)) U)
+  (c :
+    Actual.Model K P (Green.Ambient K (Dynkin.Sn n) (↥(Dynkin.lie K n)) P (⋯.affine K))
+      (Green.Room K (Actual.Weyl P) (Flags.Partition.localRep K grp).asModule))
+  (hl : Green.Aligned c) (ha : Green.ReadsAll ⋯ (Green.extension ⋯ B K) (Green.orbitSign B K) c)
+  (it : Actual.Indecomposable (MonoidAlgebra K (Dynkin.Sn t)) T)
+  (iu : Actual.Indecomposable (MonoidAlgebra K (Dynkin.Sn n)) U) (vu : Actual.Vertex K P U)
+  (hm : Same (D.reduce ((Green.trim c hl).realize ((localize P) u.projector))) r.projector)
+  (b : Green.Frame (Green.labelRep K e T)) :
+  Green.Pair P ((Green.first K (↥(Dynkin.lie K n)) P (⋯.affine K)).comp u).projector
+    (Green.near (↥(Dynkin.lie K n)) (Green.induction s K e B a b) ⋯)
+    (Green.full (↥(Dynkin.lie K n)) (Green.induction s K e B a b))
+'CommutingLifts.LieVertices.Green.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.transfer_label {K G M T : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup T] [Module (MonoidAlgebra K G) T]
+  (e : ↥(invariantRing G (Module.End K M))) (he : IsIdempotentElem e)
+  (hi : Actual.Indecomposable (MonoidAlgebra K G) ↥(LinearMap.range (Actual.asLinear e)))
+  (hp : Module.Projective (MonoidAlgebra K G) ↥(LinearMap.range (Actual.asLinear e)))
+  (h : Nonempty (↥(LinearMap.range (Actual.asLinear e)) ≃ₗ[MonoidAlgebra K G] T)) :
+  ∃ r, Same e r.projector ∧ Actual.Indecomposable (MonoidAlgebra K G) T ∧ Module.Projective (MonoidAlgebra K G) T
+'CommutingLifts.LieVertices.Green.transfer_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Realizes {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) (a : Dynkin.Letter n) {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {ι : Type} [Fintype ι]
+  (d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (L : Catalogue.ListAt t P d) : Prop
+'CommutingLifts.LieVertices.Green.Realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.realizes {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p]
+  [Fintype (Actual.Weyl P)] (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) (a : Dynkin.Letter n) {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {ι : Type} [Fintype ι]
+  (d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) [Nonempty (Dynkin.Letter t)] (ht : 1 ≤ t)
+  [Finite (Flags.Partition.Sections P (Dynkin.Letter n))]
+  {D : Regular.Slice K (Actual.Weyl P) (Dynkin.Sn t) (Flags.Partition.localRep K grp).asModule ↥(Dynkin.lie K t)}
+  {w : Flags.Partition.Building K ↥P} (hd : D.entry = Flags.Partition.Normal.entry grp s K e B ht a w)
+  (gd : Regular.Good p D)
+  (c :
+    Actual.Model K P (Green.Ambient K (Dynkin.Sn n) (↥(Dynkin.lie K n)) P (⋯.affine K))
+      (Green.Room K (Actual.Weyl P) (Flags.Partition.localRep K grp).asModule))
+  (hl : Green.Aligned c) (ha : Green.ReadsAll ⋯ (Green.extension ⋯ B K) (Green.orbitSign B K) c) (hn : 1 ≤ n)
+  (L : Catalogue.ListAt t P d) (eq : L.label = Regular.label (Green.trim c hl) d D) : Green.Realizes s K B a e d L
+'CommutingLifts.LieVertices.Green.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.given_chart {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p]
+  [Fintype (Actual.Weyl P)] (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) (a : Dynkin.Letter n) {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {ι : Type} [Fintype ι]
+  (d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hn : 1 ≤ n) [Nonempty (Dynkin.Letter t)] (ht : 1 ≤ t) :
+  ∃ L, Green.Realizes s K B a e d L
+'CommutingLifts.LieVertices.Green.given_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.complete {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p] {t : ℕ} {ι : Type} [Fintype ι]
+  (d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hn : 1 ≤ n)
+  (count : Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) = t) : ∃ B a e L, Green.Realizes s K B a e d L
+'CommutingLifts.LieVertices.Green.complete' depends on axioms: [propext, Classical.choice, Quot.sound]

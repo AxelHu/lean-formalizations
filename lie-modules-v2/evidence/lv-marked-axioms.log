@@ -1,0 +1,135 @@
+CommutingLifts.LieVertices.Marks.Size.total {A : Type} [Ring A] {ι : Type} [Fintype ι] (x : ι → A) (a : ι → ℕ)
+  (s : ∀ (i : ι), Marks.Size (x i) (a i)) (orth : ∀ (i j : ι), i ≠ j → x i * x j = 0) :
+  ∑ i, x i = 1 → Marks.Size 1 (∑ i, a i)
+'CommutingLifts.LieVertices.Marks.Size.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.Size.corner {A B : Type} [Ring A] [Ring B] {n : ℕ} (h : Marks.Size 1 n) (f : A →+ B)
+  (hf : ∀ (x y : A), f (x * y) = f x * f y) (hi : Function.Injective ⇑f)
+  (onto : ∀ (y : B), Inside (f 1) y → ∃ x, f x = y) : Marks.Size (f 1) n
+'CommutingLifts.LieVertices.Marks.Size.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.matrix {Y K : Type} [Field K] [AddCommGroup Y] [Module K Y] [FiniteDimensional K Y] :
+  Marks.Size 1 (Module.finrank K Y)
+'CommutingLifts.LieVertices.Marks.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.Size.dimension {Y K : Type} [Field K] [AddCommGroup Y] [Module K Y] {n : ℕ}
+  (h : Marks.Size 1 n) : Module.finrank K Y = n
+'CommutingLifts.LieVertices.Marks.Size.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.push_pull {G M U K : Type} [Group G] [Fintype G] [Field K] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] (P : Subgroup G)
+  (s : Actual.Retract (MonoidAlgebra K G) M U) (x : Brauer P (Module.End K M)) :
+  (Marks.push P s) ((Marks.pull P s) x) = (Marks.push P s) 1 * x * (Marks.push P s) 1
+'CommutingLifts.LieVertices.Marks.push_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.summand {G M U K : Type} [Group G] [Fintype G] [Field K] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] (P : Subgroup G)
+  (s : Actual.Retract (MonoidAlgebra K G) M U) {m : ℕ} (h : Marks.Size 1 m) :
+  Marks.Size ((br P) ((restrict P) s.projector)) m
+'CommutingLifts.LieVertices.Marks.summand' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.Value.identify {G M K : Type} [Group G] [Fintype G] [Field K] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {P : Subgroup G} {m : ℕ}
+  {Y : Type} [AddCommGroup Y] [Module K Y] (b : Brauer P (Module.End K M) ≃+* Module.End K Y)
+  (h : Marks.Value K P M m) : Module.finrank K Y = m
+'CommutingLifts.LieVertices.Marks.Value.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.Value.change {G M U K : Type} [Group G] [Fintype G] [Field K] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] {P : Subgroup G} {m : ℕ}
+  (h : Marks.Value K P M m) (e : M ≃ₗ[MonoidAlgebra K G] U) : Marks.Value K P U m
+'CommutingLifts.LieVertices.Marks.Value.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.additivity {G M K : Type} [Group G] [Fintype G] [Field K] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {P : Subgroup G} {Y : Type} [AddCommGroup Y]
+  [Module K Y] {ι : Type} [Fintype ι] (d : Actual.Parts K G M ι) (b : Brauer P (Module.End K M) ≃+* Module.End K Y)
+  (a : ι → ℕ) (h : ∀ (i : ι), Marks.Value K P (↥(d.summand i)) (a i)) : Module.finrank K Y = ∑ i, a i
+'CommutingLifts.LieVertices.Marks.additivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.Whole.dimension {G U K : Type} [Group G] [Fintype G] [Field K] [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K G) U] {P : Subgroup G} {W : Type} [AddCommGroup W] [Module K W]
+  [Module (MonoidAlgebra K ↥P) W] [IsScalarTower K (MonoidAlgebra K ↥P) W] [FiniteDimensional K W]
+  (h : Marks.Whole K P U W) : Module.finrank K U = Nat.card (G ⧸ P) * Module.finrank K W
+'CommutingLifts.LieVertices.Marks.Whole.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.whole {G U K : Type} [Group G] [Fintype G] [Field K] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (grp : IsPGroup p G) (h : Source.Elementary (↥P) p) (hi : Actual.Indecomposable (MonoidAlgebra K G) U)
+  (ht : Actual.InInduction K P U (h.affine K)) :
+  Marks.Whole K P U (h.affine K) ∧
+    ∀ (V : Subgroup G),
+      Marks.Value K V U
+        (Nat.card ↑(MulAction.fixedPoints (↥V) (G ⧸ P)) *
+          Flags.Flat.size p (Flags.Flat.Shift.height p ↥P - Flags.Flat.Shift.height p ↥V))
+'CommutingLifts.LieVertices.Marks.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.part_restriction {G : Type} [Group G] (P : Subgroup G) (K : Type) [Field K] (X : Type)
+  [Fintype X] [MulAction G X] : Nonempty (Actual.Restriction K P (Source.part G X K) (Source.part (↥P) X K))
+'CommutingLifts.LieVertices.Marks.part_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.supported {G U K : Type} [Group G] [Fintype G] [Field K] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (grp : IsPGroup p G) {X : Type} [Fintype X] [MulAction G X] [FaithfulSMul G X] (x : X)
+  (r : Actual.Retract (MonoidAlgebra K G) (Source.part G X K) U) (hi : Actual.Indecomposable (MonoidAlgebra K G) U)
+  (hv : Actual.Vertex K P U) : Flags.Partition.Supported P X p
+'CommutingLifts.LieVertices.Marks.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.part_induction {G U K : Type} [Group G] [Fintype G] [Field K] [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] {P : Subgroup G} {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] (grp : IsPGroup p G) {X : Type} [Fintype X] [MulAction G X] [FaithfulSMul G X]
+  (x : X) (r : Actual.Retract (MonoidAlgebra K G) (Source.part G X K) U)
+  (hi : Actual.Indecomposable (MonoidAlgebra K G) U) (hv : Actual.Vertex K P U) :
+  Flags.Partition.Supported P X p ∧ ∃ (h : Source.Elementary (↥P) p), Actual.InInduction K P U (h.affine K)
+'CommutingLifts.LieVertices.Marks.part_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.part_value {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (grp : IsPGroup p G) {X : Type} [Fintype X] [MulAction G X] (K : Type) [Field K] [CharP K p] (x : X)
+  (P : Subgroup G) :
+  Marks.Value K P (Source.part G X K)
+    (Module.finrank K
+      (Differential.Homology (FlagAction.lin (FlagAction.restriction P (Flags.Symmetry.mat (Setoid X) K)))))
+'CommutingLifts.LieVertices.Marks.part_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.matchRestriction {G U K : Type} [Group G] [Field K] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] {P : Subgroup G} {M N : Type} [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K ↥P) M] [IsScalarTower K (MonoidAlgebra K ↥P) M] [AddCommGroup N] [Module K N]
+  [Module (MonoidAlgebra K ↥P) N] [IsScalarTower K (MonoidAlgebra K ↥P) N] (r : Actual.Restriction K P U M)
+  (s : Actual.Restriction K P U N) : M ≃ₗ[MonoidAlgebra K ↥P] N
+'CommutingLifts.LieVertices.Marks.matchRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.stair_eq (p j : ℕ) : Small.Bounds.stair p j = p ^ j.choose 2
+'CommutingLifts.LieVertices.Marks.stair_eq' depends on axioms: [propext]
+CommutingLifts.LieVertices.Marks.sharp {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [hp : Fact (Nat.Prime p)]
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p]
+  (hn : 1 ≤ n) {a : ℕ} (ha : Nat.card ↥P = p ^ a) :
+  Module.finrank K (Flags.Partition.localRep K grp).asModule =
+    Nat.card ↥P ^ (Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) - 1) *
+      ((Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) - 1).factorial * Small.Bounds.stair p a)
+'CommutingLifts.LieVertices.Marks.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.letters {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) :
+  n = Nat.card ↥P * Nat.card (Flags.Partition.Index P (Dynkin.Letter n))
+'CommutingLifts.LieVertices.Marks.letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.flat_support {G X : Type} [Group G] [MulAction G X] {T : Subgroup G} (V : Subgroup ↥T)
+  {p : ℕ} (h : Flags.Partition.Supported V X p) : Flags.Partition.Supported (Subgroup.map T.subtype V) X p
+'CommutingLifts.LieVertices.Marks.flat_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.flat_homology {G X : Type} [Group G] [MulAction G X] {T : Subgroup G} (V : Subgroup ↥T)
+  [Fintype X] (K : Type) [Field K] : Marks.fixedH K V X ≃ₗ[K] Marks.fixedH K (Subgroup.map T.subtype V) X
+'CommutingLifts.LieVertices.Marks.flat_homology' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.count_rank {p : ℕ} [hp : Fact (Nat.Prime p)] {G : Type} [Group G] [Finite G]
+  (gv : IsPGroup p G) : Nat.card G = p ^ Flags.Flat.Shift.height p G
+'CommutingLifts.LieVertices.Marks.count_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.row {n p : ℕ} [hp : Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)} (K : Type)
+  [Field K] [CharP K p] {V : Subgroup ↥T} (hn : 1 ≤ n) (h : Flags.Partition.Supported V (Dynkin.Letter n) p) :
+  p ^ Flags.Flat.Shift.height p ↥V ∣ n ∧
+    Module.finrank K (Marks.fixedH K V (Dynkin.Letter n)) =
+      p ^ (Flags.Flat.Shift.height p ↥V).choose 2 *
+        ((p ^ Flags.Flat.Shift.height p ↥V) ^ (n / p ^ Flags.Flat.Shift.height p ↥V - 1) *
+          (n / p ^ Flags.Flat.Shift.height p ↥V - 1).factorial)
+'CommutingLifts.LieVertices.Marks.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.lists {K : Type} [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {T : Subgroup (Dynkin.Sn n)} {M : Type} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K ↥T) M]
+  [IsScalarTower K (MonoidAlgebra K ↥T) M] {ι : Type} [Fintype ι] (gp : IsPGroup p ↥T)
+  (r : Actual.Restriction K T (↥(Dynkin.lie K n)) M) (d : Actual.Parts K (↥T) M ι) (hn : 1 ≤ n) :
+  ∃ Q,
+    (∀ (i : ι), Actual.Vertex K (Q i) ↥(d.summand i)) ∧
+      (∀ (i : ι), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) ∧
+        (∀ (i : ι), ∃ (h : Source.Elementary (↥(Q i)) p), Marks.Whole K (Q i) (↥(d.summand i)) (h.affine K)) ∧
+          ∀ (i : ι) (V : Subgroup ↥T),
+            Marks.Value K V (↥(d.summand i))
+              (Nat.card ↑(MulAction.fixedPoints (↥V) (↥T ⧸ Q i)) *
+                Flags.Flat.size p (Flags.Flat.Shift.height p ↥(Q i) - Flags.Flat.Shift.height p ↥V))
+'CommutingLifts.LieVertices.Marks.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.row_sum {K : Type} [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {T : Subgroup (Dynkin.Sn n)} {M : Type} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K ↥T) M]
+  [IsScalarTower K (MonoidAlgebra K ↥T) M] {ι : Type} [Fintype ι] (gp : IsPGroup p ↥T)
+  (r : Actual.Restriction K T (↥(Dynkin.lie K n)) M) (d : Actual.Parts K (↥T) M ι) (hn : 1 ≤ n) (V : Subgroup ↥T)
+  (a : ι → ℕ) (h : ∀ (i : ι), Marks.Value K V (↥(d.summand i)) (a i)) :
+  Module.finrank K (Marks.fixedH K V (Dynkin.Letter n)) = ∑ i, a i
+'CommutingLifts.LieVertices.Marks.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

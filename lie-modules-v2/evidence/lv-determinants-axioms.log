@@ -1,0 +1,49 @@
+CommutingLifts.LieVertices.Flags.Partition.height_strict {X : Type} [Fintype X] : StrictMono Flags.Partition.height
+'CommutingLifts.LieVertices.Flags.Partition.height_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.bound {X : Type} [Fintype X] [LinearOrder X] [Nonempty X]
+  (x : Flags.Full (Setoid X)) : (↑x).card ≤ Fintype.card X
+'CommutingLifts.LieVertices.Flags.Partition.Path.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.relabel_height {X : Type} [Fintype X] [LinearOrder X] [Nonempty X]
+  (e : Equiv.Perm X) (s : Setoid X) : Flags.Partition.Path.line (Setoid.comap (⇑e) s) = Flags.Partition.Path.line s
+'CommutingLifts.LieVertices.Flags.Partition.Path.relabel_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.atom_pair {X : Type} (s : Setoid X) (a b : X) {t : Setoid X} (h : s < t)
+  (k : t ≤ Flags.Partition.Path.bind s a b) : t = Flags.Partition.Path.bind s a b
+'CommutingLifts.LieVertices.Flags.Partition.Path.atom_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.find {X : Type} [LinearOrder X] [Fintype X] [Nonempty X]
+  {x : Flags.Full (Setoid X)} {s : Setoid X} (h : Flags.Partition.Path.Room x s) :
+  ∃ u v, Flags.Partition.Path.Hole x u v
+'CommutingLifts.LieVertices.Flags.Partition.Path.find' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.Hole.single {X : Type} [LinearOrder X] [Fintype X] [Nonempty X]
+  {x : Flags.Full (Setoid X)} {u v : Setoid X} (g : Flags.Partition.Path.Hole x u v) (hn : Flags.Partition.Path.Near x)
+  {a b : X} (ha : ¬u a b) (hb : v a b) : ∃! r, ↑r a b
+'CommutingLifts.LieVertices.Flags.Partition.Path.Hole.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.row_relation {X : Type} [LinearOrder X] [Fintype X] [Nonempty X]
+  {x : Flags.Full (Setoid X)} {u v : Setoid X} (K : Type) [Field K] (g : Flags.Partition.Path.Hole x u v)
+  (hn : Flags.Partition.Path.Near x) (a b : X) :
+  ∑ s, Flags.Partition.Path.read K (↑s) a b =
+    (↑(Fintype.card (Flags.Partition.Path.Insertions x)) - 1) * Flags.Partition.Path.read K u a b +
+      Flags.Partition.Path.read K v a b
+'CommutingLifts.LieVertices.Flags.Partition.Path.row_relation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.cancels {X : Type} [LinearOrder X] [Fintype X] [Nonempty X]
+  {x : Flags.Full (Setoid X)} (K : Type) [Field K] (hn : Flags.Partition.Path.Near x) (e : X → X) :
+  ∑ s, (Flags.Partition.Path.table K e (Flags.Partition.Path.fill x s)).det = 0
+'CommutingLifts.LieVertices.Flags.Partition.Path.cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.annihilate {X : Type} [LinearOrder X] [Fintype X] [Nonempty X]
+  (K : Type) [Field K] (e : X → X) (x : Flags.Full (Setoid X)) :
+  ∑ y, Flags.Symmetry.mat (Setoid X) K y x * Flags.Partition.Path.weight K e y = 0
+'CommutingLifts.LieVertices.Flags.Partition.Path.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.boundary_zero {X : Type} [LinearOrder X] [Fintype X] [Nonempty X]
+  (K : Type) [Field K] (e : X → X) (f : Flags.Full (Setoid X) → K) :
+  (Flags.Partition.Path.test K e) ((Flags.Partition.Path.diff X K) f) = 0
+'CommutingLifts.LieVertices.Flags.Partition.Path.boundary_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.eval_class {X : Type} [LinearOrder X] [Fintype X] [Nonempty X]
+  (K : Type) [Field K] (e : X → X) (f : ↥(LinearMap.ker (Flags.Partition.Path.diff X K))) :
+  (Flags.Partition.Path.evaluate K e) ((Differential.boundaries (Flags.Partition.Path.diff X K)).mkQ f) =
+    ∑ x, ↑f x * Flags.Partition.Path.weight K e x
+'CommutingLifts.LieVertices.Flags.Partition.Path.eval_class' depends on axioms: [propext, Classical.choice, Quot.sound]

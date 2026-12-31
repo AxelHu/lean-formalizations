@@ -1,0 +1,118 @@
+CommutingLifts.LieVertices.Higher.Components.expand {I : Type} (R : Type) [CommRing R] (N : I → Type)
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] : ((i : I) → N i) ≃ₗ[R] (j : (_ : I) × Fin 1) → N j.fst
+'CommutingLifts.LieVertices.Higher.Components.expand' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Higher.Components.once {R G I A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] {P : I → Subgroup G} {ρ : Higher.Rep R G A}
+  {σ : (i : I) → Higher.Rep R (↥(P i)) (N i)} (D : Higher.Components ρ fun i => Norms.act (σ i)) :
+  Higher.InducedCopies ρ σ fun x => 1
+'CommutingLifts.LieVertices.Higher.Components.once' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Higher.Components.listed {R G I A : Type} [CommRing R] [Group G] [AddCommGroup A]
+  [Module R A] {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] {P : I → Subgroup G}
+  {ρ : Higher.Rep R G A} {σ : (i : I) → Higher.Rep R (↥(P i)) (N i)} [Finite I]
+  (D : Higher.Components ρ fun i => Norms.act (σ i)) {B : Type} [CommGroup B] [Fintype B] {a : I → ℕ}
+  (h : ∀ (i : I), Higher.Listed B (σ i) (a i)) : Higher.ByRestriction B ρ
+'CommutingLifts.LieVertices.Higher.Components.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.cancel_away {p : ℕ} [hp : Fact (Nat.Prime p)] {G : Type} [Group G] [Fintype G]
+  {A : Type} [AddCommGroup A] (y : A) (s : ↥(Smith.primeIdeal p).primeCompl) (hs : ↑s • y = 0) (ht : IsPGroup p G)
+  (hk : Fintype.card G • y = 0) : y = 0
+'CommutingLifts.LieVertices.LieLattice.cancel_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.descend {p : ℕ} [hp : Fact (Nat.Prime p)] {G : Type} [Group G] [Fintype G]
+  {S A M : Type} [CommRing S] [AddCommGroup A] [AddCommGroup M] [Module S M] (ρ : Higher.Rep ℤ G A)
+  (σ : Higher.Rep S G M) (f : A →ₗ[ℤ] M) [IsLocalizedModule (Smith.primeIdeal p).primeCompl f]
+  (hf : ∀ (g : G) (x : A), f ((ρ g) x) = (σ g) (f x)) (ht : IsPGroup p G) (i : ℕ)
+  (h : ∀ (y : Higher.GroupH σ (i + 1)), p • y = 0) (x : Higher.GroupH ρ (i + 1)) : p • x = 0
+'CommutingLifts.LieVertices.LieLattice.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.sub_killed {p n : ℕ} [hp : Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  (ht : IsPGroup p ↥T) (d : Higher.ByRestriction (Higher.PrimeLine.B p) (Norms.sub (Smith.lieRep (Smith.Zp p) n) T))
+  (i : ℕ) (x : Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) T) (i + 1)) : p • x = 0
+'CommutingLifts.LieVertices.LieLattice.sub_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.squarefree_of_lattices {n : ℕ}
+  (d :
+    ∀ (q : ℕ) [inst : Fact (Nat.Prime q)] (T : Subgroup (Dynkin.Sn n)),
+      IsPGroup q ↥T → Higher.ByRestriction (Higher.PrimeLine.B q) (Norms.sub (Smith.lieRep (Smith.Zp q) n) T))
+  (H : Subgroup (Dynkin.Sn n)) (i : ℕ) :
+  Squarefree (AddMonoid.exponent (Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) H) (i + 1)))
+'CommutingLifts.LieVertices.LieLattice.squarefree_of_lattices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.fixed_pure {G A : Type} [Group G] [AddCommGroup A] [Module.Free ℤ A]
+  (ρ : Higher.Rep ℤ G A) : Smith.Saturated (Higher.fixedSub ρ)
+'CommutingLifts.LieVertices.LieLattice.fixed_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.fixed_rank {G A V : Type} [Group G] [AddCommGroup A] [Module.Free ℤ A]
+  [Module.Finite ℤ A] [AddCommGroup V] {ρ : Higher.Rep ℤ G A} {f : A →ₗ[ℤ] V} [Module ℚ V] {τ : Higher.Rep ℚ G V}
+  (h : MapLift.Change ρ τ f) : Module.finrank ℤ ↥(Higher.fixedSub ρ) = Module.finrank ℚ ↥(Higher.fixedSub τ)
+'CommutingLifts.LieVertices.LieLattice.fixed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.red_rank {p : ℕ} [Fact (Nat.Prime p)] {A : Type} [AddCommGroup A]
+  [Module.Free ℤ A] [Module.Finite ℤ A] : Module.finrank (ZMod p) (Higher.Reduction (↑p) A) = Module.finrank ℤ A
+'CommutingLifts.LieVertices.LieLattice.red_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.modMap {p : ℕ} [Fact (Nat.Prime p)] {A V : Type} [AddCommGroup A] [AddCommGroup V]
+  [Module (ZMod p) V] (f : A →ₗ[ℤ] V) : Higher.Reduction (↑p) A →ₗ[ZMod p] V
+'CommutingLifts.LieVertices.LieLattice.modMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.mod_at {p : ℕ} [Fact (Nat.Prime p)] {A V : Type} [AddCommGroup A] [AddCommGroup V]
+  {f : A →ₗ[ℤ] V} [Module (ZMod p) V] (x : A) : (LieLattice.modMap f) ((Higher.quotientMap ↑p) x) = f x
+'CommutingLifts.LieVertices.LieLattice.mod_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.residueIso {p : ℕ} [Fact (Nat.Prime p)] {A V : Type} [AddCommGroup A]
+  [Module.Free ℤ A] [Module.Finite ℤ A] [AddCommGroup V] {f : A →ₗ[ℤ] V} [Module (ZMod p) V]
+  (h : Smith.Extension (ZMod p) f) : Higher.Reduction (↑p) A ≃ₗ[ZMod p] V
+'CommutingLifts.LieVertices.LieLattice.residueIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.fixed_mod {p : ℕ} [Fact (Nat.Prime p)] {G A V : Type} [Group G] [AddCommGroup A]
+  [Module.Free ℤ A] [Module.Finite ℤ A] [AddCommGroup V] {ρ : Higher.Rep ℤ G A} {f : A →ₗ[ℤ] V} [Module (ZMod p) V]
+  {σ : Higher.Rep (ZMod p) G V} (h : MapLift.Change ρ σ f) :
+  Module.finrank (ZMod p) ↥(Higher.fixedSub (Higher.Residue.action p ρ)) = Module.finrank (ZMod p) ↥(Higher.fixedSub σ)
+'CommutingLifts.LieVertices.LieLattice.fixed_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.jump {p : ℕ} [Fact (Nat.Prime p)] {G A V : Type} [Group G] [AddCommGroup A]
+  [Module.Free ℤ A] [Module.Finite ℤ A] [AddCommGroup V] {ρ : Higher.Rep ℤ G A} {f : A →ₗ[ℤ] V} {W : Type}
+  [AddCommGroup W] [Module ℚ W] [Module (ZMod p) V] {q : A →ₗ[ℤ] W} {σ : Higher.Rep (ZMod p) G V} {τ : Higher.Rep ℚ G W}
+  (hp : MapLift.Change ρ σ f) (hq : MapLift.Change ρ τ q) :
+  Higher.Residue.difference p ρ = Module.finrank (ZMod p) ↥(Higher.fixedSub σ) - Module.finrank ℚ ↥(Higher.fixedSub τ)
+'CommutingLifts.LieVertices.LieLattice.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.off_order {p : ℕ} [Fact (Nat.Prime p)] {G A : Type} [Group G] [AddCommGroup A]
+  [Module.Free ℤ A] [Module.Finite ℤ A] {ρ : Higher.Rep ℤ G A} [Fintype G] (hp : Nat.Prime p)
+  (h : Squarefree (AddMonoid.exponent (Higher.GroupH ρ 1))) (hd : ¬p ∣ Fintype.card G) :
+  Higher.Residue.difference p ρ = 0
+'CommutingLifts.LieVertices.LieLattice.off_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.finite_support {I J : Type} [Fintype J] (b : J ↪ I) (M : I → Type)
+  [(i : I) → AddCommGroup (M i)] (h : ∀ i ∉ Set.range ⇑b, Subsingleton (M i)) : DirectSum I M ≃ₗ[ℤ] (j : J) → M (b j)
+'CommutingLifts.LieVertices.LieLattice.finite_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.among (n : ℕ) : Higher.Primary.Index n ↪ Nat.Primes
+'CommutingLifts.LieVertices.LieLattice.among' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.SumAt (r : ℕ → ℕ) : Type
+'CommutingLifts.LieVertices.LieLattice.SumAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.to_primes {n : ℕ} (hn : n ≠ 0) (r : ℕ → ℕ)
+  (h : ∀ (p : ℕ), Nat.Prime p → ¬p ∣ n → r p = 0) :
+  LieLattice.SumAt r ≃ₗ[ℤ] (p : Higher.Primary.Index n) → Fin (r ↑p) → ZMod ↑p
+'CommutingLifts.LieVertices.LieLattice.to_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.first_all {G A : Type} [Group G] [AddCommGroup A] [Module.Free ℤ A]
+  [Module.Finite ℤ A] [Fintype G] (ρ : Higher.Rep ℤ G A) (h : Squarefree (AddMonoid.exponent (Higher.GroupH ρ 1)))
+  (r : ℕ → ℕ) (hr : ∀ (q : ℕ) [Fact (Nat.Prime q)], Higher.Residue.difference q ρ = r q) :
+  Higher.GroupH ρ 1 ≃ₗ[ℤ] LieLattice.SumAt r
+'CommutingLifts.LieVertices.LieLattice.first_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.first_subgroup {n : ℕ} (hn : 1 ≤ n) (H : Subgroup (Dynkin.Sn n))
+  (h : Squarefree (AddMonoid.exponent (Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) H) 1))) :
+  Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) H) 1 ≃ₗ[ℤ]
+    LieLattice.SumAt fun q =>
+      Module.finrank (ZMod q) ↥(Higher.fixedSub (Norms.sub (Smith.lieRep (ZMod q) n) H)) -
+        Module.finrank ℚ ↥(Higher.fixedSub (Norms.sub (Smith.lieRep ℚ n) H))
+'CommutingLifts.LieVertices.LieLattice.first_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.youngFormula {D : Type} (a : D → ℕ) [Fintype D] (n q : ℕ) : ℕ
+'CommutingLifts.LieVertices.LieLattice.youngFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.young_of_exponent {n : ℕ} {D : Type} [Fintype D] [DecidableEq D] (hn : 1 ≤ n)
+  (f : Dynkin.Letter n → D) (a : D → ℕ) (ha : ∀ (d : D), {i | f i = d}.card = a d)
+  (h : Squarefree (AddMonoid.exponent (Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) (Young.subgroup f)) 1))) :
+  Higher.GroupH (Norms.sub (Smith.lieRep ℤ n) (Young.subgroup f)) 1 ≃ₗ[ℤ] LieLattice.SumAt (LieLattice.youngFormula a n)
+'CommutingLifts.LieVertices.LieLattice.young_of_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.powerIndicator (n q : ℕ) : ℕ
+'CommutingLifts.LieVertices.LieLattice.powerIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.symmetric_of_exponent {n : ℕ} (hn : 1 ≤ n)
+  (h : Squarefree (AddMonoid.exponent (Higher.GroupH (Smith.lieRep ℤ n) 1))) :
+  Higher.GroupH (Smith.lieRep ℤ n) 1 ≃ₗ[ℤ] LieLattice.SumAt (LieLattice.powerIndicator n)
+'CommutingLifts.LieVertices.LieLattice.symmetric_of_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.power_other {n p : ℕ} (hp : Nat.Prime p) {k : ℕ} (h : n = p ^ k) (q : Nat.Primes)
+  (hne : ↑q ≠ p) : LieLattice.powerIndicator n ↑q = 0
+'CommutingLifts.LieVertices.LieLattice.power_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.power_at {n p : ℕ} (hp : Nat.Prime p) {k : ℕ} (hk : 0 < k) (h : n = p ^ k) :
+  LieLattice.SumAt (LieLattice.powerIndicator n) ≃ₗ[ℤ] ZMod p
+'CommutingLifts.LieVertices.LieLattice.power_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.power_none {n : ℕ} (h : ∀ (q : Nat.Primes), ¬∃ j, 0 < j ∧ n = ↑q ^ j) :
+  Subsingleton (LieLattice.SumAt (LieLattice.powerIndicator n))
+'CommutingLifts.LieVertices.LieLattice.power_none' depends on axioms: [propext, Classical.choice, Quot.sound]

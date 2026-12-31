@@ -1,0 +1,67 @@
+CommutingLifts.LieVertices.Flags.Partition.Path.encode_action (K : Type) [Field K] {n : ℕ} [Nonempty (Dynkin.Letter n)]
+  (g : Dynkin.Sn n) (v : Flags.Partition.Path.Coh (Dynkin.Letter n) K) :
+  (Flags.Partition.Path.encode K) (((Flags.Partition.Path.Rho (Dynkin.Letter n) K) g) v) =
+    Flags.Partition.Path.twist K g • (Word.subst ⇑g) ((Flags.Partition.Path.encode K) v)
+'CommutingLifts.LieVertices.Flags.Partition.Path.encode_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.canonical_word (K : Type) [Field K] {n : ℕ}
+  [Nonempty (Dynkin.Letter n)] :
+  (Flags.Partition.Path.encode K) (Flags.Partition.Path.standard (Dynkin.Letter n) K) = Word.comb K (Word.standard n)
+'CommutingLifts.LieVertices.Flags.Partition.Path.canonical_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.contains (K : Type) [Field K] {n : ℕ} [Nonempty (Dynkin.Letter n)]
+  (hn : 1 ≤ n) : (Word.readLie K n).range ≤ (Flags.Partition.Path.encode K).range
+'CommutingLifts.LieVertices.Flags.Partition.Path.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.dimension {X : Type} (K : Type) [Field K] [LinearOrder X] [Fintype X]
+  (a : X) : Module.finrank K (Flags.Partition.Path.Coh X K) = (Fintype.card X - 1).factorial
+'CommutingLifts.LieVertices.Flags.Partition.Path.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.lower (K : Type) [Field K] {n : ℕ} (hn : 1 ≤ n) :
+  (Fintype.card (Dynkin.Letter n) - 1).factorial ≤ Module.finrank K ↥(Word.readLie K n).range
+'CommutingLifts.LieVertices.Flags.Partition.Path.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.images (K : Type) [Field K] {n : ℕ} [Nonempty (Dynkin.Letter n)]
+  (hn : 1 ≤ n) : (Flags.Partition.Path.encode K).range = (Word.readLie K n).range
+'CommutingLifts.LieVertices.Flags.Partition.Path.images' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.injective (K : Type) [Field K] {n : ℕ} [Nonempty (Dynkin.Letter n)]
+  (hn : 1 ≤ n) : Function.Injective ⇑(Flags.Partition.Path.encode K)
+'CommutingLifts.LieVertices.Flags.Partition.Path.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.dynkin_apply (K : Type) [Field K] {n : ℕ} [Nonempty (Dynkin.Letter n)]
+  (hn : 1 ≤ n) (v : Flags.Partition.Path.Coh (Dynkin.Letter n) K) :
+  (Word.readLie K n) ((Flags.Partition.Path.dynkin K hn) v) = (Flags.Partition.Path.encode K) v
+'CommutingLifts.LieVertices.Flags.Partition.Path.dynkin_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.twist_action (K : Type) [Field K] {n : ℕ} [Nonempty (Dynkin.Letter n)]
+  (hn : 1 ≤ n) (g : Dynkin.Sn n) (v : Flags.Partition.Path.Coh (Dynkin.Letter n) K) :
+  (Flags.Partition.Path.dynkin K hn) (((Flags.Partition.Path.Rho (Dynkin.Letter n) K) g) v) =
+    Flags.Partition.Path.twist K g •
+      ((Actual.act K (Dynkin.Sn n) ↥(Dynkin.lie K n)) g) ((Flags.Partition.Path.dynkin K hn) v)
+'CommutingLifts.LieVertices.Flags.Partition.Path.twist_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.read_dynkin (K : Type) [Field K] {n : ℕ} [Nonempty (Dynkin.Letter n)]
+  (hn : 1 ≤ n) (g : Dynkin.Sn n) :
+  (FlagAction.read ⋯ (Flags.Partition.Path.dynkin K hn)) (FlagAction.cyclePerm (MulAction.toPerm g) ⋯) =
+    Flags.Partition.Path.twist K g • (Actual.act K (Dynkin.Sn n) ↥(Dynkin.lie K n)) g
+'CommutingLifts.LieVertices.Flags.Partition.Path.read_dynkin' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.lie_dimension (K : Type) [Field K] {n : ℕ} [Nonempty (Dynkin.Letter n)]
+  (hn : 1 ≤ n) : Module.finrank K ↥(Dynkin.lie K n) = (n - 1).factorial
+'CommutingLifts.LieVertices.Flags.Partition.Path.lie_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.lie_model (K : Type) [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {P : Subgroup (Dynkin.Sn n)} (grp : IsPGroup p ↥P) (hn : 1 ≤ n) :
+  Nonempty (Actual.Model K P (↥(Dynkin.lie K n)) (Flags.Partition.localRep K grp).asModule)
+'CommutingLifts.LieVertices.Flags.Partition.lie_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.lie_zero (K : Type) [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {P : Subgroup (Dynkin.Sn n)} (grp : IsPGroup p ↥P) (hn : 1 ≤ n)
+  (bad : ¬Flags.Partition.Supported P (Dynkin.Letter n) p) : Subsingleton (Brauer P (Module.End K ↥(Dynkin.lie K n)))
+'CommutingLifts.LieVertices.Flags.Partition.lie_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.necessary (K : Type) [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {P : Subgroup (Dynkin.Sn n)} (grp : IsPGroup p ↥P) (hn : 1 ≤ n) {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K (Dynkin.Sn n)) U] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn n)) U]
+  (s : Actual.Retract (MonoidAlgebra K (Dynkin.Sn n)) (↥(Dynkin.lie K n)) U)
+  (hi : Actual.Indecomposable (MonoidAlgebra K (Dynkin.Sn n)) U) (hv : Actual.Vertex K P U) :
+  Flags.Partition.Supported P (Dynkin.Letter n) p
+'CommutingLifts.LieVertices.Flags.Partition.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

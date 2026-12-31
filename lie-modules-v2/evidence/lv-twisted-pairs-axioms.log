@@ -1,0 +1,103 @@
+CommutingLifts.LieVertices.LieLattice.RankProfile.pSeries (p a : ℕ) : Higher.Series.PS
+'CommutingLifts.LieVertices.LieLattice.RankProfile.pSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.rootSeries (p a : ℕ) : Higher.Series.PS
+'CommutingLifts.LieVertices.LieLattice.RankProfile.rootSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.primitive {p : ℕ} [hp : Fact (Nat.Prime p)] {R : Type} [CommRing R]
+  (τ : Higher.PrimeLine.B p →* Rˣ) (hn : τ (Higher.PrimeLine.s p) ≠ 1) : IsPrimitiveRoot (↑(τ (Higher.PrimeLine.s p))) p
+'CommutingLifts.LieVertices.LieLattice.RankProfile.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.both {p : ℕ} [hp : Fact (Nat.Prime p)] {G : Type} [Group G]
+  [Fintype G] {R : Type} [CommRing R] [IsDomain R] [CharZero R] [IsPrincipalIdealRing R] {a : ℕ}
+  (h : Source.Elementary G p) (ha : Flags.Flat.Shift.height p G = a + 1) (χ : G →* Rˣ) (hn : χ ≠ 1) {ζ : R}
+  (hz : IsPrimitiveRoot ζ p) :
+  ∃ f g,
+    Higher.Series.positive f = LieLattice.RankProfile.pSeries p a ∧
+      Higher.Series.positive g = LieLattice.RankProfile.rootSeries p a ∧
+        ∀ (i : ℕ),
+          Nonempty
+            (Higher.GroupH (Higher.twistBy (h.translation R) χ) (i + 1) ≃ₗ[R]
+              Higher.Powers.Blocks (↑p) (1 - ζ) (f i) (g i))
+'CommutingLifts.LieVertices.LieLattice.RankProfile.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.total (p a : ℕ) :
+  LieLattice.RankProfile.pSeries p a + LieLattice.RankProfile.rootSeries p a =
+    PowerSeries.X * (Higher.Series.P p (a + 1) - ↑(Higher.Series.size p a)) * (1 + PowerSeries.X)⁻¹
+'CommutingLifts.LieVertices.LieLattice.RankProfile.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.merged {G : Type} [Group G] [Fintype G] {R : Type} [CommRing R]
+  [IsDomain R] [CharZero R] [IsPrincipalIdealRing R] {a : ℕ} (d : Source.Elementary G 2)
+  (ha : Flags.Flat.Shift.height 2 G = a + 1) (χ : G →* Rˣ) (hn : χ ≠ 1) :
+  ∃ u,
+    Higher.Series.positive u =
+        PowerSeries.X * (Higher.Series.P 2 (a + 1) - ↑(Higher.Series.size 2 a)) * (1 + PowerSeries.X)⁻¹ ∧
+      ∀ (i : ℕ),
+        Nonempty (Higher.GroupH (Higher.twistBy (d.translation R) χ) (i + 1) ≃ₗ[R] Fin (u i) → Higher.Reduction 2 R)
+'CommutingLifts.LieVertices.LieLattice.RankProfile.merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.firstColumn (n : ℕ) : ℕ
+'CommutingLifts.LieVertices.LieLattice.RankProfile.firstColumn' does not depend on any axioms
+CommutingLifts.LieVertices.LieLattice.RankProfile.secondColumn (p n : ℕ) : ℕ
+'CommutingLifts.LieVertices.LieLattice.RankProfile.secondColumn' does not depend on any axioms
+CommutingLifts.LieVertices.LieLattice.RankProfile.two_product (p : ℕ) :
+  Higher.Series.P p 2 = (↑p + PowerSeries.X * Higher.Series.geometric) * Higher.Series.geometric
+'CommutingLifts.LieVertices.LieLattice.RankProfile.two_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.two_numerator (p : ℕ) [h : Fact (Nat.Prime p)] :
+  (1 - PowerSeries.X) * Higher.Series.P p 2 - ↑(Higher.Series.size p 1) = Higher.Series.geometric
+'CommutingLifts.LieVertices.LieLattice.RankProfile.two_numerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.two_coeff (p n : ℕ) :
+  (PowerSeries.coeff n) (Higher.Series.P p 2) = ↑(p + n)
+'CommutingLifts.LieVertices.LieLattice.RankProfile.two_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.even_first :
+  (1 + PowerSeries.X) * Higher.Series.gen LieLattice.RankProfile.firstColumn = Higher.Series.geometric
+'CommutingLifts.LieVertices.LieLattice.RankProfile.even_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.consecutive (p n : ℕ) :
+  LieLattice.RankProfile.secondColumn p (n + 1) + LieLattice.RankProfile.secondColumn p n = p + n
+'CommutingLifts.LieVertices.LieLattice.RankProfile.consecutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.weighted_second (p : ℕ) :
+  (1 + PowerSeries.X) * Higher.Series.gen (LieLattice.RankProfile.secondColumn p) = PowerSeries.X * Higher.Series.P p 2
+'CommutingLifts.LieVertices.LieLattice.RankProfile.weighted_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.pair (p : ℕ) [Fact (Nat.Prime p)] :
+  Higher.Series.positive LieLattice.RankProfile.firstColumn = LieLattice.RankProfile.pSeries p 1 ∧
+    Higher.Series.positive (LieLattice.RankProfile.secondColumn p) = LieLattice.RankProfile.rootSeries p 1
+'CommutingLifts.LieVertices.LieLattice.RankProfile.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.positive_injective : Function.Injective Higher.Series.positive
+'CommutingLifts.LieVertices.LieLattice.RankProfile.positive_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.rank_two {p : ℕ} [hp : Fact (Nat.Prime p)] {G : Type} [Group G]
+  [Fintype G] {R : Type} [CommRing R] [IsDomain R] [CharZero R] [IsPrincipalIdealRing R] (h : Source.Elementary G p)
+  (ha : Flags.Flat.Shift.height p G = 2) (χ : G →* Rˣ) (hn : χ ≠ 1) {ζ : R} (hz : IsPrimitiveRoot ζ p) (i : ℕ) :
+  (Higher.Bar.ordinary R G).H (Higher.twistBy (h.translation R) χ) (i + 1) ≃ₗ[R]
+    Higher.Powers.Blocks (↑p) (1 - ζ) (LieLattice.RankProfile.firstColumn i) (LieLattice.RankProfile.secondColumn p i)
+'CommutingLifts.LieVertices.LieLattice.RankProfile.rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.odd (p t : ℕ) :
+  (LieLattice.RankProfile.firstColumn (2 * t), LieLattice.RankProfile.secondColumn p (2 * t)) = (1, t)
+'CommutingLifts.LieVertices.LieLattice.RankProfile.odd' depends on axioms: [propext]
+CommutingLifts.LieVertices.LieLattice.RankProfile.even (p t : ℕ) :
+  (LieLattice.RankProfile.firstColumn (2 * t + 1), LieLattice.RankProfile.secondColumn p (2 * t + 1)) = (0, t + p)
+'CommutingLifts.LieVertices.LieLattice.RankProfile.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.rank_two_dyadic {G : Type} [Group G] [Fintype G] {R : Type}
+  [CommRing R] [IsDomain R] [CharZero R] [IsPrincipalIdealRing R] (d : Source.Elementary G 2)
+  (ha : Flags.Flat.Shift.height 2 G = 2) (χ : G →* Rˣ) (hn : χ ≠ 1) (i : ℕ) :
+  (Higher.Bar.ordinary R G).H (Higher.twistBy (d.translation R) χ) (i + 1) ≃ₗ[R]
+    Fin ((i + 1) / 2 + 1) → Higher.Reduction 2 R
+'CommutingLifts.LieVertices.LieLattice.RankProfile.rank_two_dyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.six :
+  List.map (fun i => (LieLattice.RankProfile.firstColumn i, LieLattice.RankProfile.secondColumn 3 i)) (List.range 6) =
+    [(1, 0), (0, 3), (1, 1), (0, 4), (1, 2), (0, 5)]
+'CommutingLifts.LieVertices.LieLattice.RankProfile.six' does not depend on any axioms
+CommutingLifts.LieVertices.LieLattice.RankProfile.bar_sixteen (S : Sylow 2 (Dynkin.Sn 16)) :
+  (Higher.Bar.ordinary ℤ ↥↑S).H (Norms.sub (Smith.lieRep ℤ 16) ↑S) 1 ≃ₗ[ℤ] Fin 16585 → ZMod 2
+'CommutingLifts.LieVertices.LieLattice.RankProfile.bar_sixteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

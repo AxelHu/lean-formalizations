@@ -1,0 +1,73 @@
+CommutingLifts.LieVertices.OrbitTorsion.transpose_change {R U V ι : Type} [CommRing R] [AddCommGroup U] [Module R U]
+  [AddCommGroup V] [Module R V] [Fintype ι] [DecidableEq ι] (a : Module.Basis ι R U) (b : Module.Basis ι R V)
+  (f : Module.End R U) (g : Module.End R V) (ht : (LinearMap.toMatrix b b) g = ((LinearMap.toMatrix a a) f).transpose)
+  (S : Type) [CommRing S] [Algebra R S] :
+  (LinearMap.toMatrix (Algebra.TensorProduct.basis S b) (Algebra.TensorProduct.basis S b)) (LinearMap.baseChange S g) =
+    ((LinearMap.toMatrix (Algebra.TensorProduct.basis S a) (Algebra.TensorProduct.basis S a))
+        (LinearMap.baseChange S f)).transpose
+'CommutingLifts.LieVertices.OrbitTorsion.transpose_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitTorsion.transpose_torsion {R U V ι : Type} [CommRing R] [AddCommGroup U] [Module R U]
+  [AddCommGroup V] [Module R V] [Fintype ι] [DecidableEq ι] (a : Module.Basis ι R U) (b : Module.Basis ι R V)
+  (f : Module.End R U) (g : Module.End R V) (ht : (LinearMap.toMatrix b b) g = ((LinearMap.toMatrix a a) f).transpose)
+  [IsDedekindDomain R] [CharZero R] [Module.Finite ℤ R] :
+  Nonempty (↥(Submodule.torsion R (U ⧸ LinearMap.range f)) ≃ₗ[R] ↥(Submodule.torsion R (V ⧸ LinearMap.range g)))
+'CommutingLifts.LieVertices.OrbitTorsion.transpose_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitTorsion.transpose_rank {R U V ι : Type} [CommRing R] [AddCommGroup U] [Module R U]
+  [AddCommGroup V] [Module R V] [Fintype ι] [DecidableEq ι] (a : Module.Basis ι R U) (b : Module.Basis ι R V)
+  (f : Module.End R U) (g : Module.End R V) (ht : (LinearMap.toMatrix b b) g = ((LinearMap.toMatrix a a) f).transpose)
+  (K : Type) [Field K] [Algebra R K] :
+  Module.finrank K ↥(LinearMap.baseChange K f).range = Module.finrank K ↥(LinearMap.baseChange K g).range
+'CommutingLifts.LieVertices.OrbitTorsion.transpose_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.RightAction.acting {G V R : Type} [Group G] [CommRing R] [AddCommGroup V] [Module R V]
+  (σ : Representation R Gᵐᵒᵖ V) : Smith.A R G →ₗ[R] Module.End R V
+'CommutingLifts.LieVertices.RightAction.acting' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.RightAction.acting_of {G V R : Type} [Group G] [CommRing R] [AddCommGroup V] [Module R V]
+  (σ : Representation R Gᵐᵒᵖ V) (g : G) : (RightAction.acting σ) ((MonoidAlgebra.of R G) g) = σ (MulOpposite.op g)
+'CommutingLifts.LieVertices.RightAction.acting_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.RightAction.left {G V R : Type} [Group G] [CommRing R] [AddCommGroup V] [Module R V]
+  (σ : Representation R Gᵐᵒᵖ V) : Representation R G (Module.Dual R V)
+'CommutingLifts.LieVertices.RightAction.left' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.RightAction.dual {G V R : Type} [Group G] [CommRing R] [AddCommGroup V] [Module R V]
+  (σ : Representation R Gᵐᵒᵖ V) (w : Smith.A R G) :
+  (RightAction.left σ).asAlgebraHom w = LinearMap.dualMap ((RightAction.acting σ) w)
+'CommutingLifts.LieVertices.RightAction.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.RightAction.transpose {G V X R : Type} [Group G] [CommRing R] [AddCommGroup V] [Module R V]
+  (σ : Representation R Gᵐᵒᵖ V) [Fintype X] [DecidableEq X] (a : Module.Basis X R V) (w : Smith.A R G) :
+  (LinearMap.toMatrix a.dualBasis a.dualBasis) ((RightAction.left σ).asAlgebraHom w) =
+    ((LinearMap.toMatrix a a) ((RightAction.acting σ) w)).transpose
+'CommutingLifts.LieVertices.RightAction.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.RightAction.Lines {G V R : Type} [Group G] [CommRing R] [AddCommGroup V] [Module R V]
+  (σ : Representation R Gᵐᵒᵖ V) (X : Type) [MulAction G X] : Type
+'CommutingLifts.LieVertices.RightAction.Lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.RightAction.lines {G V X R : Type} [Group G] [CommRing R] [AddCommGroup V] [Module R V]
+  {σ : Representation R Gᵐᵒᵖ V} [MulAction G X] [Fintype X] (d : RightAction.Lines σ X) :
+  Higher.Monomial (RightAction.left σ) X
+'CommutingLifts.LieVertices.RightAction.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.RightAction.returned {V X R : Type} [CommRing R] [AddCommGroup V] [Module R V] [Fintype X]
+  {n : ℕ} [MulAction (Dynkin.Sn n) X] {τ : Representation R (Dynkin.Sn n)ᵐᵒᵖ V} (u : RightAction.Lines τ X)
+  (o : CycleCount.Orbit n X) :
+  CycleCount.weight (RightAction.lines u) o = u.c (Dynkin.cycle n n ^ CycleCount.len o) (Quotient.out o)
+'CommutingLifts.LieVertices.RightAction.returned' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.RightAction.test {V X R : Type} [CommRing R] [AddCommGroup V] [Module R V] [Fintype X]
+  {n : ℕ} [MulAction (Dynkin.Sn n) X] {τ : Representation R (Dynkin.Sn n)ᵐᵒᵖ V} (u : RightAction.Lines τ X) {K : Type}
+  [Field K] [Algebra R K] (ξ : K) (o : CycleCount.Orbit n X) :
+  CycleCount.Admissible (RightAction.lines u) ξ o ↔
+    (algebraMap R K) ↑(u.c (Dynkin.cycle n n ^ CycleCount.len o) (Quotient.out o)) = ξ ^ CycleCount.len o
+'CommutingLifts.LieVertices.RightAction.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.RightAction.rank {R : Type} [CommRing R] {K : Type} [Field K] [CharZero K] [Algebra R K]
+  (hK : Function.Injective ⇑(algebraMap R K)) {V X : Type} [AddCommGroup V] [Module R V] {n : ℕ} [Fintype X]
+  [MulAction (Dynkin.Sn n) X] {τ : Representation R (Dynkin.Sn n)ᵐᵒᵖ V} (u : RightAction.Lines τ X) (hn : 1 ≤ n) {ξ : K}
+  (hξ : IsPrimitiveRoot ξ n) (F : Type) [Field F] [Algebra R F] [IsFractionRing R F] :
+  Module.finrank F ↥(LinearMap.baseChange F ((RightAction.acting τ) (Smith.element R n))).range =
+    CycleCount.count (RightAction.lines u) ξ
+'CommutingLifts.LieVertices.RightAction.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.RightAction.torsion {R : Type} [CommRing R] [IsDedekindDomain R] [CharZero R] {K : Type}
+  [Field K] [CharZero K] [Algebra R K] (hK : Function.Injective ⇑(algebraMap R K)) {V X : Type} [AddCommGroup V]
+  [Module R V] {n m : ℕ} [Fintype X] [MulAction (Dynkin.Sn n) X] {τ : Representation R (Dynkin.Sn n)ᵐᵒᵖ V}
+  (u : RightAction.Lines τ X) (hn : 1 ≤ n) (hm : m ≠ 0) (hc : ∀ (g : Dynkin.Sn n) (x : X), u.c g x ^ m = 1) {ξ : K}
+  (hξ : IsPrimitiveRoot ξ n) [Module.Finite ℤ R] [Module.Free ℤ R] (z : ℕ → R)
+  (hz : ∀ p ∈ m.primeFactors, IsPrimitiveRoot (z p) p) :
+  Nonempty
+    (↥(Submodule.torsion R (V ⧸ LinearMap.range ((RightAction.acting τ) (Smith.element R n)))) ≃ₗ[R]
+      OrbitTorsion.Rows (RightAction.lines u) ξ fun p => CycloQuot.Residue (z p))
+'CommutingLifts.LieVertices.RightAction.torsion' depends on axioms: [propext, Classical.choice, Quot.sound]

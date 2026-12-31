@@ -1,0 +1,117 @@
+CommutingLifts.LieVertices.Descent.seed {G A : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup A]
+  [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] (ρ : Representation (Smith.Zp p) G A)
+  (x : G × Module.Free.ChooseBasisIndex (Smith.Zp p) A) : A
+'CommutingLifts.LieVertices.Descent.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.lattice {G A : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup A]
+  [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] (ρ : Representation (Smith.Zp p) G A) : Submodule ℤ A
+'CommutingLifts.LieVertices.Descent.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.stable {G A : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup A]
+  [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] (ρ : Representation (Smith.Zp p) G A) (g : G) {x : A}
+  (hx : x ∈ Descent.lattice ρ) : (ρ g) x ∈ Descent.lattice ρ
+'CommutingLifts.LieVertices.Descent.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.integral {G A : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup A]
+  [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] (ρ : Representation (Smith.Zp p) G A) :
+  Representation ℤ G ↥(Descent.lattice ρ)
+'CommutingLifts.LieVertices.Descent.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.integral_at {G A : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup A]
+  [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] (ρ : Representation (Smith.Zp p) G A) (g : G)
+  (x : ↥(Descent.lattice ρ)) : ↑(((Descent.integral ρ) g) x) = (ρ g) ↑x
+'CommutingLifts.LieVertices.Descent.integral_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.clear {G A : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup A]
+  [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] (ρ : Representation (Smith.Zp p) G A) (y : A) :
+  ∃ u, ↑u • y ∈ Descent.lattice ρ
+'CommutingLifts.LieVertices.Descent.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.Fiber {G A : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup A]
+  [Module (Smith.Zp p) A] {S V : Type} [Field S] [Algebra (Smith.Zp p) S] [AddCommGroup V] [Module S V]
+  [Module (Smith.Zp p) V] [IsScalarTower (Smith.Zp p) S V] (ρ : Representation (Smith.Zp p) G A)
+  (σ : Representation S G V) (f : A →ₗ[Smith.Zp p] V) : Prop
+'CommutingLifts.LieVertices.Descent.Fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.Fiber.integer {G A : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup A]
+  [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] [Module.Finite (Smith.Zp p) A]
+  (ρ : Representation (Smith.Zp p) G A) {S V : Type} [Field S] [Algebra (Smith.Zp p) S] [AddCommGroup V] [Module S V]
+  [Module (Smith.Zp p) V] [IsScalarTower (Smith.Zp p) S V] {f : A →ₗ[Smith.Zp p] V} {σ : Representation S G V}
+  [Fintype G] (h : Descent.Fiber ρ σ f) : MapLift.Change (Descent.integral ρ) σ (↑ℤ f ∘ₗ (Descent.lattice ρ).subtype)
+'CommutingLifts.LieVertices.Descent.Fiber.integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.liftMap {G A : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup A]
+  [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] (ρ : Representation (Smith.Zp p) G A) {B : Type} [AddCommGroup B]
+  [Module (Smith.Zp p) B] [Module.Free (Smith.Zp p) B] {τ : Representation (Smith.Zp p) G B}
+  (u : ↥(Descent.lattice ρ) →ₗ[ℤ] ↥(Descent.lattice τ)) : A →ₗ[Smith.Zp p] B
+'CommutingLifts.LieVertices.Descent.liftMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.lift_at {G A : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup A]
+  [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] (ρ : Representation (Smith.Zp p) G A) {B : Type} [AddCommGroup B]
+  [Module (Smith.Zp p) B] [Module.Free (Smith.Zp p) B] {τ : Representation (Smith.Zp p) G B}
+  (u : ↥(Descent.lattice ρ) →ₗ[ℤ] ↥(Descent.lattice τ)) (x : ↥(Descent.lattice ρ)) : (Descent.liftMap ρ u) ↑x = ↑(u x)
+'CommutingLifts.LieVertices.Descent.lift_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.lift_hom {G A : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup A]
+  [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] (ρ : Representation (Smith.Zp p) G A) {B : Type} [AddCommGroup B]
+  [Module (Smith.Zp p) B] [Module.Free (Smith.Zp p) B] {τ : Representation (Smith.Zp p) G B}
+  {u : ↥(Descent.lattice ρ) →ₗ[ℤ] ↥(Descent.lattice τ)}
+  (h : u ∈ MapLift.hom (Descent.integral ρ) (Descent.integral τ)) : Descent.liftMap ρ u ∈ MapLift.hom ρ τ
+'CommutingLifts.LieVertices.Descent.lift_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.promote {G A B : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup A]
+  [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] [AddCommGroup B] [Module (Smith.Zp p) B]
+  [Module.Free (Smith.Zp p) B] {ρ : Representation (Smith.Zp p) G A} {σ : Representation (Smith.Zp p) G B}
+  {Ap Bp : Type} [AddCommGroup Ap] [AddCommGroup Bp] [Algebra (Smith.Zp p) (ZMod p)] [Module (Smith.Zp p) Ap]
+  [Module (Smith.Zp p) Bp] [Module (ZMod p) Ap] [Module (ZMod p) Bp] [IsScalarTower (Smith.Zp p) (ZMod p) Ap]
+  [IsScalarTower (Smith.Zp p) (ZMod p) Bp] {ap : A →ₗ[Smith.Zp p] Ap} {bp : B →ₗ[Smith.Zp p] Bp} (u : Ap →ₗ[ZMod p] Bp)
+  (v : ↥(Descent.lattice ρ) →ₗ[ℤ] ↥(Descent.lattice σ)) (hv : v ∈ MapLift.hom (Descent.integral ρ) (Descent.integral σ))
+  (h : ∀ (x : ↥(Descent.lattice ρ)), u (ap ↑x) = bp ↑(v x)) : ∃ z ∈ MapLift.hom ρ σ, ∀ (x : A), u (ap x) = bp (z x)
+'CommutingLifts.LieVertices.Descent.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.criterion {G A B : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  [AddCommGroup A] [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] [Module.Finite (Smith.Zp p) A] [AddCommGroup B]
+  [Module (Smith.Zp p) B] [Module.Free (Smith.Zp p) B] [Module.Finite (Smith.Zp p) B]
+  {ρ : Representation (Smith.Zp p) G A} {σ : Representation (Smith.Zp p) G B} {Ap Bp : Type} [AddCommGroup Ap]
+  [AddCommGroup Bp] [Algebra (Smith.Zp p) (ZMod p)] [Module (Smith.Zp p) Ap] [Module (Smith.Zp p) Bp]
+  [Module (ZMod p) Ap] [Module (ZMod p) Bp] [IsScalarTower (Smith.Zp p) (ZMod p) Ap]
+  [IsScalarTower (Smith.Zp p) (ZMod p) Bp] {ρp : Representation (ZMod p) G Ap} {σp : Representation (ZMod p) G Bp}
+  {ap : A →ₗ[Smith.Zp p] Ap} {bp : B →ₗ[Smith.Zp p] Bp} (hap : Descent.Fiber ρ ρp ap) (hbp : Descent.Fiber σ σp bp)
+  {Aq Bq : Type} [AddCommGroup Aq] [AddCommGroup Bq] [Algebra (Smith.Zp p) ℚ] [Module (Smith.Zp p) Aq]
+  [Module (Smith.Zp p) Bq] [Module ℚ Aq] [Module ℚ Bq] [IsScalarTower (Smith.Zp p) ℚ Aq]
+  [IsScalarTower (Smith.Zp p) ℚ Bq] {ρq : Representation ℚ G Aq} {σq : Representation ℚ G Bq} {aq : A →ₗ[Smith.Zp p] Aq}
+  {bq : B →ₗ[Smith.Zp p] Bq} (haq : Descent.Fiber ρ ρq aq) (hbq : Descent.Fiber σ σq bq)
+  (h : Module.finrank (ZMod p) ↥(MapLift.hom ρp σp) ≤ Module.finrank ℚ ↥(MapLift.hom ρq σq)) (u : Ap →ₗ[ZMod p] Bp)
+  (hu : u ∈ MapLift.hom ρp σp) : ∃ z ∈ MapLift.hom ρ σ, ∀ (x : A), u (ap x) = bp (z x)
+'CommutingLifts.LieVertices.Descent.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.cells {G A B : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  [AddCommGroup A] [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] [Module.Finite (Smith.Zp p) A] [AddCommGroup B]
+  [Module (Smith.Zp p) B] [Module.Free (Smith.Zp p) B] [Module.Finite (Smith.Zp p) B]
+  {ρ : Representation (Smith.Zp p) G A} {σ : Representation (Smith.Zp p) G B} {Ap Bp : Type} [AddCommGroup Ap]
+  [AddCommGroup Bp] [Algebra (Smith.Zp p) (ZMod p)] [Module (Smith.Zp p) Ap] [Module (Smith.Zp p) Bp]
+  [Module (ZMod p) Ap] [Module (ZMod p) Bp] [IsScalarTower (Smith.Zp p) (ZMod p) Ap]
+  [IsScalarTower (Smith.Zp p) (ZMod p) Bp] {ρp : Representation (ZMod p) G Ap} {σp : Representation (ZMod p) G Bp}
+  {ap : A →ₗ[Smith.Zp p] Ap} {bp : B →ₗ[Smith.Zp p] Bp} (hap : Descent.Fiber ρ ρp ap) (hbp : Descent.Fiber σ σp bp)
+  {Aq Bq : Type} [AddCommGroup Aq] [AddCommGroup Bq] [Algebra (Smith.Zp p) ℚ] [Module (Smith.Zp p) Aq]
+  [Module (Smith.Zp p) Bq] [Module ℚ Aq] [Module ℚ Bq] [IsScalarTower (Smith.Zp p) ℚ Aq]
+  [IsScalarTower (Smith.Zp p) ℚ Bq] {ρq : Representation ℚ G Aq} {σq : Representation ℚ G Bq} {aq : A →ₗ[Smith.Zp p] Aq}
+  {bq : B →ₗ[Smith.Zp p] Bq} (haq : Descent.Fiber ρ ρq aq) (hbq : Descent.Fiber σ σq bq) {X Y : Type} [MulAction G X]
+  [MulAction G Y] [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] (gp : IsPGroup p G)
+  {a : Box.System G (ZMod p) X} {b : Box.System G (ZMod p) Y} {c : Box.System G ℚ X} {d : Box.System G ℚ Y}
+  {s : Subgroup G → ℤ} {n : ℤ} (ha : OrbitRank.Affords a ρp) (hb : OrbitRank.Affords b σp)
+  (h : ∀ (P : Subgroup G), a.At P (s P) ∧ b.At P (s P)) (hc : OrbitRank.Affords c ρq) (hd : OrbitRank.Affords d σq)
+  (h1 : a.w = c.w) (h2 : b.w = d.w) (cc : Cancellation.Concentrated c.w c.d n)
+  (cd : Cancellation.Concentrated d.w d.d n) (u : Ap →ₗ[ZMod p] Bp) (hu : u ∈ MapLift.hom ρp σp) :
+  ∃ z ∈ MapLift.hom ρ σ, ∀ (x : A), u (ap x) = bp (z x)
+'CommutingLifts.LieVertices.Descent.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Descent.signed {G A B : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  [AddCommGroup A] [Module (Smith.Zp p) A] [Module.Free (Smith.Zp p) A] [Module.Finite (Smith.Zp p) A] [AddCommGroup B]
+  [Module (Smith.Zp p) B] [Module.Free (Smith.Zp p) B] [Module.Finite (Smith.Zp p) B]
+  {ρ : Representation (Smith.Zp p) G A} {σ : Representation (Smith.Zp p) G B} {Ap Bp : Type} [AddCommGroup Ap]
+  [AddCommGroup Bp] [Algebra (Smith.Zp p) (ZMod p)] [Module (Smith.Zp p) Ap] [Module (Smith.Zp p) Bp]
+  [Module (ZMod p) Ap] [Module (ZMod p) Bp] [IsScalarTower (Smith.Zp p) (ZMod p) Ap]
+  [IsScalarTower (Smith.Zp p) (ZMod p) Bp] {ρp : Representation (ZMod p) G Ap} {σp : Representation (ZMod p) G Bp}
+  {ap : A →ₗ[Smith.Zp p] Ap} {bp : B →ₗ[Smith.Zp p] Bp} (hap : Descent.Fiber ρ ρp ap) (hbp : Descent.Fiber σ σp bp)
+  {Aq Bq : Type} [AddCommGroup Aq] [AddCommGroup Bq] [Algebra (Smith.Zp p) ℚ] [Module (Smith.Zp p) Aq]
+  [Module (Smith.Zp p) Bq] [Module ℚ Aq] [Module ℚ Bq] [IsScalarTower (Smith.Zp p) ℚ Aq]
+  [IsScalarTower (Smith.Zp p) ℚ Bq] {ρq : Representation ℚ G Aq} {σq : Representation ℚ G Bq} {aq : A →ₗ[Smith.Zp p] Aq}
+  {bq : B →ₗ[Smith.Zp p] Bq} (haq : Descent.Fiber ρ ρq aq) (hbq : Descent.Fiber σ σq bq) {X Y : Type} [MulAction G X]
+  [MulAction G Y] [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] (gp : IsPGroup p G)
+  {a : Box.System G (ZMod p) X} {b : Box.System G (ZMod p) Y} {s : Subgroup G → ℤ} (ha : OrbitRank.Affords a ρp)
+  (hb : OrbitRank.Affords b σp) (h : ∀ (P : Subgroup G), a.At P (s P) ∧ b.At P (s P)) (r : Subgroup G → ℤ)
+  (ta :
+    ∀ (g : G),
+      (LinearMap.trace ℚ Aq) (ρq g) = (-1) ^ r (Subgroup.zpowers g) * ↑(OrbitRank.level a (Subgroup.zpowers g)))
+  (tb :
+    ∀ (g : G),
+      (LinearMap.trace ℚ Bq) (σq g) = (-1) ^ r (Subgroup.zpowers g) * ↑(OrbitRank.level b (Subgroup.zpowers g)))
+  (u : Ap →ₗ[ZMod p] Bp) (hu : u ∈ MapLift.hom ρp σp) : ∃ z ∈ MapLift.hom ρ σ, ∀ (x : A), u (ap x) = bp (z x)
+'CommutingLifts.LieVertices.Descent.signed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,852 @@
+CommutingLifts.LieVertices.MapInduce.seed {R G B : Type} [CommRing R] [Group G] [AddCommGroup B] [Module R B]
+  {P : Subgroup G} (σ : Representation R (↥P) B) : B →ₗ[R] ↥(Norms.induced σ)
+'CommutingLifts.LieVertices.MapInduce.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.seed_apply {R G B : Type} [CommRing R] [Group G] [AddCommGroup B] [Module R B]
+  {P : Subgroup G} (σ : Representation R (↥P) B) (x : B) (g : G) :
+  ↑((MapInduce.seed σ) x) g = if h : g ∈ P then (σ ⟨g, h⟩) x else 0
+'CommutingLifts.LieVertices.MapInduce.seed_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.seed_one {R G B : Type} [CommRing R] [Group G] [AddCommGroup B] [Module R B]
+  {P : Subgroup G} (σ : Representation R (↥P) B) (x : B) : ↑((MapInduce.seed σ) x) 1 = x
+'CommutingLifts.LieVertices.MapInduce.seed_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.seed_move {R G B : Type} [CommRing R] [Group G] [AddCommGroup B] [Module R B]
+  {P : Subgroup G} (σ : Representation R (↥P) B) : MapInduce.seed σ ∈ MapLift.hom σ (Norms.sub (Norms.act σ) P)
+'CommutingLifts.LieVertices.MapInduce.seed_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.readAt {R G B : Type} [CommRing R] [Group G] [AddCommGroup B] [Module R B]
+  {P : Subgroup G} (σ : Representation R (↥P) B) (q : G ⧸ P) : ↥(Norms.induced σ) →ₗ[R] B
+'CommutingLifts.LieVertices.MapInduce.readAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.read_ext {R G B : Type} [CommRing R] [Group G] [AddCommGroup B] [Module R B]
+  {P : Subgroup G} (σ : Representation R (↥P) B) {x y : ↥(Norms.induced σ)}
+  (h : ∀ (q : G ⧸ P), (MapInduce.readAt σ q) x = (MapInduce.readAt σ q) y) : x = y
+'CommutingLifts.LieVertices.MapInduce.read_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.read_seed {R G B : Type} [CommRing R] [Group G] [AddCommGroup B] [Module R B]
+  {P : Subgroup G} (σ : Representation R (↥P) B) (r q : G ⧸ P) (x : B) :
+  (MapInduce.readAt σ r) (((Norms.act σ) (rep q)) ((MapInduce.seed σ) x)) = if r = q then x else 0
+'CommutingLifts.LieVertices.MapInduce.read_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.rebuild {R G B : Type} [CommRing R] [Group G] [AddCommGroup B] [Module R B]
+  {P : Subgroup G} (σ : Representation R (↥P) B) [Fintype G] (x : G ⧸ P → B) : ↥(Norms.induced σ)
+'CommutingLifts.LieVertices.MapInduce.rebuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.read_rebuild {R G B : Type} [CommRing R] [Group G] [AddCommGroup B] [Module R B]
+  {P : Subgroup G} (σ : Representation R (↥P) B) [Fintype G] (x : G ⧸ P → B) (r : G ⧸ P) :
+  (MapInduce.readAt σ r) (MapInduce.rebuild σ x) = x r
+'CommutingLifts.LieVertices.MapInduce.read_rebuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.rebuild_read {R G B : Type} [CommRing R] [Group G] [AddCommGroup B] [Module R B]
+  {P : Subgroup G} (σ : Representation R (↥P) B) [Fintype G] (x : ↥(Norms.induced σ)) :
+  (MapInduce.rebuild σ fun q => (MapInduce.readAt σ q) x) = x
+'CommutingLifts.LieVertices.MapInduce.rebuild_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.coordinates {R G B : Type} [CommRing R] [Group G] [AddCommGroup B] [Module R B]
+  {P : Subgroup G} (σ : Representation R (↥P) B) [Fintype G] : ↥(Norms.induced σ) ≃ₗ[R] G ⧸ P → B
+'CommutingLifts.LieVertices.MapInduce.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.term {R G A B : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] {P : Subgroup G} (ρ : Representation R G A) (σ : Representation R (↥P) B)
+  (u : B →ₗ[R] A) (q : G ⧸ P) : ↥(Norms.induced σ) →ₗ[R] A
+'CommutingLifts.LieVertices.MapInduce.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.term_mk {R G A B : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] {P : Subgroup G} (ρ : Representation R G A) (σ : Representation R (↥P) B)
+  (u : B →ₗ[R] A) (hu : u ∈ MapLift.hom σ (Norms.sub ρ P)) (x : ↥(Norms.induced σ)) (g : G) :
+  (MapInduce.term ρ σ u ↑g) x = (ρ g) (u (↑x g⁻¹))
+'CommutingLifts.LieVertices.MapInduce.term_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.frob {R G A B : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] {P : Subgroup G} (ρ : Representation R G A) (σ : Representation R (↥P) B)
+  (u : B →ₗ[R] A) [Fintype G] : ↥(Norms.induced σ) →ₗ[R] A
+'CommutingLifts.LieVertices.MapInduce.frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.frob_apply {R G A B : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] {P : Subgroup G} (ρ : Representation R G A) (σ : Representation R (↥P) B)
+  (u : B →ₗ[R] A) [Fintype G] (x : ↥(Norms.induced σ)) : (MapInduce.frob ρ σ u) x = ∑ q, (ρ (rep q)) (u (↑x (rep q)⁻¹))
+'CommutingLifts.LieVertices.MapInduce.frob_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.frob_move {R G A B : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] {P : Subgroup G} (ρ : Representation R G A) (σ : Representation R (↥P) B)
+  (u : B →ₗ[R] A) [Fintype G] (hu : u ∈ MapLift.hom σ (Norms.sub ρ P)) :
+  MapInduce.frob ρ σ u ∈ MapLift.hom (Norms.act σ) ρ
+'CommutingLifts.LieVertices.MapInduce.frob_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.at_seed {R G A B : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] {P : Subgroup G} (ρ : Representation R G A) (σ : Representation R (↥P) B)
+  (v : ↥(Norms.induced σ) →ₗ[R] A) (hv : v ∈ MapLift.hom (Norms.act σ) ρ) :
+  v ∘ₗ MapInduce.seed σ ∈ MapLift.hom σ (Norms.sub ρ P)
+'CommutingLifts.LieVertices.MapInduce.at_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.frob_recover {R G A B : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] {P : Subgroup G} (ρ : Representation R G A) (σ : Representation R (↥P) B) [Fintype G]
+  (v : ↥(Norms.induced σ) →ₗ[R] A) (hv : v ∈ MapLift.hom (Norms.act σ) ρ) :
+  MapInduce.frob ρ σ (v ∘ₗ MapInduce.seed σ) = v
+'CommutingLifts.LieVertices.MapInduce.frob_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.frob_seed {R G A B : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] {P : Subgroup G} (ρ : Representation R G A) (σ : Representation R (↥P) B) [Fintype G]
+  (u : B →ₗ[R] A) (hu : u ∈ MapLift.hom σ (Norms.sub ρ P)) : MapInduce.frob ρ σ u ∘ₗ MapInduce.seed σ = u
+'CommutingLifts.LieVertices.MapInduce.frob_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.reciprocity {R G A B : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] {P : Subgroup G} (ρ : Representation R G A) (σ : Representation R (↥P) B) [Fintype G] :
+  ↥(MapLift.hom (Norms.act σ) ρ) ≃ₗ[R] ↥(MapLift.hom σ (Norms.sub ρ P))
+'CommutingLifts.LieVertices.MapInduce.reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.family {R G I : Type} [CommRing R] [Group G] {N : I → Type}
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] (τ : (i : I) → Representation R G (N i)) :
+  Representation R G ((i : I) → N i)
+'CommutingLifts.LieVertices.MapInduce.family' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.family_apply {R G I : Type} [CommRing R] [Group G] {N : I → Type}
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] (τ : (i : I) → Representation R G (N i)) (t : G)
+  (x : (i : I) → N i) (i : I) : ((MapInduce.family τ) t) x i = ((τ i) t) (x i)
+'CommutingLifts.LieVertices.MapInduce.family_apply' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.incl (R : Type) [CommRing R] {I : Type} (N : I → Type)
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] (i : I) : N i →ₗ[R] (j : I) → N j
+'CommutingLifts.LieVertices.MapInduce.incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.incl_move {R G I : Type} [CommRing R] [Group G] {N : I → Type}
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] (τ : (i : I) → Representation R G (N i)) (i : I) :
+  MapInduce.incl R N i ∈ MapLift.hom (τ i) (MapInduce.family τ)
+'CommutingLifts.LieVertices.MapInduce.incl_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.sum_incl {R I : Type} [CommRing R] {N : I → Type} [(i : I) → AddCommGroup (N i)]
+  [(i : I) → Module R (N i)] [Fintype I] (x : (i : I) → N i) : ∑ i, (MapInduce.incl R N i) (x i) = x
+'CommutingLifts.LieVertices.MapInduce.sum_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.inverse_move {R G I A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] (ρ : Representation R G A)
+  (τ : (i : I) → Representation R G (N i)) (D : Higher.Components ρ τ) : ↑D.e.symm ∈ MapLift.hom (MapInduce.family τ) ρ
+'CommutingLifts.LieVertices.MapInduce.inverse_move' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.from_inverse {R G I A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] (ρ : Representation R G A)
+  (τ : (i : I) → Representation R G (N i)) (e : ((i : I) → N i) ≃ₗ[R] A) (h : ↑e ∈ MapLift.hom (MapInduce.family τ) ρ) :
+  Higher.Components ρ τ
+'CommutingLifts.LieVertices.MapInduce.from_inverse' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.Space {R G I : Type} [CommRing R] [Group G] {P : I → Subgroup G} {B : I → Type}
+  [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)] (σ : (i : I) → Representation R (↥(P i)) (B i)) : Type
+'CommutingLifts.LieVertices.MapInduce.Space' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.blocks {R G I : Type} [CommRing R] [Group G] {P : I → Subgroup G} {B : I → Type}
+  [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)] (σ : (i : I) → Representation R (↥(P i)) (B i)) :
+  Representation R G (MapInduce.Space σ)
+'CommutingLifts.LieVertices.MapInduce.blocks' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.piece {R G I A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  {P : I → Subgroup G} {B : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  (σ : (i : I) → Representation R (↥(P i)) (B i)) (v : MapInduce.Space σ →ₗ[R] A) (i : I) : B i →ₗ[R] A
+'CommutingLifts.LieVertices.MapInduce.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.component_move {R G I A : Type} [CommRing R] [Group G] [AddCommGroup A]
+  [Module R A] {P : I → Subgroup G} {B : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  (ρ : Representation R G A) (σ : (i : I) → Representation R (↥(P i)) (B i)) (v : MapInduce.Space σ →ₗ[R] A)
+  (hv : v ∈ MapLift.hom (MapInduce.blocks σ) ρ) (i : I) :
+  v ∘ₗ MapInduce.incl R (fun j => ↥(Norms.induced (σ j))) i ∈ MapLift.hom (Norms.act (σ i)) ρ
+'CommutingLifts.LieVertices.MapInduce.component_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.piece_move {R G I A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  {P : I → Subgroup G} {B : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  (ρ : Representation R G A) (σ : (i : I) → Representation R (↥(P i)) (B i)) (v : MapInduce.Space σ →ₗ[R] A)
+  (hv : v ∈ MapLift.hom (MapInduce.blocks σ) ρ) (i : I) : MapInduce.piece σ v i ∈ MapLift.hom (σ i) (Norms.sub ρ (P i))
+'CommutingLifts.LieVertices.MapInduce.piece_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.assemble {R G I A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  {P : I → Subgroup G} {B : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  (ρ : Representation R G A) (σ : (i : I) → Representation R (↥(P i)) (B i)) [Fintype G] [Fintype I]
+  (u : (i : I) → B i →ₗ[R] A) : MapInduce.Space σ →ₗ[R] A
+'CommutingLifts.LieVertices.MapInduce.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.assemble_apply {R G I A : Type} [CommRing R] [Group G] [AddCommGroup A]
+  [Module R A] {P : I → Subgroup G} {B : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  (ρ : Representation R G A) (σ : (i : I) → Representation R (↥(P i)) (B i)) [Fintype G] [Fintype I]
+  (u : (i : I) → B i →ₗ[R] A) (x : MapInduce.Space σ) :
+  (MapInduce.assemble ρ σ u) x = ∑ i, (MapInduce.frob ρ (σ i) (u i)) (x i)
+'CommutingLifts.LieVertices.MapInduce.assemble_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.assemble_move {R G I A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  {P : I → Subgroup G} {B : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  (ρ : Representation R G A) (σ : (i : I) → Representation R (↥(P i)) (B i)) [Fintype G] [Fintype I]
+  (u : (i : I) → B i →ₗ[R] A) (hu : ∀ (i : I), u i ∈ MapLift.hom (σ i) (Norms.sub ρ (P i))) :
+  MapInduce.assemble ρ σ u ∈ MapLift.hom (MapInduce.blocks σ) ρ
+'CommutingLifts.LieVertices.MapInduce.assemble_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.assemble_recover {R G I A : Type} [CommRing R] [Group G] [AddCommGroup A]
+  [Module R A] {P : I → Subgroup G} {B : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  (ρ : Representation R G A) (σ : (i : I) → Representation R (↥(P i)) (B i)) [Fintype G] [Fintype I]
+  (v : MapInduce.Space σ →ₗ[R] A) (hv : v ∈ MapLift.hom (MapInduce.blocks σ) ρ) :
+  MapInduce.assemble ρ σ (MapInduce.piece σ v) = v
+'CommutingLifts.LieVertices.MapInduce.assemble_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.induce {R S G B C : Type} [CommRing R] [CommRing S] [Group G] {P : Subgroup G}
+  [AddCommGroup B] [Module R B] [AddCommGroup C] [Module S C] (σ : Representation R (↥P) B)
+  (τ : Representation S (↥P) C) (b : B →ₗ[ℤ] C) (hb : ∀ (t : ↥P) (x : B), b ((σ t) x) = (τ t) (b x)) :
+  ↥(Norms.induced σ) →ₗ[ℤ] ↥(Norms.induced τ)
+'CommutingLifts.LieVertices.MapInduce.induce' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.induce_apply {R S G B C : Type} [CommRing R] [CommRing S] [Group G]
+  {P : Subgroup G} [AddCommGroup B] [Module R B] [AddCommGroup C] [Module S C] (σ : Representation R (↥P) B)
+  (τ : Representation S (↥P) C) (b : B →ₗ[ℤ] C) (hb : ∀ (t : ↥P) (x : B), b ((σ t) x) = (τ t) (b x))
+  (x : ↥(Norms.induced σ)) (t : G) : ↑((MapInduce.induce σ τ b hb) x) t = b (↑x t)
+'CommutingLifts.LieVertices.MapInduce.induce_apply' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.induce_move {R S G B C : Type} [CommRing R] [CommRing S] [Group G] {P : Subgroup G}
+  [AddCommGroup B] [Module R B] [AddCommGroup C] [Module S C] (σ : Representation R (↥P) B)
+  (τ : Representation S (↥P) C) (b : B →ₗ[ℤ] C) (hb : ∀ (t : ↥P) (x : B), b ((σ t) x) = (τ t) (b x)) (t : G)
+  (x : ↥(Norms.induced σ)) :
+  (MapInduce.induce σ τ b hb) (((Norms.act σ) t) x) = ((Norms.act τ) t) ((MapInduce.induce σ τ b hb) x)
+'CommutingLifts.LieVertices.MapInduce.induce_move' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.induce_seed {R S G B C : Type} [CommRing R] [CommRing S] [Group G] {P : Subgroup G}
+  [AddCommGroup B] [Module R B] [AddCommGroup C] [Module S C] (σ : Representation R (↥P) B)
+  (τ : Representation S (↥P) C) (b : B →ₗ[ℤ] C) (hb : ∀ (t : ↥P) (x : B), b ((σ t) x) = (τ t) (b x)) (x : B) :
+  (MapInduce.induce σ τ b hb) ((MapInduce.seed σ) x) = (MapInduce.seed τ) (b x)
+'CommutingLifts.LieVertices.MapInduce.induce_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.induce_coordinates {R S G B C : Type} [CommRing R] [CommRing S] [Group G]
+  {P : Subgroup G} [AddCommGroup B] [Module R B] [AddCommGroup C] [Module S C] (σ : Representation R (↥P) B)
+  (τ : Representation S (↥P) C) (b : B →ₗ[ℤ] C) (hb : ∀ (t : ↥P) (x : B), b ((σ t) x) = (τ t) (b x)) [Fintype G]
+  (x : ↥(Norms.induced σ)) :
+  (MapInduce.coordinates τ) ((MapInduce.induce σ τ b hb) x) = (LinearMap.piMap fun x => b) ((MapInduce.coordinates σ) x)
+'CommutingLifts.LieVertices.MapInduce.induce_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.frob_change {R S G B C : Type} [CommRing R] [CommRing S] [Group G] {P : Subgroup G}
+  [AddCommGroup B] [Module R B] [AddCommGroup C] [Module S C] (σ : Representation R (↥P) B)
+  (τ : Representation S (↥P) C) (b : B →ₗ[ℤ] C) (hb : ∀ (t : ↥P) (x : B), b ((σ t) x) = (τ t) (b x)) {A D : Type}
+  [AddCommGroup A] [Module R A] [AddCommGroup D] [Module S D] (ρ : Representation R G A) (υ : Representation S G D)
+  (a : A →ₗ[ℤ] D) (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (υ t) (a x)) [Fintype G] (u : B →ₗ[R] A) (v : C →ₗ[S] D)
+  (h : ∀ (x : B), v (b x) = a (u x)) (x : ↥(Norms.induced σ)) :
+  (MapInduce.frob υ τ v) ((MapInduce.induce σ τ b hb) x) = a ((MapInduce.frob ρ σ u) x)
+'CommutingLifts.LieVertices.MapInduce.frob_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.blockMap {R S G I : Type} [CommRing R] [CommRing S] [Group G] {P : I → Subgroup G}
+  {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)] [(i : I) → AddCommGroup (C i)]
+  [(i : I) → Module S (C i)] (σ : (i : I) → Representation R (↥(P i)) (B i))
+  (τ : (i : I) → Representation S (↥(P i)) (C i)) (b : (i : I) → B i →ₗ[ℤ] C i)
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) :
+  MapInduce.Space σ →ₗ[ℤ] MapInduce.Space τ
+'CommutingLifts.LieVertices.MapInduce.blockMap' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.blockMap_apply {R S G I : Type} [CommRing R] [CommRing S] [Group G]
+  {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module S (C i)] (σ : (i : I) → Representation R (↥(P i)) (B i))
+  (τ : (i : I) → Representation S (↥(P i)) (C i)) (b : (i : I) → B i →ₗ[ℤ] C i)
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) (x : MapInduce.Space σ) (i : I)
+  (t : G) : ↑((MapInduce.blockMap σ τ b hb) x i) t = (b i) (↑(x i) t)
+'CommutingLifts.LieVertices.MapInduce.blockMap_apply' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.blockMap_move {R S G I : Type} [CommRing R] [CommRing S] [Group G]
+  {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module S (C i)] (σ : (i : I) → Representation R (↥(P i)) (B i))
+  (τ : (i : I) → Representation S (↥(P i)) (C i)) (b : (i : I) → B i →ₗ[ℤ] C i)
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) (t : G) (x : MapInduce.Space σ) :
+  (MapInduce.blockMap σ τ b hb) (((MapInduce.blocks σ) t) x) =
+    ((MapInduce.blocks τ) t) ((MapInduce.blockMap σ τ b hb) x)
+'CommutingLifts.LieVertices.MapInduce.blockMap_move' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.assemble_change {R S G I : Type} [CommRing R] [CommRing S] [Group G]
+  {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module S (C i)] (σ : (i : I) → Representation R (↥(P i)) (B i))
+  (τ : (i : I) → Representation S (↥(P i)) (C i)) (b : (i : I) → B i →ₗ[ℤ] C i)
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) {A D : Type} [AddCommGroup A]
+  [Module R A] [AddCommGroup D] [Module S D] (ρ : Representation R G A) (υ : Representation S G D) (a : A →ₗ[ℤ] D)
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (υ t) (a x)) [Fintype G] [Fintype I] (u : (i : I) → B i →ₗ[R] A)
+  (v : (i : I) → C i →ₗ[S] D) (h : ∀ (i : I) (x : B i), (v i) ((b i) x) = a ((u i) x)) (x : MapInduce.Space σ) :
+  (MapInduce.assemble υ τ v) ((MapInduce.blockMap σ τ b hb) x) = a ((MapInduce.assemble ρ σ u) x)
+'CommutingLifts.LieVertices.MapInduce.assemble_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.lift_pieces {R S G I : Type} [CommRing R] [CommRing S] [Group G]
+  {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module S (C i)] (σ : (i : I) → Representation R (↥(P i)) (B i))
+  (τ : (i : I) → Representation S (↥(P i)) (C i)) (b : (i : I) → B i →ₗ[ℤ] C i)
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) {A D : Type} [AddCommGroup A]
+  [Module R A] [AddCommGroup D] [Module S D] (ρ : Representation R G A) (υ : Representation S G D) (a : A →ₗ[ℤ] D)
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (υ t) (a x)) [Fintype G] [Fintype I] (v : MapInduce.Space τ →ₗ[S] D)
+  (hv : v ∈ MapLift.hom (MapInduce.blocks τ) υ)
+  (h :
+    ∀ (i : I), ∃ u ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), (MapInduce.piece τ v i) ((b i) x) = a (u x)) :
+  ∃ w ∈ MapLift.hom (MapInduce.blocks σ) ρ, ∀ (x : MapInduce.Space σ), v ((MapInduce.blockMap σ τ b hb) x) = a (w x)
+'CommutingLifts.LieVertices.MapInduce.lift_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.lift_blocks {R S G I : Type} [CommRing R] [CommRing S] [Group G]
+  {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module S (C i)] (σ : (i : I) → Representation R (↥(P i)) (B i))
+  (τ : (i : I) → Representation S (↥(P i)) (C i)) (b : (i : I) → B i →ₗ[ℤ] C i)
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) {A D : Type} [AddCommGroup A]
+  [Module R A] [AddCommGroup D] [Module S D] (ρ : Representation R G A) (υ : Representation S G D) (a : A →ₗ[ℤ] D)
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (υ t) (a x)) [Fintype G] [Fintype I] (v : MapInduce.Space τ →ₗ[S] D)
+  (hv : v ∈ MapLift.hom (MapInduce.blocks τ) υ)
+  (h :
+    ∀ (i : I),
+      ∀ z ∈ MapLift.hom (τ i) (Norms.sub υ (P i)),
+        ∃ u ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), z ((b i) x) = a (u x)) :
+  ∃ w ∈ MapLift.hom (MapInduce.blocks σ) ρ, ∀ (x : MapInduce.Space σ), v ((MapInduce.blockMap σ τ b hb) x) = a (w x)
+'CommutingLifts.LieVertices.MapInduce.lift_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.field_one {K : Type} [Field K] {G B : Type} [Group G] [Fintype G] [AddCommGroup B]
+  [Module.Free ℤ B] [Module.Finite ℤ B] {P : Subgroup G} {σ : Representation ℤ (↥P) B} {C : Type} [AddCommGroup C]
+  [Module K C] {τ : Representation K (↥P) C} {b : B →ₗ[ℤ] C} (h : MapLift.Change σ τ b) :
+  MapLift.Change (Norms.act σ) (Norms.act τ) (MapInduce.induce σ τ b ⋯)
+'CommutingLifts.LieVertices.MapInduce.field_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.field_blocks {K : Type} [Field K] {G I : Type} [Group G] [Fintype G] [Fintype I]
+  {P : I → Subgroup G} {B : I → Type} [(i : I) → AddCommGroup (B i)] [∀ (i : I), Module.Free ℤ (B i)]
+  [∀ (i : I), Module.Finite ℤ (B i)] {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {C : I → Type}
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module K (C i)] {τ : (i : I) → Representation K (↥(P i)) (C i)}
+  {b : (i : I) → B i →ₗ[ℤ] C i} (h : ∀ (i : I), MapLift.Change (σ i) (τ i) (b i)) :
+  MapLift.Change (MapInduce.blocks σ) (MapInduce.blocks τ) (MapInduce.blockMap σ τ b ⋯)
+'CommutingLifts.LieVertices.MapInduce.field_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.local_one {p : ℕ} [Fact (Nat.Prime p)] {G B : Type} [Group G] [Fintype G]
+  [AddCommGroup B] [Module.Free ℤ B] {P : Subgroup G} (σ : Representation ℤ (↥P) B) {C : Type} [AddCommGroup C]
+  [Module (Smith.Zp p) C] (τ : Representation (Smith.Zp p) (↥P) C) (b : B →ₗ[ℤ] C)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl b] (h : ∀ (t : ↥P) (x : B), b ((σ t) x) = (τ t) (b x)) :
+  IsLocalizedModule (Smith.primeIdeal p).primeCompl (MapInduce.induce σ τ b h)
+'CommutingLifts.LieVertices.MapInduce.local_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.local_blocks {p : ℕ} [Fact (Nat.Prime p)] {G I : Type} [Group G] [Fintype G]
+  [Fintype I] {P : I → Subgroup G} {B : I → Type} [(i : I) → AddCommGroup (B i)] [∀ (i : I), Module.Free ℤ (B i)]
+  [∀ (i : I), Module.Finite ℤ (B i)] (σ : (i : I) → Representation ℤ (↥(P i)) (B i)) {C : I → Type}
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module (Smith.Zp p) (C i)]
+  (τ : (i : I) → Representation (Smith.Zp p) (↥(P i)) (C i)) (b : (i : I) → B i →ₗ[ℤ] C i)
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (b i)]
+  (h : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) :
+  IsLocalizedModule (Smith.primeIdeal p).primeCompl (MapInduce.blockMap σ τ b h)
+'CommutingLifts.LieVertices.MapInduce.local_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.lift_chosen {G I A Ap : Type} [Group G] [Fintype G] [Fintype I] [AddCommGroup A]
+  {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup Ap]
+  [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)] {ρ : Representation ℤ G A}
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i))
+  (h :
+    ∀ (i : I),
+      ∃ v ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)),
+        ∀ (x : B i), (MapInduce.piece σp (↑D.e.symm) i) ((g i) x) = f (v x)) :
+  ∃ w ∈ MapLift.hom (MapInduce.blocks σ) ρ,
+    ∀ (x : MapInduce.Space σ), D.e.symm ((MapInduce.blockMap σ σp g ⋯) x) = f (w x)
+'CommutingLifts.LieVertices.MapInduce.lift_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.lift_inverse {G I A Ap : Type} [Group G] [Fintype G] [Fintype I] [AddCommGroup A]
+  {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup Ap]
+  [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)] {ρ : Representation ℤ G A}
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i))
+  (liftEach :
+    ∀ (i : I),
+      ∀ u ∈ MapLift.hom (σp i) (Norms.sub ρp (P i)),
+        ∃ v ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), u ((g i) x) = f (v x)) :
+  ∃ w ∈ MapLift.hom (MapInduce.blocks σ) ρ,
+    ∀ (x : MapInduce.Space σ), D.e.symm ((MapInduce.blockMap σ σp g ⋯) x) = f (w x)
+'CommutingLifts.LieVertices.MapInduce.lift_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.lift_coordinates {G I A Ap : Type} [Group G] [Fintype G] [Fintype I]
+  [AddCommGroup A] {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)]
+  [AddCommGroup Ap] [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)]
+  {ρ : Representation ℤ G A} {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i))
+  (liftEach :
+    ∀ (i : I),
+      ∀ u ∈ MapLift.hom (σp i) (Norms.sub ρp (P i)),
+        ∃ v ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), u ((g i) x) = f (v x)) :
+  ∃ w ∈ MapLift.hom (MapInduce.blocks σ) ρ,
+    ∀ (x : MapInduce.Space σ) (i : I) (t : G), ↑(D.e (f (w x)) i) t = (g i) (↑(x i) t)
+'CommutingLifts.LieVertices.MapInduce.lift_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.inverse_regular {G I A Ap : Type} [Group G] [Fintype G] [Fintype I]
+  [AddCommGroup A] {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)]
+  [AddCommGroup Ap] [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)]
+  {ρ : Representation ℤ G A} {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i)) [Module.Free ℤ A] [Module.Finite ℤ A]
+  [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] (w : MapInduce.Space σ →ₗ[ℤ] A)
+  (h : ∀ (x : MapInduce.Space σ), D.e.symm ((MapInduce.blockMap σ σp g ⋯) x) = f (w x)) :
+  Function.Injective ⇑w ∧ ∃ k, ¬↑p ∣ k ∧ ∀ (y : A), k • y ∈ w.range
+'CommutingLifts.LieVertices.MapInduce.inverse_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.localize_inverse {G I A Ap : Type} [Group G] [Fintype G] [Fintype I]
+  [AddCommGroup A] {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)]
+  [AddCommGroup Ap] [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)]
+  {ρ : Representation ℤ G A} {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i)) [Module.Free ℤ A] [Module.Finite ℤ A]
+  [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] {Al : Type} [AddCommGroup Al]
+  [Module (Smith.Zp p) Al] {Bl : I → Type} [(i : I) → AddCommGroup (Bl i)] [(i : I) → Module (Smith.Zp p) (Bl i)]
+  {ρl : Representation (Smith.Zp p) G Al} {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (Bl i)} (a : A →ₗ[ℤ] Al)
+  (b : (i : I) → B i →ₗ[ℤ] Bl i) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (b i)]
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) (w : MapInduce.Space σ →ₗ[ℤ] A)
+  (hw : w ∈ MapLift.hom (MapInduce.blocks σ) ρ)
+  (h : ∀ (x : MapInduce.Space σ), D.e.symm ((MapInduce.blockMap σ σp g ⋯) x) = f (w x)) :
+  ∃ U, ∀ (x : MapInduce.Space σ), U.e.symm ((MapInduce.blockMap σ σl b hb) x) = a (w x)
+'CommutingLifts.LieVertices.MapInduce.localize_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.simultaneous {G I A Ap : Type} [Group G] [Fintype G] [Fintype I] [AddCommGroup A]
+  {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup Ap]
+  [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)] {ρ : Representation ℤ G A}
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i))
+  (liftEach :
+    ∀ (i : I),
+      ∀ u ∈ MapLift.hom (σp i) (Norms.sub ρp (P i)),
+        ∃ v ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), u ((g i) x) = f (v x))
+  [Module.Free ℤ A] [Module.Finite ℤ A] [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] {Al : Type}
+  [AddCommGroup Al] [Module (Smith.Zp p) Al] {Bl : I → Type} [(i : I) → AddCommGroup (Bl i)]
+  [(i : I) → Module (Smith.Zp p) (Bl i)] {ρl : Representation (Smith.Zp p) G Al}
+  {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (Bl i)} (a : A →ₗ[ℤ] Al) (b : (i : I) → B i →ₗ[ℤ] Bl i)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (b i)]
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) :
+  ∃ w U,
+    w ∈ MapLift.hom (MapInduce.blocks σ) ρ ∧
+      (∀ (x : MapInduce.Space σ), D.e.symm ((MapInduce.blockMap σ σp g ⋯) x) = f (w x)) ∧
+        ∀ (x : MapInduce.Space σ), U.e.symm ((MapInduce.blockMap σ σl b hb) x) = a (w x)
+'CommutingLifts.LieVertices.MapInduce.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.components {G I A Ap : Type} [Group G] [Fintype G] [Fintype I] [AddCommGroup A]
+  {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup Ap]
+  [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)] {ρ : Representation ℤ G A}
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i))
+  (liftEach :
+    ∀ (i : I),
+      ∀ u ∈ MapLift.hom (σp i) (Norms.sub ρp (P i)),
+        ∃ v ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), u ((g i) x) = f (v x))
+  [Module.Free ℤ A] [Module.Finite ℤ A] [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] {Al : Type}
+  [AddCommGroup Al] [Module (Smith.Zp p) Al] {Bl : I → Type} [(i : I) → AddCommGroup (Bl i)]
+  [(i : I) → Module (Smith.Zp p) (Bl i)] {ρl : Representation (Smith.Zp p) G Al}
+  {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (Bl i)} (a : A →ₗ[ℤ] Al) (b : (i : I) → B i →ₗ[ℤ] Bl i)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (b i)]
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) :
+  Nonempty (Higher.Components ρl fun i => Norms.act (σl i))
+'CommutingLifts.LieVertices.MapInduce.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.matching {G I A Ap : Type} [Group G] [Fintype G] [Fintype I] [AddCommGroup A]
+  {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup Ap]
+  [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)] {ρ : Representation ℤ G A}
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i))
+  (liftEach :
+    ∀ (i : I),
+      ∀ u ∈ MapLift.hom (σp i) (Norms.sub ρp (P i)),
+        ∃ v ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), u ((g i) x) = f (v x))
+  [Module.Free ℤ A] [Module.Finite ℤ A] [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] {Al : Type}
+  [AddCommGroup Al] [Module (Smith.Zp p) Al] {Bl : I → Type} [(i : I) → AddCommGroup (Bl i)]
+  [(i : I) → Module (Smith.Zp p) (Bl i)] {ρl : Representation (Smith.Zp p) G Al}
+  {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (Bl i)} (a : A →ₗ[ℤ] Al) (b : (i : I) → B i →ₗ[ℤ] Bl i)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (b i)]
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) :
+  ∃ w U,
+    w ∈ MapLift.hom (MapInduce.blocks σ) ρ ∧
+      (∀ (x : MapInduce.Space σ) (i : I) (t : G), ↑(D.e (f (w x)) i) t = (g i) (↑(x i) t)) ∧
+        ∀ (x : MapInduce.Space σ) (i : I) (t : G), ↑(U.e (a (w x)) i) t = (b i) (↑(x i) t)
+'CommutingLifts.LieVertices.MapInduce.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.copies {G I A Ap : Type} [Group G] [Fintype G] [Fintype I] [AddCommGroup A]
+  {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup Ap]
+  [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)] {ρ : Representation ℤ G A}
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i)) {m : I → ℕ}
+  (D : Higher.InducedCopies ρp σp m)
+  (liftEach :
+    ∀ (i : I),
+      ∀ u ∈ MapLift.hom (σp i) (Norms.sub ρp (P i)),
+        ∃ v ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), u ((g i) x) = f (v x))
+  [Module.Free ℤ A] [Module.Finite ℤ A] [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] {Al : Type}
+  [AddCommGroup Al] [Module (Smith.Zp p) Al] {Bl : I → Type} [(i : I) → AddCommGroup (Bl i)]
+  [(i : I) → Module (Smith.Zp p) (Bl i)] {ρl : Representation (Smith.Zp p) G Al}
+  {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (Bl i)} (a : A →ₗ[ℤ] Al) (b : (i : I) → B i →ₗ[ℤ] Bl i)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (b i)]
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) :
+  Nonempty (Higher.InducedCopies ρl σl m)
+'CommutingLifts.LieVertices.MapInduce.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.residue_unit {p : ℕ} [Fact (Nat.Prime p)] {M : Type} [AddCommGroup M]
+  [Module (ZMod p) M] (s : ↥(Smith.primeIdeal p).primeCompl) : IsUnit ((algebraMap ℤ (Module.End ℤ M)) ↑s)
+'CommutingLifts.LieVertices.MapInduce.residue_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.residue {p : ℕ} [Fact (Nat.Prime p)] {M : Type} [AddCommGroup M]
+  [Module (ZMod p) M] {A L : Type} [AddCommGroup A] [AddCommGroup L] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (f : A →ₗ[ℤ] M) : L →ₗ[ℤ] M
+'CommutingLifts.LieVertices.MapInduce.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.residue_apply {p : ℕ} [Fact (Nat.Prime p)] {M : Type} [AddCommGroup M]
+  [Module (ZMod p) M] {A L : Type} [AddCommGroup A] [AddCommGroup L] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (f : A →ₗ[ℤ] M) (x : A) : (MapInduce.residue a f) (a x) = f x
+'CommutingLifts.LieVertices.MapInduce.residue_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.residue_ext {p : ℕ} [Fact (Nat.Prime p)] {M : Type} [AddCommGroup M]
+  [Module (ZMod p) M] {A L : Type} [AddCommGroup A] [AddCommGroup L] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] {u v : L →ₗ[ℤ] M} (h : ∀ (x : A), u (a x) = v (a x)) : u = v
+'CommutingLifts.LieVertices.MapInduce.residue_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.residue_unique {p : ℕ} [Fact (Nat.Prime p)] {M : Type} [AddCommGroup M]
+  [Module (ZMod p) M] {A L : Type} [AddCommGroup A] [AddCommGroup L] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (f : A →ₗ[ℤ] M) (u : L →ₗ[ℤ] M) (h : ∀ (x : A), u (a x) = f x) :
+  u = MapInduce.residue a f
+'CommutingLifts.LieVertices.MapInduce.residue_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.residue_square {p : ℕ} [Fact (Nat.Prime p)] {A B Al Bl Ap Bp : Type}
+  [AddCommGroup A] [AddCommGroup B] [AddCommGroup Al] [AddCommGroup Bl] [AddCommGroup Ap] [AddCommGroup Bp]
+  [Module (ZMod p) Ap] [Module (ZMod p) Bp] (a : A →ₗ[ℤ] Al) (b : B →ₗ[ℤ] Bl)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] [IsLocalizedModule (Smith.primeIdeal p).primeCompl b]
+  (f : A →ₗ[ℤ] Ap) (g : B →ₗ[ℤ] Bp) (w : B →ₗ[ℤ] A) (v : Bl →ₗ[ℤ] Al) (u : Bp →ₗ[ℤ] Ap)
+  (hv : ∀ (x : B), v (b x) = a (w x)) (hu : ∀ (x : B), u (g x) = f (w x)) (y : Bl) :
+  u ((MapInduce.residue b g) y) = (MapInduce.residue a f) (v y)
+'CommutingLifts.LieVertices.MapInduce.residue_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.residue_move {p : ℕ} [Fact (Nat.Prime p)] {A Al Ap : Type} [AddCommGroup A]
+  [AddCommGroup Al] [AddCommGroup Ap] [Module (ZMod p) Ap] (a : A →ₗ[ℤ] Al)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (f : A →ₗ[ℤ] Ap) {G : Type} [Group G] [Module (Smith.Zp p) Al]
+  {ρ : Representation ℤ G A} {ρp : Representation (ZMod p) G Ap} {ρl : Representation (Smith.Zp p) G Al}
+  (hf : ∀ (t : G) (x : A), f ((ρ t) x) = (ρp t) (f x)) (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x)) (t : G)
+  (y : Al) : (MapInduce.residue a f) ((ρl t) y) = (ρp t) ((MapInduce.residue a f) y)
+'CommutingLifts.LieVertices.MapInduce.residue_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.value {R G I : Type} [CommRing R] [Group G] {P : I → Subgroup G} {B : I → Type}
+  [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)] (σ : (i : I) → Representation R (↥(P i)) (B i)) (i : I)
+  (t : G) : MapInduce.Space σ →ₗ[ℤ] B i
+'CommutingLifts.LieVertices.MapInduce.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.blockResidue {G I : Type} [Group G] [Fintype G] [Fintype I] {P : I → Subgroup G}
+  {B Bp Bl : I → Type} [(i : I) → AddCommGroup (B i)] [∀ (i : I), Module.Free ℤ (B i)]
+  [∀ (i : I), Module.Finite ℤ (B i)] {p : ℕ} [Fact (Nat.Prime p)] [(i : I) → AddCommGroup (Bp i)]
+  [(i : I) → Module (ZMod p) (Bp i)] [(i : I) → AddCommGroup (Bl i)] [(i : I) → Module (Smith.Zp p) (Bl i)]
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)}
+  {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (Bl i)} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i)) (b : (i : I) → B i →ₗ[ℤ] Bl i)
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (b i)]
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) :
+  MapInduce.Space σl →ₗ[ℤ] MapInduce.Space σp
+'CommutingLifts.LieVertices.MapInduce.blockResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.blockResidue_apply {G I : Type} [Group G] [Fintype G] [Fintype I]
+  {P : I → Subgroup G} {B Bp Bl : I → Type} [(i : I) → AddCommGroup (B i)] [∀ (i : I), Module.Free ℤ (B i)]
+  [∀ (i : I), Module.Finite ℤ (B i)] {p : ℕ} [Fact (Nat.Prime p)] [(i : I) → AddCommGroup (Bp i)]
+  [(i : I) → Module (ZMod p) (Bp i)] [(i : I) → AddCommGroup (Bl i)] [(i : I) → Module (Smith.Zp p) (Bl i)]
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)}
+  {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (Bl i)} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i)) (b : (i : I) → B i →ₗ[ℤ] Bl i)
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (b i)]
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) (y : MapInduce.Space σl) (i : I)
+  (t : G) : ↑((MapInduce.blockResidue hg b hb) y i) t = (MapInduce.residue (b i) (g i)) (↑(y i) t)
+'CommutingLifts.LieVertices.MapInduce.blockResidue_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.blockResidue_eq {G I : Type} [Group G] [Fintype G] [Fintype I] {P : I → Subgroup G}
+  {B Bp Bl : I → Type} [(i : I) → AddCommGroup (B i)] [∀ (i : I), Module.Free ℤ (B i)]
+  [∀ (i : I), Module.Finite ℤ (B i)] {p : ℕ} [Fact (Nat.Prime p)] [(i : I) → AddCommGroup (Bp i)]
+  [(i : I) → Module (ZMod p) (Bp i)] [(i : I) → AddCommGroup (Bl i)] [(i : I) → Module (Smith.Zp p) (Bl i)]
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)}
+  {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (Bl i)} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i)) (b : (i : I) → B i →ₗ[ℤ] Bl i)
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (b i)]
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) :
+  MapInduce.blockResidue hg b hb = MapInduce.blockMap σl σp (fun i => MapInduce.residue (b i) (g i)) ⋯
+'CommutingLifts.LieVertices.MapInduce.blockResidue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.reduces {G I A Ap : Type} [Group G] [Fintype G] [Fintype I] [AddCommGroup A]
+  {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup Ap]
+  [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)] {ρ : Representation ℤ G A}
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i))
+  (liftEach :
+    ∀ (i : I),
+      ∀ u ∈ MapLift.hom (σp i) (Norms.sub ρp (P i)),
+        ∃ v ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), u ((g i) x) = f (v x))
+  [Module.Free ℤ A] [Module.Finite ℤ A] [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] {Al : Type}
+  [AddCommGroup Al] [Module (Smith.Zp p) Al] {Bl : I → Type} [(i : I) → AddCommGroup (Bl i)]
+  [(i : I) → Module (Smith.Zp p) (Bl i)] {ρl : Representation (Smith.Zp p) G Al}
+  {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (Bl i)} (a : A →ₗ[ℤ] Al) (b : (i : I) → B i →ₗ[ℤ] Bl i)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (b i)]
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) :
+  ∃ w U,
+    w ∈ MapLift.hom (MapInduce.blocks σ) ρ ∧
+      (∀ (x : MapInduce.Space σ), D.e.symm ((MapInduce.blockMap σ σp g ⋯) x) = f (w x)) ∧
+        (∀ (x : MapInduce.Space σ), U.e.symm ((MapInduce.blockMap σ σl b hb) x) = a (w x)) ∧
+          ∀ (y : Al), D.e ((MapInduce.residue a f) y) = (MapInduce.blockResidue hg b hb) (U.e y)
+'CommutingLifts.LieVertices.MapInduce.reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.components_residue {G I A Ap : Type} [Group G] [Fintype G] [Fintype I]
+  [AddCommGroup A] {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)]
+  [AddCommGroup Ap] [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)]
+  {ρ : Representation ℤ G A} {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i))
+  (liftEach :
+    ∀ (i : I),
+      ∀ u ∈ MapLift.hom (σp i) (Norms.sub ρp (P i)),
+        ∃ v ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), u ((g i) x) = f (v x))
+  [Module.Free ℤ A] [Module.Finite ℤ A] [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] {Al : Type}
+  [AddCommGroup Al] [Module (Smith.Zp p) Al] {Bl : I → Type} [(i : I) → AddCommGroup (Bl i)]
+  [(i : I) → Module (Smith.Zp p) (Bl i)] {ρl : Representation (Smith.Zp p) G Al}
+  {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (Bl i)} (a : A →ₗ[ℤ] Al) (b : (i : I) → B i →ₗ[ℤ] Bl i)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (b i)]
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) :
+  ∃ U,
+    ∀ (y : Al) (i : I) (t : G), ↑(D.e ((MapInduce.residue a f) y) i) t = (MapInduce.residue (b i) (g i)) (↑(U.e y i) t)
+'CommutingLifts.LieVertices.MapInduce.components_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.base_pi {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {I : Type} [Fintype I]
+  {M N : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] [(i : I) → AddCommGroup (N i)]
+  [(i : I) → Module R (N i)] [(i : I) → Module S (N i)] [∀ (i : I), IsScalarTower R S (N i)]
+  {f : (i : I) → M i →ₗ[R] N i} (h : ∀ (i : I), IsBaseChange S (f i)) : IsBaseChange S (LinearMap.piMap f)
+'CommutingLifts.LieVertices.MapInduce.base_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.baseEquiv {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {A B C D : Type}
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [AddCommGroup C] [Module R C] [Module S C]
+  [IsScalarTower R S C] [AddCommGroup D] [Module R D] [Module S D] [IsScalarTower R S D] {a : A →ₗ[R] C} {b : B →ₗ[R] D}
+  (ha : IsBaseChange S a) (hb : IsBaseChange S b) (e : A ≃ₗ[R] B) : C ≃ₗ[S] D
+'CommutingLifts.LieVertices.MapInduce.baseEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.baseEquiv_apply {R S : Type} [CommRing R] [CommRing S] [Algebra R S]
+  {A B C D : Type} [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [AddCommGroup C] [Module R C]
+  [Module S C] [IsScalarTower R S C] [AddCommGroup D] [Module R D] [Module S D] [IsScalarTower R S D] {a : A →ₗ[R] C}
+  {b : B →ₗ[R] D} (ha : IsBaseChange S a) (hb : IsBaseChange S b) (e : A ≃ₗ[R] B) (x : A) :
+  (MapInduce.baseEquiv ha hb e) (a x) = b (e x)
+'CommutingLifts.LieVertices.MapInduce.baseEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.baseEquiv_move {R S : Type} [CommRing R] [CommRing S] [Algebra R S]
+  {A B C D : Type} [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [AddCommGroup C] [Module R C]
+  [Module S C] [IsScalarTower R S C] [AddCommGroup D] [Module R D] [Module S D] [IsScalarTower R S D] {a : A →ₗ[R] C}
+  {b : B →ₗ[R] D} (ha : IsBaseChange S a) (hb : IsBaseChange S b) (e : A ≃ₗ[R] B) {G : Type} [Group G]
+  {ρ : Representation R G A} {τ : Representation R G B} {ρ' : Representation S G C} {τ' : Representation S G D}
+  (he : ↑e ∈ MapLift.hom ρ τ) (ha' : ∀ (t : G) (x : A), a ((ρ t) x) = (ρ' t) (a x))
+  (hb' : ∀ (t : G) (y : B), b ((τ t) y) = (τ' t) (b y)) : ↑(MapInduce.baseEquiv ha hb e) ∈ MapLift.hom ρ' τ'
+'CommutingLifts.LieVertices.MapInduce.baseEquiv_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.changeOne {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {G B C : Type}
+  [Group G] {P : Subgroup G} [AddCommGroup B] [Module R B] [AddCommGroup C] [Module R C] [Module S C]
+  [IsScalarTower R S C] (σ : Representation R (↥P) B) (τ : Representation S (↥P) C) (b : B →ₗ[R] C)
+  (hb : ∀ (t : ↥P) (x : B), b ((σ t) x) = (τ t) (b x)) : ↥(Norms.induced σ) →ₗ[R] ↥(Norms.induced τ)
+'CommutingLifts.LieVertices.MapInduce.changeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.changeOne_apply {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {G B C : Type}
+  [Group G] {P : Subgroup G} [AddCommGroup B] [Module R B] [AddCommGroup C] [Module R C] [Module S C]
+  [IsScalarTower R S C] (σ : Representation R (↥P) B) (τ : Representation S (↥P) C) (b : B →ₗ[R] C)
+  (hb : ∀ (t : ↥P) (x : B), b ((σ t) x) = (τ t) (b x)) (x : ↥(Norms.induced σ)) (t : G) :
+  ↑((MapInduce.changeOne σ τ b hb) x) t = b (↑x t)
+'CommutingLifts.LieVertices.MapInduce.changeOne_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.changeOne_move {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {G B C : Type}
+  [Group G] {P : Subgroup G} [AddCommGroup B] [Module R B] [AddCommGroup C] [Module R C] [Module S C]
+  [IsScalarTower R S C] (σ : Representation R (↥P) B) (τ : Representation S (↥P) C) (b : B →ₗ[R] C)
+  (hb : ∀ (t : ↥P) (x : B), b ((σ t) x) = (τ t) (b x)) (t : G) (x : ↥(Norms.induced σ)) :
+  (MapInduce.changeOne σ τ b hb) (((Norms.act σ) t) x) = ((Norms.act τ) t) ((MapInduce.changeOne σ τ b hb) x)
+'CommutingLifts.LieVertices.MapInduce.changeOne_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.base_one {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {G B C : Type}
+  [Group G] {P : Subgroup G} [AddCommGroup B] [Module R B] [AddCommGroup C] [Module R C] [Module S C]
+  [IsScalarTower R S C] (σ : Representation R (↥P) B) (τ : Representation S (↥P) C) (b : B →ₗ[R] C)
+  (hb : ∀ (t : ↥P) (x : B), b ((σ t) x) = (τ t) (b x)) [Fintype G] (h : IsBaseChange S b) :
+  IsBaseChange S (MapInduce.changeOne σ τ b hb)
+'CommutingLifts.LieVertices.MapInduce.base_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.changeBlocks {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {G I : Type}
+  [Group G] {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module R (C i)] [(i : I) → Module S (C i)]
+  [∀ (i : I), IsScalarTower R S (C i)] (σ : (i : I) → Representation R (↥(P i)) (B i))
+  (τ : (i : I) → Representation S (↥(P i)) (C i)) (b : (i : I) → B i →ₗ[R] C i)
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) :
+  MapInduce.Space σ →ₗ[R] MapInduce.Space τ
+'CommutingLifts.LieVertices.MapInduce.changeBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.changeBlocks_apply {R S : Type} [CommRing R] [CommRing S] [Algebra R S]
+  {G I : Type} [Group G] {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module R (C i)] [(i : I) → Module S (C i)]
+  [∀ (i : I), IsScalarTower R S (C i)] (σ : (i : I) → Representation R (↥(P i)) (B i))
+  (τ : (i : I) → Representation S (↥(P i)) (C i)) (b : (i : I) → B i →ₗ[R] C i)
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) (x : MapInduce.Space σ) (i : I)
+  (t : G) : ↑((MapInduce.changeBlocks σ τ b hb) x i) t = (b i) (↑(x i) t)
+'CommutingLifts.LieVertices.MapInduce.changeBlocks_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.changeBlocks_move {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {G I : Type}
+  [Group G] {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module R (C i)] [(i : I) → Module S (C i)]
+  [∀ (i : I), IsScalarTower R S (C i)] (σ : (i : I) → Representation R (↥(P i)) (B i))
+  (τ : (i : I) → Representation S (↥(P i)) (C i)) (b : (i : I) → B i →ₗ[R] C i)
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) (t : G) (x : MapInduce.Space σ) :
+  (MapInduce.changeBlocks σ τ b hb) (((MapInduce.blocks σ) t) x) =
+    ((MapInduce.blocks τ) t) ((MapInduce.changeBlocks σ τ b hb) x)
+'CommutingLifts.LieVertices.MapInduce.changeBlocks_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.base_blocks {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {G I : Type}
+  [Group G] {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module R (C i)] [(i : I) → Module S (C i)]
+  [∀ (i : I), IsScalarTower R S (C i)] (σ : (i : I) → Representation R (↥(P i)) (B i))
+  (τ : (i : I) → Representation S (↥(P i)) (C i)) (b : (i : I) → B i →ₗ[R] C i)
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) [Fintype G] [Fintype I]
+  (h : ∀ (i : I), IsBaseChange S (b i)) : IsBaseChange S (MapInduce.changeBlocks σ τ b hb)
+'CommutingLifts.LieVertices.MapInduce.base_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.baseComponents {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {G I : Type}
+  [Group G] {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module R (C i)] [(i : I) → Module S (C i)]
+  [∀ (i : I), IsScalarTower R S (C i)] [Fintype G] [Fintype I] {A A' : Type} [AddCommGroup A] [Module R A]
+  [AddCommGroup A'] [Module R A'] [Module S A'] [IsScalarTower R S A'] {ρ : Representation R G A}
+  {ρ' : Representation S G A'} {σ : (i : I) → Representation R (↥(P i)) (B i)}
+  {τ : (i : I) → Representation S (↥(P i)) (C i)} (D : Higher.Components ρ fun i => Norms.act (σ i)) {a : A →ₗ[R] A'}
+  {b : (i : I) → B i →ₗ[R] C i} (fa : IsBaseChange S a) (fb : ∀ (i : I), IsBaseChange S (b i))
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρ' t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) :
+  Higher.Components ρ' fun i => Norms.act (τ i)
+'CommutingLifts.LieVertices.MapInduce.baseComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.baseComponents_apply {R S : Type} [CommRing R] [CommRing S] [Algebra R S]
+  {G I : Type} [Group G] {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module R (C i)] [(i : I) → Module S (C i)]
+  [∀ (i : I), IsScalarTower R S (C i)] [Fintype G] [Fintype I] {A A' : Type} [AddCommGroup A] [Module R A]
+  [AddCommGroup A'] [Module R A'] [Module S A'] [IsScalarTower R S A'] {ρ : Representation R G A}
+  {ρ' : Representation S G A'} {σ : (i : I) → Representation R (↥(P i)) (B i)}
+  {τ : (i : I) → Representation S (↥(P i)) (C i)} (D : Higher.Components ρ fun i => Norms.act (σ i)) {a : A →ₗ[R] A'}
+  {b : (i : I) → B i →ₗ[R] C i} (fa : IsBaseChange S a) (fb : ∀ (i : I), IsBaseChange S (b i))
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρ' t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) (x : A) :
+  (MapInduce.baseComponents D fa fb ha hb).e (a x) = (MapInduce.changeBlocks σ τ b hb) (D.e x)
+'CommutingLifts.LieVertices.MapInduce.baseComponents_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.baseComponents_value {R S : Type} [CommRing R] [CommRing S] [Algebra R S]
+  {G I : Type} [Group G] {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module R (C i)] [(i : I) → Module S (C i)]
+  [∀ (i : I), IsScalarTower R S (C i)] [Fintype G] [Fintype I] {A A' : Type} [AddCommGroup A] [Module R A]
+  [AddCommGroup A'] [Module R A'] [Module S A'] [IsScalarTower R S A'] {ρ : Representation R G A}
+  {ρ' : Representation S G A'} {σ : (i : I) → Representation R (↥(P i)) (B i)}
+  {τ : (i : I) → Representation S (↥(P i)) (C i)} (D : Higher.Components ρ fun i => Norms.act (σ i)) {a : A →ₗ[R] A'}
+  {b : (i : I) → B i →ₗ[R] C i} (fa : IsBaseChange S a) (fb : ∀ (i : I), IsBaseChange S (b i))
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρ' t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) (x : A) (i : I) (t : G) :
+  ↑((MapInduce.baseComponents D fa fb ha hb).e (a x) i) t = (b i) (↑(D.e x i) t)
+'CommutingLifts.LieVertices.MapInduce.baseComponents_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.baseComponents_inverse {R S : Type} [CommRing R] [CommRing S] [Algebra R S]
+  {G I : Type} [Group G] {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module R (C i)] [(i : I) → Module S (C i)]
+  [∀ (i : I), IsScalarTower R S (C i)] [Fintype G] [Fintype I] {A A' : Type} [AddCommGroup A] [Module R A]
+  [AddCommGroup A'] [Module R A'] [Module S A'] [IsScalarTower R S A'] {ρ : Representation R G A}
+  {ρ' : Representation S G A'} {σ : (i : I) → Representation R (↥(P i)) (B i)}
+  {τ : (i : I) → Representation S (↥(P i)) (C i)} (D : Higher.Components ρ fun i => Norms.act (σ i)) {a : A →ₗ[R] A'}
+  {b : (i : I) → B i →ₗ[R] C i} (fa : IsBaseChange S a) (fb : ∀ (i : I), IsBaseChange S (b i))
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρ' t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) (x : MapInduce.Space σ) :
+  (MapInduce.baseComponents D fa fb ha hb).e.symm ((MapInduce.changeBlocks σ τ b hb) x) = a (D.e.symm x)
+'CommutingLifts.LieVertices.MapInduce.baseComponents_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.clear_inverse {R A B : Type} [CommRing R] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] (w : B →ₗ[R] A) (hi : Function.Injective ⇑w) (k : R) (hk : ∀ (x : A), k • x ∈ w.range) :
+  ∃ v, (∀ (x : A), w (v x) = k • x) ∧ ∀ (y : B), v (w y) = k • y
+'CommutingLifts.LieVertices.MapInduce.clear_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.unit_inverse {R B : Type} [CommRing R] [AddCommGroup B] [Module R B] {D : Type}
+  [AddCommGroup D] [Module R D] (u : B →ₗ[R] D) (v : D →ₗ[R] B) (k : R) (hk : IsUnit k) (h : u ∘ₗ v = k • LinearMap.id)
+  (h' : v ∘ₗ u = k • LinearMap.id) : Function.Bijective ⇑u
+'CommutingLifts.LieVertices.MapInduce.unit_inverse' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.base_invert {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {A B C D : Type}
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [AddCommGroup C] [Module R C] [Module S C]
+  [IsScalarTower R S C] [AddCommGroup D] [Module R D] [Module S D] [IsScalarTower R S D] {a : A →ₗ[R] C} {b : B →ₗ[R] D}
+  (ha : IsBaseChange S a) (hb : IsBaseChange S b) (w : A →ₗ[R] B) (hi : Function.Injective ⇑w) (k : R)
+  (hk : ∀ (y : B), k • y ∈ w.range) (hu : IsUnit ((algebraMap R S) k)) : Function.Bijective ⇑(ha.lift (b ∘ₗ w))
+'CommutingLifts.LieVertices.MapInduce.base_invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.base_move {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {A B C D : Type}
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [AddCommGroup C] [Module R C] [Module S C]
+  [IsScalarTower R S C] [AddCommGroup D] [Module R D] [Module S D] [IsScalarTower R S D] {a : A →ₗ[R] C} {b : B →ₗ[R] D}
+  (ha : IsBaseChange S a) {G : Type} [Group G] {ρ : Representation R G A} {τ : Representation R G B}
+  {ρ' : Representation S G C} {τ' : Representation S G D} (w : A →ₗ[R] B) (hw : w ∈ MapLift.hom ρ τ)
+  (ha' : ∀ (t : G) (x : A), a ((ρ t) x) = (ρ' t) (a x)) (hb' : ∀ (t : G) (x : B), b ((τ t) x) = (τ' t) (b x)) :
+  ha.lift (b ∘ₗ w) ∈ MapLift.hom ρ' τ'
+'CommutingLifts.LieVertices.MapInduce.base_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.base_of_basis {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {A C ι : Type}
+  [AddCommGroup A] [Module R A] [AddCommGroup C] [Module R C] [Module S C] [IsScalarTower R S C] {f : A →ₗ[R] C}
+  (b : Module.Basis ι R A) (c : Module.Basis ι S C) (h : ∀ (i : ι), f (b i) = c i) : IsBaseChange S f
+'CommutingLifts.LieVertices.MapInduce.base_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.field_base {A C K : Type} [Field K] [AddCommGroup A] [Module.Free ℤ A]
+  [Module.Finite ℤ A] [AddCommGroup C] [Module K C] {f : A →ₗ[ℤ] C} (h : Smith.Extension K f) : IsBaseChange K f
+'CommutingLifts.LieVertices.MapInduce.field_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.unit_away {S : Type} [CommRing S] [IsLocalRing S] {p : ℕ} [Fact (Nat.Prime p)]
+  (hp : ¬IsUnit ↑p) (k : ℤ) (hk : ¬↑p ∣ k) : IsUnit ((algebraMap ℤ S) k)
+'CommutingLifts.LieVertices.MapInduce.unit_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.invert_over {G I A Ap : Type} [Group G] [Fintype G] [Fintype I] [AddCommGroup A]
+  {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup Ap]
+  [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)] {ρ : Representation ℤ G A}
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i)) [Module.Free ℤ A] [Module.Finite ℤ A]
+  [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] {S : Type} [CommRing S] {Al : Type}
+  [AddCommGroup Al] [Module S Al] {Bl : I → Type} [(i : I) → AddCommGroup (Bl i)] [(i : I) → Module S (Bl i)]
+  {ρl : Representation S G Al} {σl : (i : I) → Representation S (↥(P i)) (Bl i)} {a : A →ₗ[ℤ] Al}
+  {b : (i : I) → B i →ₗ[ℤ] Bl i} (fa : IsBaseChange S a) (fb : ∀ (i : I), IsBaseChange S (b i))
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x))
+  (hu : ∀ (k : ℤ), ¬↑p ∣ k → IsUnit ((algebraMap ℤ S) k)) (w : MapInduce.Space σ →ₗ[ℤ] A)
+  (hw : w ∈ MapLift.hom (MapInduce.blocks σ) ρ)
+  (h : ∀ (x : MapInduce.Space σ), D.e.symm ((MapInduce.blockMap σ σp g ⋯) x) = f (w x)) :
+  ∃ U, ∀ (x : MapInduce.Space σ), U.e.symm ((MapInduce.changeBlocks σ σl b hb) x) = a (w x)
+'CommutingLifts.LieVertices.MapInduce.invert_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.invert_local {G I A Ap : Type} [Group G] [Fintype G] [Fintype I] [AddCommGroup A]
+  {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup Ap]
+  [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)] {ρ : Representation ℤ G A}
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i)) [Module.Free ℤ A] [Module.Finite ℤ A]
+  [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] {S : Type} [CommRing S] {Al : Type}
+  [AddCommGroup Al] [Module S Al] {Bl : I → Type} [(i : I) → AddCommGroup (Bl i)] [(i : I) → Module S (Bl i)]
+  {ρl : Representation S G Al} {σl : (i : I) → Representation S (↥(P i)) (Bl i)} {a : A →ₗ[ℤ] Al}
+  {b : (i : I) → B i →ₗ[ℤ] Bl i} (fa : IsBaseChange S a) (fb : ∀ (i : I), IsBaseChange S (b i))
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) [IsLocalRing S] (hp : ¬IsUnit ↑p)
+  (w : MapInduce.Space σ →ₗ[ℤ] A) (hw : w ∈ MapLift.hom (MapInduce.blocks σ) ρ)
+  (h : ∀ (x : MapInduce.Space σ), D.e.symm ((MapInduce.blockMap σ σp g ⋯) x) = f (w x)) :
+  ∃ U, ∀ (x : MapInduce.Space σ), U.e.symm ((MapInduce.changeBlocks σ σl b hb) x) = a (w x)
+'CommutingLifts.LieVertices.MapInduce.invert_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.simultaneous_local {G I A Ap : Type} [Group G] [Fintype G] [Fintype I]
+  [AddCommGroup A] {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)]
+  [AddCommGroup Ap] [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)]
+  {ρ : Representation ℤ G A} {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i))
+  (liftEach :
+    ∀ (i : I),
+      ∀ u ∈ MapLift.hom (σp i) (Norms.sub ρp (P i)),
+        ∃ v ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), u ((g i) x) = f (v x))
+  [Module.Free ℤ A] [Module.Finite ℤ A] [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] {S : Type}
+  [CommRing S] {Al : Type} [AddCommGroup Al] [Module S Al] {Bl : I → Type} [(i : I) → AddCommGroup (Bl i)]
+  [(i : I) → Module S (Bl i)] {ρl : Representation S G Al} {σl : (i : I) → Representation S (↥(P i)) (Bl i)}
+  {a : A →ₗ[ℤ] Al} {b : (i : I) → B i →ₗ[ℤ] Bl i} (fa : IsBaseChange S a) (fb : ∀ (i : I), IsBaseChange S (b i))
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) [IsLocalRing S]
+  (hp : ¬IsUnit ↑p) :
+  ∃ w U,
+    w ∈ MapLift.hom (MapInduce.blocks σ) ρ ∧
+      (∀ (x : MapInduce.Space σ), D.e.symm ((MapInduce.blockMap σ σp g ⋯) x) = f (w x)) ∧
+        ∀ (x : MapInduce.Space σ), U.e.symm ((MapInduce.changeBlocks σ σl b hb) x) = a (w x)
+'CommutingLifts.LieVertices.MapInduce.simultaneous_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.components_local {G I A Ap : Type} [Group G] [Fintype G] [Fintype I]
+  [AddCommGroup A] {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)]
+  [AddCommGroup Ap] [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)]
+  {ρ : Representation ℤ G A} {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i))
+  (D : Higher.Components ρp fun i => Norms.act (σp i))
+  (liftEach :
+    ∀ (i : I),
+      ∀ u ∈ MapLift.hom (σp i) (Norms.sub ρp (P i)),
+        ∃ v ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), u ((g i) x) = f (v x))
+  [Module.Free ℤ A] [Module.Finite ℤ A] [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] {S : Type}
+  [CommRing S] {Al : Type} [AddCommGroup Al] [Module S Al] {Bl : I → Type} [(i : I) → AddCommGroup (Bl i)]
+  [(i : I) → Module S (Bl i)] {ρl : Representation S G Al} {σl : (i : I) → Representation S (↥(P i)) (Bl i)}
+  {a : A →ₗ[ℤ] Al} {b : (i : I) → B i →ₗ[ℤ] Bl i} (fa : IsBaseChange S a) (fb : ∀ (i : I), IsBaseChange S (b i))
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) [IsLocalRing S]
+  (hp : ¬IsUnit ↑p) : Nonempty (Higher.Components ρl fun i => Norms.act (σl i))
+'CommutingLifts.LieVertices.MapInduce.components_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.copies_residue {G I A Ap : Type} [Group G] [Fintype G] [Fintype I] [AddCommGroup A]
+  {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup Ap]
+  [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)] {ρ : Representation ℤ G A}
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i)) {m : I → ℕ}
+  (D : Higher.InducedCopies ρp σp m)
+  (liftEach :
+    ∀ (i : I),
+      ∀ u ∈ MapLift.hom (σp i) (Norms.sub ρp (P i)),
+        ∃ v ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), u ((g i) x) = f (v x))
+  [Module.Free ℤ A] [Module.Finite ℤ A] [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] {Al : Type}
+  [AddCommGroup Al] [Module (Smith.Zp p) Al] {Bl : I → Type} [(i : I) → AddCommGroup (Bl i)]
+  [(i : I) → Module (Smith.Zp p) (Bl i)] {ρl : Representation (Smith.Zp p) G Al}
+  {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (Bl i)} (a : A →ₗ[ℤ] Al) (b : (i : I) → B i →ₗ[ℤ] Bl i)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (b i)]
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) :
+  ∃ U,
+    ∀ (y : Al) (j : (i : I) × Fin (m i)) (t : G),
+      ↑(D.e ((MapInduce.residue a f) y) j) t = (MapInduce.residue (b j.fst) (g j.fst)) (↑(U.e y j) t)
+'CommutingLifts.LieVertices.MapInduce.copies_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.copies_local {G I A Ap : Type} [Group G] [Fintype G] [Fintype I] [AddCommGroup A]
+  {P : I → Subgroup G} {B Bp : I → Type} [(i : I) → AddCommGroup (B i)] {p : ℕ} [Fact (Nat.Prime p)] [AddCommGroup Ap]
+  [Module (ZMod p) Ap] [(i : I) → AddCommGroup (Bp i)] [(i : I) → Module (ZMod p) (Bp i)] {ρ : Representation ℤ G A}
+  {σ : (i : I) → Representation ℤ (↥(P i)) (B i)} {ρp : Representation (ZMod p) G Ap}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (Bp i)} {f : A →ₗ[ℤ] Ap} {g : (i : I) → B i →ₗ[ℤ] Bp i}
+  (hf : MapLift.Change ρ ρp f) (hg : ∀ (i : I), MapLift.Change (σ i) (σp i) (g i)) {m : I → ℕ}
+  (D : Higher.InducedCopies ρp σp m)
+  (liftEach :
+    ∀ (i : I),
+      ∀ u ∈ MapLift.hom (σp i) (Norms.sub ρp (P i)),
+        ∃ v ∈ MapLift.hom (σ i) (Norms.sub ρ (P i)), ∀ (x : B i), u ((g i) x) = f (v x))
+  [Module.Free ℤ A] [Module.Finite ℤ A] [∀ (i : I), Module.Free ℤ (B i)] [∀ (i : I), Module.Finite ℤ (B i)] {S : Type}
+  [CommRing S] {Al : Type} [AddCommGroup Al] [Module S Al] {Bl : I → Type} [(i : I) → AddCommGroup (Bl i)]
+  [(i : I) → Module S (Bl i)] {ρl : Representation S G Al} {σl : (i : I) → Representation S (↥(P i)) (Bl i)}
+  {a : A →ₗ[ℤ] Al} {b : (i : I) → B i →ₗ[ℤ] Bl i} (fa : IsBaseChange S a) (fb : ∀ (i : I), IsBaseChange S (b i))
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((σl i) t) ((b i) x)) [IsLocalRing S]
+  (hp : ¬IsUnit ↑p) : Nonempty (Higher.InducedCopies ρl σl m)
+'CommutingLifts.LieVertices.MapInduce.copies_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.baseCopies {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {G I : Type}
+  [Group G] {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module R (C i)] [(i : I) → Module S (C i)]
+  [∀ (i : I), IsScalarTower R S (C i)] [Fintype G] [Fintype I] {A A' : Type} [AddCommGroup A] [Module R A]
+  [AddCommGroup A'] [Module R A'] [Module S A'] [IsScalarTower R S A'] {ρ : Representation R G A}
+  {ρ' : Representation S G A'} {σ : (i : I) → Representation R (↥(P i)) (B i)}
+  {τ : (i : I) → Representation S (↥(P i)) (C i)} {m : I → ℕ} (D : Higher.InducedCopies ρ σ m) {a : A →ₗ[R] A'}
+  {b : (i : I) → B i →ₗ[R] C i} (fa : IsBaseChange S a) (fb : ∀ (i : I), IsBaseChange S (b i))
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρ' t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) : Higher.InducedCopies ρ' τ m
+'CommutingLifts.LieVertices.MapInduce.baseCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.MapInduce.baseCopies_value {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {G I : Type}
+  [Group G] {P : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)] [(i : I) → Module R (B i)]
+  [(i : I) → AddCommGroup (C i)] [(i : I) → Module R (C i)] [(i : I) → Module S (C i)]
+  [∀ (i : I), IsScalarTower R S (C i)] [Fintype G] [Fintype I] {A A' : Type} [AddCommGroup A] [Module R A]
+  [AddCommGroup A'] [Module R A'] [Module S A'] [IsScalarTower R S A'] {ρ : Representation R G A}
+  {ρ' : Representation S G A'} {σ : (i : I) → Representation R (↥(P i)) (B i)}
+  {τ : (i : I) → Representation S (↥(P i)) (C i)} {m : I → ℕ} (D : Higher.InducedCopies ρ σ m) {a : A →ₗ[R] A'}
+  {b : (i : I) → B i →ₗ[R] C i} (fa : IsBaseChange S a) (fb : ∀ (i : I), IsBaseChange S (b i))
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρ' t) (a x))
+  (hb : ∀ (i : I) (t : ↥(P i)) (x : B i), (b i) (((σ i) t) x) = ((τ i) t) ((b i) x)) (x : A) (j : (i : I) × Fin (m i))
+  (t : G) : ↑((MapInduce.baseCopies D fa fb ha hb).e (a x) j) t = (b j.fst) (↑(D.e x j) t)
+'CommutingLifts.LieVertices.MapInduce.baseCopies_value' depends on axioms: [propext, Classical.choice, Quot.sound]

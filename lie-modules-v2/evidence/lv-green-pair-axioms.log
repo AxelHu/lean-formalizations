@@ -1,0 +1,113 @@
+CommutingLifts.LieVertices.Green.N {G : Type} [Group G] (P : Subgroup G) : Subgroup G
+'CommutingLifts.LieVertices.Green.N' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Green.E {G : Type} [Group G] (P : Subgroup G) : Subgroup ↥(Green.N P)
+'CommutingLifts.LieVertices.Green.E' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Green.identify {G : Type} [Group G] (P : Subgroup G) : ↥(Green.E P) ≃* ↥P
+'CommutingLifts.LieVertices.Green.identify' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Green.small_restrict {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] (P : Subgroup G)
+  {x : A} (h : CommutingLifts.LieVertices.Small P x) : CommutingLifts.LieVertices.Small (Green.E P) x
+'CommutingLifts.LieVertices.Green.small_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.small_extend {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] (P : Subgroup G)
+  [Fintype G] {x : A} (h : CommutingLifts.LieVertices.Small (Green.E P) x) : CommutingLifts.LieVertices.Small P x
+'CommutingLifts.LieVertices.Green.small_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.down {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] (P : Subgroup G) :
+  ↥(invariantRing (↥(Green.N P)) A) →+* ↥(invariantRing (↥P) A)
+'CommutingLifts.LieVertices.Green.down' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Green.normal {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] (P : Subgroup G)
+  [Fintype G] : ↥(invariantRing (↥(Green.N P)) A) →+* ↥(localRing P A)
+'CommutingLifts.LieVertices.Green.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.normal_restrict {G A : Type} [Group G] [Ring A] [MulSemiringAction G A]
+  (P : Subgroup G) [Fintype G] (x : ↥(invariantRing G A)) : (Green.normal P) ((restrict (Green.N P)) x) = (localize P) x
+'CommutingLifts.LieVertices.Green.normal_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.normal_zero {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] (P : Subgroup G)
+  [Fintype G] (x : ↥(invariantRing (↥(Green.N P)) A)) : (Green.normal P) x = 0 ↔ (localize (Green.E P)) x = 0
+'CommutingLifts.LieVertices.Green.normal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.inner {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] (P : Subgroup G)
+  (x : ↥(invariantRing (↥P) A)) : ↥(invariantRing (↥(Green.E P)) A)
+'CommutingLifts.LieVertices.Green.inner' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Green.down_transfer {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) (x : ↥(invariantRing (↥P) A)) :
+  (Green.down P) (transfer (Green.E P) (Green.inner P x)) = ∑ q, (conjugate (normalRep q)) x
+'CommutingLifts.LieVertices.Green.down_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.normal_transfer {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) (x : ↥(invariantRing (↥P) A)) :
+  ↑((Green.normal P) (transfer (Green.E P) (Green.inner P x))) = normalSum ((br P) x)
+'CommutingLifts.LieVertices.Green.normal_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.ambient_transfer {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) (x : ↥(invariantRing (↥P) A)) :
+  (Green.normal P) (transfer (Green.E P) (Green.inner P x)) = (localize P) (transfer P x)
+'CommutingLifts.LieVertices.Green.ambient_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.normal_inNorm {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) (z : ↥(localRing P A)) : InNorm z ↔ ∃ a, Traced (Green.E P) a ∧ (Green.normal P) a = z
+'CommutingLifts.LieVertices.Green.normal_inNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.vertex {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) [StablePowers A] {e : ↥(invariantRing (↥(Green.N P)) A)} (he : Primitive e) :
+  AtVertex (Green.E P) e ↔ (Green.normal P) e ≠ 0 ∧ InNorm ((Green.normal P) e)
+'CommutingLifts.LieVertices.Green.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.sandwich {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) {x : ↥(localRing P A)} (h : InNorm x) (u v : ↥(localRing P A)) : ∃ a, (Green.normal P) a = x * u * v
+'CommutingLifts.LieVertices.Green.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.primitive {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) [StablePowers A] {e : ↥(invariantRing (↥(Green.N P)) A)} (he : Primitive e)
+  (hv : AtVertex (Green.E P) e) : Primitive ((Green.normal P) e)
+'CommutingLifts.LieVertices.Green.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.same {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) [StablePowers A] {e f : ↥(invariantRing (↥(Green.N P)) A)} (he : Primitive e) (hf : Primitive f)
+  (hv : AtVertex (Green.E P) e) (hw : AtVertex (Green.E P) f) :
+  Same ((Green.normal P) e) ((Green.normal P) f) ↔ Same e f
+'CommutingLifts.LieVertices.Green.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.single {R S : Type} [Ring R] [Ring S] (φ : R →+* S) {e : R} {ι : Type} [Fintype ι]
+  (d : Actual.Decomposition e ι) (h : Primitive (φ e)) : ∃ i, φ (d.p i) = φ e ∧ ∀ (j : ι), φ (d.p j) ≠ 0 ↔ j = i
+'CommutingLifts.LieVertices.Green.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.restrict_single {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) [StablePowers A] {ι : Type} [Fintype ι] {e : ↥(invariantRing G A)} (he : Primitive e)
+  (hv : AtVertex P e) (d : Actual.Decomposition ((restrict (Green.N P)) e) ι) :
+  ∃ i,
+    (Green.normal P) (d.p i) = (localize P) e ∧
+      (∀ (j : ι), (Green.normal P) (d.p j) ≠ 0 ↔ j = i) ∧ ∀ (j : ι), AtVertex (Green.E P) (d.p j) ↔ j = i
+'CommutingLifts.LieVertices.Green.restrict_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.induce_single {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) [StablePowers A] {ι : Type} [Fintype ι] {f : ↥(invariantRing G A)} (h : Primitive ((localize P) f))
+  (hv : InNorm ((localize P) f)) (d : Actual.Decomposition f ι) :
+  ∃ i,
+    (localize P) (d.p i) = (localize P) f ∧
+      (∀ (j : ι), (localize P) (d.p j) ≠ 0 ↔ j = i) ∧ ∀ (j : ι), AtVertex P (d.p j) ↔ j = i
+'CommutingLifts.LieVertices.Green.induce_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.equivalent {R : Type} [Ring R] {e f : R} (he : Primitive e) (hf : IsIdempotentElem f)
+  (h : Same e f) : Primitive f
+'CommutingLifts.LieVertices.Green.equivalent' does not depend on any axioms
+CommutingLifts.LieVertices.Green.detects {R S : Type} [Ring R] [Ring S] (φ : R →+* S) {e : R} (he : IsIdempotentElem e)
+  (h : Primitive (φ e)) (detect : ∀ (x : R), Inside e x → IsIdempotentElem x → φ x = 0 → x = 0) : Primitive e
+'CommutingLifts.LieVertices.Green.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.in_norm {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) {x y : ↥(localRing P A)} (h : InNorm x) (hs : Same x y) (hy : IsIdempotentElem y) : InNorm y
+'CommutingLifts.LieVertices.Green.in_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Pair {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) (e : ↥(invariantRing G A)) (f : ↥(invariantRing (↥(Green.N P)) A)) (j : ↥(invariantRing G A)) : Prop
+'CommutingLifts.LieVertices.Green.Pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.pair {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] [Fintype G]
+  (P : Subgroup G) [StablePowers A] {e j : ↥(invariantRing G A)} {f : ↥(invariantRing (↥(Green.N P)) A)}
+  (he : Primitive e) (hv : AtVertex P e) (hf : IsIdempotentElem f)
+  (detect : ∀ (x : ↥(invariantRing (↥(Green.N P)) A)), Inside f x → IsIdempotentElem x → (Green.normal P) x = 0 → x = 0)
+  (match_N : Same ((localize P) e) ((Green.normal P) f)) (match_G : (localize P) j = (Green.normal P) f) :
+  Green.Pair P e f j
+'CommutingLifts.LieVertices.Green.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Detect {R S : Type} [Ring R] [Ring S] (φ : R →+* S) (e : R) : Prop
+'CommutingLifts.LieVertices.Green.Detect' does not depend on any axioms
+CommutingLifts.LieVertices.Green.Detect.below {R S : Type} [Ring R] [Ring S] (φ : R →+* S) {e u : R}
+  (h : Green.Detect φ e) (hi : Inside e u) : Green.Detect φ u
+'CommutingLifts.LieVertices.Green.Detect.below' does not depend on any axioms
+CommutingLifts.LieVertices.Green.eliminate {R S : Type} [Ring R] [Ring S] (φ : R →+* S) [StablePowers R] {e u : R}
+  (he : Primitive e) (hne : φ e ≠ 0) (hu : IsIdempotentElem u) (h : Green.Detect φ u) : Green.Detect φ (e + u)
+'CommutingLifts.LieVertices.Green.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.piece_idempotent {R : Type} [Ring R] {ι : Type} [Fintype ι] {e : R}
+  (d : Actual.Decomposition e ι) (s : Finset ι) : IsIdempotentElem (∑ i ∈ s, d.p i)
+'CommutingLifts.LieVertices.Green.piece_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.visible {R S : Type} [Ring R] [Ring S] (φ : R →+* S) {ι : Type} [Fintype ι] {e : R}
+  [StablePowers R] (d : Actual.Decomposition e ι) (hn : ∀ (i : ι), φ (d.p i) ≠ 0) : Green.Detect φ e
+'CommutingLifts.LieVertices.Green.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.at_normalizer {ι : Type} [Fintype ι] {G A : Type} [Group G] [Ring A]
+  [MulSemiringAction G A] [StablePowers A] [Fintype G] (P : Subgroup G) {f : ↥(invariantRing (↥(Green.N P)) A)}
+  {b : ↥(invariantRing (↥P) A)} (hb : Inside b ((Green.down P) f)) (d : Actual.Decomposition b ι)
+  (hn : ∀ (i : ι), (br P) (d.p i) ≠ 0) : Green.Detect (Green.normal P) f
+'CommutingLifts.LieVertices.Green.at_normalizer' depends on axioms: [propext, Classical.choice, Quot.sound]

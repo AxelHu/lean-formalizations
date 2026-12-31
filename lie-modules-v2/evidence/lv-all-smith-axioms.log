@@ -1,0 +1,26 @@
+CommutingLifts.LieVertices.Euler.reduced_at {n : ℕ} (p : ℕ) [Fact (Nat.Prime p)] (hn : 1 ≤ n) : Smith.ReducedAt p n
+'CommutingLifts.LieVertices.Euler.reduced_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.reduced {n : ℕ} (hn : 1 ≤ n) : Smith.ReducedNorms n
+'CommutingLifts.LieVertices.Euler.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.local_norm {n : ℕ} (p : ℕ) [Fact (Nat.Prime p)] (hn : 1 ≤ n)
+  (P : Subgroup (Dynkin.Sn n)) (gp : IsPGroup p ↥P) :
+  Norms.fixed (Norms.sub (Smith.lieRep (Smith.Zp p) n) P) ≤
+    LinearMap.range (Norms.sub (Smith.lieRep (Smith.Zp p) n) P).norm
+'CommutingLifts.LieVertices.Euler.local_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.smith {n : ℕ} (hn : 1 ≤ n) :
+  (∀ (H : Subgroup (Dynkin.Sn n)),
+      Norms.fixed (Norms.sub (Smith.lieRep ℤ n) H) = LinearMap.range (Norms.sub (Smith.lieRep ℤ n) H).norm) ∧
+    (∀ (X : Type) [Fintype X] [inst : MulAction (Dynkin.Sn n) X] (u : Smith.Side),
+        Smith.Saturated
+          (LinearMap.range ((Smith.operator u (Smith.Signs.plain (Dynkin.Sn n) X) ℤ) (Smith.element ℤ n)))) ∧
+      ∀ (X : Type) [Fintype X] [inst : MulAction (Dynkin.Sn n) X] (u : Smith.Side) (s : Smith.Signs (Dynkin.Sn n) X)
+        {ι : Type} [Fintype ι] {r : ℕ}
+        (b : Module.Basis.SmithNormalForm (LinearMap.range ((Smith.operator u s ℤ) (Smith.element ℤ n))) ι r),
+        Smith.Profile u s (Smith.element ℤ n) b
+'CommutingLifts.LieVertices.Euler.smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.rankperm {n p : ℕ} [Fact (Nat.Prime p)] (hn : 1 ≤ n) (H : Subgroup (Dynkin.Sn n))
+  {U : Type} [AddCommGroup U] [Module (Smith.Zp p) U] (σ : Representation (Smith.Zp p) (↥H) U)
+  (hb : Smith.PPermutation p σ) :
+  Smith.Factors (Norms.sub (Smith.lieRep (Smith.Zp p) n) H) σ ∧
+    Smith.Factors σ (Norms.sub (Smith.lieRep (Smith.Zp p) n) H)
+'CommutingLifts.LieVertices.Euler.rankperm' depends on axioms: [propext, Classical.choice, Quot.sound]

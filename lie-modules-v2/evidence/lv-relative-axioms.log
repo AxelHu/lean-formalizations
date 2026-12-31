@@ -1,0 +1,87 @@
+CommutingLifts.LieVertices.Steinberg.projective_norm {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {P : Subgroup G} (grp : IsPGroup p ↥P) [Nontrivial M] (h : Module.Projective (MonoidAlgebra K G) M) :
+  ∃ v, ∑ g, ((Actual.act K G M) ↑g) v ≠ 0
+'CommutingLifts.LieVertices.Steinberg.projective_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Steinberg.norm_in_ambient {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] {P : Subgroup G} (grp : IsPGroup p ↥P) (U : Submodule (MonoidAlgebra K G) M) [Nontrivial ↥U]
+  (h : Module.Projective (MonoidAlgebra K G) ↥U) : ∃ x, ∑ g, ((Actual.act K G M) ↑g) x ≠ 0
+'CommutingLifts.LieVertices.Steinberg.norm_in_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Beyond.NormImage {W B : Type} [Group W] [Ring B] [MulSemiringAction W B] [Fintype W]
+  (U : Subgroup W) (b : B) : Prop
+'CommutingLifts.LieVertices.Beyond.NormImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Beyond.orbit_norm {W X B : Type} [Group W] [Ring B] [MulSemiringAction W B] [Fintype W]
+  (U : Subgroup W) [Fintype X] [MulAction W X] {w : X → B} (hw : Family (↥U) w) (x : X)
+  (hx : Beyond.NormImage (Subgroup.map U.subtype (MulAction.stabilizer (↥U) x)) (w x)) : Beyond.NormImage U (∑ z, w ↑z)
+'CommutingLifts.LieVertices.Beyond.orbit_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Beyond.sum_norm {W X B : Type} [Group W] [Ring B] [MulSemiringAction W B] [Fintype W]
+  (U : Subgroup W) [Fintype X] [MulAction W X] {w : X → B} (hw : Family (↥U) w)
+  (hz : ∀ x ∈ MulAction.fixedPoints (↥U) X, w x = 0)
+  (hx :
+    ∀ (x : X),
+      Subgroup.map U.subtype (MulAction.stabilizer (↥U) x) < U →
+        Beyond.NormImage (Subgroup.map U.subtype (MulAction.stabilizer (↥U) x)) (w x)) :
+  Beyond.NormImage U (∑ x, w x)
+'CommutingLifts.LieVertices.Beyond.sum_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Beyond.above {G : Type} [Group G] {P : Subgroup G} (U : Subgroup (Actual.Weyl P))
+  (h : U ≠ ⊥) : P < Beyond.pre U
+'CommutingLifts.LieVertices.Beyond.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Beyond.pre_pgroup {G : Type} [Group G] {P : Subgroup G} (U : Subgroup (Actual.Weyl P))
+  {p : ℕ} (hp : IsPGroup p ↥P) (hu : IsPGroup p ↥U) : IsPGroup p ↥(Beyond.pre U)
+'CommutingLifts.LieVertices.Beyond.pre_pgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Beyond.br_kept {G X A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] (U : Subgroup (Actual.Weyl P)) [MulAction G X] [Fintype X] {w : X → A} (hw : Family (↥(Beyond.pre U)) w)
+  (x : ↥(invariantRing (↥P) A)) (eq : ∑ i, w i = ↑x) : (br P) x = ∑ i, (br P) (Beyond.kept U hw i)
+'CommutingLifts.LieVertices.Beyond.br_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Beyond.equivariant {G X A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] (U : Subgroup (Actual.Weyl P)) [MulAction G X] {w : X → A} (hw : Family (↥(Beyond.pre U)) w) {C : Type}
+  [Ring C] [MulSemiringAction (Actual.Weyl P) C] (φ : Brauer P A →+* C)
+  (hφ : ∀ (g : ↥(NormGroup P)) (z : Brauer P A), φ ((normalAct g) z) = (Actual.toWeyl P) g • φ z) :
+  Family ↥U fun i => φ ((br P) (Beyond.kept U hw i))
+'CommutingLifts.LieVertices.Beyond.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Beyond.stabilized {G X A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  (U : Subgroup (Actual.Weyl P)) [MulAction G X] {w : X → A} (hw : Family (↥(Beyond.pre U)) w)
+  (i : ↑(MulAction.fixedPoints (↥P) X)) (g : ↥(Beyond.pre (Subgroup.map U.subtype (MulAction.stabilizer (↥U) i)))) :
+  ↑g • w ↑i = w ↑i
+'CommutingLifts.LieVertices.Beyond.stabilized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Beyond.by_stabilizers {G A : Type} [Group G] [Ring A] [MulSemiringAction G A]
+  {P : Subgroup G} [Fintype G] [Fintype (Actual.Weyl P)] (U : Subgroup (Actual.Weyl P)) {C : Type} [Ring C]
+  [MulSemiringAction (Actual.Weyl P) C] (φ : Brauer P A →+* C)
+  (hφ : ∀ (g : ↥(NormGroup P)) (z : Brauer P A), φ ((normalAct g) z) = (Actual.toWeyl P) g • φ z)
+  (empty : ∀ V ≤ U, V ≠ ⊥ → Subsingleton (Brauer (Beyond.pre V) A)) (x : ↥(invariantRing (↥P) A))
+  (hx : ∀ (g : ↥(Beyond.pre U)), ↑g • ↑x = ↑x) : Beyond.NormImage U (φ ((br P) x))
+'CommutingLifts.LieVertices.Beyond.by_stabilizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Beyond.identity {K G M Y : Type} [Group G] [Fintype G] [Field K] {P : Subgroup G}
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y]
+  [Fintype (Actual.Weyl P)] (c : Actual.Model K P M Y) (U : Subgroup (Actual.Weyl P))
+  (h : ∀ V ≤ U, V ≠ ⊥ → Subsingleton (Brauer (Beyond.pre V) (Module.End K M))) : Beyond.NormImage U 1
+'CommutingLifts.LieVertices.Beyond.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Beyond.active {K G M Y : Type} [Group G] [Fintype G] [Field K] {P : Subgroup G}
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y]
+  [Fintype (Actual.Weyl P)] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [Nontrivial Y] (c : Actual.Model K P M Y)
+  (U : Subgroup (Actual.Weyl P)) (grp : IsPGroup p ↥U)
+  (h : ∀ V ≤ U, V ≠ ⊥ → Subsingleton (Brauer (Beyond.pre V) (Module.End K M))) :
+  ∃ y, ∑ g, ((Actual.act K (Actual.Weyl P) Y) ↑g) y ≠ 0
+'CommutingLifts.LieVertices.Beyond.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.no_larger {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} (a : Dynkin.Letter n)
+  (U : Subgroup (Actual.Weyl P)) (triv : U ≤ (Flags.Partition.Normal.onSlots P).ker) (ne : U ≠ ⊥) :
+  ¬Flags.Partition.Supported (Beyond.pre U) (Dynkin.Letter n) p
+'CommutingLifts.LieVertices.Flags.Partition.Normal.no_larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.transfer_kernel {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) (K : Type) [Field K] [CharP K p] [Fintype (Actual.Weyl P)] (hn : 1 ≤ n)
+  (U : Subgroup (Actual.Weyl P)) (triv : U ≤ (Flags.Partition.Normal.onSlots P).ker) (hu : IsPGroup p ↥U) :
+  Beyond.NormImage U 1
+'CommutingLifts.LieVertices.Flags.Partition.Normal.transfer_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.active_kernel {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K]
+  [CharP K p] [Fintype (Actual.Weyl P)] (hn : 1 ≤ n) (U : Subgroup (Actual.Weyl P))
+  (triv : U ≤ (Flags.Partition.Normal.onSlots P).ker) (hu : IsPGroup p ↥U) :
+  ∃ x, ∑ g, ((Flags.Partition.localRep K grp) ↑g) x ≠ 0
+'CommutingLifts.LieVertices.Flags.Partition.Normal.active_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

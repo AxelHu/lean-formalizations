@@ -1,0 +1,78 @@
+CommutingLifts.LieVertices.Actual.Model.lower {K G M H ι : Type} [Field K] [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι]
+  [Group H] (q : Fibre.Section (Actual.Weyl P) H) (w : MonoidAlgebra K H)
+  (c : Actual.Model K P M ↥(MonoidAlgebra K (Actual.Weyl P) ∙ (Fibre.Section.up K q) w)) (d : Actual.Parts K G M ι)
+  (i : ι) : Submodule (MonoidAlgebra K H) ↥(MonoidAlgebra K H ∙ w)
+'CommutingLifts.LieVertices.Actual.Model.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Model.lower_eq {K G M H ι : Type} [Field K] [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι]
+  [Group H] [Fintype H] [Fintype (Actual.Weyl P)] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (q : Fibre.Section (Actual.Weyl P) H) (hq : q.Elementary p) (w : MonoidAlgebra K H)
+  (c : Actual.Model K P M ↥(MonoidAlgebra K (Actual.Weyl P) ∙ (Fibre.Section.up K q) w)) (d : Actual.Parts K G M ι)
+  {κ : ι → Type} [(i : ι) → Fintype (κ i)] (s : (i : ι) → Actual.Decomposition ((localize P) (d.p i)) (κ i))
+  [StablePowers (Module.End K M)] (x : (Actual.Model.small q hq w c d s).Projects) :
+  (Actual.Model.small q hq w c d s).summand ↑x = Actual.Model.lower q w c d ↑((Actual.Model.descent q hq w c d s) x)
+'CommutingLifts.LieVertices.Actual.Model.lower_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Model.lower_projective {K G M H ι : Type} [Field K] [Group G] [Fintype G]
+  {P : Subgroup G} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M]
+  [Fintype ι] [Group H] [Fintype H] [Fintype (Actual.Weyl P)] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (q : Fibre.Section (Actual.Weyl P) H) (hq : q.Elementary p) (w : MonoidAlgebra K H)
+  (c : Actual.Model K P M ↥(MonoidAlgebra K (Actual.Weyl P) ∙ (Fibre.Section.up K q) w)) (d : Actual.Parts K G M ι)
+  [StablePowers (Module.End K M)] (x : d.Occurs P) :
+  Module.Projective (MonoidAlgebra K H) ↥(Actual.Model.lower q w c d ↑x)
+'CommutingLifts.LieVertices.Actual.Model.lower_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Model.lower_indecomp {K G M H ι : Type} [Field K] [Group G] [Fintype G]
+  {P : Subgroup G} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M]
+  [Fintype ι] [Group H] [Fintype (Actual.Weyl P)] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (q : Fibre.Section (Actual.Weyl P) H) (hq : q.Elementary p) (w : MonoidAlgebra K H)
+  (c : Actual.Model K P M ↥(MonoidAlgebra K (Actual.Weyl P) ∙ (Fibre.Section.up K q) w)) (d : Actual.Parts K G M ι)
+  [StablePowers (Module.End K M)] (x : d.Occurs P) :
+  Actual.Indecomposable (MonoidAlgebra K H) ↥(Actual.Model.lower q w c d ↑x)
+'CommutingLifts.LieVertices.Actual.Model.lower_indecomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Model.label_count {K G M H ι : Type} [Field K] [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι]
+  [Group H] [Fintype H] [Fintype (Actual.Weyl P)] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (q : Fibre.Section (Actual.Weyl P) H) (hq : q.Elementary p) (w : MonoidAlgebra K H)
+  (c : Actual.Model K P M ↥(MonoidAlgebra K (Actual.Weyl P) ∙ (Fibre.Section.up K q) w)) (d : Actual.Parts K G M ι)
+  {κ : ι → Type} [(i : ι) → Fintype (κ i)] (s : (i : ι) → Actual.Decomposition ((localize P) (d.p i)) (κ i))
+  [StablePowers (Module.End K M)] (T : Type) [AddCommGroup T] [Module (MonoidAlgebra K H) T]
+  [Module.Projective (MonoidAlgebra K H) T] :
+  (Actual.Model.small q hq w c d s).Copies T ≃ Actual.Model.Labeled q w c d T
+'CommutingLifts.LieVertices.Actual.Model.label_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Model.reduced_rank {K G M H ι : Type} [Field K] [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype ι]
+  [Group H] [Fintype H] [Fintype (Actual.Weyl P)] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (q : Fibre.Section (Actual.Weyl P) H) (hq : q.Elementary p) (w : MonoidAlgebra K H)
+  (c : Actual.Model K P M ↥(MonoidAlgebra K (Actual.Weyl P) ∙ (Fibre.Section.up K q) w)) (d : Actual.Parts K G M ι)
+  (T : Type) [AddCommGroup T] [Module (MonoidAlgebra K H) T] [FiniteDimensional K M] [Module K T]
+  [IsScalarTower K (MonoidAlgebra K H) T] {D : Type} [AddCommGroup D] [Module K D] [Module (MonoidAlgebra K H) D]
+  [IsScalarTower K (MonoidAlgebra K H) D] [IsSimpleModule (MonoidAlgebra K H) D] {f : T →ₗ[MonoidAlgebra K H] D}
+  (hf : Actual.Head.Cover f) (split : ∀ (h : Module.End (MonoidAlgebra K H) D), ∃ a, ∀ (y : D), h y = a • y) :
+  Fintype.card (Actual.Model.Labeled q w c d T) = Module.finrank K ↥(LinearMap.range ((Algebra.lsmul K K D) w))
+'CommutingLifts.LieVertices.Actual.Model.reduced_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.pair_label {n m : ℕ} {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n}
+  (F : Word.Frame P z m) {K ι : Type} [Field K] [CharP K 2] [Fintype ι]
+  (d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (i : ι) : Submodule (Dynkin.GroupRing K m) ↥(Dynkin.lie K m)
+'CommutingLifts.LieVertices.Word.Frame.pair_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.at_pair {n m : ℕ} {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n}
+  (F : Word.Frame P z m) {K ι : Type} [Field K] [CharP K 2] [Fintype ι]
+  (d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (i : d.Occurs P) :
+  Actual.Indecomposable (Dynkin.GroupRing K m) ↥(F.pair_label d ↑i) ∧
+    Module.Projective (Dynkin.GroupRing K m) ↥(F.pair_label d ↑i)
+'CommutingLifts.LieVertices.Word.Frame.at_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.pair_rank {n m : ℕ} {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n}
+  (F : Word.Frame P z m) {K ι : Type} [Field K] [CharP K 2] [Fintype ι]
+  (d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) {T D : Type} [AddCommGroup T] [Module K T]
+  [Module (Dynkin.GroupRing K m) T] [IsScalarTower K (Dynkin.GroupRing K m) T] [AddCommGroup D] [Module K D]
+  [Module (Dynkin.GroupRing K m) D] [IsScalarTower K (Dynkin.GroupRing K m) D] [IsSimpleModule (Dynkin.GroupRing K m) D]
+  {f : T →ₗ[Dynkin.GroupRing K m] D} (hf : Actual.Head.Cover f)
+  (split : ∀ (h : Module.End (Dynkin.GroupRing K m) D), ∃ a, ∀ (y : D), h y = a • y) :
+  Fintype.card { i // Nonempty (↥(F.pair_label d ↑i) ≃ₗ[Dynkin.GroupRing K m] T) } =
+    Module.finrank K ↥(LinearMap.range ((Algebra.lsmul K K D) (Dynkin.omegaElement K m)))
+'CommutingLifts.LieVertices.Word.Frame.pair_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.pair_label_iff {n m : ℕ} {P : Subgroup (Dynkin.Sn n)} {z : Dynkin.Sn n}
+  (F : Word.Frame P z m) {K ι : Type} [Field K] [CharP K 2] [Fintype ι]
+  (d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (i j : d.Occurs P) :
+  Nonempty (↥(F.pair_label d ↑i) ≃ₗ[Dynkin.GroupRing K m] ↥(F.pair_label d ↑j)) ↔
+    Nonempty (↥(d.summand ↑i) ≃ₗ[Dynkin.GroupRing K n] ↥(d.summand ↑j))
+'CommutingLifts.LieVertices.Word.Frame.pair_label_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,28 @@
+affine rank=1 p=2 character=(0,) H^1..H^7 1 0 1 0 1 0 1
+affine rank=1 p=2 character=(1,) H^1..H^7 0 1 0 1 0 1 0
+affine rank=2 p=2 character=(0, 0) H^1..H^7 2 1 3 2 4 3 5
+affine rank=2 p=2 character=(1, 0) H^1..H^7 1 2 2 3 3 4 4
+affine rank=3 p=2 character=(0, 0, 0) H^1..H^4 8 6 15 14
+affine rank=3 p=2 character=(1, 0, 0) H^1..H^4 5 9 12 17
+affine rank=1 p=3 character=(0,) H^1..H^7 1 0 1 0 1 0 1
+affine rank=1 p=3 character=(1,) H^1..H^7 0+0 0+1 0+0 0+1 0+0 0+1 0+0
+affine rank=2 p=3 character=(0, 0) H^1..H^6 3 1 4 2 5 3
+affine rank=2 p=3 character=(1, 0) H^1..H^6 1+0 0+3 1+1 0+4 1+2 0+5
+affine rank=1 p=5 character=(0,) H^1..H^7 1 0 1 0 1 0 1
+affine rank=1 p=5 character=(1,) H^1..H^7 0+0 0+1 0+0 0+1 0+0 0+1 0+0
+Lie(4) gens=[(1, 0, 3, 2), (2, 3, 0, 1)] p=2 character=(0, 0) H^1..H^6 4 2 6 4 8 6
+Lie(4) gens=[(1, 0, 3, 2), (2, 3, 0, 1)] p=2 character=(0, 1) H^1..H^6 2 4 4 6 6 8
+Lie(4) gens=[(1, 0, 3, 2), (2, 3, 0, 1)] p=2 character=(1, 0) H^1..H^6 2 4 4 6 6 8
+Lie(4) gens=[(1, 0, 3, 2), (2, 3, 0, 1)] p=2 character=(1, 1) H^1..H^6 2 4 4 6 6 8
+Lie(4) gens=[(1, 0, 2, 3), (0, 1, 3, 2)] p=2 character=(0, 0) H^1..H^6 1 0 1 0 1 0
+Lie(4) gens=[(1, 0, 2, 3), (0, 1, 3, 2)] p=2 character=(0, 1) H^1..H^6 0 1 0 1 0 1
+Lie(4) gens=[(1, 0, 2, 3), (0, 1, 3, 2)] p=2 character=(1, 0) H^1..H^6 0 1 0 1 0 1
+Lie(4) gens=[(1, 0, 2, 3), (0, 1, 3, 2)] p=2 character=(1, 1) H^1..H^6 1 0 1 0 1 0
+Lie(6) gens=[(1, 0, 3, 2, 5, 4), (2, 3, 0, 1, 4, 5)] p=2 character=(0, 0) H^1..H^2 8 0
+Lie(6) gens=[(1, 0, 3, 2, 5, 4), (2, 3, 0, 1, 4, 5)] p=2 character=(0, 1) H^1..H^2 4 4
+Lie(6) gens=[(1, 0, 3, 2, 5, 4), (2, 3, 0, 1, 4, 5)] p=2 character=(1, 0) H^1..H^2 0 8
+Lie(6) gens=[(1, 0, 3, 2, 5, 4), (2, 3, 0, 1, 4, 5)] p=2 character=(1, 1) H^1..H^2 4 4
+Lie(6) gens=[(1, 2, 0, 3, 4, 5), (0, 1, 2, 4, 5, 3)] p=3 character=(0, 0) H^1..H^1 2
+Lie(6) gens=[(1, 2, 0, 3, 4, 5), (0, 1, 2, 4, 5, 3)] p=3 character=(1, 0) H^1..H^1 0+0
+Lie(6) gens=[(1, 2, 0, 3, 4, 5), (0, 1, 2, 4, 5, 3)] p=3 character=(1, 1) H^1..H^1 1+0
+verified 135 cohomology groups

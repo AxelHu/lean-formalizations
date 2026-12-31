@@ -1,0 +1,320 @@
+CommutingLifts.LieVertices.Green.Double {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  (D : Matrix Z Z K) (d : Matrix X X K) (e : Matrix Y Y K) : Type
+'CommutingLifts.LieVertices.Green.Double' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.split {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K} (a : Green.Double D d e) : (Z → K) ≃ₗ[K] (X → K) × (Y → K)
+'CommutingLifts.LieVertices.Green.Double.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.diagonal {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] [DecidableEq Z] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K}
+  (a : Green.Double D d e) {A : Matrix Z Z K} {b : Matrix X X K} {c : Matrix Y Y K}
+  (h : ∀ (i j : X ⊕ Y), A (a.key i) (a.key j) = Box.blocks b c i j) (v : Z → K) :
+  a.split ((FlagAction.lin A) v) = ((FlagAction.lin b) (a.split v).1, (FlagAction.lin c) (a.split v).2)
+'CommutingLifts.LieVertices.Green.Double.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.diff {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] [DecidableEq Z] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K}
+  (a : Green.Double D d e) (v : Z → K) :
+  a.split ((FlagAction.lin D) v) = ((FlagAction.lin d) (a.split v).1, (FlagAction.lin e) (a.split v).2)
+'CommutingLifts.LieVertices.Green.Double.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.closed {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] [DecidableEq Z] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K}
+  (a : Green.Double D d e) {v : Z → K} :
+  (FlagAction.lin D) v = 0 ↔ (FlagAction.lin d) (a.split v).1 = 0 ∧ (FlagAction.lin e) (a.split v).2 = 0
+'CommutingLifts.LieVertices.Green.Double.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.retractAt {X K : Type} [Field K] [Fintype X] [DecidableEq X] {d : Matrix X X K}
+  (h : d * d = 0) : Differential.Retraction (FlagAction.lin d)
+'CommutingLifts.LieVertices.Green.retractAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.both {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K} (a : Green.Double D d e) :
+  (Z → K) →ₗ[K] Differential.Homology (FlagAction.lin d) × Differential.Homology (FlagAction.lin e)
+'CommutingLifts.LieVertices.Green.Double.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.both_apply {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K} (a : Green.Double D d e)
+  (v : Z → K) : a.both v = ((Green.retractAt ⋯).π (a.split v).1, (Green.retractAt ⋯).π (a.split v).2)
+'CommutingLifts.LieVertices.Green.Double.both_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.both_kill {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] [DecidableEq Z] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K}
+  (a : Green.Double D d e) (v : Z → K) : a.both ((FlagAction.lin D) v) = 0
+'CommutingLifts.LieVertices.Green.Double.both_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.both_inj {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] [DecidableEq Z] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K}
+  (a : Green.Double D d e) : Function.Injective ⇑(a.both ∘ₗ (Green.retractAt ⋯).ι)
+'CommutingLifts.LieVertices.Green.Double.both_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.both_surj {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] [DecidableEq Z] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K}
+  (a : Green.Double D d e) : Function.Surjective ⇑(a.both ∘ₗ (Green.retractAt ⋯).ι)
+'CommutingLifts.LieVertices.Green.Double.both_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.iso {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] [DecidableEq Z] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K}
+  (a : Green.Double D d e) :
+  Differential.Homology (FlagAction.lin D) ≃ₗ[K]
+    Differential.Homology (FlagAction.lin d) × Differential.Homology (FlagAction.lin e)
+'CommutingLifts.LieVertices.Green.Double.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.iso_apply {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] [DecidableEq Z] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K}
+  (a : Green.Double D d e) {v : Z → K} (h : (FlagAction.lin D) v = 0) :
+  a.iso ((Green.retractAt ⋯).π v) = ((Green.retractAt ⋯).π (a.split v).1, (Green.retractAt ⋯).π (a.split v).2)
+'CommutingLifts.LieVertices.Green.Double.iso_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.read_class {X K : Type} [Field K] [Fintype X] [DecidableEq X] {d : Matrix X X K}
+  {M : Type} [AddCommGroup M] [Module K M] (sq : d * d = 0) (f : Differential.Homology (FlagAction.lin d) ≃ₗ[K] M)
+  (x : ↥(Differential.cycles d)) {v : X → K} (h : (FlagAction.lin d) v = 0) :
+  ((FlagAction.read sq f) x) (f ((Green.retractAt sq).π v)) = f ((Green.retractAt sq).π ((FlagAction.lin ↑x) v))
+'CommutingLifts.LieVertices.Green.read_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.read_change {X K : Type} [Field K] [Fintype X] [DecidableEq X] {d : Matrix X X K}
+  {M N : Type} [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N] (sq : d * d = 0)
+  (f : Differential.Homology (FlagAction.lin d) ≃ₗ[K] M) (g : M ≃ₗ[K] N) (x : ↥(Differential.cycles d)) (v : M) :
+  ((FlagAction.read sq (f ≪≫ₗ g)) x) (g v) = g (((FlagAction.read sq f) x) v)
+'CommutingLifts.LieVertices.Green.read_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.pair {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] [DecidableEq Z] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K} {M N : Type}
+  [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N] (a : Green.Double D d e)
+  (f : Differential.Homology (FlagAction.lin d) ≃ₗ[K] M) (g : Differential.Homology (FlagAction.lin e) ≃ₗ[K] N) :
+  Differential.Homology (FlagAction.lin D) ≃ₗ[K] M × N
+'CommutingLifts.LieVertices.Green.Double.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.pair_mk {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] [DecidableEq Z] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K} {M N : Type}
+  [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N] (a : Green.Double D d e)
+  (f : Differential.Homology (FlagAction.lin d) ≃ₗ[K] M) (g : Differential.Homology (FlagAction.lin e) ≃ₗ[K] N)
+  {v : Z → K} (h : (FlagAction.lin D) v = 0) :
+  (a.pair f g) ((Green.retractAt ⋯).π v) =
+    (f ((Green.retractAt ⋯).π (a.split v).1), g ((Green.retractAt ⋯).π (a.split v).2))
+'CommutingLifts.LieVertices.Green.Double.pair_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.read_pair {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] [DecidableEq Z] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K} {M N : Type}
+  [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N] (a : Green.Double D d e)
+  (f : Differential.Homology (FlagAction.lin d) ≃ₗ[K] M) (g : Differential.Homology (FlagAction.lin e) ≃ₗ[K] N)
+  (x : ↥(Differential.cycles d)) (y : ↥(Differential.cycles e)) (z : ↥(Differential.cycles D))
+  (h : ∀ (i j : X ⊕ Y), ↑z (a.key i) (a.key j) = Box.blocks (↑x) (↑y) i j) (v : M × N) :
+  ((FlagAction.read ⋯ (a.pair f g)) z) v = (((FlagAction.read ⋯ f) x) v.1, ((FlagAction.read ⋯ g) y) v.2)
+'CommutingLifts.LieVertices.Green.Double.read_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.perm_pair {X Y Z K : Type} [Field K] [DecidableEq X] [DecidableEq Y] [DecidableEq Z]
+  (q : X ⊕ Y ≃ Z) (u : Equiv.Perm X) (v : Equiv.Perm Y) (w : Equiv.Perm Z)
+  (h₁ : ∀ (x : X), w (q (Sum.inl x)) = q (Sum.inl (u x))) (h₂ : ∀ (y : Y), w (q (Sum.inr y)) = q (Sum.inr (v y)))
+  (i j : X ⊕ Y) : FlagAction.perm K w (q i) (q j) = Box.blocks (FlagAction.perm K u) (FlagAction.perm K v) i j
+'CommutingLifts.LieVertices.Green.perm_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.blockCycle {X Y K : Type} [Field K] [Fintype X] [Fintype Y] [DecidableEq X]
+  [DecidableEq Y] {d : Matrix X X K} {e : Matrix Y Y K} (x : ↥(Differential.cycles d)) (y : ↥(Differential.cycles e)) :
+  ↥(Differential.cycles (Box.blocks d e))
+'CommutingLifts.LieVertices.Green.blockCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.big {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K] [Fintype X]
+  [Fintype Y] (a : Box.System G K X) (b : Box.System G K Y) : Green.Double (a.sum b).d a.d b.d
+'CommutingLifts.LieVertices.Green.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.small {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K] [Fintype X]
+  [Fintype Y] [DecidableEq X] [DecidableEq Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G}
+  (gp : IsPGroup p ↥P) (a : Box.System G K X) (b : Box.System G K Y) :
+  Green.Double (FlagAction.restriction P (a.sum b).d) (FlagAction.restriction P a.d) (FlagAction.restriction P b.d)
+'CommutingLifts.LieVertices.Green.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.big_move {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] (a : Box.System G K X) (b : Box.System G K Y) {M N : Type}
+  [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N] (f : a.H ≃ₗ[K] M) (g : b.H ≃ₗ[K] N) (s : G) (v : M × N) :
+  ((FlagAction.read ⋯ ((Green.big a b).pair f g)) (FlagAction.cyclePerm (MulAction.toPerm s) ⋯)) v =
+    (((FlagAction.read ⋯ f) (FlagAction.cyclePerm (MulAction.toPerm s) ⋯)) v.1,
+      ((FlagAction.read ⋯ g) (FlagAction.cyclePerm (MulAction.toPerm s) ⋯)) v.2)
+'CommutingLifts.LieVertices.Green.big_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.small_move {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G}
+  (gp : IsPGroup p ↥P) (a : Box.System G K X) (b : Box.System G K Y) {M N : Type} [AddCommGroup M] [Module K M]
+  [AddCommGroup N] [Module K N] (f : Differential.Homology (FlagAction.lin (FlagAction.restriction P a.d)) ≃ₗ[K] M)
+  (g : Differential.Homology (FlagAction.lin (FlagAction.restriction P b.d)) ≃ₗ[K] N) (s : ↥(NormGroup P)) (v : M × N) :
+  ((FlagAction.read ⋯ ((Green.small gp a b).pair f g)) (FlagAction.cyclePerm (FlagAction.localPerm (X ⊕ Y) s) ⋯)) v =
+    (((FlagAction.read ⋯ f) (FlagAction.cyclePerm (FlagAction.localPerm X s) ⋯)) v.1,
+      ((FlagAction.read ⋯ g) (FlagAction.cyclePerm (FlagAction.localPerm Y s) ⋯)) v.2)
+'CommutingLifts.LieVertices.Green.small_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.look {G K : Type} [Group G] [Field K] {P : Subgroup G} {M S : Type} [AddCommGroup M]
+  [Module K M] [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] :
+  Green.Ambient K G M P S ≃ₗ[K] M × ↥(Actual.indSpace K P S)
+'CommutingLifts.LieVertices.Green.look' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.world {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K] [Fintype X]
+  [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} (a : Box.System G K X) (b : Box.System G K Y)
+  {M S : Type} [AddCommGroup M] [Module K M] [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S]
+  [IsScalarTower K (MonoidAlgebra K ↥P) S] (f : a.H ≃ₗ[K] M) (g : b.H ≃ₗ[K] ↥(Actual.indSpace K P S)) :
+  (a.sum b).H ≃ₗ[K] Green.Ambient K G M P S
+'CommutingLifts.LieVertices.Green.world' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.point {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K] [Fintype X]
+  [Fintype Y] [DecidableEq X] [DecidableEq Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G}
+  (gp : IsPGroup p ↥P) (a : Box.System G K X) (b : Box.System G K Y) {U : Type} [AddCommGroup U] [Module K U]
+  (l : Differential.Homology (FlagAction.lin (FlagAction.restriction P a.d)) ≃ₗ[K] U)
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction P b.d)) ≃ₗ[K] Actual.Weyl P → K) :
+  Differential.Homology (FlagAction.lin (FlagAction.restriction P (a.sum b).d)) ≃ₗ[K] Green.Room K (Actual.Weyl P) U
+'CommutingLifts.LieVertices.Green.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.world_change {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} (a : Box.System G K X) (b : Box.System G K Y)
+  {M S : Type} [AddCommGroup M] [Module K M] [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S]
+  [IsScalarTower K (MonoidAlgebra K ↥P) S] (f : a.H ≃ₗ[K] M) (g : b.H ≃ₗ[K] ↥(Actual.indSpace K P S))
+  (z : ↥(Differential.cycles (a.sum b).d)) (v : Green.Ambient K G M P S) :
+  Green.look (((FlagAction.read ⋯ (Green.world a b f g)) z) v) =
+    ((FlagAction.read ⋯ ((Green.big a b).pair f g)) z) (Green.look v)
+'CommutingLifts.LieVertices.Green.world_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.point_change {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G}
+  (gp : IsPGroup p ↥P) (a : Box.System G K X) (b : Box.System G K Y) {U : Type} [AddCommGroup U] [Module K U]
+  (l : Differential.Homology (FlagAction.lin (FlagAction.restriction P a.d)) ≃ₗ[K] U)
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction P b.d)) ≃ₗ[K] Actual.Weyl P → K)
+  (z : ↥(Differential.cycles (FlagAction.restriction P (a.sum b).d))) (v : Green.Room K (Actual.Weyl P) U) :
+  Green.view (((FlagAction.read ⋯ (Green.point gp a b l m)) z) v) =
+    ((FlagAction.read ⋯ ((Green.small gp a b).pair l m)) z) (Green.view v)
+'CommutingLifts.LieVertices.Green.point_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.look_move {G K : Type} [Group G] [Field K] {P : Subgroup G} {M S : Type}
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup S]
+  [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] (s : G)
+  (x : Green.Ambient K G M P S) :
+  Green.look (((Actual.act K G (Green.Ambient K G M P S)) s) x) =
+    (((Actual.act K G M) s) (Green.look x).1, Actual.shift s (Green.look x).2)
+'CommutingLifts.LieVertices.Green.look_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.look_east {G K : Type} [Group G] [Field K] {P : Subgroup G} {M S : Type}
+  [AddCommGroup M] [Module K M] [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S]
+  [IsScalarTower K (MonoidAlgebra K ↥P) S] (u : Module.End K ↥(Actual.indSpace K P S)) (x : Green.Ambient K G M P S) :
+  Green.look ((Green.east M u) x) = (0, u (Green.look x).2)
+'CommutingLifts.LieVertices.Green.look_east' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.world_motion {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {P : Subgroup G} (a : Box.System G K X) (b : Box.System G K Y)
+  {M S : Type} [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M]
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  (f : a.H ≃ₗ[K] M) (g : b.H ≃ₗ[K] ↥(Actual.indSpace K P S)) (χ : G → K)
+  (hf : ∀ (u : G), (FlagAction.read ⋯ f) (FlagAction.cyclePerm (MulAction.toPerm u) ⋯) = χ u • (Actual.act K G M) u)
+  (hg :
+    ∀ (u : G) (v : ↥(Actual.indSpace K P S)),
+      ((FlagAction.read ⋯ g) (FlagAction.cyclePerm (MulAction.toPerm u) ⋯)) v = χ u • Actual.shift u v)
+  (u : G) :
+  (FlagAction.read ⋯ (Green.world a b f g)) (FlagAction.cyclePerm (MulAction.toPerm u) ⋯) =
+    χ u • (Actual.act K G (Green.Ambient K G M P S)) u
+'CommutingLifts.LieVertices.Green.world_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.point_motion {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G}
+  (gp : IsPGroup p ↥P) (a : Box.System G K X) (b : Box.System G K Y) {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) U] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) U]
+  (l : Differential.Homology (FlagAction.lin (FlagAction.restriction P a.d)) ≃ₗ[K] U)
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction P b.d)) ≃ₗ[K] Actual.Weyl P → K)
+  (hl :
+    ∀ (u : ↥(NormGroup P)),
+      (FlagAction.read ⋯ l) (FlagAction.cyclePerm (FlagAction.localPerm X u) ⋯) =
+        (Actual.act K (Actual.Weyl P) U) ((Actual.toWeyl P) u))
+  (hm :
+    ∀ (u : ↥(NormGroup P)) (v : Actual.Weyl P → K),
+      ((FlagAction.read ⋯ m) (FlagAction.cyclePerm (FlagAction.localPerm Y u) ⋯)) v = fun w =>
+        v (((Actual.toWeyl P) u)⁻¹ * w))
+  (u : ↥(NormGroup P)) :
+  (FlagAction.read ⋯ (Green.point gp a b l m)) (FlagAction.cyclePerm (FlagAction.localPerm (X ⊕ Y) u) ⋯) =
+    (Actual.act K (Actual.Weyl P) (Green.Room K (Actual.Weyl P) U)) ((Actual.toWeyl P) u)
+'CommutingLifts.LieVertices.Green.point_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.compare {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G}
+  (gp : IsPGroup p ↥P) (a : Box.System G K X) (b : Box.System G K Y) {M S : Type} [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup S] [Module K S]
+  [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) U] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) U] (f : a.H ≃ₗ[K] M)
+  (g : b.H ≃ₗ[K] ↥(Actual.indSpace K P S))
+  (l : Differential.Homology (FlagAction.lin (FlagAction.restriction P a.d)) ≃ₗ[K] U)
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction P b.d)) ≃ₗ[K] Actual.Weyl P → K) (χ : G → K)
+  (hf : ∀ (u : G), (FlagAction.read ⋯ f) (FlagAction.cyclePerm (MulAction.toPerm u) ⋯) = χ u • (Actual.act K G M) u)
+  (hg :
+    ∀ (u : G) (v : ↥(Actual.indSpace K P S)),
+      ((FlagAction.read ⋯ g) (FlagAction.cyclePerm (MulAction.toPerm u) ⋯)) v = χ u • Actual.shift u v)
+  (hl :
+    ∀ (u : ↥(NormGroup P)),
+      (FlagAction.read ⋯ l) (FlagAction.cyclePerm (FlagAction.localPerm X u) ⋯) =
+        (Actual.act K (Actual.Weyl P) U) ((Actual.toWeyl P) u))
+  (hm :
+    ∀ (u : ↥(NormGroup P)) (v : Actual.Weyl P → K),
+      ((FlagAction.read ⋯ m) (FlagAction.cyclePerm (FlagAction.localPerm Y u) ⋯)) v = fun w =>
+        v (((Actual.toWeyl P) u)⁻¹ * w))
+  [Fintype G] (hχ : ∀ (g : G), χ g ≠ 0) (h : ∀ Q ≤ P, ∃ n, a.At Q n ∧ b.At Q n) :
+  ∃ c, FlagAction.Tracks gp ⋯ ⋯ (Green.world a b f g) (Green.point gp a b l m) c
+'CommutingLifts.LieVertices.Green.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.entry_mul {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K} (a : Green.Double D d e) (x y : Matrix Z Z K) (i j : X ⊕ Y) :
+  (x * y) (a.key i) (a.key j) = (x.submatrix ⇑a.key ⇑a.key * y.submatrix ⇑a.key ⇑a.key) i j
+'CommutingLifts.LieVertices.Green.Double.entry_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Double.commutes {X Y Z K : Type} [Field K] [Fintype X] [Fintype Y] [Fintype Z]
+  [DecidableEq X] [DecidableEq Y] [DecidableEq Z] {d : Matrix X X K} {e : Matrix Y Y K} {D : Matrix Z Z K}
+  (a : Green.Double D d e) (x : ↥(Differential.cycles d)) (y : ↥(Differential.cycles e)) {z : Matrix Z Z K}
+  (h : ∀ (i j : X ⊕ Y), z (a.key i) (a.key j) = Box.blocks (↑x) (↑y) i j) : z ∈ Differential.cycles D
+'CommutingLifts.LieVertices.Green.Double.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.compare_blocks {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G}
+  (gp : IsPGroup p ↥P) (a : Box.System G K X) (b : Box.System G K Y) {M S : Type} [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup S] [Module K S]
+  [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) U] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) U] (f : a.H ≃ₗ[K] M)
+  (g : b.H ≃ₗ[K] ↥(Actual.indSpace K P S))
+  (l : Differential.Homology (FlagAction.lin (FlagAction.restriction P a.d)) ≃ₗ[K] U)
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction P b.d)) ≃ₗ[K] Actual.Weyl P → K) [Fintype G]
+  {c : Actual.Model K P (Green.Ambient K G M P S) (Green.Room K (Actual.Weyl P) U)}
+  (hc : FlagAction.Tracks gp ⋯ ⋯ (Green.world a b f g) (Green.point gp a b l m) c) (x : ↥(Differential.cycles a.d))
+  (y : ↥(Differential.cycles b.d)) (hx : ∀ (u : G) (i j : X), ↑x (u • i) (u • j) = ↑x i j)
+  (hy : ∀ (u : G) (i j : Y), ↑y (u • i) (u • j) = ↑y i j) (x' : ↥(Differential.cycles (FlagAction.restriction P a.d)))
+  (y' : ↥(Differential.cycles (FlagAction.restriction P b.d))) (hx' : ↑x' = FlagAction.restriction P ↑x)
+  (hy' : ↑y' = FlagAction.restriction P ↑y) (u : ↥(invariantRing G (Module.End K (Green.Ambient K G M P S))))
+  (hu :
+    ∀ (v : Green.Ambient K G M P S),
+      Green.look (↑u v) = (((FlagAction.read ⋯ f) x) (Green.look v).1, ((FlagAction.read ⋯ g) y) (Green.look v).2))
+  (v : Green.Room K (Actual.Weyl P) U) :
+  Green.view (↑(c.realize ((localize P) u)) v) =
+    (((FlagAction.read ⋯ l) x') (Green.view v).1, ((FlagAction.read ⋯ m) y') (Green.view v).2)
+'CommutingLifts.LieVertices.Green.compare_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.aligned {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G}
+  (gp : IsPGroup p ↥P) (a : Box.System G K X) (b : Box.System G K Y) {M S : Type} [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup S] [Module K S]
+  [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) U] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) U] (f : a.H ≃ₗ[K] M)
+  (g : b.H ≃ₗ[K] ↥(Actual.indSpace K P S))
+  (l : Differential.Homology (FlagAction.lin (FlagAction.restriction P a.d)) ≃ₗ[K] U)
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction P b.d)) ≃ₗ[K] Actual.Weyl P → K) [Fintype G]
+  {c : Actual.Model K P (Green.Ambient K G M P S) (Green.Room K (Actual.Weyl P) U)}
+  (hc : FlagAction.Tracks gp ⋯ ⋯ (Green.world a b f g) (Green.point gp a b l m) c) : Green.Aligned c
+'CommutingLifts.LieVertices.Green.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.pass_right {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G}
+  (gp : IsPGroup p ↥P) (a : Box.System G K X) (b : Box.System G K Y) {M S : Type} [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup S] [Module K S]
+  [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) U] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) U] (f : a.H ≃ₗ[K] M)
+  (g : b.H ≃ₗ[K] ↥(Actual.indSpace K P S))
+  (l : Differential.Homology (FlagAction.lin (FlagAction.restriction P a.d)) ≃ₗ[K] U)
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction P b.d)) ≃ₗ[K] Actual.Weyl P → K) [Fintype G]
+  {c : Actual.Model K P (Green.Ambient K G M P S) (Green.Room K (Actual.Weyl P) U)}
+  (hc : FlagAction.Tracks gp ⋯ ⋯ (Green.world a b f g) (Green.point gp a b l m) c) (y : ↥(Differential.cycles b.d))
+  (hy : ∀ (u : G) (i j : Y), ↑y (u • i) (u • j) = ↑y i j) (y' : ↥(Differential.cycles (FlagAction.restriction P b.d)))
+  (hy' : ↑y' = FlagAction.restriction P ↑y) (u : ↥(invariantRing G (Module.End K (Green.Ambient K G M P S))))
+  (hu : ↑u = Green.east M ((FlagAction.read ⋯ g) y)) (v : Green.Room K (Actual.Weyl P) U) :
+  Green.view (↑(c.realize ((localize P) u)) v) = (0, ((FlagAction.read ⋯ m) y') (Green.view v).2)
+'CommutingLifts.LieVertices.Green.pass_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.weighted {X K : Type} [Field K] [Fintype X] [DecidableEq X] {d : Matrix X X K}
+  {J : Type} [Fintype J] (weight : J → K) (t : J → ↥(Differential.cycles d)) : ↥(Differential.cycles d)
+'CommutingLifts.LieVertices.Green.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.weighted_entries {X K : Type} [Field K] [Fintype X] [DecidableEq X] {d : Matrix X X K}
+  {J : Type} [Fintype J] (weight : J → K) (t : J → ↥(Differential.cycles d)) (x y : X) :
+  ↑(Green.weighted weight t) x y = ∑ j, weight j * ↑(t j) x y
+'CommutingLifts.LieVertices.Green.weighted_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.read_factor {X K : Type} [Field K] [Fintype X] [DecidableEq X] {d : Matrix X X K}
+  {M : Type} [AddCommGroup M] [Module K M] (sq : d * d = 0) (f : Differential.Homology (FlagAction.lin d) ≃ₗ[K] M)
+  (c : K) : (FlagAction.read sq f) (FlagAction.constantMap d c) = c • 1
+'CommutingLifts.LieVertices.Green.read_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.read_weighted {X K : Type} [Field K] [Fintype X] [DecidableEq X] {d : Matrix X X K}
+  {J M : Type} [Fintype J] [AddCommGroup M] [Module K M] (sq : d * d = 0)
+  (f : Differential.Homology (FlagAction.lin d) ≃ₗ[K] M) (weight : J → K) (t : J → ↥(Differential.cycles d)) (v : M) :
+  ((FlagAction.read sq f) (Green.weighted weight t)) v = ∑ j, weight j • ((FlagAction.read sq f) (t j)) v
+'CommutingLifts.LieVertices.Green.read_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Rotation {G Y K : Type} [Group G] [MulAction G Y] [Field K] [Fintype Y] [DecidableEq Y]
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G} (gp : IsPGroup p ↥P) (b : Box.System G K Y) {S : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  (g : b.H ≃ₗ[K] ↥(Actual.indSpace K P S))
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction P b.d)) ≃ₗ[K] Actual.Weyl P → K) (z : G)
+  (α : Module.End K S) (w : Actual.Weyl P) (ε : K) : Prop
+'CommutingLifts.LieVertices.Green.Rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.assemble {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G}
+  (gp : IsPGroup p ↥P) (a : Box.System G K X) (b : Box.System G K Y) {M S : Type} [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup S] [Module K S]
+  [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) U] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) U] (f : a.H ≃ₗ[K] M)
+  (g : b.H ≃ₗ[K] ↥(Actual.indSpace K P S))
+  (l : Differential.Homology (FlagAction.lin (FlagAction.restriction P a.d)) ≃ₗ[K] U)
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction P b.d)) ≃ₗ[K] Actual.Weyl P → K) {H : Subgroup G}
+  {J D V : Type} [Group D] [AddCommGroup V] [Module K V] [Fintype D] [DecidableEq D]
+  (A : InducedCorner.Data K P H S D V) (a₀ : Green.Chart (Actual.Weyl P) J D) (χ : D →* K) {ρ : Representation K D V}
+  (q : Green.Frame ρ) [Fintype G] {c : Actual.Model K P (Green.Ambient K G M P S) (Green.Room K (Actual.Weyl P) U)}
+  (hc : FlagAction.Tracks gp ⋯ ⋯ (Green.world a b f g) (Green.point gp a b l m) c)
+  (e : ∀ (d : D), A.coeff d = q.coeff d)
+  (h : ∀ (d : D), Green.Rotation gp b g m (↑(A.l d)) (A.σ (A.l d)) (a₀.inc d) (χ d)) : Green.OnRight c A a₀ χ q
+'CommutingLifts.LieVertices.Green.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]

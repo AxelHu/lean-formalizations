@@ -1,0 +1,6 @@
+replaying CommutingLifts.LieVerticesWeylBasis
+replaying CommutingLifts.LieVerticesSlotMap
+replaying CommutingLifts.LieVerticesPureNorm
+replaying CommutingLifts.LieVerticesOrbitKernel
+replaying CommutingLifts.LieVerticesKernelTest
+replaying CommutingLifts.LieVerticesFreeExpansion

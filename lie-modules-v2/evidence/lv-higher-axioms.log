@@ -1,0 +1,104 @@
+CommutingLifts.LieVertices.Cohomology.Window.exact_iff {R : Type} [CommRing R] (A : Cohomology.Window R)
+  (x : ↥A.cycles) : A.proj x = 0 ↔ ∃ y, A.u y = ↑x
+'CommutingLifts.LieVertices.Cohomology.Window.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Window.compare {R : Type} [CommRing R] (A : Cohomology.Window R) {N : Type}
+  [AddCommGroup N] [Module R N] (f : ↥A.cycles →ₗ[R] N) (hs : Function.Surjective ⇑f)
+  (hk : ∀ (x : ↥A.cycles), f x = 0 ↔ ∃ y, A.u y = ↑x) : A.H ≃ₗ[R] N
+'CommutingLifts.LieVertices.Cohomology.Window.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Window.byMap {R : Type} [CommRing R] (A B : Cohomology.Window R)
+  (f : A.mid.carrier →ₗ[R] B.mid.carrier) (hc : ∀ (x : A.mid.carrier), A.d x = 0 → B.d (f x) = 0)
+  (hs : ∀ (y : B.mid.carrier), B.d y = 0 → ∃ x z, A.d x = 0 ∧ f x + B.u z = y)
+  (hk : ∀ (x : A.mid.carrier), A.d x = 0 → ((∃ y, B.u y = f x) ↔ ∃ y, A.u y = x)) : A.H ≃ₗ[R] B.H
+'CommutingLifts.LieVertices.Cohomology.Window.byMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Window.prodIso {R : Type} [CommRing R] (A B : Cohomology.Window R) :
+  (A.prod B).H ≃ₗ[R] A.H × B.H
+'CommutingLifts.LieVertices.Cohomology.Window.prodIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Window.familyIso {R : Type} [CommRing R] {I : Type}
+  (C : I → Cohomology.Window R) : (Cohomology.Window.family C).H ≃ₗ[R] (i : I) → (C i).H
+'CommutingLifts.LieVertices.Cohomology.Window.familyIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Arrow.fibre_cycles {R : Type} [CommRing R] {A B : Cohomology.Window R}
+  (f : Cohomology.Arrow A B) (x : A.mid.carrier) (y : B.mid.carrier) : f.fibre.d (x, y) = 0 ↔ A.d x = 0 ∧ f.m x = B.d y
+'CommutingLifts.LieVertices.Cohomology.Arrow.fibre_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Arrow.kernelIso {R : Type} [CommRing R] {A B : Cohomology.Window R}
+  (f : Cohomology.Arrow A B) (onto : Function.Surjective ⇑f.l)
+  (lift : ∀ (t : B.left.carrier), ∃ a, A.u a = 0 ∧ f.l a = B.u t) : f.kernel.H ≃ₗ[R] f.fibre.H
+'CommutingLifts.LieVertices.Cohomology.Arrow.kernelIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Arrow.replace {R : Type} [CommRing R] {A B C : Cohomology.Window R}
+  (f : Cohomology.Arrow A B) (e : Cohomology.Replacement C A) (prev : f.Earlier e) : (f.pull e).fibre.H ≃ₗ[R] f.fibre.H
+'CommutingLifts.LieVertices.Cohomology.Arrow.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Adjacent.red_zero {R : Type} [CommRing R] (p : R) (X : Cohomology.Space R)
+  (x : X.carrier) : (Cohomology.Adjacent.multiples p X).mkQ x = 0 ↔ ∃ y, p • y = x
+'CommutingLifts.LieVertices.Cohomology.Adjacent.red_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Adjacent.mod_kernel {R : Type} [CommRing R] (D : Cohomology.Adjacent R) (p : R)
+  (x : D.M.carrier) :
+  (∃ z, (D.modWindow p).u z = (Cohomology.Adjacent.multiples p D.M).mkQ x) ↔ ∃ u v, p • u - D.a v = x
+'CommutingLifts.LieVertices.Cohomology.Adjacent.mod_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Adjacent.scalar_cycle {R : Type} [CommRing R] (D : Cohomology.Adjacent R) (p : R)
+  (x : D.N.carrier) (y : D.M.carrier) : (D.scalar p).fibre.d (x, y) = 0 ↔ D.c x = 0 ∧ p • x = D.b y
+'CommutingLifts.LieVertices.Cohomology.Adjacent.scalar_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Adjacent.pairIso {R : Type} [CommRing R] (D : Cohomology.Adjacent R) (p : R)
+  (hn : IsSMulRegular D.N.carrier p) (hp : IsSMulRegular D.P.carrier p) : (D.scalar p).fibre.H ≃ₗ[R] (D.modWindow p).H
+'CommutingLifts.LieVertices.Cohomology.Adjacent.pairIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Arrow.row_cycle {R : Type} [CommRing R] {A B : Cohomology.Window R}
+  (f : Cohomology.Arrow A B) (I : Type) [Fintype I] (D : Cohomology.Window R) (x : A.mid.carrier)
+  (w : I → A.mid.carrier) (y : B.mid.carrier) (z : D.mid.carrier) :
+  (f.row I D).fibre.d ((x, w), y, z) = 0 ↔
+    (A.d x = 0 ∧ ∀ (i : I), A.d (w i) = 0) ∧ f.m (x + ∑ i, w i) = B.d y ∧ D.d z = 0
+'CommutingLifts.LieVertices.Cohomology.Arrow.row_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Arrow.reord_cycle {R : Type} [CommRing R] {A B : Cohomology.Window R}
+  (f : Cohomology.Arrow A B) (I : Type) (D : Cohomology.Window R) (x : A.mid.carrier) (w : I → A.mid.carrier)
+  (y : B.mid.carrier) (z : D.mid.carrier) :
+  (f.fibre.prod ((Cohomology.Arrow.rest I A).prod D)).d ((x, y), w, z) = 0 ↔
+    (A.d x = 0 ∧ f.m x = B.d y) ∧ (∀ (i : I), A.d (w i) = 0) ∧ D.d z = 0
+'CommutingLifts.LieVertices.Cohomology.Arrow.reord_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Arrow.reorder_closed {R : Type} [CommRing R] {A B : Cohomology.Window R}
+  (f : Cohomology.Arrow A B) (I : Type) [Fintype I] (D : Cohomology.Window R) (x : A.mid.carrier)
+  (w : I → A.mid.carrier) (y : B.mid.carrier) (z : D.mid.carrier) (h : (f.row I D).fibre.d ((x, w), y, z) = 0) :
+  (f.fibre.prod ((Cohomology.Arrow.rest I A).prod D)).d ((f.reorder I D) ((x, w), y, z)) = 0
+'CommutingLifts.LieVertices.Cohomology.Arrow.reorder_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Arrow.reorder_onto {R : Type} [CommRing R] {A B : Cohomology.Window R}
+  (f : Cohomology.Arrow A B) (I : Type) [Fintype I] (D : Cohomology.Window R) (x : A.mid.carrier)
+  (w : I → A.mid.carrier) (y : B.mid.carrier) (z : D.mid.carrier)
+  (h : (f.fibre.prod ((Cohomology.Arrow.rest I A).prod D)).d ((x, y), w, z) = 0) :
+  ∃ v, (f.row I D).fibre.d v = 0 ∧ (f.reorder I D) v = ((x, y), w, z)
+'CommutingLifts.LieVertices.Cohomology.Arrow.reorder_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Arrow.reorder_boundary {R : Type} [CommRing R] {A B : Cohomology.Window R}
+  (f : Cohomology.Arrow A B) (I : Type) [Fintype I] (D : Cohomology.Window R) (x : A.mid.carrier)
+  (w : I → A.mid.carrier) (y : B.mid.carrier) (z : D.mid.carrier) :
+  (∃ v, (f.fibre.prod ((Cohomology.Arrow.rest I A).prod D)).u v = (f.reorder I D) ((x, w), y, z)) ↔
+    ∃ v, (f.row I D).fibre.u v = ((x, w), y, z)
+'CommutingLifts.LieVertices.Cohomology.Arrow.reorder_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Arrow.reorderIso {R : Type} [CommRing R] {A B : Cohomology.Window R}
+  (f : Cohomology.Arrow A B) (I : Type) [Fintype I] (D : Cohomology.Window R) :
+  (f.row I D).fibre.H ≃ₗ[R] (f.fibre.prod ((Cohomology.Arrow.rest I A).prod D)).H
+'CommutingLifts.LieVertices.Cohomology.Arrow.reorderIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.Arrow.rowIso {R : Type} [CommRing R] {A B : Cohomology.Window R}
+  (f : Cohomology.Arrow A B) (I : Type) [Fintype I] (D : Cohomology.Window R) :
+  (f.row I D).fibre.H ≃ₗ[R] f.fibre.H × (I → A.H) × D.H
+'CommutingLifts.LieVertices.Cohomology.Arrow.rowIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.tailIso {R : Type} [CommRing R] {J : Type} (Q : J → Cohomology.Adjacent R) (p : R)
+  (hn : ∀ (j : J), IsSMulRegular (Q j).N.carrier p) (hp : ∀ (j : J), IsSMulRegular (Q j).P.carrier p) :
+  (Cohomology.tail Q p).H ≃ₗ[R] (j : J) → ((Q j).modWindow p).H
+'CommutingLifts.LieVertices.Cohomology.tailIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.recurrence {R : Type} [CommRing R] {J : Type} (I : Type) [Fintype I]
+  (D : Cohomology.Adjacent R) (Q : J → Cohomology.Adjacent R) (p : R) (dn : IsSMulRegular D.N.carrier p)
+  (dp : IsSMulRegular D.P.carrier p) (qn : ∀ (j : J), IsSMulRegular (Q j).N.carrier p)
+  (qp : ∀ (j : J), IsSMulRegular (Q j).P.carrier p) {A : Cohomology.Window R}
+  (f : Cohomology.Arrow A (D.low.prod (Cohomology.tail Q p))) (onto : Function.Surjective ⇑f.l)
+  (lift :
+    ∀ (t : (D.low.prod (Cohomology.tail Q p)).left.carrier),
+      ∃ a, A.u a = 0 ∧ f.l a = (D.low.prod (Cohomology.tail Q p)).u t)
+  (e : Cohomology.Replacement (Cohomology.Arrow.copies I D.high) A) (prev : f.Earlier e)
+  (comm : f.pull e = (D.scalar p).row I (Cohomology.tail Q p)) :
+  f.kernel.H ≃ₗ[R] (D.modWindow p).H × (I → D.high.H) × ((j : J) → ((Q j).modWindow p).H)
+'CommutingLifts.LieVertices.Cohomology.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.killed_mod {R : Type} [CommRing R] (D : Cohomology.Adjacent R) (p : R)
+  (x : (D.modWindow p).H) : p • x = 0
+'CommutingLifts.LieVertices.Cohomology.killed_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cohomology.killed {R : Type} [CommRing R] {I J X : Type} [AddCommGroup X] [Module R X]
+  (D : Cohomology.Adjacent R) (Q : J → Cohomology.Adjacent R) (p : R)
+  (e : X ≃ₗ[R] (D.modWindow p).H × (I → D.high.H) × ((j : J) → ((Q j).modWindow p).H))
+  (ih : ∀ (x : D.high.H), p • x = 0) (x : X) : p • x = 0
+'CommutingLifts.LieVertices.Cohomology.killed' depends on axioms: [propext, Classical.choice, Quot.sound]

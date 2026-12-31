@@ -1,0 +1,134 @@
+CommutingLifts.LieVertices.Labels.factor_head {A P D V : Type} [Ring A] [AddCommGroup P] [Module A P] [AddCommGroup D]
+  [Module A D] [AddCommGroup V] [Module A V] [IsSimpleModule A V] {f : P →ₗ[A] D} (c : Actual.Head.Cover f)
+  (g : P →ₗ[A] V) : f.ker ≤ g.ker
+'CommutingLifts.LieVertices.Labels.factor_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.off_head {A P D V : Type} [Ring A] [AddCommGroup P] [Module A P] [AddCommGroup D]
+  [Module A D] [IsSimpleModule A D] [AddCommGroup V] [Module A V] [IsSimpleModule A V] {f : P →ₗ[A] D}
+  (c : Actual.Head.Cover f) (g : P →ₗ[A] V) (h : ¬Nonempty (D ≃ₗ[A] V)) : g = 0
+'CommutingLifts.LieVertices.Labels.off_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.marker {A P : Type} [Ring A] [AddCommGroup P] [Module A P]
+  (s : Actual.Retract A A P) : A
+'CommutingLifts.LieVertices.Labels.marker' does not depend on any axioms
+CommutingLifts.LieVertices.Labels.left_generator {A P : Type} [Ring A] [AddCommGroup P] [Module A P]
+  (s : Actual.Retract A A P) (y : P) : s.i y • s.r 1 = y
+'CommutingLifts.LieVertices.Labels.left_generator' does not depend on any axioms
+CommutingLifts.LieVertices.Labels.marked_nonzero {A P D : Type} [Ring A] [AddCommGroup P] [Module A P] [AddCommGroup D]
+  [Module A D] [IsSimpleModule A D] {f : P →ₗ[A] D} (c : Actual.Head.Cover f) (s : Actual.Retract A A P) : f (s.r 1) ≠ 0
+'CommutingLifts.LieVertices.Labels.marked_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.off_marker {A P D V : Type} [Ring A] [AddCommGroup P] [Module A P] [AddCommGroup D]
+  [Module A D] [IsSimpleModule A D] [AddCommGroup V] [Module A V] [IsSimpleModule A V] {f : P →ₗ[A] D}
+  (c : Actual.Head.Cover f) (s : Actual.Retract A A P) (h : ¬Nonempty (D ≃ₗ[A] V)) (v : V) : Labels.marker s • v = 0
+'CommutingLifts.LieVertices.Labels.off_marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.character (K : Type) [Field K] (n : ℕ) (D : Type) [AddCommGroup D] [Module K D]
+  [Module (Dynkin.GroupRing K n) D] [IsScalarTower K (Dynkin.GroupRing K n) D] : Dynkin.GroupRing K n →ₗ[K] K
+'CommutingLifts.LieVertices.Labels.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.unit_trace {K : Type} [Field K] {n : ℕ} {D : Type} [AddCommGroup D] [Module K D]
+  [Module (Dynkin.GroupRing K n) D] [IsScalarTower K (Dynkin.GroupRing K n) D] [IsSimpleModule (Dynkin.GroupRing K n) D]
+  {P : Type} [AddCommGroup P] [Module (Dynkin.GroupRing K n) P] {f : P →ₗ[Dynkin.GroupRing K n] D}
+  (c : Actual.Head.Cover f) (s : Actual.Retract (Dynkin.GroupRing K n) (Dynkin.GroupRing K n) P) (p : ℕ)
+  [Fact (Nat.Prime p)] [CharP K p] [FiniteDimensional K D] : (Labels.character K n D) (Labels.marker s) = 1
+'CommutingLifts.LieVertices.Labels.unit_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.other_trace {K : Type} [Field K] {n : ℕ} {D : Type} [AddCommGroup D]
+  [Module (Dynkin.GroupRing K n) D] [IsSimpleModule (Dynkin.GroupRing K n) D] {P : Type} [AddCommGroup P]
+  [Module (Dynkin.GroupRing K n) P] {f : P →ₗ[Dynkin.GroupRing K n] D} (c : Actual.Head.Cover f)
+  (s : Actual.Retract (Dynkin.GroupRing K n) (Dynkin.GroupRing K n) P) {V : Type} [AddCommGroup V] [Module K V]
+  [Module (Dynkin.GroupRing K n) V] [IsScalarTower K (Dynkin.GroupRing K n) V] [IsSimpleModule (Dynkin.GroupRing K n) V]
+  (h : ¬Nonempty (D ≃ₗ[Dynkin.GroupRing K n] V)) : (Labels.character K n V) (Labels.marker s) = 0
+'CommutingLifts.LieVertices.Labels.other_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.Classes (n p : ℕ) : Type
+'CommutingLifts.LieVertices.Labels.Classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.Shapes (n p : ℕ) : Type
+'CommutingLifts.LieVertices.Labels.Shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.forms (K : Type) [Field K] (p n : ℕ) : Submodule K (Dynkin.GroupRing K n →ₗ[K] K)
+'CommutingLifts.LieVertices.Labels.forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.form (K : Type) [Field K] (p n : ℕ) [Fact (Nat.Prime p)] [CharP K p] (D : Type)
+  [AddCommGroup D] [Module K D] [Module (Dynkin.GroupRing K n) D] [IsScalarTower K (Dynkin.GroupRing K n) D]
+  [FiniteDimensional K D] : ↥(Labels.forms K p n)
+'CommutingLifts.LieVertices.Labels.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.sample (p n : ℕ) (u : Labels.Classes (Fintype.card (Dynkin.Letter n)) p) : Dynkin.Sn n
+'CommutingLifts.LieVertices.Labels.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.in_classes {p n : ℕ} [Fact (Nat.Prime p)] (g : Dynkin.Sn n) (hg : ¬p ∣ orderOf g) :
+  Equiv.Perm.partition g ∈ Nat.Partition.restricted (Fintype.card (Dynkin.Letter n)) fun x => ¬p ∣ x
+'CommutingLifts.LieVertices.Labels.in_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.read (K : Type) [Field K] (p n : ℕ) :
+  ↥(Labels.forms K p n) →ₗ[K] Labels.Classes (Fintype.card (Dynkin.Letter n)) p → K
+'CommutingLifts.LieVertices.Labels.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.read_injective {K : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)] :
+  Function.Injective ⇑(Labels.read K p n)
+'CommutingLifts.LieVertices.Labels.read_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.forms_bound {K : Type} [Field K] {n p : ℕ} [Fact (Nat.Prime p)] :
+  Module.finrank K ↥(Labels.forms K p n) ≤ Fintype.card (Labels.Shapes n p)
+'CommutingLifts.LieVertices.Labels.forms_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.simple_dim {K : Type} [Field K] {n : ℕ} {D : Type} [AddCommGroup D] [Module K D]
+  [Module (Dynkin.GroupRing K n) D] [IsScalarTower K (Dynkin.GroupRing K n) D]
+  [IsSimpleModule (Dynkin.GroupRing K n) D] : FiniteDimensional K D
+'CommutingLifts.LieVertices.Labels.simple_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.point {K : Type} [Field K] {n : ℕ} (p : ℕ) (a : Dynkin.GroupRing K n) :
+  ↥(Labels.forms K p n) →ₗ[K] K
+'CommutingLifts.LieVertices.Labels.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.selector {K : Type} [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {D : Type}
+  [AddCommGroup D] [Module K D] [Module (Dynkin.GroupRing K n) D] [IsScalarTower K (Dynkin.GroupRing K n) D]
+  [IsSimpleModule (Dynkin.GroupRing K n) D] [FiniteDimensional K D] :
+  ∃ a,
+    (Labels.point p a) (Labels.form K p n D) = 1 ∧
+      ∀ {V : Type} [inst : AddCommGroup V] [inst_1 : Module K V] [inst_2 : Module (Dynkin.GroupRing K n) V]
+        [inst_3 : IsScalarTower K (Dynkin.GroupRing K n) V] [IsSimpleModule (Dynkin.GroupRing K n) V]
+        [inst_5 : FiniteDimensional K V],
+        ¬Nonempty (D ≃ₗ[Dynkin.GroupRing K n] V) → (Labels.point p a) (Labels.form K p n V) = 0
+'CommutingLifts.LieVertices.Labels.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.spans {K E I : Type} [Field K] [AddCommGroup E] [Module K E] [Fintype I]
+  [FiniteDimensional K E] (y : I → E) (h : Module.finrank K E ≤ Fintype.card I)
+  (test : ∀ (i : I), ∃ t, t (y i) = 1 ∧ ∀ (j : I), i ≠ j → t (y j) = 0) :
+  LinearIndependent K y ∧ Submodule.span K (Set.range y) = ⊤
+'CommutingLifts.LieVertices.Labels.spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.trace_basis {K : Type} [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (Y : Labels.Shapes n p → Type) [(u : Labels.Shapes n p) → AddCommGroup (Y u)]
+  [(u : Labels.Shapes n p) → Module K (Y u)] [(u : Labels.Shapes n p) → Module (Dynkin.GroupRing K n) (Y u)]
+  [∀ (u : Labels.Shapes n p), IsScalarTower K (Dynkin.GroupRing K n) (Y u)]
+  [∀ (u : Labels.Shapes n p), IsSimpleModule (Dynkin.GroupRing K n) (Y u)]
+  [∀ (u : Labels.Shapes n p), FiniteDimensional K (Y u)]
+  (distinct : ∀ (u v : Labels.Shapes n p), Nonempty (Y u ≃ₗ[Dynkin.GroupRing K n] Y v) → u = v) :
+  Submodule.span K (Set.range fun u => Labels.form K p n (Y u)) = ⊤
+'CommutingLifts.LieVertices.Labels.trace_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.exhaustive {K : Type} [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {D : Type}
+  [AddCommGroup D] [Module K D] [Module (Dynkin.GroupRing K n) D] [IsScalarTower K (Dynkin.GroupRing K n) D]
+  [IsSimpleModule (Dynkin.GroupRing K n) D] (Y : Labels.Shapes n p → Type)
+  [(u : Labels.Shapes n p) → AddCommGroup (Y u)] [(u : Labels.Shapes n p) → Module K (Y u)]
+  [(u : Labels.Shapes n p) → Module (Dynkin.GroupRing K n) (Y u)]
+  [∀ (u : Labels.Shapes n p), IsScalarTower K (Dynkin.GroupRing K n) (Y u)]
+  [∀ (u : Labels.Shapes n p), IsSimpleModule (Dynkin.GroupRing K n) (Y u)]
+  [∀ (u : Labels.Shapes n p), FiniteDimensional K (Y u)]
+  (distinct : ∀ (u v : Labels.Shapes n p), Nonempty (Y u ≃ₗ[Dynkin.GroupRing K n] Y v) → u = v) :
+  ∃! i, Nonempty (D ≃ₗ[Dynkin.GroupRing K n] Y i)
+'CommutingLifts.LieVertices.Labels.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.rows {n p : ℕ} (u : Labels.Shapes n p) : List ℕ
+'CommutingLifts.LieVertices.Labels.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.parts {n p : ℕ} (u : Labels.Shapes n p) : ↑(Labels.rows u) = (↑u).parts
+'CommutingLifts.LieVertices.Labels.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.rows_sum {n p : ℕ} (u : Labels.Shapes n p) : (Labels.rows u).sum = n
+'CommutingLifts.LieVertices.Labels.rows_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.rows_sorted {n p : ℕ} (u : Labels.Shapes n p) : (Labels.rows u).SortedGE
+'CommutingLifts.LieVertices.Labels.rows_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.rows_pos {n p : ℕ} (u : Labels.Shapes n p) (i : Fin (Labels.rows u).length) :
+  0 < (Labels.rows u).get i
+'CommutingLifts.LieVertices.Labels.rows_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.rows_injective {n p : ℕ} : Function.Injective Labels.rows
+'CommutingLifts.LieVertices.Labels.rows_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.shape {n p : ℕ} (u : Labels.Shapes n p) : Polytabloid.Tableau n
+'CommutingLifts.LieVertices.Labels.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.regular {n p : ℕ} (u : Labels.Shapes n p) [Fact (Nat.Prime p)] :
+  (Labels.shape u).Regular p
+'CommutingLifts.LieVertices.Labels.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.irreducible {n p : ℕ} (K : Type) [Field K] (u : Labels.Shapes n p) : Type
+'CommutingLifts.LieVertices.Labels.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.simple {n p : ℕ} (K : Type) [Field K] [Fact (Nat.Prime p)] [CharP K p]
+  (u : Labels.Shapes n p) : IsSimpleModule (Dynkin.GroupRing K n) (Labels.irreducible K u)
+'CommutingLifts.LieVertices.Labels.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.distinguish {n p : ℕ} (K : Type) [Field K] [Fact (Nat.Prime p)] [CharP K p]
+  (u v : Labels.Shapes n p) (h : Nonempty (Labels.irreducible K u ≃ₗ[Dynkin.GroupRing K n] Labels.irreducible K v)) :
+  u = v
+'CommutingLifts.LieVertices.Labels.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.classification (K : Type) [Field K] (p n : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (D : Type) [AddCommGroup D] [Module K D] [Module (Dynkin.GroupRing K n) D] [IsScalarTower K (Dynkin.GroupRing K n) D]
+  [IsSimpleModule (Dynkin.GroupRing K n) D] : ∃! u, Nonempty (D ≃ₗ[Dynkin.GroupRing K n] Labels.irreducible K u)
+'CommutingLifts.LieVertices.Labels.classification' depends on axioms: [propext, Classical.choice, Quot.sound]

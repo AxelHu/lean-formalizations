@@ -1,0 +1,178 @@
+CommutingLifts.LieVertices.idempotent_power.{u_1} {A : Type u_1} [Ring A] [Finite A] (x : A) :
+  ∃ m, IsIdempotentElem (x ^ (m + 1))
+'CommutingLifts.LieVertices.idempotent_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Primitive.rigid.{u_1, u_2} {A : Type u_1} {B : Type u_2} [Ring A] [Ring B] [Finite A]
+  {e x : A} (he : Primitive e) (h : Inside e x) (b : A →+* B) (hb : IsIdempotentElem (b x)) (hne : b x ≠ 0) :
+  ∃ m, x ^ (m + 1) = e
+'CommutingLifts.LieVertices.Primitive.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Primitive.corner_image.{u_1, u_2} {A : Type u_1} {B : Type u_2} [Ring A] [Ring B]
+  [StablePowers A] {e : A} (he : Primitive e) (b : A →+* B) {z : B} (hz : Inside (b e) z) (hi : IsIdempotentElem z)
+  (hne : z ≠ 0) {x : A} (hx : b x = z) : z = b e
+'CommutingLifts.LieVertices.Primitive.corner_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Primitive.image.{u_1, u_2} {A : Type u_1} {B : Type u_2} [Ring A] [Ring B] [StablePowers A]
+  {e : A} (he : Primitive e) (b : A →+* B) (h : b e ≠ 0) (lift : ∀ (z : B), Inside (b e) z → ∃ x, b x = z) :
+  Primitive (b e)
+'CommutingLifts.LieVertices.Primitive.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Primitive.lift_same.{u_1, u_2} {A : Type u_1} {B : Type u_2} [Ring A] [Ring B]
+  [StablePowers A] {e f : A} (he : Primitive e) (hf : Primitive f) (b : A →+* B) (hn : b e ≠ 0) (_hn' : b f ≠ 0)
+  (lift : ∀ (z : B), ∃ x, b x = b e * z * b f) (lift' : ∀ (z : B), ∃ y, b y = b f * z * b e) (h : Same (b e) (b f)) :
+  Same e f
+'CommutingLifts.LieVertices.Primitive.lift_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.add {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G} {x y : A}
+  (hx : CommutingLifts.LieVertices.Small P x) (hy : CommutingLifts.LieVertices.Small P y) :
+  CommutingLifts.LieVertices.Small P (x + y)
+'CommutingLifts.LieVertices.Small.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.left {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G} {x : A}
+  (hx : CommutingLifts.LieVertices.Small P x) (z : ↥(invariantRing (↥P) A)) :
+  CommutingLifts.LieVertices.Small P (↑z * x)
+'CommutingLifts.LieVertices.Small.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.right {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G} {x : A}
+  (hx : CommutingLifts.LieVertices.Small P x) (z : ↥(invariantRing (↥P) A)) :
+  CommutingLifts.LieVertices.Small P (x * ↑z)
+'CommutingLifts.LieVertices.Small.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.br_zero {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G} [Fintype G]
+  {u : ↥(invariantRing (↥P) A)} : (br P) u = 0 ↔ CommutingLifts.LieVertices.Small P ↑u
+'CommutingLifts.LieVertices.br_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.translates_family {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  (x : ↥(invariantRing (↥P) A)) : Family G (translates x)
+'CommutingLifts.LieVertices.translates_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.transfer_left {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] (a : ↥(invariantRing G A)) (x : ↥(invariantRing (↥P) A)) :
+  transfer P ((restrict P) a * x) = a * transfer P x
+'CommutingLifts.LieVertices.transfer_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.transfer_right {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] (a : ↥(invariantRing G A)) (x : ↥(invariantRing (↥P) A)) :
+  transfer P (x * (restrict P) a) = transfer P x * a
+'CommutingLifts.LieVertices.transfer_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.normal_rep {G : Type} [Group G] {P : Subgroup G} [Fintype G] (q : FixedCosets P) :
+  rep ↑q ∈ Subgroup.normalizer ↑P
+'CommutingLifts.LieVertices.normal_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.brauer_transfer {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] (x : ↥(invariantRing (↥P) A)) : (br P) ((restrict P) (transfer P x)) = ∑ q, (br P) (atFixed x q)
+'CommutingLifts.LieVertices.brauer_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.transport_family {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  {X : Type} [MulAction G X] {f : X → A} (h : Family (↥P) f) : Family G fun z => transport f z.1 z.2
+'CommutingLifts.LieVertices.transport_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Lower.zero_brauer {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] {e : ↥(invariantRing G A)} (he : Lower P e) : (br P) ((restrict P) e) = 0
+'CommutingLifts.LieVertices.Lower.zero_brauer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.lower_of_zero {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] {e : ↥(invariantRing G A)} (h : Traced P e) (he : IsIdempotentElem e) (hb : (br P) ((restrict P) e) = 0) :
+  Lower P e
+'CommutingLifts.LieVertices.lower_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.exact_vertex {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] {e : ↥(invariantRing G A)} (he : IsIdempotentElem e) (h : Traced P e) :
+  ¬Lower P e ↔ (br P) ((restrict P) e) ≠ 0
+'CommutingLifts.LieVertices.exact_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.conjugate_small {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  (g : ↥(NormGroup P)) {x : ↥(invariantRing (↥P) A)} (h : CommutingLifts.LieVertices.Small P ↑x) :
+  CommutingLifts.LieVertices.Small P ↑((conjugate g) x)
+'CommutingLifts.LieVertices.conjugate_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.normalAct_mul {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] (g h : ↥(NormGroup P)) (x : Brauer P A) : (normalAct (g * h)) x = (normalAct g) ((normalAct h) x)
+'CommutingLifts.LieVertices.normalAct_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.normalAct_trivial {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] (g : ↥(NormGroup P)) (hg : ↑g ∈ P) (x : Brauer P A) : (normalAct g) x = x
+'CommutingLifts.LieVertices.normalAct_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.localize_transfer {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] (x : ↥(invariantRing (↥P) A)) : ↑((localize P) (transfer P x)) = normalSum ((br P) x)
+'CommutingLifts.LieVertices.localize_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.norm_iff_lift {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] (z : ↥(localRing P A)) : InNorm z ↔ ∃ a, Traced P a ∧ (localize P) a = z
+'CommutingLifts.LieVertices.norm_iff_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.vertex_iff {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] {e : ↥(invariantRing G A)} (he : IsIdempotentElem e) : AtVertex P e ↔ Traced P e ∧ (localize P) e ≠ 0
+'CommutingLifts.LieVertices.vertex_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.local_primitive {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] {e : ↥(invariantRing G A)} [StablePowers A] (he : Primitive e) (hv : AtVertex P e) :
+  Primitive ((localize P) e)
+'CommutingLifts.LieVertices.local_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.local_same_iff {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] {e f : ↥(invariantRing G A)} [StablePowers A] (he : Primitive e) (hf : Primitive f) (hv : AtVertex P e)
+  (hw : AtVertex P f) : Same ((localize P) e) ((localize P) f) ↔ Same e f
+'CommutingLifts.LieVertices.local_same_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.vertex_of_projector {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] {e : ↥(invariantRing G A)} [StablePowers A] (he : Primitive e) {z : ↥(localRing P A)}
+  (hi : Inside ((localize P) e) z) (hz : IsIdempotentElem z) (hne : z ≠ 0) (hj : InNorm z) :
+  AtVertex P e ∧ (localize P) e = z
+'CommutingLifts.LieVertices.vertex_of_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.vertex_iff_projector {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  [Fintype G] {e : ↥(invariantRing G A)} [StablePowers A] (he : Primitive e) :
+  AtVertex P e ↔ ∃ z, Inside ((localize P) e) z ∧ IsIdempotentElem z ∧ z ≠ 0 ∧ InNorm z
+'CommutingLifts.LieVertices.vertex_iff_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Primitive.find_factor.{u_1, u_2} {B : Type u_1} [Ring B] {z : B} {ι : Type u_2}
+  [StablePowers B] (hz : Primitive z) (s : Finset ι) (f : ι → B) (hc : ∀ (i : ι), Inside z (f i))
+  (hs : ∑ i ∈ s, f i = z) : ∃ i ∈ s, ∃ v, v * f i = z
+'CommutingLifts.LieVertices.Primitive.find_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.hit_global.{u_2} {ι : Type u_2} {G A : Type} [Group G] [Fintype G] [Ring A]
+  [MulSemiringAction G A] {P : Subgroup G} [StablePowers A] (e : ι → ↥(invariantRing G A)) (s : Finset ι)
+  (hp : ∀ i ∈ s, Primitive (e i)) {z : ↥(localRing P A)} (hz : Primitive z) (hj : InNorm z)
+  (h : (z * ∑ i ∈ s, (localize P) (e i)) * z = z) : ∃ i ∈ s, AtVertex P (e i) ∧ Same z ((localize P) (e i))
+'CommutingLifts.LieVertices.hit_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.every_local_class.{u_2} {ι : Type u_2} {G A : Type} [Group G] [Fintype G] [Ring A]
+  [MulSemiringAction G A] {P : Subgroup G} [StablePowers A] [Fintype ι] (e : ι → ↥(invariantRing G A))
+  (hp : ∀ (i : ι), Primitive (e i)) (hsum : ∑ i, e i = 1) {z : ↥(localRing P A)} (hz : Primitive z) (hj : InNorm z) :
+  ∃ i, AtVertex P (e i) ∧ Same z ((localize P) (e i))
+'CommutingLifts.LieVertices.every_local_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.no_projective_remainder.{u_2} {ι : Type u_2} {G A : Type} [Group G] [Fintype G] [Ring A]
+  [MulSemiringAction G A] {P : Subgroup G} [StablePowers A] (e : ι → ↥(invariantRing G A)) (s : Finset ι)
+  (hp : ∀ i ∈ s, Primitive (e i)) (hoff : ∀ i ∈ s, ¬AtVertex P (e i)) {z : ↥(localRing P A)} (hz : Primitive z)
+  (hj : InNorm z) (h : Inside (∑ i ∈ s, (localize P) (e i)) z) : False
+'CommutingLifts.LieVertices.no_projective_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.class_indices.{u_2} {ι : Type u_2} {G A : Type} [Group G] [Fintype G] [Ring A]
+  [MulSemiringAction G A] {P : Subgroup G} [StablePowers A] [Fintype ι] (e : ι → ↥(invariantRing G A))
+  (hp : ∀ (i : ι), Primitive (e i)) {u : ↥(invariantRing G A)} (hu : Primitive u) (hv : AtVertex P u) :
+  {i | AtVertex P (e i) ∧ Same (e i) u} = {i | AtVertex P (e i) ∧ Same ((localize P) (e i)) ((localize P) u)}
+'CommutingLifts.LieVertices.class_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.localized_orthogonal.{u_2} {ι : Type u_2} {G A : Type} [Group G] [Fintype G] [Ring A]
+  [MulSemiringAction G A] {P : Subgroup G} (e : ι → ↥(invariantRing G A)) (h : ∀ (i j : ι), i ≠ j → e i * e j = 0)
+  (i j : ι) (hne : i ≠ j) : (localize P) (e i) * (localize P) (e j) = 0
+'CommutingLifts.LieVertices.localized_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableInverse.match_left.{u_1} {A : Type u_1} [Ring A] {a y z : A} (hy : StableInverse a y)
+  (hz : StableInverse a z) : y * a = a * z
+'CommutingLifts.LieVertices.StableInverse.match_left' does not depend on any axioms
+CommutingLifts.LieVertices.StableInverse.unique.{u_1} {A : Type u_1} [Ring A] {a y z : A} (hy : StableInverse a y)
+  (hz : StableInverse a z) : y = z
+'CommutingLifts.LieVertices.StableInverse.unique' does not depend on any axioms
+CommutingLifts.LieVertices.StableInverse.projector.{u_1} {A : Type u_1} [Ring A] {a y : A} (hy : StableInverse a y) :
+  IsIdempotentElem (y * a)
+'CommutingLifts.LieVertices.StableInverse.projector' does not depend on any axioms
+CommutingLifts.LieVertices.StablePowers.fixed.{u_1, u_3} {A : Type u_1} [Ring A] [StablePowers A] {ι : Type u_3}
+  (S : Subring A) (ρ : ι → A →+* A) (h : ∀ (a : A), a ∈ S ↔ ∀ (i : ι), (ρ i) a = a) : StablePowers ↥S
+'CommutingLifts.LieVertices.StablePowers.fixed' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.StablePowers.quotient.{u_1, u_2} {A : Type u_1} {B : Type u_2} [Ring A] [Ring B]
+  [StablePowers A] (b : A →+* B) (hb : Function.Surjective ⇑b) : StablePowers B
+'CommutingLifts.LieVertices.StablePowers.quotient' does not depend on any axioms
+CommutingLifts.LieVertices.StablePowers.artinian.{u_3, u_4} (K : Type u_3) [Field K] (A : Type u_4) [Ring A]
+  [Algebra K A] [IsArtinian K A] : StablePowers A
+'CommutingLifts.LieVertices.StablePowers.artinian' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StablePowers.finite_dimension.{u_3, u_4} (K : Type u_3) [Field K] (A : Type u_4) [Ring A]
+  [Algebra K A] [FiniteDimensional K A] : StablePowers A
+'CommutingLifts.LieVertices.StablePowers.finite_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Primitive.alternative.{u_1} {A : Type u_1} [Ring A] [StablePowers A] {e x : A}
+  (he : Primitive e) (h : Inside e x) : (∃ m, x ^ (m + 1) = 0) ∨ ∃ v, v * x = e
+'CommutingLifts.LieVertices.Primitive.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Primitive.inverse_of_image.{u_1, u_2} {A : Type u_1} {B : Type u_2} [Ring A] [Ring B]
+  [StablePowers A] {e x : A} (he : Primitive e) (h : Inside e x) (b : A →+* B) (hb : IsIdempotentElem (b x))
+  (hne : b x ≠ 0) : ∃ v, v * x = e
+'CommutingLifts.LieVertices.Primitive.inverse_of_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.killed_transfer {G A : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {P : Subgroup G} (H : Subgroup G) (h : ∀ (q : G ⧸ H), q ∉ MulAction.fixedPoints (↥P) (G ⧸ H))
+  {e : ↥(invariantRing G A)} (he : Traced H e) : (localize P) e = 0
+'CommutingLifts.LieVertices.killed_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.killed_projective {G A : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {P : Subgroup G} (hp : P ≠ ⊥) {e : ↥(invariantRing G A)} (he : Traced ⊥ e) : (localize P) e = 0
+'CommutingLifts.LieVertices.killed_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.obstruction {G A : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {P : Subgroup G} [StablePowers A] {z : ↥(localRing P A)} (hz : InNorm z) (hi : IsIdempotentElem z) (h0 : z ≠ 0)
+  (h1 : z ≠ 1) {e : ↥(invariantRing G A)} (he : (localize P) e = 1) : ¬Primitive e
+'CommutingLifts.LieVertices.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.obstruction_pf {G A : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {P : Subgroup G} [StablePowers A] (hp : P ≠ ⊥) {z : ↥(localRing P A)} (hz : InNorm z) (hi : IsIdempotentElem z)
+  (h0 : z ≠ 0) (h1 : z ≠ 1) {e a : ↥(invariantRing G A)} (hsum : e + a = 1) (ha : Traced ⊥ a) : e ≠ 0 ∧ ¬Primitive e
+'CommutingLifts.LieVertices.obstruction_pf' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.two_visible.{u_1} {G A : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {P : Subgroup G} [StablePowers A] (hp : P ≠ ⊥) {z : ↥(localRing P A)} (hz : InNorm z) (hi : IsIdempotentElem z)
+  (h0 : z ≠ 0) (h1 : z ≠ 1) {ι : Type u_1} [Fintype ι] (e : ι → ↥(invariantRing G A))
+  (hprim : ∀ (i : ι), Primitive (e i)) (hsum : ∑ i, e i = 1) : ∃ i j, i ≠ j ∧ ¬Traced ⊥ (e i) ∧ ¬Traced ⊥ (e j)
+'CommutingLifts.LieVertices.two_visible' depends on axioms: [propext, Classical.choice, Quot.sound]

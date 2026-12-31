@@ -1,0 +1,24 @@
+CommutingLifts.LieVertices.Flags.Partition.Normal.upper_rank {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p]
+  (S : Sylow p (MulAut ↥P)) [Fintype (Actual.Weyl P)] (hn : 1 ≤ n) :
+  Module.finrank K (Flags.Partition.Building K ↥P) = Nat.card ↥↑S
+'CommutingLifts.LieVertices.Flags.Partition.Normal.upper_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.upper_total {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K]
+  [CharP K p] (S : Sylow p (MulAut ↥P)) [Fintype (Actual.Weyl P)] (hn : 1 ≤ n) :
+  ∃ w, ∑ i, ((Flags.Partition.Normal.upperAction K ↥P) ↑i) w ≠ 0
+'CommutingLifts.LieVertices.Flags.Partition.Normal.upper_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.upper_regular {n p : ℕ} {P : Subgroup (Dynkin.Sn n)}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p ↥P) (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K]
+  [CharP K p] (S : Sylow p (MulAut ↥P)) [Fintype (Actual.Weyl P)] (hn : 1 ≤ n) :
+  ∃ w,
+    Function.Bijective
+      ⇑(Regular.expansion (MonoidHom.comp (Flags.Partition.Normal.upperAction K ↥P) (↑S).subtype)
+          (LinearMap.id.smulRight w))
+'CommutingLifts.LieVertices.Flags.Partition.Normal.upper_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

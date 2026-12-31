@@ -1,0 +1,129 @@
+LieModulesV2.transport_scalar {G K V Y : Type} [Group G] [Fintype G] [Field K] [CharP K 2] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] [AddCommGroup Y] [Module K Y] {P : Subgroup G}
+  {z : G} (q : ↥(LinearMap.ker (CommutingLifts.LieVertices.Actual.Involution.delta K V z)) →ₗ[K] Y)
+  (h : CommutingLifts.LieVertices.TwoTrace.Pair P z)
+  (hk :
+    CommutingLifts.LieVertices.Differential.boundaries (CommutingLifts.LieVertices.Actual.Involution.delta K V z) =
+      q.ker)
+  (hs : Function.Surjective ⇑q) (a : K) :
+  (CommutingLifts.LieVertices.Actual.Involution.transport q h hk hs)
+      ((CommutingLifts.LieVertices.br P) (CommutingLifts.LieVertices.LocalBasis.scalar K P V a)) =
+    a • 1
+'LieModulesV2.transport_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.frame_linear {K : Type} [Field K] [CharP K 2] {n m : ℕ}
+  {E : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} {s : CommutingLifts.LieVertices.Dynkin.Sn n}
+  (F : CommutingLifts.LieVertices.Word.Frame E s m) (a : K)
+  (x : CommutingLifts.LieVertices.Brauer E (Module.End K ↥(CommutingLifts.LieVertices.Dynkin.lie K n))) :
+  (CommutingLifts.LieVertices.Word.Frame.algebra K F)
+      ((CommutingLifts.LieVertices.br E)
+          (CommutingLifts.LieVertices.LocalBasis.scalar K E (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) a) *
+        x) =
+    a • (CommutingLifts.LieVertices.Word.Frame.algebra K F) x
+'LieModulesV2.frame_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.sixteen_algebra (K : Type) [Field K] [CharP K 2] :
+  ∃ f,
+    (∀ (g : ↥(CommutingLifts.LieVertices.NormGroup CommutingLifts.LieVertices.Actual.pairs))
+        (x :
+          CommutingLifts.LieVertices.Brauer CommutingLifts.LieVertices.Actual.pairs
+            (CommutingLifts.LieVertices.Actual.globalEnd K)),
+        f ((CommutingLifts.LieVertices.normalAct g) x) =
+          (CommutingLifts.LieVertices.Actual.toWeyl CommutingLifts.LieVertices.Actual.pairs) g • f x) ∧
+      ∀ (a : K)
+        (x :
+          CommutingLifts.LieVertices.Brauer CommutingLifts.LieVertices.Actual.pairs
+            (CommutingLifts.LieVertices.Actual.globalEnd K)),
+        f
+            ((CommutingLifts.LieVertices.br CommutingLifts.LieVertices.Actual.pairs)
+                (CommutingLifts.LieVertices.LocalBasis.scalar K CommutingLifts.LieVertices.Actual.pairs
+                  (↥(CommutingLifts.LieVertices.Dynkin.lie K 16)) a) *
+              x) =
+          a • f x
+'LieModulesV2.sixteen_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.columnDepths (r : List ℕ) : CommutingLifts.LieVertices.Packed.Profile
+'LieModulesV2.columnDepths' does not depend on any axioms
+LieModulesV2.Directional {b : ℕ} (K : Type) [Field K] (n p : ℕ) (u : Fin b → CommutingLifts.LieVertices.Packed.Entry)
+  (pairs : List (Fin b × Fin b)) : Prop
+'LieModulesV2.Directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.directional_of_known {n p b : ℕ} (K : Type) [Field K] (u : Fin b → CommutingLifts.LieVertices.Packed.Entry)
+  (d r : Fin b → ℕ) (pairs : List (Fin b × Fin b))
+  (hu :
+    ∃ e,
+      ∀ (i : Fin b),
+        CommutingLifts.LieVertices.Labels.rows (e i) = (u i).rows ∧
+          CommutingLifts.LieVertices.Packed.Known K (u i) (e i))
+  (hn : ∀ (i : Fin b), (u i).size = d i ∧ (u i).copies = r i)
+  (hd : ∀ (i j : Fin b), i < j → CommutingLifts.LieVertices.Packed.distinct (u i) (u j) = true)
+  (hc : ∀ (i : Fin b), LieModulesV2.columnDepths (u i).rows = (u i).profile)
+  (ht : ∀ (i j : Fin b), (i, j) ∈ pairs ↔ i < j ∧ d i = d j ∧ r i = r j) : LieModulesV2.Directional K n p u pairs
+'LieModulesV2.directional_of_known' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.fiveTies : List (Fin 6 × Fin 6)
+'LieModulesV2.fiveTies' depends on axioms: [propext]
+LieModulesV2.nineTies : List (Fin 16 × Fin 16)
+'LieModulesV2.nineTies' depends on axioms: [propext]
+LieModulesV2.five_directional (K : Type) [Field K] [CharP K 5] :
+  LieModulesV2.Directional K 5 5 DotLie39.fiveEntries LieModulesV2.fiveTies
+'LieModulesV2.five_directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.eight_directional (K : Type) [Field K] [CharP K 2] :
+  LieModulesV2.Directional K 8 2 DotLie39.eightEntries []
+'LieModulesV2.eight_directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.nine_directional (K : Type) [Field K] [CharP K 3] :
+  LieModulesV2.Directional K 9 3 DotLie39.nineEntries LieModulesV2.nineTies
+'LieModulesV2.nine_directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.Discard.rule {D : Type} [Lattice D] {l z r : D} [Fintype D] (hl : l ≤ z) (hr : z ≤ r) :
+  CommutingLifts.LieVertices.Flags.Rule l r
+'LieModulesV2.Discard.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.Discard.pivot {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r) [Fintype D]
+  {x : CommutingLifts.LieVertices.Flags.Chain l r} (h : CommutingLifts.LieVertices.Flags.EmptyPart l z r x) :
+  (LieModulesV2.Discard.rule hl hr).point x =
+    some
+      (CommutingLifts.LieVertices.Flags.Gap.pivot z (CommutingLifts.LieVertices.Flags.Gap.leftEnd hl hr x h)
+        (CommutingLifts.LieVertices.Flags.Gap.rightEnd hl hr x h))
+'LieModulesV2.Discard.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.Discard.retained {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r) [Fintype D]
+  (x : CommutingLifts.LieVertices.Flags.Chain l r) :
+  (LieModulesV2.Discard.rule hl hr).point x = none ↔ LieModulesV2.Discard.meets z x
+'LieModulesV2.Discard.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.Discard.closed {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r) [Fintype D] :
+  CommutingLifts.LieVertices.Flags.Integral.ClosedUp (LieModulesV2.Discard.rule hl hr)
+'LieModulesV2.Discard.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.Discard.retainedListing {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r) [Fintype D] :
+  CommutingLifts.LieVertices.Flags.Integral.Listing (LieModulesV2.Discard.rule hl hr) fun x => ↑x
+'LieModulesV2.Discard.retainedListing' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.Discard.contracts {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r) [Fintype D] (R : Type)
+  [CommRing R] (x : CommutingLifts.LieVertices.Flags.Chain l r → R)
+  (hx : ∀ (i : CommutingLifts.LieVertices.Flags.Chain l r), LieModulesV2.Discard.meets z i → x i = 0) :
+  (∀ (i : CommutingLifts.LieVertices.Flags.Chain l r),
+      LieModulesV2.Discard.meets z i →
+        (CommutingLifts.LieVertices.Flags.Integral.homotopy R (LieModulesV2.Discard.rule hl hr)) x i = 0) ∧
+    (CommutingLifts.LieVertices.Flags.Integral.d R l r)
+          ((CommutingLifts.LieVertices.Flags.Integral.homotopy R (LieModulesV2.Discard.rule hl hr)) x) +
+        (CommutingLifts.LieVertices.Flags.Integral.homotopy R (LieModulesV2.Discard.rule hl hr))
+          ((CommutingLifts.LieVertices.Flags.Integral.d R l r) x) =
+      x
+'LieModulesV2.Discard.contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.Discard.point_move {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r) [Fintype D] (g : D ≃o D)
+  (gl : g l = l) (gz : g z = z) (gr : g r = r) (x : CommutingLifts.LieVertices.Flags.Chain l r) :
+  (LieModulesV2.Discard.rule hl hr).point ((CommutingLifts.LieVertices.Flags.Integral.Split.relabel g gl gr) x) =
+    Option.map (⇑g) ((LieModulesV2.Discard.rule hl hr).point x)
+'LieModulesV2.Discard.point_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.Discard.equivariant {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r) [Fintype D] (R : Type)
+  [CommRing R] (g : D ≃o D) (gl : g l = l) (gz : g z = z) (gr : g r = r)
+  (x : CommutingLifts.LieVertices.Flags.Chain l r → R) :
+  (CommutingLifts.LieVertices.Flags.Integral.homotopy R (LieModulesV2.Discard.rule hl hr))
+      (x ∘ ⇑(CommutingLifts.LieVertices.Flags.Integral.Split.relabel g gl gr)) =
+    (CommutingLifts.LieVertices.Flags.Integral.homotopy R (LieModulesV2.Discard.rule hl hr)) x ∘
+      ⇑(CommutingLifts.LieVertices.Flags.Integral.Split.relabel g gl gr)
+'LieModulesV2.Discard.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.Discard.projection_move {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r) [Fintype D] (R : Type)
+  [CommRing R] (g : D ≃o D) (gl : g l = l) (gz : g z = z) (gr : g r = r)
+  (x : CommutingLifts.LieVertices.Flags.Chain l r → R) :
+  (CommutingLifts.LieVertices.Flags.Integral.reduce R l r (LieModulesV2.Discard.rule hl hr))
+      (x ∘ ⇑(CommutingLifts.LieVertices.Flags.Integral.Split.relabel g gl gr)) =
+    (CommutingLifts.LieVertices.Flags.Integral.reduce R l r (LieModulesV2.Discard.rule hl hr)) x ∘
+      ⇑(CommutingLifts.LieVertices.Flags.Integral.Split.relabel g gl gr)
+'LieModulesV2.Discard.projection_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.Discard.specialize {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r) [Fintype D] (R : Type)
+  [CommRing R] {S : Type} [CommRing S] (φ : R →+* S) (x : CommutingLifts.LieVertices.Flags.Chain l r → R) :
+  (CommutingLifts.LieVertices.Flags.Integral.homotopy S (LieModulesV2.Discard.rule hl hr)) (⇑φ ∘ x) =
+    ⇑φ ∘ (CommutingLifts.LieVertices.Flags.Integral.homotopy R (LieModulesV2.Discard.rule hl hr)) x
+'LieModulesV2.Discard.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]

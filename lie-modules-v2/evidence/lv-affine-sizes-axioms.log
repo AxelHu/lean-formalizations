@@ -1,0 +1,85 @@
+CommutingLifts.LieVertices.Flags.Flat.Hyperplane.make {R V : Type} [Field R] [AddCommGroup V] [Module R V]
+  {A : AffineSubspace R V} {x : V} (hx : x ∈ A) (f : { f // f ≠ 0 }) : Flags.Complement ⊥ {x} A
+'CommutingLifts.LieVertices.Flags.Flat.Hyperplane.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Hyperplane.unique {R V : Type} [Field R] [AddCommGroup V] [Module R V]
+  {A : AffineSubspace R V} {x : V} (hx : x ∈ A) : Function.Injective (Flags.Flat.Hyperplane.make hx)
+'CommutingLifts.LieVertices.Flags.Flat.Hyperplane.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Hyperplane.onto {R V : Type} [Field R] [AddCommGroup V] [Module R V]
+  {A : AffineSubspace R V} {x : V} (hx : x ∈ A) [FiniteDimensional R V] (h : 1 < Flags.Flat.level A) :
+  Function.Surjective (Flags.Flat.Hyperplane.make hx)
+'CommutingLifts.LieVertices.Flags.Flat.Hyperplane.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Hyperplane.count {R V : Type} [Field R] [AddCommGroup V] [Module R V]
+  {A : AffineSubspace R V} {x : V} (hx : x ∈ A) [FiniteDimensional R V] [Fintype R] [Finite V]
+  (h : 1 < Flags.Flat.level A) :
+  Fintype.card (Flags.Complement ⊥ {x} A) = Fintype.card R ^ Module.finrank R ↥A.direction - 1
+'CommutingLifts.LieVertices.Flags.Flat.Hyperplane.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.counted {R V : Type} [Field R] [AddCommGroup V] [Module R V] [Finite V]
+  [Fintype R] {A : AffineSubspace R V} (n : ℕ) (eq : Flags.Flat.level A = n + 1) :
+  ∃ d, d.Single (↑n + 1) ∧ Fintype.card d.cells = Flags.Flat.size (Fintype.card R) n
+'CommutingLifts.LieVertices.Flags.Flat.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.dimension {R V : Type} [Field R] [AddCommGroup V] [Module R V] [Finite V]
+  [Fintype R] (K : Type) [Field K] :
+  Module.finrank K (Flags.Flat.Shift.coflags R V K) = Flags.Flat.size (Fintype.card R) (Module.finrank R V)
+'CommutingLifts.LieVertices.Flags.Flat.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.span_card {G V : Type} [Group G] [AddCommGroup V] (s : Flags.Flat.Shift G V)
+  (P : Subgroup G) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] (h : Function.Bijective s.move) :
+  Nat.card ↥(s.span (ZMod p) P) = Nat.card ↥P
+'CommutingLifts.LieVertices.Flags.Flat.Shift.span_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.shift_rank {G V : Type} [Group G] [AddCommGroup V]
+  (s : Flags.Flat.Shift G V) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] [Finite V]
+  (h : Function.Bijective s.move) : Module.finrank (ZMod p) V = Flags.Flat.Shift.height p G
+'CommutingLifts.LieVertices.Flags.Flat.Shift.shift_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.shift_codim {G V : Type} [Group G] [AddCommGroup V]
+  (s : Flags.Flat.Shift G V) (P : Subgroup G) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] [Finite V]
+  (h : Function.Bijective s.move) :
+  Module.finrank (ZMod p) (V ⧸ s.span (ZMod p) P) = Flags.Flat.Shift.height p G - Flags.Flat.Shift.height p ↥P
+'CommutingLifts.LieVertices.Flags.Flat.Shift.shift_codim' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.homology_size {G V : Type} [Group G] [AddCommGroup V]
+  (s : Flags.Flat.Shift G V) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] [Finite V] (K : Type) [Field K] :
+  Module.finrank K (s.homology K).asModule = Flags.Flat.size p (Module.finrank (ZMod p) V)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.homology_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.residual_size {G V : Type} [Group G] [AddCommGroup V]
+  (s : Flags.Flat.Shift G V) (P : Subgroup G) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] [Finite V]
+  (h : Function.Bijective s.move) (K : Type) [Field K] [CharP K p] (grp : IsPGroup p ↥P) :
+  Module.finrank K (s.localHomology K grp).asModule =
+    Flags.Flat.size p (Flags.Flat.Shift.height p G - Flags.Flat.Shift.height p ↥P)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.residual_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Move.equivModule {K G : Type} [Field K] [Group G] {A B : Type} [AddCommGroup A] [Module K A]
+  [AddCommGroup B] [Module K B] (a : Representation K G A) (c : Representation K G B) (t : A ≃ₗ[K] B)
+  (ht : ∀ (g : G) (v : A), (c g) (t v) = t ((a g) v)) : Nonempty (a.asModule ≃ₗ[MonoidAlgebra K G] c.asModule)
+'CommutingLifts.LieVertices.Move.equivModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Move.equivalent {X Y K G : Type} [Field K] [Group G] [Fintype X] [Fintype Y] [DecidableEq X]
+  [DecidableEq Y] {d : Matrix X X K} {b : Matrix Y Y K} (π : G →* Equiv.Perm X) (τ : G →* Equiv.Perm Y)
+  (hd : ∀ (g : G) (i j : X), d ((π g) i) ((π g) j) = d i j) (hb : ∀ (g : G) (i j : Y), b ((τ g) i) ((τ g) j) = b i j)
+  (sd : d * d = 0) (sb : b * b = 0) (f : X ≃ Y) (hf : ∀ (i j : X), b (f i) (f j) = d i j)
+  (comm : ∀ (g : G) (i : X), (τ g) (f i) = f ((π g) i)) :
+  Nonempty ((FlagAction.rho π hd sd).asModule ≃ₗ[MonoidAlgebra K G] (FlagAction.rho τ hb sb).asModule)
+'CommutingLifts.LieVertices.Move.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Symmetry.residual_module {G D B : Type} [Group G] [Lattice D] [BoundedOrder D]
+  [Fintype D] [Lattice B] [BoundedOrder B] [Fintype B] [Flags.Symmetry G D] {P : Subgroup G}
+  [Flags.Symmetry (Actual.Weyl P) B] {p : ℕ} [Fact (Nat.Prime p)] (K : Type) [Field K] [CharP K p] (grp : IsPGroup p ↥P)
+  (e : B ≃o ↥(Flags.Symmetry.stable P D))
+  (comm :
+    ∀ (g : ↥(NormGroup P)) (i : B),
+      (Flags.Symmetry.relabel ↑g) ((Flags.Symmetry.embedding e) i) =
+        (Flags.Symmetry.embedding e) ((Flags.Symmetry.relabel ((Actual.toWeyl P) g)) i)) :
+  Nonempty
+    ((Flags.Symmetry.chains K B (Actual.Weyl P)).asModule ≃ₗ[MonoidAlgebra K (Actual.Weyl P)]
+      (Flags.Symmetry.fixedChains K grp D).asModule)
+'CommutingLifts.LieVertices.Flags.Symmetry.residual_module' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.quotient_chains {G V : Type} [Group G] [AddCommGroup V]
+  (s : Flags.Flat.Shift G V) [Finite V] {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] (K : Type) [Field K]
+  [CharP K p] {P : Subgroup G} (hp : IsPGroup p ↥P) :
+  Nonempty ((s.below P K).asModule ≃ₗ[MonoidAlgebra K (Actual.Weyl P)] (s.localHomology K hp).asModule)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.quotient_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.dimension {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (K : Type) [Field K] :
+  Module.finrank K (h.affine K) = Flags.Flat.size p (Flags.Flat.Shift.height p G)
+'CommutingLifts.LieVertices.Source.Elementary.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.at_subgroup {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (K : Type) [Field K] [CharP K p] (P : Subgroup G) :
+  have Y := h.action.localHomology K ⋯;
+  Nonempty (Actual.Model K P (h.affine K) Y.asModule) ∧
+    Module.finrank K Y.asModule = Flags.Flat.size p (Flags.Flat.Shift.height p G - Flags.Flat.Shift.height p ↥P) ∧
+      Nonempty ((h.action.below P K).asModule ≃ₗ[MonoidAlgebra K (Actual.Weyl P)] Y.asModule)
+'CommutingLifts.LieVertices.Source.Elementary.at_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]

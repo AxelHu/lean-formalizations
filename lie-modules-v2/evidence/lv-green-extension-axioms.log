@@ -1,0 +1,83 @@
+CommutingLifts.LieVertices.Green.Flats.linearPart {E : Type} [CommGroup E] (p : ℕ) [Module (ZMod p) (Additive E)]
+  (γ : MulAut E) : Additive E →ₗ[ZMod p] Additive E
+'CommutingLifts.LieVertices.Green.Flats.linearPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Flats.formula {E H : Type} [CommGroup E] [Group H] (α : H →* Equiv.Perm E)
+  (β : H →* MulAut E) (p : ℕ) [Fact (Nat.Prime p)] [Module (ZMod p) (Additive E)] (g : H) :
+  Additive E →ᵃ[ZMod p] Additive E
+'CommutingLifts.LieVertices.Green.Flats.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Flats.atPoint {E H : Type} [CommGroup E] [Group H] (α : H →* Equiv.Perm E)
+  (β : H →* MulAut E) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) (Additive E)]
+  (hx : ∀ (g : H) (x : E), (α g) x = (β g) x * (α g) 1) (g : H) (x : Additive E) :
+  (Green.Flats.formula α β p g) x = Additive.ofMul ((α g) (Additive.toMul x))
+'CommutingLifts.LieVertices.Green.Flats.atPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Flats.member {E H : Type} [CommGroup E] [Group H] (α : H →* Equiv.Perm E)
+  (β : H →* MulAut E) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) (Additive E)]
+  (hx : ∀ (g : H) (x : E), (α g) x = (β g) x * (α g) 1) (g : H) (x : Additive E)
+  (U : AffineSubspace (ZMod p) (Additive E)) :
+  x ∈ AffineSubspace.map (Green.Flats.formula α β p g) U ↔ Additive.ofMul ((α g⁻¹) (Additive.toMul x)) ∈ U
+'CommutingLifts.LieVertices.Green.Flats.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Flats.order {E H : Type} [CommGroup E] [Group H] (α : H →* Equiv.Perm E)
+  (β : H →* MulAut E) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) (Additive E)]
+  (hx : ∀ (g : H) (x : E), (α g) x = (β g) x * (α g) 1) (g : H) :
+  AffineSubspace (ZMod p) (Additive E) ≃o AffineSubspace (ZMod p) (Additive E)
+'CommutingLifts.LieVertices.Green.Flats.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Flats.translation {E H : Type} [CommGroup E] [Group H] (α : H →* Equiv.Perm E)
+  (β : H →* MulAut E) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) (Additive E)]
+  (hx : ∀ (g : H) (x : E), (α g) x = (β g) x * (α g) 1) (g : H) (u : E) (hgu : ∀ (x : E), (α g) x = u * x)
+  (U : AffineSubspace (ZMod p) (Additive E)) :
+  (Green.Flats.order α β hx g) U = Flags.Flat.Shift.translate (ZMod p) (Additive.ofMul u) U
+'CommutingLifts.LieVertices.Green.Flats.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.same_action {G H D : Type} [Group G] [Group H] [Lattice D] [BoundedOrder D]
+  [Flags.Symmetry G D] [Flags.Symmetry H D] (g : G) (u : H)
+  (h : ∀ (a : D), (Flags.Symmetry.relabel g) a = (Flags.Symmetry.relabel u) a) (i : Flags.Full D) : g • i = u • i
+'CommutingLifts.LieVertices.Green.same_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.same_chains {G H D : Type} [Group G] [Group H] [Lattice D] [BoundedOrder D]
+  [Flags.Symmetry G D] [Flags.Symmetry H D] [Fintype D] (K : Type) [Field K] (g : G) (u : H)
+  (h : ∀ (i : Flags.Full D), g • i = u • i) : (Flags.Symmetry.chains K D G) g = (Flags.Symmetry.chains K D H) u
+'CommutingLifts.LieVertices.Green.same_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.flatOrder {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary (↥P) p) (B : Flags.Partition.Normal.Grid P X) :
+  Flags.Symmetry (↥B.H) (AffineSubspace (ZMod p) (Additive ↥P))
+'CommutingLifts.LieVertices.Green.flatOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.flat_left {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary (↥P) p) (B : Flags.Partition.Normal.Grid P X) (u : ↥P)
+  (i : Flags.Full (AffineSubspace (ZMod p) (Additive ↥P))) : (Subgroup.inclusion ⋯) u • i = u • i
+'CommutingLifts.LieVertices.Green.flat_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.port {F D R K : Type} [Group F] [Group D] [Field K] [AddCommGroup R] [Module K R]
+  (ρ : Representation K F R) (π : Representation K D R) : Representation K D ρ.asModule
+'CommutingLifts.LieVertices.Green.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.port_at {F D R K : Type} [Group F] [Group D] [Field K] [AddCommGroup R] [Module K R]
+  (ρ : Representation K F R) (π : Representation K D R) (g : D) (u : F) (he : π g = ρ u) (v : ρ.asModule) :
+  ((Green.port ρ π) g) v = (MonoidAlgebra.of K F) u • v
+'CommutingLifts.LieVertices.Green.port_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.extension {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary (↥P) p) (B : Flags.Partition.Normal.Grid P X) [Fintype X] [Fintype (Equiv.Perm X)] (K : Type)
+  [Field K] : Representation K (↥B.H) (h.affine K)
+'CommutingLifts.LieVertices.Green.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.restrict_ext {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary (↥P) p) (B : Flags.Partition.Normal.Grid P X) [Fintype X] [Fintype (Equiv.Perm X)] (K : Type)
+  [Field K] (u : ↥P) (v : h.affine K) :
+  ((Green.extension h B K) ((Subgroup.inclusion ⋯) u)) v = (MonoidAlgebra.of K ↥P) u • v
+'CommutingLifts.LieVertices.Green.restrict_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.lift_conjugation {X : Type} {P : Subgroup (Equiv.Perm X)}
+  (B : Flags.Partition.Normal.Grid P X) (x : ↥(NormGroup P)) (u : ↥P) :
+  B.l (P.normalizerMonoidHom x, 1) * (Subgroup.inclusion ⋯) (InducedCorner.conjugateP ⋯ x u) =
+    (Subgroup.inclusion ⋯) u * B.l (P.normalizerMonoidHom x, 1)
+'CommutingLifts.LieVertices.Green.lift_conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.stable_of (K : Type) [Field K] {G : Type} [Group G] {U L : Subgroup G} {S : Type}
+  [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥U) S] [IsScalarTower K (MonoidAlgebra K ↥U) S] (j : U ≤ L)
+  (ρ : Representation K (↥L) S)
+  (extendsU : ∀ (u : ↥U) (v : S), (ρ ((Subgroup.inclusion j) u)) v = (MonoidAlgebra.of K ↥U) u • v)
+  (conj :
+    ∀ (x : ↥(NormGroup U)),
+      ∃ g, ∀ (u : ↥U), g * (Subgroup.inclusion j) (InducedCorner.conjugateP ⋯ x u) = (Subgroup.inclusion j) u * g) :
+  InducedCorner.ConjugacyStable K S ⋯
+'CommutingLifts.LieVertices.Green.stable_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.stable {X : Type} {P : Subgroup (Equiv.Perm X)} {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary (↥P) p) (B : Flags.Partition.Normal.Grid P X) [Fintype X] [Fintype (Equiv.Perm X)] (K : Type)
+  [Field K] : InducedCorner.ConjugacyStable K (h.affine K) ⋯
+'CommutingLifts.LieVertices.Green.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Flats.symmetry {E H : Type} [CommGroup E] [Group H] (α : H →* Equiv.Perm E)
+  (β : H →* MulAut E) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) (Additive E)]
+  (hx : ∀ (g : H) (x : E), (α g) x = (β g) x * (α g) 1) : Flags.Symmetry H (AffineSubspace (ZMod p) (Additive E))
+'CommutingLifts.LieVertices.Green.Flats.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]

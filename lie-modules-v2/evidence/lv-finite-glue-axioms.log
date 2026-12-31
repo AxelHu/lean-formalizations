@@ -1,0 +1,135 @@
+CommutingLifts.LieVertices.FiniteGlue.periodic.{u_1, u_4} {R : Type u_1} [CommRing R] (M : Type u_4) [AddCommGroup M]
+  [Module R M] [Finite M] (r : R) : ∃ i k, ∀ (x : M), r ^ i • r ^ (k + 1) • x = r ^ i • x
+'CommutingLifts.LieVertices.FiniteGlue.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.local_surjective.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {A : Type u_3}
+  [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup A] [Module R A] [Finite M] (S : Submonoid R) (f : M →ₗ[R] A)
+  [IsLocalizedModule S f] : Function.Surjective ⇑f
+'CommutingLifts.LieVertices.FiniteGlue.local_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.local_finite.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {A : Type u_3}
+  [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup A] [Module R A] [Finite M] (S : Submonoid R) (f : M →ₗ[R] A)
+  [IsLocalizedModule S f] : Finite A
+'CommutingLifts.LieVertices.FiniteGlue.local_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.nilpotent.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {A : Type u_3}
+  [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup A] [Module R A] [Finite M] (P : Ideal R) [P.IsPrime]
+  (f : M →ₗ[R] A) [IsLocalizedModule P.primeCompl f] {r : R} (hr : r ∈ P) : ∃ i, ∀ (x : M), f (r ^ i • x) = 0
+'CommutingLifts.LieVertices.FiniteGlue.nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.separate.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommRing R]
+  [AddCommGroup M] [Module R M] {A : MaximalSpectrum R → Type u_3} [(q : MaximalSpectrum R) → AddCommGroup (A q)]
+  [(q : MaximalSpectrum R) → Module R (A q)] (f : (q : MaximalSpectrum R) → M →ₗ[R] A q)
+  [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (f q)] [Finite M] (P Q : MaximalSpectrum R)
+  (hne : P ≠ Q) : ∃ t, ∀ (x : M), (f P) (↑t • x) = 0
+'CommutingLifts.LieVertices.FiniteGlue.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.separate_finset.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommRing R]
+  [AddCommGroup M] [Module R M] {A : MaximalSpectrum R → Type u_3} [(q : MaximalSpectrum R) → AddCommGroup (A q)]
+  [(q : MaximalSpectrum R) → Module R (A q)] (f : (q : MaximalSpectrum R) → M →ₗ[R] A q)
+  [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (f q)] [Finite M] (Q : MaximalSpectrum R)
+  (s : Finset (MaximalSpectrum R)) (h : Q ∉ s) : ∃ t, ∀ P ∈ s, ∀ (x : M), (f P) (↑t • x) = 0
+'CommutingLifts.LieVertices.FiniteGlue.separate_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.prescribe.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommRing R]
+  [AddCommGroup M] [Module R M] {A : MaximalSpectrum R → Type u_3} [(q : MaximalSpectrum R) → AddCommGroup (A q)]
+  [(q : MaximalSpectrum R) → Module R (A q)] (f : (q : MaximalSpectrum R) → M →ₗ[R] A q)
+  [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (f q)] [Finite M] (s : Finset (MaximalSpectrum R))
+  (y : (q : MaximalSpectrum R) → A q) : ∃ x, ∀ q ∈ s, (f q) x = y q
+'CommutingLifts.LieVertices.FiniteGlue.prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.diagonal_injective.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommRing R]
+  [AddCommGroup M] [Module R M] {A : MaximalSpectrum R → Type u_3} [(q : MaximalSpectrum R) → AddCommGroup (A q)]
+  [(q : MaximalSpectrum R) → Module R (A q)] (f : (q : MaximalSpectrum R) → M →ₗ[R] A q)
+  [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (f q)] : Function.Injective ⇑(LinearMap.pi f)
+'CommutingLifts.LieVertices.FiniteGlue.diagonal_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.diagonal_surjective.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommRing R]
+  [AddCommGroup M] [Module R M] {A : MaximalSpectrum R → Type u_3} [(q : MaximalSpectrum R) → AddCommGroup (A q)]
+  [(q : MaximalSpectrum R) → Module R (A q)] (f : (q : MaximalSpectrum R) → M →ₗ[R] A q)
+  [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (f q)] [Finite M] :
+  Function.Surjective ⇑(LinearMap.pi f)
+'CommutingLifts.LieVertices.FiniteGlue.diagonal_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.productEquiv.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommRing R]
+  [AddCommGroup M] [Module R M] {A : MaximalSpectrum R → Type u_3} [(q : MaximalSpectrum R) → AddCommGroup (A q)]
+  [(q : MaximalSpectrum R) → Module R (A q)] (f : (q : MaximalSpectrum R) → M →ₗ[R] A q)
+  [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (f q)] [Finite M] :
+  M ≃ₗ[R] (q : MaximalSpectrum R) → A q
+'CommutingLifts.LieVertices.FiniteGlue.productEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.productEquiv_apply.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommRing R]
+  [AddCommGroup M] [Module R M] {A : MaximalSpectrum R → Type u_3} [(q : MaximalSpectrum R) → AddCommGroup (A q)]
+  [(q : MaximalSpectrum R) → Module R (A q)] (f : (q : MaximalSpectrum R) → M →ₗ[R] A q)
+  [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (f q)] [Finite M] (x : M) (q : MaximalSpectrum R) :
+  (FiniteGlue.productEquiv f) x q = (f q) x
+'CommutingLifts.LieVertices.FiniteGlue.productEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.productEquiv_symm_apply.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommRing R]
+  [AddCommGroup M] [Module R M] {A : MaximalSpectrum R → Type u_3} [(q : MaximalSpectrum R) → AddCommGroup (A q)]
+  [(q : MaximalSpectrum R) → Module R (A q)] (f : (q : MaximalSpectrum R) → M →ₗ[R] A q)
+  [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (f q)] [Finite M]
+  (y : (q : MaximalSpectrum R) → A q) (q : MaximalSpectrum R) : (f q) ((FiniteGlue.productEquiv f).symm y) = y q
+'CommutingLifts.LieVertices.FiniteGlue.productEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.glueEquiv.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {M : Type u_2} [CommRing R]
+  [AddCommGroup M] [Module R M] {A : MaximalSpectrum R → Type u_3} [(q : MaximalSpectrum R) → AddCommGroup (A q)]
+  [(q : MaximalSpectrum R) → Module R (A q)] (f : (q : MaximalSpectrum R) → M →ₗ[R] A q)
+  [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (f q)] [Finite M] {N : Type u_4} [AddCommGroup N]
+  [Module R N] [Finite N] {B : MaximalSpectrum R → Type u_5} [(q : MaximalSpectrum R) → AddCommGroup (B q)]
+  [(q : MaximalSpectrum R) → Module R (B q)] (g : (q : MaximalSpectrum R) → N →ₗ[R] B q)
+  [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (g q)]
+  (e : (q : MaximalSpectrum R) → A q ≃ₗ[R] B q) : M ≃ₗ[R] N
+'CommutingLifts.LieVertices.FiniteGlue.glueEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.glueEquiv_apply.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {M : Type u_2}
+  [CommRing R] [AddCommGroup M] [Module R M] {A : MaximalSpectrum R → Type u_3}
+  [(q : MaximalSpectrum R) → AddCommGroup (A q)] [(q : MaximalSpectrum R) → Module R (A q)]
+  (f : (q : MaximalSpectrum R) → M →ₗ[R] A q) [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (f q)]
+  [Finite M] {N : Type u_4} [AddCommGroup N] [Module R N] [Finite N] {B : MaximalSpectrum R → Type u_5}
+  [(q : MaximalSpectrum R) → AddCommGroup (B q)] [(q : MaximalSpectrum R) → Module R (B q)]
+  (g : (q : MaximalSpectrum R) → N →ₗ[R] B q) [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (g q)]
+  (e : (q : MaximalSpectrum R) → A q ≃ₗ[R] B q) (q : MaximalSpectrum R) (x : M) :
+  (g q) ((FiniteGlue.glueEquiv f g e) x) = (e q) ((f q) x)
+'CommutingLifts.LieVertices.FiniteGlue.glueEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.of_localized.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {M : Type u_2} [CommRing R]
+  [AddCommGroup M] [Module R M] {A : MaximalSpectrum R → Type u_3} [(q : MaximalSpectrum R) → AddCommGroup (A q)]
+  [(q : MaximalSpectrum R) → Module R (A q)] (f : (q : MaximalSpectrum R) → M →ₗ[R] A q)
+  [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (f q)] [Finite M] {N : Type u_4} [AddCommGroup N]
+  [Module R N] [Finite N] {B : MaximalSpectrum R → Type u_5} [(q : MaximalSpectrum R) → AddCommGroup (B q)]
+  [(q : MaximalSpectrum R) → Module R (B q)] (g : (q : MaximalSpectrum R) → N →ₗ[R] B q)
+  [∀ (q : MaximalSpectrum R), IsLocalizedModule q.asIdeal.primeCompl (g q)]
+  (h : ∀ (q : MaximalSpectrum R), Nonempty (A q ≃ₗ[R] B q)) : Nonempty (M ≃ₗ[R] N)
+'CommutingLifts.LieVertices.FiniteGlue.of_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.eq_of_atPrime.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {N : Type u_3}
+  [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] {D E : M ≃ₗ[R] N}
+  (h :
+    ∀ (Q : Ideal R) [inst : Q.IsMaximal],
+      LinearEquiv.baseChange R (Localization.AtPrime Q) M N D =
+        LinearEquiv.baseChange R (Localization.AtPrime Q) M N E) :
+  D = E
+'CommutingLifts.LieVertices.FiniteGlue.eq_of_atPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.exists_atPrime.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {N : Type u_3}
+  [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Finite M] [Finite N]
+  (e :
+    (Q : Ideal R) →
+      [inst : Q.IsMaximal] →
+        TensorProduct R (Localization.AtPrime Q) M ≃ₗ[Localization.AtPrime Q]
+          TensorProduct R (Localization.AtPrime Q) N) :
+  ∃ E, ∀ (Q : Ideal R) [inst : Q.IsMaximal], LinearEquiv.baseChange R (Localization.AtPrime Q) M N E = e Q
+'CommutingLifts.LieVertices.FiniteGlue.exists_atPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.existsUnique_atPrime.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {N : Type u_3}
+  [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Finite M] [Finite N]
+  (e :
+    (Q : Ideal R) →
+      [inst : Q.IsMaximal] →
+        TensorProduct R (Localization.AtPrime Q) M ≃ₗ[Localization.AtPrime Q]
+          TensorProduct R (Localization.AtPrime Q) N) :
+  ∃! E, ∀ (Q : Ideal R) [inst : Q.IsMaximal], LinearEquiv.baseChange R (Localization.AtPrime Q) M N E = e Q
+'CommutingLifts.LieVertices.FiniteGlue.existsUnique_atPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.of_atPrime.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {N : Type u_3}
+  [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Finite M] [Finite N]
+  (h :
+    ∀ (Q : Ideal R) [inst : Q.IsMaximal],
+      Nonempty
+        (TensorProduct R (Localization.AtPrime Q) M ≃ₗ[Localization.AtPrime Q]
+          TensorProduct R (Localization.AtPrime Q) N)) :
+  Nonempty (M ≃ₗ[R] N)
+'CommutingLifts.LieVertices.FiniteGlue.of_atPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FiniteGlue.iff_atPrime.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {N : Type u_3}
+  [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Finite M] [Finite N] :
+  Nonempty (M ≃ₗ[R] N) ↔
+    ∀ (Q : Ideal R) [inst : Q.IsMaximal],
+      Nonempty
+        (TensorProduct R (Localization.AtPrime Q) M ≃ₗ[Localization.AtPrime Q]
+          TensorProduct R (Localization.AtPrime Q) N)
+'CommutingLifts.LieVertices.FiniteGlue.iff_atPrime' depends on axioms: [propext, Classical.choice, Quot.sound]

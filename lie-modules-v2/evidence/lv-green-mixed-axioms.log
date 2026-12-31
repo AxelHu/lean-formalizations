@@ -1,0 +1,45 @@
+CommutingLifts.LieVertices.Green.Cells.lift {G Y : Type} [Group G] {P H : Subgroup G} [MulAction (↥P) Y]
+  [MulAction (↥H) Y] (j : P ≤ H) (k : H ≤ NormGroup P)
+  (agree : ∀ (p : ↥P) (x : Y), (Subgroup.inclusion j) p • x = p • x) (h : ↥H) :
+  Green.Cells.Turn ((Subgroup.inclusion k) h) Y
+'CommutingLifts.LieVertices.Green.Cells.lift' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Green.Cells.lift_restrict {G Y K : Type} [Group G] {P H : Subgroup G} [MulAction (↥P) Y]
+  [MulAction (↥H) Y] (j : P ≤ H) (agree : ∀ (p : ↥P) (x : Y), (Subgroup.inclusion j) p • x = p • x) [Field K]
+  [Fintype Y] [DecidableEq Y] (a : Box.System (↥P) K Y) (hD : ∀ (h : ↥H) (x y : Y), a.d (h • x) (h • y) = a.d x y)
+  {S : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S]
+  (e : a.H ≃ₗ[K] S) (χ : G →* K) (σ : Representation K (↥H) S)
+  (ext : ∀ (p : ↥P) (x : S), (σ ((Subgroup.inclusion j) p)) x = ((Actual.act K (↥P) S) p) x)
+  (readH : ∀ (h : ↥H), (FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm h) ⋯) = χ ↑h • σ h) (p : ↥P) :
+  (FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm p) ⋯) = χ ↑p • (Actual.act K (↥P) S) p
+'CommutingLifts.LieVertices.Green.Cells.lift_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.ReadsAll {G K : Type} [Group G] {P H : Subgroup G} (k : H ≤ NormGroup P) [Field K]
+  [Fintype G] {S : Type} [AddCommGroup S] [Module K S] [Module (MonoidAlgebra K ↥P) S]
+  [IsScalarTower K (MonoidAlgebra K ↥P) S] (σ : Representation K (↥H) S) (ε : ↥H → K) {M : Type} [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {U : Type} [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K (Actual.Weyl P)) U] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) U]
+  (c : Actual.Model K P (Green.Ambient K G M P S) (Green.Room K (Actual.Weyl P) U)) : Prop
+'CommutingLifts.LieVertices.Green.ReadsAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.common_action {G X Y K : Type} [Group G] {P H : Subgroup G} [MulAction (↥P) Y]
+  [MulAction (↥H) Y] (j : P ≤ H) (k : H ≤ NormGroup P)
+  (agree : ∀ (p : ↥P) (x : Y), (Subgroup.inclusion j) p • x = p • x) [Field K] [Fintype G] [Fintype Y] [DecidableEq Y]
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (gp : IsPGroup p ↥P) [Fintype (Actual.Weyl P)] (b : Box.System (↥P) K Y)
+  (hD : ∀ (h : ↥H) (x y : Y), b.d (h • x) (h • y) = b.d x y) {S : Type} [AddCommGroup S] [Module K S]
+  [Module (MonoidAlgebra K ↥P) S] [IsScalarTower K (MonoidAlgebra K ↥P) S] (e : b.H ≃ₗ[K] S) (χ : G →* K)
+  (hs : ∀ (g : G), χ g * χ g = 1) (σ : Representation K (↥H) S) (ε : ↥H → K)
+  (ext : ∀ (p : ↥P) (x : S), (σ ((Subgroup.inclusion j) p)) x = ((Actual.act K (↥P) S) p) x)
+  (readH : ∀ (h : ↥H), (FlagAction.read ⋯ e) (FlagAction.cyclePerm (MulAction.toPerm h) ⋯) = χ ↑h • σ h)
+  (m : Differential.Homology (FlagAction.lin (FlagAction.restriction ⊤ b.d)) ≃ₗ[K] K)
+  (readF :
+    ∀ (h : ↥H) (x : K),
+      ((FlagAction.read ⋯ m) (FlagAction.cyclePerm (Green.Cells.lift j k agree h).onFibre ⋯)) x = ε h * x)
+  [MulAction G X] [Fintype X] [DecidableEq X] (a : Box.System G K X) {M : Type} [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K (Actual.Weyl P)) U] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) U] (f : a.H ≃ₗ[K] M)
+  (l : Differential.Homology (FlagAction.lin (FlagAction.restriction P a.d)) ≃ₗ[K] U)
+  (hf : ∀ (u : G), (FlagAction.read ⋯ f) (FlagAction.cyclePerm (MulAction.toPerm u) ⋯) = χ u • (Actual.act K G M) u)
+  (hl :
+    ∀ (u : ↥(NormGroup P)),
+      (FlagAction.read ⋯ l) (FlagAction.cyclePerm (FlagAction.localPerm X u) ⋯) =
+        (Actual.act K (Actual.Weyl P) U) ((Actual.toWeyl P) u))
+  (matchDeg : ∀ Q ≤ P, ∃ n, a.At Q n ∧ (Bundle.induced b).At Q n) : ∃ c, Green.Aligned c ∧ Green.ReadsAll k σ ε c
+'CommutingLifts.LieVertices.Green.common_action' depends on axioms: [propext, Classical.choice, Quot.sound]

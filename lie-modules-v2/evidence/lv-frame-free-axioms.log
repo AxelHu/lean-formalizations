@@ -1,0 +1,59 @@
+CommutingLifts.LieVertices.Green.isotropy {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) (T : Type) [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T] :
+  Representation K (↥B.H) (TensorProduct K (⋯.affine K) (TensorProduct K (Flags.Partition.Building K ↥P) T))
+'CommutingLifts.LieVertices.Green.isotropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.whole (K : Type) [Field K] {G S V : Type} [Group G] {H : Subgroup G} [AddCommGroup S]
+  [Module K S] [AddCommGroup V] [Module K V] (σ : Representation K (↥H) S) (τ : Representation K (↥H) V) : Type
+'CommutingLifts.LieVertices.Green.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.inside (K : Type) [Field K] {G S V : Type} [Group G] {H L : Subgroup G}
+  [AddCommGroup S] [Module K S] [AddCommGroup V] [Module K V] (σ : Representation K (↥H) S)
+  (τ : Representation K (↥H) V) (h : H ≤ L) : Type
+'CommutingLifts.LieVertices.Green.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.returned {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) (T : Type) [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T] : Type
+'CommutingLifts.LieVertices.Green.returned' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.correspondent {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) (T : Type) [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T] : Type
+'CommutingLifts.LieVertices.Green.correspondent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.isotropy_action {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) (T : Type) [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T] (g : ↥B.H)
+  (x : ⋯.affine K) (w : Flags.Partition.Building K ↥P) (v : T) :
+  ((Green.isotropy s K B e T) g) (x ⊗ₜ[K] (w ⊗ₜ[K] v)) =
+    ((Green.extension ⋯ B K) g) x ⊗ₜ[K]
+      (((Flags.Partition.Normal.upperAction K ↥P) (B.π g).1) w ⊗ₜ[K]
+        ((Actual.act K (Dynkin.Sn t) T) (e.permCongrHom (B.π g).2)) v)
+'CommutingLifts.LieVertices.Green.isotropy_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Answer {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) (T : Type) [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T] (U : Type)
+  [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K (Dynkin.Sn n)) U]
+  [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn n)) U] : Prop
+'CommutingLifts.LieVertices.Green.Answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.answer {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) (T : Type) [AddCommGroup T] [Module K T]
+  [Module (MonoidAlgebra K (Dynkin.Sn t)) T] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn t)) T] (a : Dynkin.Letter n)
+  (b : Green.Frame (Green.labelRep K e T)) {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K (Dynkin.Sn n)) U] [IsScalarTower K (MonoidAlgebra K (Dynkin.Sn n)) U]
+  (r : Actual.Retract (MonoidAlgebra K (Dynkin.Sn n)) (↥(Dynkin.lie K n)) U) (hn : 1 ≤ n)
+  (pair :
+    Green.Pair P ((Green.first K (↥(Dynkin.lie K n)) P (⋯.affine K)).comp r).projector
+      (Green.near (↥(Dynkin.lie K n)) (Green.induction s K e B a b) ⋯)
+      (Green.full (↥(Dynkin.lie K n)) (Green.induction s K e B a b))) :
+  Green.Answer s K B e T U
+'CommutingLifts.LieVertices.Green.answer' depends on axioms: [propext, Classical.choice, Quot.sound]

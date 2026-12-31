@@ -1,0 +1,1096 @@
+@[reducible] def CommutingLifts.LieVertices.Actual.Parts : (K G M : Type) →
+  [inst : Field K] →
+    [inst_1 : Group G] →
+      [inst_2 : AddCommGroup M] →
+        [inst_3 : Module K M] →
+          [inst_4 : Module (MonoidAlgebra K G) M] →
+            [IsScalarTower K (MonoidAlgebra K G) M] → (ι : Type) → [Fintype ι] → Type :=
+fun K G M [Field K] [Group G] [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M]
+    [IsScalarTower K (MonoidAlgebra K G) M] ι [Fintype ι] =>
+  CommutingLifts.LieVertices.Actual.Decomposition 1 ι
+structure CommutingLifts.LieVertices.Labels.Named {K ι : Type} [Field K] [Fintype ι] {n t : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)}
+  {d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι}
+  (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (a : CommutingLifts.LieVertices.Catalogue.ListAt t P d) : Prop
+number of parameters: 12
+fields:
+  CommutingLifts.LieVertices.Labels.Named.head : ∀ (x : d.Occurs P),
+      CommutingLifts.LieVertices.Labels.Covers K (CommutingLifts.LieVertices.Labels.name p a x) ↥(a.label ↑x)
+  CommutingLifts.LieVertices.Labels.Named.same : ∀ (x y : d.Occurs P),
+      CommutingLifts.LieVertices.Labels.name p a x = CommutingLifts.LieVertices.Labels.name p a y ↔
+        Nonempty (↥(d.summand ↑x) ≃ₗ[CommutingLifts.LieVertices.Dynkin.GroupRing K n] ↥(d.summand ↑y))
+  CommutingLifts.LieVertices.Labels.Named.rank : ∀ (u : CommutingLifts.LieVertices.Labels.Shapes t p),
+      (CommutingLifts.LieVertices.Labels.gram p t u).rank =
+          Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K u) ∧
+        Fintype.card { x // CommutingLifts.LieVertices.Labels.name p a x = u } =
+          (CommutingLifts.LieVertices.Labels.paired p t u).rank
+  CommutingLifts.LieVertices.Labels.Named.support : ∀ (u : CommutingLifts.LieVertices.Labels.Shapes t p),
+      u ∈ Set.range (CommutingLifts.LieVertices.Labels.name p a) ↔
+        0 < (CommutingLifts.LieVertices.Labels.paired p t u).rank
+  CommutingLifts.LieVertices.Labels.Named.total : Fintype.card (d.Occurs P) =
+      ∑ u, (CommutingLifts.LieVertices.Labels.paired p t u).rank
+constructor:
+  CommutingLifts.LieVertices.Labels.Named.mk {K ι : Type} [Field K] [Fintype ι] {n t : ℕ}
+    {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)}
+    {d :
+      CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+        (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι}
+    {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {a : CommutingLifts.LieVertices.Catalogue.ListAt t P d}
+    (head :
+      ∀ (x : d.Occurs P),
+        CommutingLifts.LieVertices.Labels.Covers K (CommutingLifts.LieVertices.Labels.name p a x) ↥(a.label ↑x))
+    (same :
+      ∀ (x y : d.Occurs P),
+        CommutingLifts.LieVertices.Labels.name p a x = CommutingLifts.LieVertices.Labels.name p a y ↔
+          Nonempty (↥(d.summand ↑x) ≃ₗ[CommutingLifts.LieVertices.Dynkin.GroupRing K n] ↥(d.summand ↑y)))
+    (rank :
+      ∀ (u : CommutingLifts.LieVertices.Labels.Shapes t p),
+        (CommutingLifts.LieVertices.Labels.gram p t u).rank =
+            Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K u) ∧
+          Fintype.card { x // CommutingLifts.LieVertices.Labels.name p a x = u } =
+            (CommutingLifts.LieVertices.Labels.paired p t u).rank)
+    (support :
+      ∀ (u : CommutingLifts.LieVertices.Labels.Shapes t p),
+        u ∈ Set.range (CommutingLifts.LieVertices.Labels.name p a) ↔
+          0 < (CommutingLifts.LieVertices.Labels.paired p t u).rank)
+    (total : Fintype.card (d.Occurs P) = ∑ u, (CommutingLifts.LieVertices.Labels.paired p t u).rank) :
+    CommutingLifts.LieVertices.Labels.Named p a
+def CommutingLifts.LieVertices.Green.Concludes : {n p : ℕ} →
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} →
+    [Fact (Nat.Prime p)] →
+      CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter n) p →
+        (K : Type) →
+          [inst : Field K] →
+            CommutingLifts.LieVertices.Flags.Partition.Normal.Grid P (CommutingLifts.LieVertices.Dynkin.Letter n) →
+              {t : ℕ} →
+                CommutingLifts.LieVertices.Flags.Partition.Index P (CommutingLifts.LieVertices.Dynkin.Letter n) ≃
+                    CommutingLifts.LieVertices.Dynkin.Letter t →
+                  {ι : Type} →
+                    [inst_1 : Fintype ι] →
+                      (d :
+                          CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+                            (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι) →
+                        CommutingLifts.LieVertices.Catalogue.ListAt t P d → Prop :=
+fun {n p} {P} [Fact (Nat.Prime p)] s K [Field K] B {t} e {ι} [Fintype ι] d L =>
+  ∀ (x : d.Occurs P) {T : Type} [inst_3 : AddCommGroup T] [inst_4 : Module K T]
+    [inst_5 : Module (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn t)) T]
+    [inst_6 : IsScalarTower K (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn t)) T],
+    Nonempty (↥(L.label ↑x) ≃ₗ[MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn t)] T) →
+      CommutingLifts.LieVertices.Green.Answer s K B e T ↥(d.summand ↑x)
+def CommutingLifts.LieVertices.Green.Answer : {n p : ℕ} →
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} →
+    [Fact (Nat.Prime p)] →
+      CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter n) p →
+        (K : Type) →
+          [inst : Field K] →
+            CommutingLifts.LieVertices.Flags.Partition.Normal.Grid P (CommutingLifts.LieVertices.Dynkin.Letter n) →
+              {t : ℕ} →
+                CommutingLifts.LieVertices.Flags.Partition.Index P (CommutingLifts.LieVertices.Dynkin.Letter n) ≃
+                    CommutingLifts.LieVertices.Dynkin.Letter t →
+                  (T : Type) →
+                    [inst_1 : AddCommGroup T] →
+                      [inst_2 : Module K T] →
+                        [inst_3 : Module (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn t)) T] →
+                          [IsScalarTower K (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn t)) T] →
+                            (U : Type) →
+                              [inst_5 : AddCommGroup U] →
+                                [inst_6 : Module K U] →
+                                  [inst_7 : Module (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn n)) U] →
+                                    [IsScalarTower K (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn n)) U] →
+                                      Prop :=
+fun {n p} {P} [Fact (Nat.Prime p)] s K [Field K] B {t} e T [AddCommGroup T] [Module K T]
+    [Module (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn t)) T]
+    [IsScalarTower K (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn t)) T] U [AddCommGroup U] [Module K U]
+    [Module (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn n)) U]
+    [IsScalarTower K (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn n)) U] =>
+  CommutingLifts.LieVertices.Green.Outcome K P U (CommutingLifts.LieVertices.Green.correspondent s K B e T)
+      (CommutingLifts.LieVertices.Green.returned s K B e T) ∧
+    Module.finrank K (CommutingLifts.LieVertices.Green.correspondent s K B e T) =
+        Nat.card ↥P ^ (t - 1) * Nat.card (MulAut ↥P) * Module.finrank K T ∧
+      CommutingLifts.LieVertices.Green.CopiesOn K P (⋯.affine K)
+        (CommutingLifts.LieVertices.Green.correspondent s K B e T)
+structure CommutingLifts.LieVertices.Green.Outcome {G : Type} [Group G] [Fintype G] (K : Type) [Field K]
+  (P : Subgroup G) (U W V : Type) [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U]
+  [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup W] [Module K W]
+  [Module (MonoidAlgebra K ↥(CommutingLifts.LieVertices.Green.N P)) W]
+  [IsScalarTower K (MonoidAlgebra K ↥(CommutingLifts.LieVertices.Green.N P)) W] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] : Prop
+number of parameters: 21
+fields:
+  CommutingLifts.LieVertices.Green.Outcome.summand : CommutingLifts.LieVertices.Actual.Indecomposable
+      (MonoidAlgebra K G) U
+  CommutingLifts.LieVertices.Green.Outcome.vertex : CommutingLifts.LieVertices.Actual.Vertex K P U
+  CommutingLifts.LieVertices.Green.Outcome.induced : CommutingLifts.LieVertices.Actual.Indecomposable
+      (MonoidAlgebra K ↥(CommutingLifts.LieVertices.Green.N P)) W
+  CommutingLifts.LieVertices.Green.Outcome.localVertex : CommutingLifts.LieVertices.Actual.Vertex K
+      (CommutingLifts.LieVertices.Green.E P) W
+  CommutingLifts.LieVertices.Green.Outcome.restriction : CommutingLifts.LieVertices.Green.Once K
+      (CommutingLifts.LieVertices.Green.E P)
+      (CommutingLifts.LieVertices.Actual.Restriction.restrict K (CommutingLifts.LieVertices.Green.N P) U) W
+  CommutingLifts.LieVertices.Green.Outcome.induction : CommutingLifts.LieVertices.Green.Once K P V U
+constructor:
+  CommutingLifts.LieVertices.Green.Outcome.mk {G : Type} [Group G] [Fintype G] {K : Type} [Field K] {P : Subgroup G}
+    {U W V : Type} [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U]
+    [AddCommGroup W] [Module K W] [Module (MonoidAlgebra K ↥(CommutingLifts.LieVertices.Green.N P)) W]
+    [IsScalarTower K (MonoidAlgebra K ↥(CommutingLifts.LieVertices.Green.N P)) W] [AddCommGroup V] [Module K V]
+    [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V]
+    (summand : CommutingLifts.LieVertices.Actual.Indecomposable (MonoidAlgebra K G) U)
+    (vertex : CommutingLifts.LieVertices.Actual.Vertex K P U)
+    (induced :
+      CommutingLifts.LieVertices.Actual.Indecomposable (MonoidAlgebra K ↥(CommutingLifts.LieVertices.Green.N P)) W)
+    (localVertex : CommutingLifts.LieVertices.Actual.Vertex K (CommutingLifts.LieVertices.Green.E P) W)
+    (restriction :
+      CommutingLifts.LieVertices.Green.Once K (CommutingLifts.LieVertices.Green.E P)
+        (CommutingLifts.LieVertices.Actual.Restriction.restrict K (CommutingLifts.LieVertices.Green.N P) U) W)
+    (induction : CommutingLifts.LieVertices.Green.Once K P V U) : CommutingLifts.LieVertices.Green.Outcome K P U W V
+def CommutingLifts.LieVertices.Green.Once : {G : Type} →
+  [inst : Group G] →
+    (K : Type) →
+      [inst_1 : Field K] →
+        [Fintype G] →
+          Subgroup G →
+            (U V : Type) →
+              [inst_3 : AddCommGroup U] →
+                [inst_4 : Module K U] →
+                  [inst_5 : Module (MonoidAlgebra K G) U] →
+                    [IsScalarTower K (MonoidAlgebra K G) U] →
+                      [inst_7 : AddCommGroup V] → [Module (MonoidAlgebra K G) V] → Prop :=
+fun {G} [Group G] K [Field K] [Fintype G] P U V [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U]
+    [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup V] [Module (MonoidAlgebra K G) V] =>
+  ∀ {ι : Type} [inst_9 : Fintype ι] (d : CommutingLifts.LieVertices.Actual.Parts K G U ι),
+    ∃ i,
+      Nonempty (↥(d.summand i) ≃ₗ[MonoidAlgebra K G] V) ∧
+        ∀ (k : ι), CommutingLifts.LieVertices.Actual.Vertex K P ↥(d.summand k) ↔ k = i
+def LieModulesV2.Directional : {b : ℕ} →
+  (K : Type) → [Field K] → ℕ → ℕ → (Fin b → CommutingLifts.LieVertices.Packed.Entry) → List (Fin b × Fin b) → Prop :=
+fun {b} K [Field K] n p u pairs =>
+  ∃ e,
+    (∀ (i : Fin b),
+        CommutingLifts.LieVertices.Labels.rows (e i) = (u i).rows ∧
+          CommutingLifts.LieVertices.Packed.marked K (e i)
+            (LieModulesV2.columnDepths (CommutingLifts.LieVertices.Labels.rows (e i)))) ∧
+      (∀ (i j : Fin b),
+          (i, j) ∈ pairs ↔
+            i < j ∧
+              Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K (e i)) =
+                  Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K (e j)) ∧
+                CommutingLifts.LieVertices.Packed.count K (e i) = CommutingLifts.LieVertices.Packed.count K (e j)) ∧
+        ∀ (i j : Fin b),
+          (i, j) ∈ pairs →
+            ¬CommutingLifts.LieVertices.Packed.marked K (e i)
+                (LieModulesV2.columnDepths (CommutingLifts.LieVertices.Labels.rows (e j)))
+def DotLie39.nonprojectiveIsoSetoid : {K ι : Type} →
+  [inst : Field K] →
+    [inst_1 : Fintype ι] →
+      {n : ℕ} →
+        (D :
+            CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+              (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι) →
+          Setoid (CommutingLifts.LieVertices.Small.Selected.Nonprojects D) :=
+fun {K ι} [Field K] [Fintype ι] {n} D =>
+  { r := fun x y => Nonempty (↥(D.summand ↑x) ≃ₗ[CommutingLifts.LieVertices.Dynkin.GroupRing K n] ↥(D.summand ↑y)),
+    iseqv := ⋯ }
+def DotLie39.SmithFaithfulSix.rawRowMove : Fin 5 →
+  Matrix DotLie39.SmithFaithfulSix.Coords DotLie39.SmithFaithfulSix.Coords ℤ :=
+fun k x x_1 =>
+  match x with
+  | (x, j) =>
+    match x_1 with
+    | (y, i) =>
+      if
+          DotLie39.SmithFaithfulSix.wordOf ↑y =
+            DotLie39.SmithFaithfulSix.prefixStep k (DotLie39.SmithFaithfulSix.wordOf ↑x) then
+        (!![0, -1; 1, 1] ^ DotLie39.SmithFaithfulSix.prefixPhase k (DotLie39.SmithFaithfulSix.wordOf ↑x)) i j
+      else 0
+def DotLie39.SmithFaithfulSix.rawRowProduct : ℕ →
+  Matrix DotLie39.SmithFaithfulSix.Coords DotLie39.SmithFaithfulSix.Coords ℤ :=
+fun x => Nat.brecOn x DotLie39.SmithFaithfulSix.rawRowProduct._f
+def DotLie39.SmithFaithfulSix.sixDiagonal : {I : Type} → (I → ℕ) → (I → ℤ) →ₗ[ℤ] I → ℤ :=
+fun {I} a => { toFun := fun x i => ↑(a i) * x i, map_add' := ⋯, map_smul' := ⋯ }
+CommutingLifts.LieVertices.Multilinear.identify {n : ℕ} (R : Type) [CommRing R] (hn : 1 ≤ n) :
+  ↥(CommutingLifts.LieVertices.Smith.ideal (CommutingLifts.LieVertices.Smith.element R n)) ≃ₗ[R]
+    ↥(CommutingLifts.LieVertices.Multilinear.piece R n)
+'CommutingLifts.LieVertices.Multilinear.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.equivariant {R : Type} [CommRing R] {n : ℕ} (hn : 1 ≤ n)
+  (g : CommutingLifts.LieVertices.Dynkin.Sn n)
+  (v : ↥(CommutingLifts.LieVertices.Smith.ideal (CommutingLifts.LieVertices.Smith.element R n))) :
+  (CommutingLifts.LieVertices.Multilinear.identify R hn) (((CommutingLifts.LieVertices.Smith.lieRep R n) g) v) =
+    ((CommutingLifts.LieVertices.Multilinear.action R hn) g) ((CommutingLifts.LieVertices.Multilinear.identify R hn) v)
+'CommutingLifts.LieVertices.Multilinear.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.sixteen_comparison (K : Type) [Field K] [CharP K 2] :
+  CommutingLifts.LieVertices.Actual.FlagComparison K
+'CommutingLifts.LieVertices.Actual.sixteen_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.sixteen_algebra (K : Type) [Field K] [CharP K 2] :
+  ∃ f,
+    (∀ (g : ↥(CommutingLifts.LieVertices.NormGroup CommutingLifts.LieVertices.Actual.pairs))
+        (x :
+          CommutingLifts.LieVertices.Brauer CommutingLifts.LieVertices.Actual.pairs
+            (CommutingLifts.LieVertices.Actual.globalEnd K)),
+        f ((CommutingLifts.LieVertices.normalAct g) x) =
+          (CommutingLifts.LieVertices.Actual.toWeyl CommutingLifts.LieVertices.Actual.pairs) g • f x) ∧
+      ∀ (a : K)
+        (x :
+          CommutingLifts.LieVertices.Brauer CommutingLifts.LieVertices.Actual.pairs
+            (CommutingLifts.LieVertices.Actual.globalEnd K)),
+        f
+            ((CommutingLifts.LieVertices.br CommutingLifts.LieVertices.Actual.pairs)
+                (CommutingLifts.LieVertices.LocalBasis.scalar K CommutingLifts.LieVertices.Actual.pairs
+                  (↥(CommutingLifts.LieVertices.Dynkin.lie K 16)) a) *
+              x) =
+          a • f x
+'LieModulesV2.sixteen_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.sixteen_splits (K : Type) [Field K] [CharP K 2]
+  {U V : Submodule (CommutingLifts.LieVertices.Dynkin.GroupRing K 16) ↥(CommutingLifts.LieVertices.Dynkin.lie K 16)}
+  (h : IsCompl U V) (hp : Module.Projective (CommutingLifts.LieVertices.Dynkin.GroupRing K 16) ↥V) :
+  CommutingLifts.LieVertices.Actual.Decomposable (CommutingLifts.LieVertices.Dynkin.GroupRing K 16) ↥U
+'CommutingLifts.LieVertices.Actual.sixteen_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.extract_kernel {K : Type} [Field K] {n m : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} {z : CommutingLifts.LieVertices.Dynkin.Sn n}
+  (F : CommutingLifts.LieVertices.Word.Frame P z m) [CharP K 2] :
+  CommutingLifts.LieVertices.Differential.boundaries
+      (CommutingLifts.LieVertices.Actual.Involution.delta K (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) z) =
+    (CommutingLifts.LieVertices.Word.Frame.extract K F).ker
+'CommutingLifts.LieVertices.Word.Frame.extract_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.extract_onto {K : Type} [Field K] {n m : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} {z : CommutingLifts.LieVertices.Dynkin.Sn n}
+  (F : CommutingLifts.LieVertices.Word.Frame P z m) [CharP K 2] :
+  Function.Surjective ⇑(CommutingLifts.LieVertices.Word.Frame.extract K F)
+'CommutingLifts.LieVertices.Word.Frame.extract_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Frame.doubles {n m : ℕ} {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)}
+  {z : CommutingLifts.LieVertices.Dynkin.Sn n} (F : CommutingLifts.LieVertices.Word.Frame P z m) {K : Type} [Field K]
+  [CharP K 2]
+  (T : Submodule (CommutingLifts.LieVertices.Dynkin.GroupRing K m) ↥(CommutingLifts.LieVertices.Dynkin.lie K m))
+  (hne : T ≠ ⊥) (hproper : T ≠ ⊤) (hp : Module.Projective (CommutingLifts.LieVertices.Dynkin.GroupRing K m) ↥T)
+  {U V : Submodule (CommutingLifts.LieVertices.Dynkin.GroupRing K n) ↥(CommutingLifts.LieVertices.Dynkin.lie K n)}
+  (h : IsCompl U V) (hv : Module.Projective (CommutingLifts.LieVertices.Dynkin.GroupRing K n) ↥V) :
+  CommutingLifts.LieVertices.Actual.Decomposable (CommutingLifts.LieVertices.Dynkin.GroupRing K n) ↥U
+'CommutingLifts.LieVertices.Word.Frame.doubles' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.exists_parts {M : Type} [AddCommGroup M] {K G : Type} [Field K] [Group G] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [FiniteDimensional K M] :
+  ∃ ι x, Nonempty (CommutingLifts.LieVertices.Actual.Parts K G M ι)
+'CommutingLifts.LieVertices.Actual.exists_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Model.iso_iff {K G M Y : Type} [Field K] [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup M] [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K (CommutingLifts.LieVertices.Actual.Weyl P)) Y]
+  [IsScalarTower K (MonoidAlgebra K (CommutingLifts.LieVertices.Actual.Weyl P)) Y]
+  (c : CommutingLifts.LieVertices.Actual.Model K P M Y)
+  {x z : ↥(CommutingLifts.LieVertices.localRing P (Module.End K M))} (hx : IsIdempotentElem x)
+  (hz : IsIdempotentElem z) :
+  Nonempty (↥(c.part x) ≃ₗ[MonoidAlgebra K (CommutingLifts.LieVertices.Actual.Weyl P)] ↥(c.part z)) ↔
+    CommutingLifts.LieVertices.Same x z
+'CommutingLifts.LieVertices.Actual.Model.iso_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalBasis.termwise_result {G X K : Type} [Group G] [Fintype X] [DecidableEq X] [Field K]
+  {P : Subgroup G} [MulAction (↥P) X] {ρ : G →* Matrix X X K} (hb : CommutingLifts.LieVertices.LocalBasis.Based P ρ)
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) {d : Matrix X X K} (hd : ∀ (g : G), d * ρ g = ρ g * d)
+  (sq : d * d = 0) [Fintype G] {w : X → ℤ} (hw : ∀ (a : ↥P) (i : X), w (a • i) = w i)
+  (step : CommutingLifts.LieVertices.Cancellation.Step w d)
+  (loc :
+    ∀ (Q : Subgroup ↥P),
+      ∃ n,
+        CommutingLifts.LieVertices.Cancellation.Concentrated (fun i => w ↑i)
+          (CommutingLifts.LieVertices.FlagAction.restriction Q d) n) :
+  CommutingLifts.LieVertices.FlagAction.EndoPermutation K P (CommutingLifts.LieVertices.LocalBasis.hom hd sq).asModule ∧
+    ∃ c,
+      CommutingLifts.LieVertices.LocalBasis.Tracks hb hp hd sq
+        (CommutingLifts.LieVertices.LocalBasis.hom hd sq).asModuleEquiv.symm
+        (CommutingLifts.LieVertices.LocalBasis.name hb hp hd) c
+'CommutingLifts.LieVertices.LocalBasis.termwise_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.permuted_end {G X K : Type} [Group G] [MulAction G X] [Fintype X] [DecidableEq X]
+  [Field K] {d : Matrix X X K} {A : Type} [AddCommGroup A] [Module K A] {P : Subgroup G} [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] [Module (MonoidAlgebra K G) A] [IsScalarTower K (MonoidAlgebra K G) A]
+  (hp : IsPGroup p ↥P) (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) (sq : d * d = 0) {w : X → ℤ}
+  (hw : ∀ (g : ↥P) (i : X), w (g • i) = w i) (step : CommutingLifts.LieVertices.Cancellation.Step w d)
+  (loc :
+    ∀ Q ≤ P,
+      ∃ n,
+        CommutingLifts.LieVertices.Cancellation.Concentrated (fun i => w ↑i)
+          (CommutingLifts.LieVertices.FlagAction.restriction Q d) n)
+  (b : CommutingLifts.LieVertices.Differential.Homology (CommutingLifts.LieVertices.FlagAction.lin d) ≃ₗ[K] A)
+  (he :
+    ∀ (g : G),
+      ∃ c,
+        c ≠ 0 ∧
+          (CommutingLifts.LieVertices.FlagAction.read sq b)
+              (CommutingLifts.LieVertices.FlagAction.cyclePerm (MulAction.toPerm g) ⋯) =
+            c • (CommutingLifts.LieVertices.Actual.act K G A) g) :
+  CommutingLifts.LieVertices.FlagAction.EndoPermutation K P A
+'CommutingLifts.LieVertices.FlagAction.permuted_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.mixed {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] {A : CommutingLifts.LieVertices.Joint.Data G K X} {B : CommutingLifts.LieVertices.Joint.Data G K Y}
+  {P : Subgroup G} [MulAction (↥P) X] [MulAction (↥P) Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P)
+  (a : CommutingLifts.LieVertices.LocalBasis.Based P A.ρ) (b : CommutingLifts.LieVertices.LocalBasis.Based P B.ρ)
+  [Fintype G] {m : Subgroup ↥P → ℤ}
+  {c : CommutingLifts.LieVertices.Actual.Model K P A.space (CommutingLifts.LieVertices.Joint.Data.below hp a).space}
+  {u : CommutingLifts.LieVertices.Actual.Model K P B.space (CommutingLifts.LieVertices.Joint.Data.below hp b).space}
+  {U : Type} [AddCommGroup U] [Module (MonoidAlgebra K G) U] {V : Type} [AddCommGroup V] [Module (MonoidAlgebra K G) V]
+  [Module K U] [IsScalarTower K (MonoidAlgebra K G) U] [Module K V] [IsScalarTower K (MonoidAlgebra K G) V]
+  {n : Subgroup ↥P → ℤ} (hA : CommutingLifts.LieVertices.Joint.At P A m)
+  (hB : CommutingLifts.LieVertices.Joint.At P B n) (both : CommutingLifts.LieVertices.Joint.Agree P A B m n)
+  (hc : CommutingLifts.LieVertices.Joint.Coherent hp a c) (hu : CommutingLifts.LieVertices.Joint.Coherent hp b u)
+  (r : CommutingLifts.LieVertices.Actual.Retract (MonoidAlgebra K G) A.space U)
+  (l : CommutingLifts.LieVertices.Actual.Retract (MonoidAlgebra K G) B.space V)
+  (hr : CommutingLifts.LieVertices.Actual.Indecomposable (MonoidAlgebra K G) U)
+  (hl : CommutingLifts.LieVertices.Actual.Indecomposable (MonoidAlgebra K G) V)
+  (vr : CommutingLifts.LieVertices.Actual.Vertex K P U) (vl : CommutingLifts.LieVertices.Actual.Vertex K P V) :
+  Nonempty (↥(c.label r) ≃ₗ[MonoidAlgebra K (CommutingLifts.LieVertices.Actual.Weyl P)] ↥(u.label l)) ↔
+    Nonempty (U ≃ₗ[MonoidAlgebra K G] V)
+'CommutingLifts.LieVertices.Joint.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Support.maximal {K G M : Type} [Field K] [Group G] [Fintype G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  [CommutingLifts.LieVertices.StablePowers (Module.End K M)] {ι : Type} [Fintype ι]
+  (d : CommutingLifts.LieVertices.Actual.Parts K G M ι)
+  (perm : ∀ (Q : Subgroup G), IsPGroup p ↥Q → CommutingLifts.LieVertices.FlagAction.EndoPermutation K Q M)
+  (P : Subgroup G) :
+  Nontrivial (CommutingLifts.LieVertices.Brauer P (Module.End K M)) ↔
+    ∃ i Q, P ≤ Q ∧ CommutingLifts.LieVertices.Actual.Vertex K Q ↥(d.summand i)
+'CommutingLifts.LieVertices.Support.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.necessary (K : Type) [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} (grp : IsPGroup p ↥P) (hn : 1 ≤ n) {U : Type} [AddCommGroup U]
+  [Module K U] [Module (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn n)) U]
+  [IsScalarTower K (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn n)) U]
+  (s :
+    CommutingLifts.LieVertices.Actual.Retract (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn n))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) U)
+  (hi : CommutingLifts.LieVertices.Actual.Indecomposable (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn n)) U)
+  (hv : CommutingLifts.LieVertices.Actual.Vertex K P U) :
+  CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter n) p
+'CommutingLifts.LieVertices.Flags.Partition.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Catalogue.classified {K ι : Type} [Field K] [Fintype ι] {n p t : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)}
+  (d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι)
+  [hp : Fact (Nat.Prime p)] [CharP K p] (hn : 1 ≤ n)
+  (s : CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter n) p)
+  (h : Nat.card (CommutingLifts.LieVertices.Flags.Partition.Index P (CommutingLifts.LieVertices.Dynkin.Letter n)) = t) :
+  Nonempty (CommutingLifts.LieVertices.Catalogue.ListAt t P d)
+'CommutingLifts.LieVertices.Catalogue.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.all_labels {K ι : Type} [Field K] [Fintype ι] {n t : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  (d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι)
+  (hn : 1 ≤ n)
+  (s : CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter n) p)
+  (count :
+    Nat.card (CommutingLifts.LieVertices.Flags.Partition.Index P (CommutingLifts.LieVertices.Dynkin.Letter n)) = t) :
+  ∃ B e L, CommutingLifts.LieVertices.Labels.Named p L ∧ CommutingLifts.LieVertices.Green.Concludes s K B e d L
+'CommutingLifts.LieVertices.Labels.all_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.green {n p : ℕ} {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)}
+  [Fact (Nat.Prime p)]
+  (s : CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter n) p) (K : Type)
+  [Field K] [CharP K p] {t : ℕ} {ι : Type} [Fintype ι]
+  (d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι)
+  (hn : 1 ≤ n)
+  (count :
+    Nat.card (CommutingLifts.LieVertices.Flags.Partition.Index P (CommutingLifts.LieVertices.Dynkin.Letter n)) = t) :
+  ∃ B e L, CommutingLifts.LieVertices.Green.Concludes s K B e d L
+'CommutingLifts.LieVertices.Green.green' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.actual_model {n p : ℕ} {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p ↥P)
+  (s : CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter n) p) (K : Type)
+  [Field K] [CharP K p] [Fintype (CommutingLifts.LieVertices.Actual.Weyl P)]
+  (B : CommutingLifts.LieVertices.Flags.Partition.Normal.Grid P (CommutingLifts.LieVertices.Dynkin.Letter n))
+  (a : CommutingLifts.LieVertices.Dynkin.Letter n) :
+  ∃ c,
+    CommutingLifts.LieVertices.Green.Aligned c ∧
+      CommutingLifts.LieVertices.Green.ReadsAll ⋯ (CommutingLifts.LieVertices.Green.extension ⋯ B K)
+        (CommutingLifts.LieVertices.Green.orbitSign B K) c
+'CommutingLifts.LieVertices.Green.actual_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.local_formula {n p : ℕ} {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)}
+  [Fact (Nat.Prime p)] (grp : IsPGroup p ↥P)
+  (s : CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter n) p) (K : Type)
+  [Field K] [CharP K p] {t : ℕ} (hn : 1 ≤ n)
+  (count :
+    Nat.card (CommutingLifts.LieVertices.Flags.Partition.Index P (CommutingLifts.LieVertices.Dynkin.Letter n)) = t) :
+  ∃ B a e u,
+    (∀ (g : ↥(CommutingLifts.LieVertices.NormGroup P))
+        (y : (CommutingLifts.LieVertices.Flags.Partition.localRep K grp).asModule),
+        u
+            (CommutingLifts.LieVertices.Flags.Partition.Path.twist K ↑g •
+              ((CommutingLifts.LieVertices.Actual.act K (CommutingLifts.LieVertices.Actual.Weyl P)
+                    (CommutingLifts.LieVertices.Flags.Partition.localRep K grp).asModule)
+                  ((CommutingLifts.LieVertices.Actual.toWeyl P) g))
+                y) =
+          ((CommutingLifts.LieVertices.Norms.act (CommutingLifts.LieVertices.Green.signedFibre s K e B a))
+              ((CommutingLifts.LieVertices.Actual.toWeyl P) g))
+            (u y)) ∧
+      ∀ (d : CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.D P)
+        (w : CommutingLifts.LieVertices.Flags.Partition.Building K ↥P)
+        (v : ↥(CommutingLifts.LieVertices.Dynkin.lie K t)),
+        ((CommutingLifts.LieVertices.Green.signedFibre s K e B a) ⟨B.inc d, ⋯⟩) (w ⊗ₜ[K] v) =
+          ((CommutingLifts.LieVertices.Flags.Partition.Normal.Grid.epsilon K P) d.1 ^ t •
+              ((CommutingLifts.LieVertices.Flags.Partition.Normal.upperAction K ↥P) d.1) w) ⊗ₜ[K]
+            ((CommutingLifts.LieVertices.Actual.act K (CommutingLifts.LieVertices.Dynkin.Sn t)
+                  ↥(CommutingLifts.LieVertices.Dynkin.lie K t))
+                (e.permCongrHom d.2))
+              v
+'CommutingLifts.LieVertices.Green.local_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.source (K : Type) [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} (gp : IsPGroup p ↥P) {U : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn n)) U]
+  [IsScalarTower K (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn n)) U] (hn : 1 ≤ n)
+  (r :
+    CommutingLifts.LieVertices.Actual.Retract (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn n))
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) U)
+  (hi : CommutingLifts.LieVertices.Actual.Indecomposable (MonoidAlgebra K (CommutingLifts.LieVertices.Dynkin.Sn n)) U)
+  (hv : CommutingLifts.LieVertices.Actual.Vertex K P U) :
+  (∀ (g : ↥P) (x : CommutingLifts.LieVertices.Dynkin.Letter n), g • x = x → g = 1) ∧
+    ∃ (h : CommutingLifts.LieVertices.Source.Elementary (↥P) p),
+      CommutingLifts.LieVertices.Actual.Indecomposable (MonoidAlgebra K ↥P) (h.affine K) ∧
+        CommutingLifts.LieVertices.Actual.Vertex K ⊤ (h.affine K) ∧
+          Nonempty
+              (CommutingLifts.LieVertices.Actual.Retract (MonoidAlgebra K ↥P)
+                (CommutingLifts.LieVertices.Actual.Restriction.restrict K P U) (h.affine K)) ∧
+            CommutingLifts.LieVertices.Actual.InInduction K P U (h.affine K)
+'CommutingLifts.LieVertices.Source.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.at_subgroup {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : CommutingLifts.LieVertices.Source.Elementary G p) (K : Type) [Field K] [CharP K p] (P : Subgroup G) :
+  have Y := h.action.localHomology K ⋯;
+  Nonempty (CommutingLifts.LieVertices.Actual.Model K P (h.affine K) Y.asModule) ∧
+    Module.finrank K Y.asModule =
+        CommutingLifts.LieVertices.Flags.Flat.size p
+          (CommutingLifts.LieVertices.Flags.Flat.Shift.height p G -
+            CommutingLifts.LieVertices.Flags.Flat.Shift.height p ↥P) ∧
+      Nonempty ((h.action.below P K).asModule ≃ₗ[MonoidAlgebra K (CommutingLifts.LieVertices.Actual.Weyl P)] Y.asModule)
+'CommutingLifts.LieVertices.Source.Elementary.at_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.integralBasis {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : CommutingLifts.LieVertices.Source.Elementary G p) (S : Type) [CommRing S] :
+  CommutingLifts.LieVertices.AffineRegular.OrbitBasis (CommutingLifts.LieVertices.AffineRegular.Elementary.tensor h S)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.integralBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Labels.name_rank {K ι : Type} [Field K] [Fintype ι] {n t : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)}
+  {d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι}
+  (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (a : CommutingLifts.LieVertices.Catalogue.ListAt t P d)
+  (u : CommutingLifts.LieVertices.Labels.Shapes t p) :
+  (CommutingLifts.LieVertices.Labels.gram p t u).rank =
+      Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K u) ∧
+    Fintype.card { i // CommutingLifts.LieVertices.Labels.name p a i = u } =
+      (CommutingLifts.LieVertices.Labels.paired p t u).rank
+'CommutingLifts.LieVertices.Labels.name_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Labels.same_name {K ι : Type} [Field K] [Fintype ι] {n t : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)}
+  {d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι}
+  (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (a : CommutingLifts.LieVertices.Catalogue.ListAt t P d) (x y : d.Occurs P) :
+  CommutingLifts.LieVertices.Labels.name p a x = CommutingLifts.LieVertices.Labels.name p a y ↔
+    Nonempty (↥(d.summand ↑x) ≃ₗ[CommutingLifts.LieVertices.Dynkin.GroupRing K n] ↥(d.summand ↑y))
+'CommutingLifts.LieVertices.Labels.same_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Small.has_projective_iff {n : ℕ} (K : Type) [Field K] (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP K p] (hn : 1 ≤ n) :
+  CommutingLifts.LieVertices.HasProjective (CommutingLifts.LieVertices.Dynkin.lie K n) ↔ ¬p ∣ n ∨ 5 ≤ n
+'CommutingLifts.LieVertices.Small.has_projective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Catalogue.full_table {K ι : Type} [Field K] [Fintype ι] {n p : ℕ}
+  (d :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn n)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K n)) ι)
+  [hp : Fact (Nat.Prime p)] [CharP K p] {b m : ℕ} (hb : 1 ≤ b) (hm : 1 ≤ m) (hpm : ¬p ∣ m) (hn : n = p ^ b * m) :
+  CommutingLifts.LieVertices.Actual.Indecomposable (CommutingLifts.LieVertices.Dynkin.GroupRing K n)
+      ↥(CommutingLifts.LieVertices.Small.Selected.projectiveFreePart d) ↔
+    b = 1 ∧ (m = 1 ∨ m = 2 ∨ m = 3) ∨ 1 < b ∧ (p = 2 ∧ n = 4 ∨ p = 2 ∧ n = 8 ∨ p = 3 ∧ n = 9)
+'CommutingLifts.LieVertices.Catalogue.full_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.source {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (e : CommutingLifts.LieVertices.Source.Elementary G p) (K : Type) [Field K] [CharP K p] :
+  CommutingLifts.LieVertices.FlagAction.EndoPermutation K ⊤ (CommutingLifts.LieVertices.Dade.expression K p G) ∧
+    ∃ ι x d i, (∀ (j : d.Occurs ⊤), j = i) ∧ Nonempty (↥(d.summand ↑i) ≃ₗ[MonoidAlgebra K G] e.affine K)
+'CommutingLifts.LieVertices.Dade.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.restriction_table {n p : ℕ} [Fact (Nat.Prime p)]
+  {T : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} (gp : IsPGroup p ↥T) (K : Type) [Field K] [CharP K p]
+  (hn : 1 ≤ n) : ∃ ι x d Q, CommutingLifts.LieVertices.Marks.Table d p Q
+'CommutingLifts.LieVertices.Marks.restriction_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Copies.one_step {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ}
+  {ι : Type} [Fintype ι] {Q : ι → Subgroup G} {y : ℕ → ℕ} [Fact (Nat.Prime p)]
+  (h : CommutingLifts.LieVertices.Counting.Copies p X Q y)
+  (hs : ∀ (i : ι), CommutingLifts.LieVertices.Flags.Partition.Supported (Q i) X p) {V : Subgroup G}
+  (hv : CommutingLifts.LieVertices.Flags.Partition.Supported V X p) :
+  y (CommutingLifts.LieVertices.Flags.Flat.Shift.height p ↥V) =
+    Nat.card (CommutingLifts.LieVertices.Actual.Weyl V) * CommutingLifts.LieVertices.Counting.multiplicity Q V +
+      (p - 1) * (CommutingLifts.LieVertices.Counting.nextLevel p X V).card *
+        y (CommutingLifts.LieVertices.Flags.Flat.Shift.height p ↥V + 1)
+'CommutingLifts.LieVertices.Counting.Copies.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.class_law {ι : Type} [Fintype ι] {p n d : ℕ} [hp : Fact (Nat.Prime p)]
+  {T : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} (C : CommutingLifts.LieVertices.Counting.Chain p n d)
+  {Q : ι → Subgroup ↥T} (hn : 1 ≤ n)
+  (h :
+    CommutingLifts.LieVertices.Counting.Copies p (CommutingLifts.LieVertices.Dynkin.Letter n) Q
+      (CommutingLifts.LieVertices.Counting.localSize p n))
+  (hs :
+    ∀ (i : ι),
+      CommutingLifts.LieVertices.Flags.Partition.Supported (Q i) (CommutingLifts.LieVertices.Dynkin.Letter n) p)
+  (R : Subgroup ↥T) :
+  CommutingLifts.LieVertices.Counting.probability
+      {g | CommutingLifts.LieVertices.Counting.Conjugate (C.observed T g) R} =
+    ↑(CommutingLifts.LieVertices.Counting.multiplicity Q R *
+          (R.index *
+            CommutingLifts.LieVertices.Flags.Flat.size p (CommutingLifts.LieVertices.Flags.Flat.Shift.height p ↥R))) /
+      ↑(n - 1).factorial
+'CommutingLifts.LieVertices.Counting.Chain.class_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Relative.Primal.buildingHomology {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] {D : Submodule K V} [Fintype (CommutingLifts.LieVertices.Relative.Primal.Space K V)]
+  (R : Type) [CommRing R] (hd : D ≠ ⊤) :
+  CommutingLifts.LieVertices.Relative.Simplicial.reduced R R (CommutingLifts.LieVertices.Relative.Primal.Face D)
+      (Module.finrank K ↥D) ≃ₗ[R]
+    ↥(CommutingLifts.LieVertices.Relative.Primal.relative R D)
+'CommutingLifts.LieVertices.Relative.Primal.buildingHomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Relative.Affine.modularFull (p : ℕ) [Fact (Nat.Prime p)] (R : Type) [CommRing R] {V : Type}
+  [AddCommGroup V] [Module (ZMod p) V] [Finite V] (hp : ↑p = 0) (ha : 0 < Module.finrank (ZMod p) V) :
+  ↥(CommutingLifts.LieVertices.Relative.Affine.fixed p R ⊤) ≃ₗ[R]
+    ↥(CommutingLifts.LieVertices.Relative.Affine.ordinary p R V)
+'CommutingLifts.LieVertices.Relative.Affine.modularFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Relative.Affine.all_norm (p : ℕ) [Fact (Nat.Prime p)] (R : Type) [CommRing R] {V : Type}
+  [AddCommGroup V] [Module (ZMod p) V] [Finite V] (ha : 0 < Module.finrank (ZMod p) V) :
+  CommutingLifts.LieVertices.Relative.Affine.norm p R ⊤ = 0
+'CommutingLifts.LieVertices.Relative.Affine.all_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.split {R X : Type} [CommRing R] {w : X → ℤ} {n : ℤ} [Fintype X] [DecidableEq X]
+  {d : Matrix X X R} {K : Type} [Field K] (f : R →+* K) [IsLocalHom f] (hf : Function.Surjective ⇑f)
+  (hd : CommutingLifts.LieVertices.HomotopyLift.Degree w (-1) d) (sq : d * d = 0)
+  (hc : CommutingLifts.LieVertices.Cancellation.Concentrated w (f.mapMatrix d) n) :
+  ∃ r, CommutingLifts.LieVertices.HomotopyLift.Contraction w d n r ∧ IsIdempotentElem r
+'CommutingLifts.LieVertices.HomotopyLift.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.lift {X G : Type} [Group G] [Fintype X] [DecidableEq X] [MulAction G X]
+  {p : ℕ} [Fact (Nat.Prime p)]
+  (a : CommutingLifts.LieVertices.HomotopyLift.Cell G (CommutingLifts.LieVertices.Smith.Zp p) X) {Y : Type} [Fintype Y]
+  [DecidableEq Y] [MulAction G Y] [Fintype G] (gp : IsPGroup p G)
+  (b : CommutingLifts.LieVertices.HomotopyLift.Cell G (CommutingLifts.LieVertices.Smith.Zp p) Y) {s : Subgroup G → ℤ}
+  (h : ∀ (P : Subgroup G), a.residue.At P (s P) ∧ b.residue.At P (s P))
+  (u :
+    CommutingLifts.LieVertices.HomotopyLift.H (CommutingLifts.LieVertices.HomotopyLift.over (ZMod p) a.d) →ₗ[ZMod p]
+      CommutingLifts.LieVertices.HomotopyLift.H (CommutingLifts.LieVertices.HomotopyLift.over (ZMod p) b.d))
+  (hu : u ∈ CommutingLifts.LieVertices.MapLift.hom a.special b.special) :
+  ∃ z ∈ CommutingLifts.LieVertices.MapLift.hom a.rep b.rep,
+    ∀ (x : CommutingLifts.LieVertices.HomotopyLift.H a.d),
+      u ((CommutingLifts.LieVertices.HomotopyLift.onH (ZMod p) a.d) x) =
+        (CommutingLifts.LieVertices.HomotopyLift.onH (ZMod p) b.d) (z x)
+'CommutingLifts.LieVertices.HomotopyLift.Cell.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.HomotopyLift.Cell.equiv {X G : Type} [Group G] [Fintype X] [DecidableEq X] [MulAction G X]
+  {p : ℕ} [Fact (Nat.Prime p)]
+  (a : CommutingLifts.LieVertices.HomotopyLift.Cell G (CommutingLifts.LieVertices.Smith.Zp p) X) {Y : Type} [Fintype Y]
+  [DecidableEq Y] [MulAction G Y] [Fintype G] (gp : IsPGroup p G)
+  (b : CommutingLifts.LieVertices.HomotopyLift.Cell G (CommutingLifts.LieVertices.Smith.Zp p) Y) {s : Subgroup G → ℤ}
+  (h : ∀ (P : Subgroup G), a.residue.At P (s P) ∧ b.residue.At P (s P))
+  (u :
+    CommutingLifts.LieVertices.HomotopyLift.H (CommutingLifts.LieVertices.HomotopyLift.over (ZMod p) a.d) ≃ₗ[ZMod p]
+      CommutingLifts.LieVertices.HomotopyLift.H (CommutingLifts.LieVertices.HomotopyLift.over (ZMod p) b.d))
+  (hu : ↑u ∈ CommutingLifts.LieVertices.MapLift.hom a.special b.special) :
+  ∃ z,
+    ↑z ∈ CommutingLifts.LieVertices.MapLift.hom a.rep b.rep ∧
+      ∀ (x : CommutingLifts.LieVertices.HomotopyLift.H a.d),
+        u ((CommutingLifts.LieVertices.HomotopyLift.onH (ZMod p) a.d) x) =
+          (CommutingLifts.LieVertices.HomotopyLift.onH (ZMod p) b.d) (z x)
+'CommutingLifts.LieVertices.HomotopyLift.Cell.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.signed_lift {G A B Aq Bq Ap Bp : Type} [Group G] [AddCommGroup A] [AddCommGroup B]
+  [Module.Free ℤ A] [Module.Finite ℤ A] [Module.Free ℤ B] [Module.Finite ℤ B] [AddCommGroup Aq] [Module ℚ Aq]
+  [AddCommGroup Bq] [Module ℚ Bq] [AddCommGroup Ap] [AddCommGroup Bp] {ρ : Representation ℤ G A}
+  {σ : Representation ℤ G B} {ρq : Representation ℚ G Aq} {σq : Representation ℚ G Bq} {aq : A →ₗ[ℤ] Aq}
+  {bq : B →ₗ[ℤ] Bq} {ap : A →ₗ[ℤ] Ap} {bp : B →ₗ[ℤ] Bp} {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) Ap]
+  [Module (ZMod p) Bp] {ρp : Representation (ZMod p) G Ap} {σp : Representation (ZMod p) G Bp}
+  (haq : CommutingLifts.LieVertices.MapLift.Change ρ ρq aq) (hbq : CommutingLifts.LieVertices.MapLift.Change σ σq bq)
+  (hap : CommutingLifts.LieVertices.MapLift.Change ρ ρp ap) (hbp : CommutingLifts.LieVertices.MapLift.Change σ σp bp)
+  {X Y : Type} [MulAction G X] [MulAction G Y] [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] [Fintype G]
+  (gp : IsPGroup p G) {a : CommutingLifts.LieVertices.Box.System G (ZMod p) X}
+  {b : CommutingLifts.LieVertices.Box.System G (ZMod p) Y} {s : Subgroup G → ℤ}
+  (ha : CommutingLifts.LieVertices.OrbitRank.Affords a ρp) (hb : CommutingLifts.LieVertices.OrbitRank.Affords b σp)
+  (h : ∀ (P : Subgroup G), a.At P (s P) ∧ b.At P (s P)) (r : Subgroup G → ℤ)
+  (ta :
+    ∀ (g : G),
+      (LinearMap.trace ℚ Aq) (ρq g) =
+        (-1) ^ r (Subgroup.zpowers g) * ↑(CommutingLifts.LieVertices.OrbitRank.level a (Subgroup.zpowers g)))
+  (tb :
+    ∀ (g : G),
+      (LinearMap.trace ℚ Bq) (σq g) =
+        (-1) ^ r (Subgroup.zpowers g) * ↑(CommutingLifts.LieVertices.OrbitRank.level b (Subgroup.zpowers g)))
+  (u : Ap →ₗ[ZMod p] Bp) (hu : u ∈ CommutingLifts.LieVertices.MapLift.hom ρp σp) :
+  ∃ v ∈ CommutingLifts.LieVertices.MapLift.hom ρ σ, ∀ (x : A), u (ap x) = bp (v x)
+'CommutingLifts.LieVertices.OrbitRank.signed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.restriction {n p : ℕ} [Fact (Nat.Prime p)]
+  {T : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} (hn : 1 ≤ n) (gp : IsPGroup p ↥T) :
+  ∃ J x B,
+    ∃ (h :
+      ∀ (j : J),
+        CommutingLifts.LieVertices.Flags.Partition.Supported (B j) (CommutingLifts.LieVertices.Dynkin.Letter n) p),
+      Nonempty (CommutingLifts.LieVertices.LieLattice.Form h (CommutingLifts.LieVertices.Smith.Zp p)) ∧
+        ∀ (V : Subgroup ↥T),
+          CommutingLifts.LieVertices.Flags.Partition.Supported V (CommutingLifts.LieVertices.Dynkin.Letter n) p →
+            CommutingLifts.LieVertices.Counting.multiplicity B V =
+              (CommutingLifts.LieVertices.Counting.localSize p n
+                    (CommutingLifts.LieVertices.Flags.Flat.Shift.height p ↥V) -
+                  (p - 1) *
+                      (CommutingLifts.LieVertices.Counting.nextLevel p (CommutingLifts.LieVertices.Dynkin.Letter n)
+                          V).card *
+                    CommutingLifts.LieVertices.Counting.localSize p n
+                      (CommutingLifts.LieVertices.Flags.Flat.Shift.height p ↥V + 1)) /
+                Nat.card (CommutingLifts.LieVertices.Actual.Weyl V)
+'CommutingLifts.LieVertices.LieLattice.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.norm_image {n : ℕ} (hn : 1 ≤ n)
+  (H : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)) :
+  CommutingLifts.LieVertices.Norms.fixed
+      (CommutingLifts.LieVertices.Norms.sub (CommutingLifts.LieVertices.Multilinear.action ℤ hn) H) =
+    LinearMap.range (CommutingLifts.LieVertices.Norms.sub (CommutingLifts.LieVertices.Multilinear.action ℤ hn) H).norm
+'CommutingLifts.LieVertices.Multilinear.norm_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.smith {n : ℕ} (hn : 1 ≤ n) :
+  (∀ (H : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)),
+      CommutingLifts.LieVertices.Norms.fixed
+          (CommutingLifts.LieVertices.Norms.sub (CommutingLifts.LieVertices.Smith.lieRep ℤ n) H) =
+        LinearMap.range (CommutingLifts.LieVertices.Norms.sub (CommutingLifts.LieVertices.Smith.lieRep ℤ n) H).norm) ∧
+    (∀ (X : Type) [Fintype X] [inst : MulAction (CommutingLifts.LieVertices.Dynkin.Sn n) X]
+        (u : CommutingLifts.LieVertices.Smith.Side),
+        CommutingLifts.LieVertices.Smith.Saturated
+          (LinearMap.range
+            ((CommutingLifts.LieVertices.Smith.operator u
+                (CommutingLifts.LieVertices.Smith.Signs.plain (CommutingLifts.LieVertices.Dynkin.Sn n) X) ℤ)
+              (CommutingLifts.LieVertices.Smith.element ℤ n)))) ∧
+      ∀ (X : Type) [Fintype X] [inst : MulAction (CommutingLifts.LieVertices.Dynkin.Sn n) X]
+        (u : CommutingLifts.LieVertices.Smith.Side)
+        (s : CommutingLifts.LieVertices.Smith.Signs (CommutingLifts.LieVertices.Dynkin.Sn n) X) {ι : Type} [Fintype ι]
+        {r : ℕ}
+        (b :
+          Module.Basis.SmithNormalForm
+            (LinearMap.range
+              ((CommutingLifts.LieVertices.Smith.operator u s ℤ) (CommutingLifts.LieVertices.Smith.element ℤ n)))
+            ι r),
+        CommutingLifts.LieVertices.Smith.Profile u s (CommutingLifts.LieVertices.Smith.element ℤ n) b
+'CommutingLifts.LieVertices.Euler.smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.rankperm {n p : ℕ} [Fact (Nat.Prime p)] (hn : 1 ≤ n)
+  (H : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)) {U : Type} [AddCommGroup U]
+  [Module (CommutingLifts.LieVertices.Smith.Zp p) U] (σ : Representation (CommutingLifts.LieVertices.Smith.Zp p) (↥H) U)
+  (hb : CommutingLifts.LieVertices.Smith.PPermutation p σ) :
+  CommutingLifts.LieVertices.Smith.Factors
+      (CommutingLifts.LieVertices.Norms.sub
+        (CommutingLifts.LieVertices.Smith.lieRep (CommutingLifts.LieVertices.Smith.Zp p) n) H)
+      σ ∧
+    CommutingLifts.LieVertices.Smith.Factors σ
+      (CommutingLifts.LieVertices.Norms.sub
+        (CommutingLifts.LieVertices.Smith.lieRep (CommutingLifts.LieVertices.Smith.Zp p) n) H)
+'CommutingLifts.LieVertices.Euler.rankperm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.on_pgroup {n p : ℕ} [Fact (Nat.Prime p)]
+  {H : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} {T : Type} [Group T] [Fintype T] (φ : ↥H →* T)
+  (hφ : Function.Surjective ⇑φ) (hn : 1 ≤ n) (hg : IsPGroup p ↥H) :
+  ∃ I x V,
+    ∃ (h :
+      ∀ (i : I),
+        CommutingLifts.LieVertices.Flags.Partition.Supported (V i) (CommutingLifts.LieVertices.Dynkin.Letter n) p),
+      CommutingLifts.LieVertices.Counting.Copies p (CommutingLifts.LieVertices.Dynkin.Letter n) V
+          (CommutingLifts.LieVertices.Counting.localSize p n) ∧
+        Nonempty
+          (CommutingLifts.LieVertices.LieLattice.copies ⋯ (CommutingLifts.LieVertices.Smith.Zp p)
+            (CommutingLifts.LieVertices.Deflation.quotientLie (CommutingLifts.LieVertices.Smith.Zp p) φ hφ) fun i =>
+            CommutingLifts.LieVertices.Deflation.occurrences p φ (V i))
+'CommutingLifts.LieVertices.Deflation.on_pgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.quotient_sub {n p : ℕ} [Fact (Nat.Prime p)]
+  {H : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} (K : Subgroup ↥H) [K.Normal] (V : Subgroup (↥H ⧸ K))
+  (hn : 1 ≤ n) (hv : IsPGroup p ↥V) :
+  CommutingLifts.LieVertices.Deflation.SupportedCopies p
+    (MonoidHom.comp
+      (CommutingLifts.LieVertices.Deflation.quotientLie (CommutingLifts.LieVertices.Smith.Zp p) (QuotientGroup.mk' K) ⋯)
+      V.subtype)
+'CommutingLifts.LieVertices.Deflation.quotient_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.modular_count {n p : ℕ} [Fact (Nat.Prime p)] {T : Type} [Group T]
+  {H : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) [Fintype T]
+  (K : Type) [Field K] [CharP K p] (hn : 1 ≤ n) (hg : IsPGroup p ↥H) :
+  ∃ I x V,
+    ∃ (h :
+      ∀ (i : I),
+        CommutingLifts.LieVertices.Flags.Partition.Supported (V i) (CommutingLifts.LieVertices.Dynkin.Letter n) p),
+      CommutingLifts.LieVertices.Counting.Copies p (CommutingLifts.LieVertices.Dynkin.Letter n) V
+          (CommutingLifts.LieVertices.Counting.localSize p n) ∧
+        Nonempty
+          (CommutingLifts.LieVertices.LieLattice.copies ⋯ K (CommutingLifts.LieVertices.Spread.imageRep K φ hφ) fun i =>
+            CommutingLifts.LieVertices.Deflation.occurrences p φ (V i))
+'CommutingLifts.LieVertices.Spread.modular_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Kly.cyclicEquiv.{u_1} {K : Type} [Field K] {M : Type u_1} [AddCommGroup M] [Module K M]
+  {n : ℕ} {ξ : K} (ρ : Representation K (CommutingLifts.LieVertices.Dynkin.Sn n) M) [CharZero K] (hn : 1 ≤ n)
+  (hξ : IsPrimitiveRoot ξ n) :
+  ↥(LinearMap.range (ρ.asAlgebraHom (CommutingLifts.LieVertices.Dynkin.omegaElement K n))) ≃ₗ[K]
+    ↥(Module.End.eigenspace (ρ (CommutingLifts.LieVertices.Dynkin.cycle n n)) ξ)
+'CommutingLifts.LieVertices.Kly.cyclicEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.torsionEquiv {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : CommutingLifts.LieVertices.Smith.A R G) [Fintype G] [Module.Projective R M]
+  [IsDomain R] [CharZero R] (hw : CommutingLifts.LieVertices.StableHom.Saturates w) :
+  CommutingLifts.LieVertices.Norms.Tate (ρ.linHom (CommutingLifts.LieVertices.Smith.action w)) ≃ₗ[R]
+    ↥(Submodule.torsion R (Module.Dual R M ⧸ (LinearMap.dualMap (ρ.asAlgebraHom w)).range))
+'CommutingLifts.LieVertices.StableHom.torsionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitTorsion.cyclotomic {m n : ℕ} [NeZero m] {F : Type} [Field F] [NumberField F]
+  [IsCyclotomicExtension {m} ℚ F] {K : Type} [Field K] [CharZero K] [Algebra (NumberField.RingOfIntegers F) K]
+  (hK : Function.Injective ⇑(algebraMap (NumberField.RingOfIntegers F) K)) {M X : Type} [AddCommGroup M]
+  [Module (NumberField.RingOfIntegers F) M] [Fintype X] [MulAction (CommutingLifts.LieVertices.Dynkin.Sn n) X]
+  {ρ : CommutingLifts.LieVertices.Higher.Rep (NumberField.RingOfIntegers F) (CommutingLifts.LieVertices.Dynkin.Sn n) M}
+  (b : CommutingLifts.LieVertices.Higher.Monomial ρ X) (hn : 1 ≤ n)
+  (hc : ∀ (g : CommutingLifts.LieVertices.Dynkin.Sn n) (x : X), b.c g x ^ m = 1) {ξ : K} (hξ : IsPrimitiveRoot ξ n) :
+  Module.finrank F
+        ↥(LinearMap.baseChange F
+              ((Representation.asAlgebraHom ρ)
+                (CommutingLifts.LieVertices.Smith.element (NumberField.RingOfIntegers F) n))).range =
+      CommutingLifts.LieVertices.CycleCount.count b ξ ∧
+    (∀ (o : CommutingLifts.LieVertices.CycleCount.Good b ξ), CommutingLifts.LieVertices.CycleCount.mult ↑o ∣ m) ∧
+      (∀ (z : ℕ → NumberField.RingOfIntegers F),
+          (∀ p ∈ m.primeFactors, IsPrimitiveRoot (z p) p) →
+            Nonempty
+              (CommutingLifts.LieVertices.OrbitTorsion.Torsion ρ ≃ₗ[NumberField.RingOfIntegers F]
+                CommutingLifts.LieVertices.OrbitTorsion.Rows b ξ fun p =>
+                  CommutingLifts.LieVertices.CycloQuot.Residue (z p))) ∧
+        Nonempty
+          (CommutingLifts.LieVertices.OrbitTorsion.Torsion ρ ≃ₗ[ℤ]
+            CommutingLifts.LieVertices.OrbitTorsion.Rows b ξ fun p => Fin (m.totient / (p - 1)) → ZMod p)
+'CommutingLifts.LieVertices.OrbitTorsion.cyclotomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.RightAction.torsion {R : Type} [CommRing R] [IsDedekindDomain R] [CharZero R] {K : Type}
+  [Field K] [CharZero K] [Algebra R K] (hK : Function.Injective ⇑(algebraMap R K)) {V X : Type} [AddCommGroup V]
+  [Module R V] {n m : ℕ} [Fintype X] [MulAction (CommutingLifts.LieVertices.Dynkin.Sn n) X]
+  {τ : Representation R (CommutingLifts.LieVertices.Dynkin.Sn n)ᵐᵒᵖ V}
+  (u : CommutingLifts.LieVertices.RightAction.Lines τ X) (hn : 1 ≤ n) (hm : m ≠ 0)
+  (hc : ∀ (g : CommutingLifts.LieVertices.Dynkin.Sn n) (x : X), u.c g x ^ m = 1) {ξ : K} (hξ : IsPrimitiveRoot ξ n)
+  [Module.Finite ℤ R] [Module.Free ℤ R] (z : ℕ → R) (hz : ∀ p ∈ m.primeFactors, IsPrimitiveRoot (z p) p) :
+  Nonempty
+    (↥(Submodule.torsion R
+          (V ⧸
+            LinearMap.range
+              ((CommutingLifts.LieVertices.RightAction.acting τ) (CommutingLifts.LieVertices.Smith.element R n)))) ≃ₗ[R]
+      CommutingLifts.LieVertices.OrbitTorsion.Rows (CommutingLifts.LieVertices.RightAction.lines u) ξ fun p =>
+        CommutingLifts.LieVertices.CycloQuot.Residue (z p))
+'CommutingLifts.LieVertices.RightAction.torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Higher.Bar.iso {R G A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A] (n : ℕ)
+  (ρ : CommutingLifts.LieVertices.Higher.Rep R G A) :
+  (CommutingLifts.LieVertices.Higher.Bar.ordinary R G).H ρ n ≃ₗ[R] CommutingLifts.LieVertices.Higher.GroupH ρ n
+'CommutingLifts.LieVertices.Higher.Bar.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.squarefree {n : ℕ} (hn : 1 ≤ n)
+  (H : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)) (i : ℕ) :
+  Squarefree
+    (AddMonoid.exponent
+      (CommutingLifts.LieVertices.Higher.GroupH
+        (CommutingLifts.LieVertices.Norms.sub (CommutingLifts.LieVertices.Smith.lieRep ℤ n) H) (i + 1)))
+'CommutingLifts.LieVertices.LieLattice.squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.all_units {n : ℕ} {T : Type} [Group T] [Fintype T]
+  {H : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {R M X : Type}
+  [CommRing R] [IsDedekindDomain R] [CharZero R] [AddCommGroup M] [Module R M] [Fintype X] [MulAction T X]
+  {τ : CommutingLifts.LieVertices.Higher.Rep R T M} (b : CommutingLifts.LieVertices.Higher.Monomial τ X) (hn : 1 ≤ n)
+  [Module.Finite ℤ R] (s : ℕ) :
+  Finite
+      (CommutingLifts.LieVertices.Spread.cohomology (CommutingLifts.LieVertices.Deflation.quotientLie R φ hφ) τ
+        (s + 1)) ∧
+    Squarefree
+      (AddMonoid.exponent
+        (CommutingLifts.LieVertices.Spread.cohomology (CommutingLifts.LieVertices.Deflation.quotientLie R φ hφ) τ
+          (s + 1)))
+'CommutingLifts.LieVertices.Spread.all_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.integer_divisors {n p m : ℕ} [Fact (Nat.Prime p)]
+  {H : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} (N : Subgroup ↥H) [N.Normal] {K M X : Type} [Field K]
+  [NumberField K] [AddCommGroup M] [Module (NumberField.RingOfIntegers K) M] [Fintype X] [MulAction (↥H ⧸ N) X]
+  {τ : CommutingLifts.LieVertices.Higher.Rep (NumberField.RingOfIntegers K) (↥H ⧸ N) M}
+  (b : CommutingLifts.LieVertices.Higher.Monomial τ X) (hc : ∀ (g : ↥H ⧸ N) (x : X), b.c g x ^ m = 1) (hn : 1 ≤ n)
+  (Q : Ideal (NumberField.RingOfIntegers K)) [Q.IsPrime] (hq : ↑p ∈ Q) (s : ℕ) :
+  CommutingLifts.LieVertices.Spread.divisors
+    (CommutingLifts.LieVertices.Deflation.quotientLie (NumberField.RingOfIntegers K) (QuotientGroup.mk' N) ⋯)
+    (Localization.AtPrime Q) p m s
+'CommutingLifts.LieVertices.Spread.integer_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.series_iso {p n : ℕ} [hp : Fact (Nat.Prime p)]
+  {T : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn n)} (hn : 1 ≤ n) (ht : IsPGroup p ↥T) (s : ℕ) :
+  CommutingLifts.LieVertices.Higher.GroupH
+      (CommutingLifts.LieVertices.Norms.sub (CommutingLifts.LieVertices.Smith.lieRep ℤ n) T) (s + 1) ≃ₗ[ℤ]
+    Fin
+        (CommutingLifts.LieVertices.LieLattice.RankProfile.tally p n T fun b =>
+          CommutingLifts.LieVertices.LieLattice.RankProfile.copies p b s) →
+      ZMod p
+'CommutingLifts.LieVertices.LieLattice.RankProfile.series_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.rank_two {p : ℕ} [hp : Fact (Nat.Prime p)] {G : Type} [Group G]
+  [Fintype G] {R : Type} [CommRing R] [IsDomain R] [CharZero R] [IsPrincipalIdealRing R]
+  (h : CommutingLifts.LieVertices.Source.Elementary G p)
+  (ha : CommutingLifts.LieVertices.Flags.Flat.Shift.height p G = 2) (χ : G →* Rˣ) (hn : χ ≠ 1) {ζ : R}
+  (hz : IsPrimitiveRoot ζ p) (i : ℕ) :
+  (CommutingLifts.LieVertices.Higher.Bar.ordinary R G).H (CommutingLifts.LieVertices.Higher.twistBy (h.translation R) χ)
+      (i + 1) ≃ₗ[R]
+    CommutingLifts.LieVertices.Higher.Powers.Blocks (↑p) (1 - ζ)
+      (CommutingLifts.LieVertices.LieLattice.RankProfile.firstColumn i)
+      (CommutingLifts.LieVertices.LieLattice.RankProfile.secondColumn p i)
+'CommutingLifts.LieVertices.LieLattice.RankProfile.rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.RankProfile.six :
+  List.map
+      (fun i =>
+        (CommutingLifts.LieVertices.LieLattice.RankProfile.firstColumn i,
+          CommutingLifts.LieVertices.LieLattice.RankProfile.secondColumn 3 i))
+      (List.range 6) =
+    [(1, 0), (0, 3), (1, 1), (0, 4), (1, 2), (0, 5)]
+'CommutingLifts.LieVertices.LieLattice.RankProfile.six' does not depend on any axioms
+CommutingLifts.LieVertices.LieLattice.RankProfile.bar_sixteen (S : Sylow 2 (CommutingLifts.LieVertices.Dynkin.Sn 16)) :
+  (CommutingLifts.LieVertices.Higher.Bar.ordinary ℤ ↥↑S).H
+      (CommutingLifts.LieVertices.Norms.sub (CommutingLifts.LieVertices.Smith.lieRep ℤ 16) ↑S) 1 ≃ₗ[ℤ]
+    Fin 16585 → ZMod 2
+'CommutingLifts.LieVertices.LieLattice.RankProfile.bar_sixteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LieLattice.young {n : ℕ} {D : Type} [Fintype D] [DecidableEq D] (hn : 1 ≤ n)
+  (f : CommutingLifts.LieVertices.Dynkin.Letter n → D) (a : D → ℕ) (ha : ∀ (d : D), {i | f i = d}.card = a d) :
+  CommutingLifts.LieVertices.Higher.GroupH
+      (CommutingLifts.LieVertices.Norms.sub (CommutingLifts.LieVertices.Smith.lieRep ℤ n)
+        (CommutingLifts.LieVertices.Young.subgroup f))
+      1 ≃ₗ[ℤ]
+    CommutingLifts.LieVertices.LieLattice.SumAt (CommutingLifts.LieVertices.LieLattice.youngFormula a n)
+'CommutingLifts.LieVertices.LieLattice.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.composition {n : ℕ} {D : Type} [Fintype D] [DecidableEq D] (hn : 1 ≤ n)
+  (a : D → ℕ) (h : ∑ d, a d = n) :
+  ∃ f,
+    (∀ (d : D), {i | f i = d}.card = a d) ∧
+      Nonempty
+        (CommutingLifts.LieVertices.Higher.GroupH
+            (CommutingLifts.LieVertices.Norms.sub (CommutingLifts.LieVertices.Smith.lieRep ℤ n)
+              (CommutingLifts.LieVertices.Young.subgroup f))
+            1 ≃ₗ[ℤ]
+          CommutingLifts.LieVertices.LieLattice.SumAt (CommutingLifts.LieVertices.LieLattice.youngFormula a n))
+'CommutingLifts.LieVertices.LieLattice.composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.prime_power {n p : ℕ} (hp : Nat.Prime p) {k : ℕ} (hk : 0 < k) (h : n = p ^ k) :
+  CommutingLifts.LieVertices.Higher.GroupH (CommutingLifts.LieVertices.Smith.lieRep ℤ n) 1 ≃ₗ[ℤ] ZMod p
+'CommutingLifts.LieVertices.LieLattice.prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.not_prime_power {n : ℕ} (hn : 1 ≤ n)
+  (h : ∀ (q : Nat.Primes), ¬∃ j, 0 < j ∧ n = ↑q ^ j) :
+  Subsingleton (CommutingLifts.LieVertices.Higher.GroupH (CommutingLifts.LieVertices.Smith.lieRep ℤ n) 1)
+'CommutingLifts.LieVertices.LieLattice.not_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.certify {α : Type} [DecidableEq α] (K : Type) [Field K] (n : ℕ)
+  (u : CommutingLifts.LieVertices.Packed.Entry) (o : CommutingLifts.LieVertices.Packed.Ops α) (g : ℕ → α)
+  (r : CommutingLifts.LieVertices.Packed.Realizes K o u.size) (s : CommutingLifts.LieVertices.Packed.Seed α)
+  (q : CommutingLifts.LieVertices.Packed.Factors α) (hn : 1 ≤ n)
+  (he : CommutingLifts.LieVertices.Packed.valid n u.profile = true)
+  (hc : CommutingLifts.LieVertices.Packed.coxeter o u.size n g = true)
+  (hs : s.test o u.size n g (CommutingLifts.LieVertices.Packed.columns o u.size g u.profile n) = true)
+  (hq : q.test o u.size u.copies (CommutingLifts.LieVertices.Packed.ds o u.size g (n - 1)) = true)
+  (hz : u.missing.all (CommutingLifts.LieVertices.Packed.absent o u.size n g) = true) :
+  CommutingLifts.LieVertices.Packed.Entry.Correct K n u
+'CommutingLifts.LieVertices.Packed.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.possible_of_marker {K : Type} [Field K] {n : ℕ}
+  {e : CommutingLifts.LieVertices.Packed.Profile} {w : List ℕ} (hw : w.sum = n)
+  (h : CommutingLifts.LieVertices.Adjacent.Depth (CommutingLifts.LieVertices.Packed.depth e) n)
+  {v : (CommutingLifts.LieVertices.Polytabloid.Tableau.ofList w hw).SimpleQuot K}
+  (hv : CommutingLifts.LieVertices.Packed.alternatingElt K n e • v ≠ 0) :
+  CommutingLifts.LieVertices.Packed.possible n e w = true
+'CommutingLifts.LieVertices.Packed.possible_of_marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Known.separate {K : Type} [Field K] {n p : ℕ}
+  {μ ν : CommutingLifts.LieVertices.Labels.Shapes n p} {u v : CommutingLifts.LieVertices.Packed.Entry}
+  (hu : CommutingLifts.LieVertices.Packed.Known K u μ) (hv : CommutingLifts.LieVertices.Packed.Known K v ν)
+  (h : CommutingLifts.LieVertices.Packed.distinct u v = true) :
+  CommutingLifts.LieVertices.Labels.rows μ ≠ CommutingLifts.LieVertices.Labels.rows ν
+'CommutingLifts.LieVertices.Packed.Known.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.triangularIdentification {K : Type} [Field K] {n p m : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (entry : Fin m → CommutingLifts.LieVertices.Packed.Entry)
+  (hcorrect : ∀ (i : Fin m), CommutingLifts.LieVertices.Packed.Entry.Correct K n (entry i))
+  (hcover :
+    ∀ (μ : CommutingLifts.LieVertices.Labels.Shapes n p),
+      ∃ j, CommutingLifts.LieVertices.Labels.rows μ = (entry j).rows)
+  (hsuffix :
+    ∀ (i j : Fin m), CommutingLifts.LieVertices.Packed.possible n (entry i).profile (entry j).rows = true → i ≤ j)
+  (hdistinct : ∀ (i j : Fin m), i < j → CommutingLifts.LieVertices.Packed.distinct (entry i) (entry j) = true) :
+  ∃ e,
+    ∀ (i : Fin m),
+      CommutingLifts.LieVertices.Labels.rows (e i) = (entry i).rows ∧
+        CommutingLifts.LieVertices.Packed.Known K (entry i) (e i)
+'DotLie39.triangularIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.actual_rows_enumeration_complete {n p : ℕ} (u : CommutingLifts.LieVertices.Labels.Shapes n p) :
+  CommutingLifts.LieVertices.Labels.rows u ∈ DotLie39.regularRowEnumeration n p
+'DotLie39.actual_rows_enumeration_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.gram_eq_dimension {n p : ℕ} (K : Type) [Field K] (u : CommutingLifts.LieVertices.Labels.Shapes n p) :
+  (CommutingLifts.LieVertices.Labels.gram p n u).rank =
+    Module.finrank K (CommutingLifts.LieVertices.Labels.irreducible K u)
+'DotLie39.gram_eq_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.paired_eq_count {n p : ℕ} (K : Type) [Field K] (u : CommutingLifts.LieVertices.Labels.Shapes n p) :
+  (CommutingLifts.LieVertices.Labels.paired p n u).rank = CommutingLifts.LieVertices.Packed.count K u
+'DotLie39.paired_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_actual_integer_matrix_table (K : Type) [Field K] [CharP K 2] :
+  ∃ e,
+    ∀ (i : Fin 6),
+      CommutingLifts.LieVertices.Labels.rows (e i) = DotLie39.eightRows[↑i]! ∧
+        (CommutingLifts.LieVertices.Labels.gram 2 8 (e i)).rank = DotLie39.eightDimensions i ∧
+          (CommutingLifts.LieVertices.Labels.paired 2 8 (e i)).rank = DotLie39.eightCopies i
+'DotLie39.eight_actual_integer_matrix_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.eight_actual_stratum {K ι : Type} [Field K] [Fintype ι] {N : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι)
+  [CharP K 2] (hn : 1 ≤ N)
+  (s : CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter N) 2)
+  (ht :
+    Nat.card (CommutingLifts.LieVertices.Flags.Partition.Index P (CommutingLifts.LieVertices.Dynkin.Letter N)) = 8) :
+  Fintype.card (D.Occurs P) = 15 ∧ Nonempty (DotLie39.OccurrenceCode D P 4)
+'DotLie39.eight_actual_stratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.eight_directional (K : Type) [Field K] [CharP K 2] :
+  LieModulesV2.Directional K 8 2 DotLie39.eightEntries []
+'LieModulesV2.eight_directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_actual_integer_matrix_table (K : Type) [Field K] [CharP K 5] :
+  ∃ e,
+    ∀ (i : Fin 6),
+      CommutingLifts.LieVertices.Labels.rows (e i) = DotLie39.fiveRows[↑i]! ∧
+        (CommutingLifts.LieVertices.Labels.gram 5 5 (e i)).rank = DotLie39.fiveDimensions i ∧
+          (CommutingLifts.LieVertices.Labels.paired 5 5 (e i)).rank = DotLie39.fiveCopies i
+'DotLie39.five_actual_integer_matrix_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.five_actual_stratum {K ι : Type} [Field K] [Fintype ι] {N : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι)
+  [CharP K 5] (hn : 1 ≤ N)
+  (s : CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter N) 5)
+  (ht :
+    Nat.card (CommutingLifts.LieVertices.Flags.Partition.Index P (CommutingLifts.LieVertices.Dynkin.Letter N)) = 5) :
+  Fintype.card (D.Occurs P) = 3 ∧ Nonempty (DotLie39.OccurrenceCode D P 3)
+'DotLie39.five_actual_stratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.five_directional (K : Type) [Field K] [CharP K 5] :
+  LieModulesV2.Directional K 5 5 DotLie39.fiveEntries LieModulesV2.fiveTies
+'LieModulesV2.five_directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_actual_integer_matrix_table (K : Type) [Field K] [CharP K 3] :
+  ∃ e,
+    ∀ (i : Fin 16),
+      CommutingLifts.LieVertices.Labels.rows (e i) = DotLie39.nineRows[↑i]! ∧
+        (CommutingLifts.LieVertices.Labels.gram 3 9 (e i)).rank = DotLie39.nineDimensions i ∧
+          (CommutingLifts.LieVertices.Labels.paired 3 9 (e i)).rank = DotLie39.nineCopies i
+'DotLie39.nine_actual_integer_matrix_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.nine_actual_stratum {K ι : Type} [Field K] [Fintype ι] {N : ℕ}
+  {P : Subgroup (CommutingLifts.LieVertices.Dynkin.Sn N)}
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn N)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K N)) ι)
+  [CharP K 3] (hn : 1 ≤ N)
+  (s : CommutingLifts.LieVertices.Flags.Partition.Supported P (CommutingLifts.LieVertices.Dynkin.Letter N) 3)
+  (ht :
+    Nat.card (CommutingLifts.LieVertices.Flags.Partition.Index P (CommutingLifts.LieVertices.Dynkin.Letter N)) = 9) :
+  Fintype.card (D.Occurs P) = 105 ∧ Nonempty (DotLie39.OccurrenceCode D P 13)
+'DotLie39.nine_actual_stratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.nine_directional (K : Type) [Field K] [CharP K 3] :
+  LieModulesV2.Directional K 9 3 DotLie39.nineEntries LieModulesV2.nineTies
+'LieModulesV2.nine_directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.sixteen_exact_classes {K ι : Type} [Field K] [Fintype ι] [CharP K 2]
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn 16)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K 16)) ι) :
+  Fintype.card (CommutingLifts.LieVertices.Small.Selected.Nonprojects D) = 16 ∧
+    Nat.card (Quotient (DotLie39.nonprojectiveIsoSetoid D)) = 5
+'DotLie39.sixteen_exact_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.twentyfive_exact_classes {K ι : Type} [Field K] [Fintype ι] [CharP K 5]
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn 25)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K 25)) ι) :
+  Fintype.card (CommutingLifts.LieVertices.Small.Selected.Nonprojects D) = 4 ∧
+    Nat.card (Quotient (DotLie39.nonprojectiveIsoSetoid D)) = 4
+'DotLie39.twentyfive_exact_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.twentyseven_exact_classes {K ι : Type} [Field K] [Fintype ι] [CharP K 3]
+  (D :
+    CommutingLifts.LieVertices.Actual.Parts K (CommutingLifts.LieVertices.Dynkin.Sn 27)
+      (↥(CommutingLifts.LieVertices.Dynkin.lie K 27)) ι) :
+  Fintype.card (CommutingLifts.LieVertices.Small.Selected.Nonprojects D) = 106 ∧
+    Nat.card (Quotient (DotLie39.nonprojectiveIsoSetoid D)) = 14
+'DotLie39.twentyseven_exact_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.normalize_decomposition (g : CommutingLifts.LieVertices.Dynkin.Sn 6) :
+  g =
+    DotLie39.SmithFaithfulSix.longCycle ^ (-↑↑(DotLie39.SmithFaithfulSix.normalizeExponent g)) *
+      DotLie39.SmithFaithfulSix.normalize g
+'DotLie39.SmithFaithfulSix.normalize_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_prefix_step (k : Fin 5) (x : DotLie39.SmithFaithfulSix.Normalized) :
+  DotLie39.SmithFaithfulSix.wordOf ↑((CommutingLifts.LieVertices.Dynkin.cycle 6 (↑k + 2))⁻¹ • x) =
+    DotLie39.SmithFaithfulSix.prefixStep k (DotLie39.SmithFaithfulSix.wordOf ↑x)
+'DotLie39.SmithFaithfulSix.actual_prefix_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_orbit_filter_count (test : List (List ℕ) → Bool)
+  (P : CommutingLifts.LieVertices.CycleCount.Orbit 6 DotLie39.SmithFaithfulSix.Normalized → Prop)
+  (h : ∀ (b : DotLie39.SmithFaithfulSix.Block), test ↑b = true ↔ P (DotLie39.SmithFaithfulSix.blockOrbitEquiv b)) :
+  Nat.card { o // P o } = (List.filter test DotLie39.SmithFaithfulSix.blocks).length
+'DotLie39.SmithFaithfulSix.actual_orbit_filter_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_good_card : Nat.card { o // DotLie39.SmithFaithfulSix.ActualGood o } = 22
+'DotLie39.SmithFaithfulSix.actual_good_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_lost_two_card :
+  Nat.card { o // DotLie39.SmithFaithfulSix.ActualGood o ∧ 2 ∣ CommutingLifts.LieVertices.CycleCount.mult o } = 3
+'DotLie39.SmithFaithfulSix.actual_lost_two_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_lost_three_card :
+  Nat.card { o // DotLie39.SmithFaithfulSix.ActualGood o ∧ 3 ∣ CommutingLifts.LieVertices.CycleCount.mult o } = 2
+'DotLie39.SmithFaithfulSix.actual_lost_three_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithful_cyclotomic_rank (F : Type) [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] :
+  Module.finrank F ↥(LinearMap.baseChange F (DotLie39.SmithFaithfulSix.faithfulOperator F)).range = 22
+'DotLie39.SmithFaithfulSix.faithful_cyclotomic_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithful_cyclotomic_torsion (F : Type) [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] :
+  Nonempty
+    (↥(Submodule.torsion (NumberField.RingOfIntegers F)
+          ((DotLie39.SmithFaithfulSix.Normalized → NumberField.RingOfIntegers F) ⧸
+            LinearMap.range (DotLie39.SmithFaithfulSix.faithfulOperator F))) ≃ₗ[ℤ]
+      (Fin 6 → ZMod 2) × (Fin 2 → ZMod 3))
+'DotLie39.SmithFaithfulSix.faithful_cyclotomic_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithful_six_integer_basis (F : Type) [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] : ∃ B, B 0 = 1 ∧ B 1 = CommutingLifts.LieVertices.CycloQuot.integralZeta 6 F
+'DotLie39.SmithFaithfulSix.faithful_six_integer_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithful_integer_torsion (F : Type) [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] :
+  Nonempty
+    (↥(Submodule.torsion ℤ
+          ((DotLie39.SmithFaithfulSix.Normalized → NumberField.RingOfIntegers F) ⧸
+            (↑ℤ (DotLie39.SmithFaithfulSix.faithfulOperator F)).range)) ≃ₗ[ℤ]
+      (Fin 4 → ZMod 2) × (Fin 2 → ZMod 6))
+'DotLie39.SmithFaithfulSix.faithful_integer_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.faithful_integer_rank (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F] :
+  Module.finrank ℤ ↥(↑ℤ (DotLie39.SmithFaithfulSix.faithfulOperator F)).range = 44
+'DotLie39.SmithFaithfulSix.faithful_integer_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.actual_smith_range_diagonal_240 {W I : Type} [AddCommGroup W] [Fintype I] {f : W →ₗ[ℤ] W}
+  (t : Module.Basis.SmithNormalForm f.range I 44) (hI : Fintype.card I = 240) :
+  ∃ L R, ∀ (x : W), L (f x) = (DotLie39.SmithFaithfulSix.sixSignedDiagonalZeros (Fin 196) (Fin 196) t.a) (R x)
+'DotLie39.SmithFaithfulSix.actual_smith_range_diagonal_240' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.rawRowMove_eq_actual (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F]
+  (B : Module.Basis (Fin 2) ℤ (NumberField.RingOfIntegers F)) (h0 : B 0 = 1)
+  (h1 : B 1 = CommutingLifts.LieVertices.CycloQuot.integralZeta 6 F) (k : Fin 5) :
+  DotLie39.rightRowStep (DotLie39.SmithFaithfulSix.faithfulRepresentation (DotLie39.SmithFaithfulSix.faithfulRoot F) ⋯)
+      (B.smulTower' (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F))) ↑k =
+    DotLie39.SmithFaithfulSix.rawRowMove k
+'DotLie39.SmithFaithfulSix.rawRowMove_eq_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.rawRowProduct_eq_actual (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {6} ℚ F]
+  (B : Module.Basis (Fin 2) ℤ (NumberField.RingOfIntegers F)) (h0 : B 0 = 1)
+  (h1 : B 1 = CommutingLifts.LieVertices.CycloQuot.integralZeta 6 F) (n : ℕ) (hn : n ≤ 5) :
+  DotLie39.rightRowProduct
+      (DotLie39.SmithFaithfulSix.faithfulRepresentation (DotLie39.SmithFaithfulSix.faithfulRoot F) ⋯)
+      (B.smulTower' (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F))) n =
+    DotLie39.SmithFaithfulSix.rawRowProduct n
+'DotLie39.SmithFaithfulSix.rawRowProduct_eq_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.original_integer_row_apply (F : Type) [Field F] [NumberField F]
+  [IsCyclotomicExtension {6} ℚ F] (B : Module.Basis (Fin 2) ℤ (NumberField.RingOfIntegers F)) (h0 : B 0 = 1)
+  (h1 : B 1 = CommutingLifts.LieVertices.CycloQuot.integralZeta 6 F)
+  (v : DotLie39.SmithFaithfulSix.Normalized → NumberField.RingOfIntegers F) :
+  (B.smulTower' (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F))).equivFun
+      ((↑ℤ (DotLie39.SmithFaithfulSix.faithfulOperator F)) v) =
+    Matrix.vecMul ((B.smulTower' (DotLie39.SmithFaithfulSix.faithfulBasis (NumberField.RingOfIntegers F))).equivFun v)
+      (DotLie39.SmithFaithfulSix.rawRowProduct 5)
+'DotLie39.SmithFaithfulSix.original_integer_row_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.original_row_smith_normal_form :
+  ∃ L R,
+    ∀ (x : DotLie39.SmithFaithfulSix.Coords → ℤ),
+      L (Matrix.vecMul x (DotLie39.SmithFaithfulSix.rawRowProduct 5)) =
+        (DotLie39.SmithFaithfulSix.sixDiagonal DotLie39.SmithFaithfulSix.sixCanonicalFull) (R x)
+'DotLie39.SmithFaithfulSix.original_row_smith_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+DotLie39.SmithFaithfulSix.canonical_full_list :
+  List.ofFn DotLie39.SmithFaithfulSix.sixCanonicalFull =
+    List.replicate 38 1 ++ List.replicate 4 2 ++ List.replicate 2 6 ++ List.replicate 196 0
+'DotLie39.SmithFaithfulSix.canonical_full_list' does not depend on any axioms
+LieModulesV2.Discard.retainedListing {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r) [Fintype D] :
+  CommutingLifts.LieVertices.Flags.Integral.Listing (LieModulesV2.Discard.rule hl hr) fun x => ↑x
+'LieModulesV2.Discard.retainedListing' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.Discard.contracts {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r) [Fintype D] (R : Type)
+  [CommRing R] (x : CommutingLifts.LieVertices.Flags.Chain l r → R)
+  (hx : ∀ (i : CommutingLifts.LieVertices.Flags.Chain l r), LieModulesV2.Discard.meets z i → x i = 0) :
+  (∀ (i : CommutingLifts.LieVertices.Flags.Chain l r),
+      LieModulesV2.Discard.meets z i →
+        (CommutingLifts.LieVertices.Flags.Integral.homotopy R (LieModulesV2.Discard.rule hl hr)) x i = 0) ∧
+    (CommutingLifts.LieVertices.Flags.Integral.d R l r)
+          ((CommutingLifts.LieVertices.Flags.Integral.homotopy R (LieModulesV2.Discard.rule hl hr)) x) +
+        (CommutingLifts.LieVertices.Flags.Integral.homotopy R (LieModulesV2.Discard.rule hl hr))
+          ((CommutingLifts.LieVertices.Flags.Integral.d R l r) x) =
+      x
+'LieModulesV2.Discard.contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+LieModulesV2.Discard.equivariant {D : Type} [Lattice D] {l z r : D} (hl : l ≤ z) (hr : z ≤ r) [Fintype D] (R : Type)
+  [CommRing R] (g : D ≃o D) (gl : g l = l) (gz : g z = z) (gr : g r = r)
+  (x : CommutingLifts.LieVertices.Flags.Chain l r → R) :
+  (CommutingLifts.LieVertices.Flags.Integral.homotopy R (LieModulesV2.Discard.rule hl hr))
+      (x ∘ ⇑(CommutingLifts.LieVertices.Flags.Integral.Split.relabel g gl gr)) =
+    (CommutingLifts.LieVertices.Flags.Integral.homotopy R (LieModulesV2.Discard.rule hl hr)) x ∘
+      ⇑(CommutingLifts.LieVertices.Flags.Integral.Split.relabel g gl gr)
+'LieModulesV2.Discard.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]

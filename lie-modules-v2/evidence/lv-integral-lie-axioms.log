@@ -1,0 +1,110 @@
+CommutingLifts.LieVertices.LieLattice.convertInd {R G V W : Type} [CommRing R] [Group G] {P : Subgroup G}
+  [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W] {ρ : Representation R (↥P) V}
+  {σ : Representation R (↥P) W} (e : V ≃ₗ[R] W) (he : ∀ (g : ↥P) (x : V), e ((ρ g) x) = (σ g) (e x)) :
+  ↥(Norms.induced ρ) ≃ₗ[R] ↥(Norms.induced σ)
+'CommutingLifts.LieVertices.LieLattice.convertInd' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.convert_move {R G V W : Type} [CommRing R] [Group G] {P : Subgroup G}
+  [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W] {ρ : Representation R (↥P) V}
+  {σ : Representation R (↥P) W} (e : V ≃ₗ[R] W) (he : ∀ (g : ↥P) (x : V), e ((ρ g) x) = (σ g) (e x)) (g : G)
+  (x : ↥(Norms.induced ρ)) :
+  (LieLattice.convertInd e he) (((Norms.act ρ) g) x) = ((Norms.act σ) g) ((LieLattice.convertInd e he) x)
+'CommutingLifts.LieVertices.LieLattice.convert_move' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.transportInd {R G : Type} [CommRing R] [Group G] {I A : Type} [AddCommGroup A]
+  [Module R A] {τ : Representation R G A} {Q : I → Subgroup G} {B C : I → Type} [(i : I) → AddCommGroup (B i)]
+  [(i : I) → Module R (B i)] [(i : I) → AddCommGroup (C i)] [(i : I) → Module R (C i)]
+  {μ : (i : I) → Representation R (↥(Q i)) (B i)} {ν : (i : I) → Representation R (↥(Q i)) (C i)}
+  (D : Higher.Components τ fun i => Norms.act (μ i)) (f : (i : I) → B i ≃ₗ[R] C i)
+  (hf : ∀ (i : I) (g : ↥(Q i)) (x : B i), (f i) (((μ i) g) x) = ((ν i) g) ((f i) x)) :
+  Higher.Components τ fun i => Norms.act (ν i)
+'CommutingLifts.LieVertices.LieLattice.transportInd' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.lattice {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (R : Type) [CommRing R] : Type
+'CommutingLifts.LieVertices.Source.Elementary.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.translation {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (R : Type) [CommRing R] : Representation R G (h.lattice R)
+'CommutingLifts.LieVertices.Source.Elementary.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.reduceMap {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (R : Type) [CommRing R] : h.lattice ℤ →ₗ[ℤ] h.lattice R
+'CommutingLifts.LieVertices.Source.Elementary.reduceMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.lattice_finite {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (R : Type) [CommRing R] : Module.Finite R (h.lattice R)
+'CommutingLifts.LieVertices.Source.Elementary.lattice_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.lattice_free {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (R : Type) [CommRing R] : Module.Free R (h.lattice R)
+'CommutingLifts.LieVertices.Source.Elementary.lattice_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.reduction {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (K : Type) [Field K] : MapLift.Change (h.translation ℤ) (h.translation K) (h.reduceMap K)
+'CommutingLifts.LieVertices.Source.Elementary.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.localized {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) : IsLocalizedModule (Smith.primeIdeal p).primeCompl (h.reduceMap (Smith.Zp p))
+'CommutingLifts.LieVertices.Source.Elementary.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.local_move {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (R : Type) [CommRing R] (g : G) (x : h.lattice ℤ) :
+  (h.reduceMap R) (((h.translation ℤ) g) x) = ((h.translation R) g) ((h.reduceMap R) x)
+'CommutingLifts.LieVertices.Source.Elementary.local_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.flatH {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (K : Type) [Field K] : Type
+'CommutingLifts.LieVertices.Source.Elementary.flatH' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.comparison {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (K : Type) [Field K] : h.lattice K ≃ₗ[K] h.flatH K
+'CommutingLifts.LieVertices.Source.Elementary.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.comparison_move {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (K : Type) [Field K] (g : G) (x : h.lattice K) :
+  ((h.rep K) g) ((h.comparison K) x) = (h.comparison K) (((h.translation K) g) x)
+'CommutingLifts.LieVertices.Source.Elementary.comparison_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.reverse_move {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (K : Type) [Field K] (g : G) (x : h.flatH K) :
+  (h.comparison K).symm (((h.rep K) g) x) = ((h.translation K) g) ((h.comparison K).symm x)
+'CommutingLifts.LieVertices.Source.Elementary.reverse_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.lift_each {n p : ℕ} [Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  {P : Subgroup ↥T} (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (hn : 1 ≤ n)
+  (u : ⋯.lattice (ZMod p) →ₗ[ZMod p] ↥(Smith.ideal (Smith.element (ZMod p) n)))
+  (hu : u ∈ MapLift.hom (⋯.translation (ZMod p)) (Norms.sub (Norms.sub (Smith.lieRep (ZMod p) n) T) P)) :
+  ∃ v ∈ MapLift.hom (⋯.translation ℤ) (Norms.sub (Norms.sub (Smith.lieRep ℤ n) T) P),
+    ∀ (x : ⋯.lattice ℤ), u ((⋯.reduceMap (ZMod p)) x) = (LieLattice.lieMap (ZMod p) n) (v x)
+'CommutingLifts.LieVertices.LieLattice.lift_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.Form {n p : ℕ} [Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)} {I : Type}
+  {Q : I → Subgroup ↥T} (f : ∀ (i : I), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) (R : Type) [CommRing R] :
+  Type
+'CommutingLifts.LieVertices.LieLattice.Form' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.fromPartition {n p : ℕ} [Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  {I : Type} {Q : I → Subgroup ↥T} (f : ∀ (i : I), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) (K : Type)
+  [Field K] (D : Higher.Components (Norms.sub (Smith.lieRep K n) T) fun i => Norms.act (⋯.rep K)) : LieLattice.Form f K
+'CommutingLifts.LieVertices.LieLattice.fromPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.lieResidue (p n : ℕ) [Fact (Nat.Prime p)] :
+  ↥(Smith.ideal (Smith.element (Smith.Zp p) n)) →ₗ[ℤ] ↥(Smith.ideal (Smith.element (ZMod p) n))
+'CommutingLifts.LieVertices.LieLattice.lieResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.affineResidue {p : ℕ} [Fact (Nat.Prime p)] {G : Type} [Group G] [Fintype G]
+  (h : Source.Elementary G p) : h.lattice (Smith.Zp p) →ₗ[ℤ] h.lattice (ZMod p)
+'CommutingLifts.LieVertices.LieLattice.affineResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.lift_form {n p : ℕ} [Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)} (hn : 1 ≤ n)
+  {I : Type} [Fintype I] {Q : I → Subgroup ↥T} (f : ∀ (i : I), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p)
+  (D : LieLattice.Form f (ZMod p)) :
+  ∃ U,
+    ∀ (y : ↥(Smith.ideal (Smith.element (Smith.Zp p) n))) (i : I) (t : ↥T),
+      ↑(D.e ((LieLattice.lieResidue p n) y) i) t = (LieLattice.affineResidue ⋯) (↑(U.e y i) t)
+'CommutingLifts.LieVertices.LieLattice.lift_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.integral {n p : ℕ} [Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)} (hn : 1 ≤ n)
+  (gp : IsPGroup p ↥T) :
+  ∃ J x B,
+    ∃ (h : ∀ (j : J), Flags.Partition.Supported (B j) (Dynkin.Letter n) p),
+      Counting.Copies p (Dynkin.Letter n) B (Counting.localSize p n) ∧
+        ∃ D U,
+          ∀ (y : ↥(Smith.ideal (Smith.element (Smith.Zp p) n))) (j : J) (t : ↥T),
+            ↑(D.e ((LieLattice.lieResidue p n) y) j) t = (LieLattice.affineResidue ⋯) (↑(U.e y j) t)
+'CommutingLifts.LieVertices.LieLattice.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.restriction {n p : ℕ} [Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  (hn : 1 ≤ n) (gp : IsPGroup p ↥T) :
+  ∃ J x B,
+    ∃ (h : ∀ (j : J), Flags.Partition.Supported (B j) (Dynkin.Letter n) p),
+      Nonempty (LieLattice.Form h (Smith.Zp p)) ∧
+        ∀ (V : Subgroup ↥T),
+          Flags.Partition.Supported V (Dynkin.Letter n) p →
+            Counting.multiplicity B V =
+              (Counting.localSize p n (Flags.Flat.Shift.height p ↥V) -
+                  (p - 1) * (Counting.nextLevel p (Dynkin.Letter n) V).card *
+                    Counting.localSize p n (Flags.Flat.Shift.height p ↥V + 1)) /
+                Nat.card (Actual.Weyl V)
+'CommutingLifts.LieVertices.LieLattice.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]

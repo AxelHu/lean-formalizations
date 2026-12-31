@@ -1,0 +1,60 @@
+CommutingLifts.LieVertices.Dade.factor_iff {G : Type} [Group G] [Fintype G] {p : ℕ} (e : Source.Elementary G p)
+  {Q : Subgroup G} : Q ∈ Dade.factors p G ↔ Q < ⊤
+'CommutingLifts.LieVertices.Dade.factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.all_degrees {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (e : Source.Elementary G p) (V : Subgroup G) :
+  Dade.degree p (Dade.factors p G) V = ↑(Flags.Flat.Shift.height p G) - ↑(Flags.Flat.Shift.height p ↥V)
+'CommutingLifts.LieVertices.Dade.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.Witness.power {G K : Type} [Group G] [Field K] {a : Dade.Space G K}
+  {s : Subgroup G → ℤ} [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (gp : IsPGroup p G) (h : a.Witness s)
+  (n : ℕ) : (a.power n).Witness fun V => ↑n * s V
+'CommutingLifts.LieVertices.Dade.Space.Witness.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.Witness.signed {G K : Type} [Group G] [Field K] {a b : Dade.Space G K}
+  {s : Subgroup G → ℤ} [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (gp : IsPGroup p G) (ha : a.Witness s)
+  (hb : b.Witness fun V => -s V) (z : ℤ) : (a.signed b z).Witness fun V => z * s V
+'CommutingLifts.LieVertices.Dade.Space.Witness.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.factor_model {G K : Type} [Group G] [Field K] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (e : Source.Elementary G p) {Q : Subgroup G} (hq : Q < ⊤) :
+  (Dade.factor K p Q).Witness fun V => Dade.exponent p Q * if V ≤ Q then 1 else 0
+'CommutingLifts.LieVertices.Dade.factor_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.word_model {G K : Type} [Group G] [Field K] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (e : Source.Elementary G p) [CharP K p] (l : List (Subgroup G)) (hl : l.Nodup) (proper : ∀ Q ∈ l, Q < ⊤) :
+  (Dade.word K p l).Witness (Dade.degree p l.toFinset)
+'CommutingLifts.LieVertices.Dade.word_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.signed_word {G K : Type} [Group G] [Field K] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (e : Source.Elementary G p) [CharP K p] (l : List (Subgroup G)) (hl : l.Nodup) (hs : l.toFinset = Dade.factors p G) :
+  (Dade.word K p l).Witness fun V => ↑(Flags.Flat.Shift.height p G) - ↑(Flags.Flat.Shift.height p ↥V) + 1
+'CommutingLifts.LieVertices.Dade.signed_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.Models.identify {G X K : Type} [Group G] [MulAction G X] [Fintype X] [Field K]
+  {a : Dade.Space G K} [DecidableEq X] {c : Box.System G K X} (h : a.Models c) :
+  ∃ b, ∀ (g : G), (FlagAction.read ⋯ b) (FlagAction.cyclePerm (MulAction.toPerm g) ⋯) = (Actual.act K G a.ρ.asModule) g
+'CommutingLifts.LieVertices.Dade.Space.Models.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.Models.at_subgroup {G X K : Type} [Group G] [MulAction G X] [Fintype X] [Field K]
+  {a : Dade.Space G K} {s : Subgroup G → ℤ} [DecidableEq X] {c : Box.System G K X} {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] [Fintype G] {P : Subgroup G} (gp : IsPGroup p ↥P) (h : a.Models c)
+  (hc : ∀ (V : Subgroup G), c.At V (s V)) :
+  Nonempty (Actual.Model K P a.ρ.asModule (FlagAction.inner gp ⋯ ⋯).asModule) ∧
+    FlagAction.EndoPermutation K P a.ρ.asModule
+'CommutingLifts.LieVertices.Dade.Space.Models.at_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.Witness.finite {G K : Type} [Group G] [Field K] {a : Dade.Space G K}
+  {s : Subgroup G → ℤ} (h : a.Witness s) : FiniteDimensional K a.ρ.asModule
+'CommutingLifts.LieVertices.Dade.Space.Witness.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.cap_criterion {G K : Type} [Group G] [Field K] {a : Dade.Space G K} {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] [Fintype G] (e : Source.Elementary G p) (k : ℤ)
+  (h : a.Witness fun V => k - ↑(Flags.Flat.Shift.height p ↥V) + 1) :
+  FlagAction.EndoPermutation K ⊤ a.ρ.asModule ∧
+    ∀ (ι : Type) [inst : Fintype ι] (d : Actual.Parts K G a.ρ.asModule ι),
+      Fintype.card (d.Occurs ⊤) = 1 ∧ ∀ (i : d.Occurs ⊤), Nonempty (↥(d.summand ↑i) ≃ₗ[MonoidAlgebra K G] e.affine K)
+'CommutingLifts.LieVertices.Dade.Space.cap_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.tensor_formula {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (e : Source.Elementary G p) (K : Type) [Field K] [CharP K p] (l : List (Subgroup G)) (hl : l.Nodup)
+  (hs : ∀ (Q : Subgroup G), Q ∈ l ↔ Q < ⊤) :
+  FlagAction.EndoPermutation K ⊤ (Dade.word K p l).ρ.asModule ∧
+    ∀ (ι : Type) [inst : Fintype ι] (d : Actual.Parts K G (Dade.word K p l).ρ.asModule ι),
+      Fintype.card (d.Occurs ⊤) = 1 ∧ ∀ (i : d.Occurs ⊤), Nonempty (↥(d.summand ↑i) ≃ₗ[MonoidAlgebra K G] e.affine K)
+'CommutingLifts.LieVertices.Dade.tensor_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.source {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (e : Source.Elementary G p) (K : Type) [Field K] [CharP K p] :
+  FlagAction.EndoPermutation K ⊤ (Dade.expression K p G) ∧
+    ∃ ι x d i, (∀ (j : d.Occurs ⊤), j = i) ∧ Nonempty (↥(d.summand ↑i) ≃ₗ[MonoidAlgebra K G] e.affine K)
+'CommutingLifts.LieVertices.Dade.source' depends on axioms: [propext, Classical.choice, Quot.sound]

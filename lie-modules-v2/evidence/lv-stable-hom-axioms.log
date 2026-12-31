@@ -1,0 +1,142 @@
+CommutingLifts.LieVertices.StableHom.maps {R G M V : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [AddCommGroup V] [Module R V] (ρ : Representation R G M) (σ : Representation R G V) : Submodule R (M →ₗ[R] V)
+'CommutingLifts.LieVertices.StableHom.maps' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.StableHom.move {R G M V : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [AddCommGroup V] [Module R V] (ρ : Representation R G M) {σ : Representation R G V} (a : ↥(StableHom.maps ρ σ))
+  (g : G) (x : M) : ↑a ((ρ g) x) = (σ g) (↑a x)
+'CommutingLifts.LieVertices.StableHom.move' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.StableHom.belongs {R G M V : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [AddCommGroup V] [Module R V] (ρ : Representation R G M) {σ : Representation R G V} (a : M →ₗ[R] V)
+  (h : ∀ (g : G) (x : M), a ((ρ g) x) = (σ g) (a x)) : a ∈ StableHom.maps ρ σ
+'CommutingLifts.LieVertices.StableHom.belongs' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.StableHom.read {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) : ↥(StableHom.maps ρ (Smith.regular R G)) →ₗ[R] Module.Dual R M
+'CommutingLifts.LieVertices.StableHom.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.recover {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (a : ↥(StableHom.maps ρ (Smith.regular R G))) (x : M) (g : G) :
+  (↑a x).coeff g = ((StableHom.read ρ) a) ((ρ g⁻¹) x)
+'CommutingLifts.LieVertices.StableHom.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.read_injective {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) : Function.Injective ⇑(StableHom.read ρ)
+'CommutingLifts.LieVertices.StableHom.read_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.transfer {R G M V : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [AddCommGroup V] [Module R V] (ρ : Representation R G M) [Fintype G] (σ : Representation R G V) (a : M →ₗ[R] V) :
+  ↥(StableHom.maps ρ σ)
+'CommutingLifts.LieVertices.StableHom.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.transfer_apply {R G M V : Type} [CommRing R] [Group G] [AddCommGroup M]
+  [Module R M] [AddCommGroup V] [Module R V] (ρ : Representation R G M) [Fintype G] (σ : Representation R G V)
+  (a : M →ₗ[R] V) (x : M) : ↑(StableHom.transfer ρ σ a) x = ∑ g, (σ g) (a ((ρ g⁻¹) x))
+'CommutingLifts.LieVertices.StableHom.transfer_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.seed {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (f : Module.Dual R M) : M →ₗ[R] Smith.A R G
+'CommutingLifts.LieVertices.StableHom.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.full {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) [Fintype G] (f : Module.Dual R M) : ↥(StableHom.maps ρ (Smith.regular R G))
+'CommutingLifts.LieVertices.StableHom.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.read_full {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) [Fintype G] (f : Module.Dual R M) : (StableHom.read ρ) (StableHom.full ρ f) = f
+'CommutingLifts.LieVertices.StableHom.read_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.full_read {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) [Fintype G] (a : ↥(StableHom.maps ρ (Smith.regular R G))) :
+  StableHom.full ρ ((StableHom.read ρ) a) = a
+'CommutingLifts.LieVertices.StableHom.full_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.evaluation {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) [Fintype G] : ↥(StableHom.maps ρ (Smith.regular R G)) ≃ₗ[R] Module.Dual R M
+'CommutingLifts.LieVertices.StableHom.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.includeMaps {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) :
+  ↥(StableHom.maps ρ (Smith.action w)) →ₗ[R] ↥(StableHom.maps ρ (Smith.regular R G))
+'CommutingLifts.LieVertices.StableHom.includeMaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.include_injective {R G M : Type} [CommRing R] [Group G] [AddCommGroup M]
+  [Module R M] (ρ : Representation R G M) (w : Smith.A R G) : Function.Injective ⇑(StableHom.includeMaps ρ w)
+'CommutingLifts.LieVertices.StableHom.include_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.access {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) : ↥(StableHom.maps ρ (Smith.action w)) →ₗ[R] Module.Dual R M
+'CommutingLifts.LieVertices.StableHom.access' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.access_injective {R G M : Type} [CommRing R] [Group G] [AddCommGroup M]
+  [Module R M] (ρ : Representation R G M) (w : Smith.A R G) : Function.Injective ⇑(StableHom.access ρ w)
+'CommutingLifts.LieVertices.StableHom.access_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.multiply {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) (a : ↥(StableHom.maps ρ (Smith.regular R G))) :
+  ↥(StableHom.maps ρ (Smith.action w))
+'CommutingLifts.LieVertices.StableHom.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.evaluate_right {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) (a : ↥(StableHom.maps ρ (Smith.regular R G))) (x : M) :
+  (↑a x * w).coeff 1 = ((StableHom.read ρ) a) ((ρ.asAlgebraHom w) x)
+'CommutingLifts.LieVertices.StableHom.evaluate_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.access_multiply {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) (a : ↥(StableHom.maps ρ (Smith.regular R G))) :
+  (StableHom.access ρ w) (StableHom.multiply ρ w a) = (LinearMap.dualMap (ρ.asAlgebraHom w)) ((StableHom.read ρ) a)
+'CommutingLifts.LieVertices.StableHom.access_multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.transfer_right {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) [Fintype G] (a : M →ₗ[R] Smith.A R G) :
+  StableHom.transfer ρ (Smith.action w) ((Smith.right w).rangeRestrict ∘ₗ a) =
+    StableHom.multiply ρ w (StableHom.transfer ρ (Smith.regular R G) a)
+'CommutingLifts.LieVertices.StableHom.transfer_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.access_full {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) [Fintype G] (f : Module.Dual R M) :
+  (StableHom.access ρ w) (StableHom.transfer ρ (Smith.action w) ((Smith.right w).rangeRestrict ∘ₗ StableHom.seed f)) =
+    (LinearMap.dualMap (ρ.asAlgebraHom w)) f
+'CommutingLifts.LieVertices.StableHom.access_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.trace_iff {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) [Fintype G] [Module.Projective R M]
+  (a : ↥(StableHom.maps ρ (Smith.action w))) :
+  a ∈ Norms.image (ρ.linHom (Smith.action w)) ↔ (StableHom.access ρ w) a ∈ (LinearMap.dualMap (ρ.asAlgebraHom w)).range
+'CommutingLifts.LieVertices.StableHom.trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.Saturates {R G : Type} [CommRing R] [Group G] (w : Smith.A R G) : Prop
+'CommutingLifts.LieVertices.StableHom.Saturates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.land {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) (a : ↥(StableHom.maps ρ (Smith.regular R G)))
+  (h : ∀ (x : M), ↑a x ∈ Smith.ideal w) : ↥(StableHom.maps ρ (Smith.action w))
+'CommutingLifts.LieVertices.StableHom.land' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.access_land {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) (a : ↥(StableHom.maps ρ (Smith.regular R G)))
+  (h : ∀ (x : M), ↑a x ∈ Smith.ideal w) : (StableHom.access ρ w) (StableHom.land ρ w a h) = (StableHom.read ρ) a
+'CommutingLifts.LieVertices.StableHom.access_land' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.into_maps {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) [Fintype G] (hw : StableHom.Saturates w) {f u : Module.Dual R M} {r : R}
+  (hr : r ≠ 0) (e : (LinearMap.dualMap (ρ.asAlgebraHom w)) u = r • f) : f ∈ (StableHom.access ρ w).range
+'CommutingLifts.LieVertices.StableHom.into_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.order_in_range {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) [Fintype G] [Module.Projective R M]
+  (a : ↥(StableHom.maps ρ (Smith.action w))) :
+  ↑(Fintype.card G) • (StableHom.access ρ w) a ∈ (LinearMap.dualMap (ρ.asAlgebraHom w)).range
+'CommutingLifts.LieVertices.StableHom.order_in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.reduce {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) :
+  ↥(StableHom.maps ρ (Smith.action w)) →ₗ[R] Module.Dual R M ⧸ (LinearMap.dualMap (ρ.asAlgebraHom w)).range
+'CommutingLifts.LieVertices.StableHom.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.kernel {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) [Fintype G] [Module.Projective R M] :
+  (StableHom.reduce ρ w).ker = Norms.image (ρ.linHom (Smith.action w))
+'CommutingLifts.LieVertices.StableHom.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.torsion_range {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) [Fintype G] [Module.Projective R M] [IsDomain R] [CharZero R]
+  (hw : StableHom.Saturates w) :
+  (StableHom.reduce ρ w).range = Submodule.torsion R (Module.Dual R M ⧸ (LinearMap.dualMap (ρ.asAlgebraHom w)).range)
+'CommutingLifts.LieVertices.StableHom.torsion_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.quotient_range {R G M V : Type} [CommRing R] [Group G] [AddCommGroup M]
+  [Module R M] [AddCommGroup V] [Module R V] (ρ : Representation R G M) [Fintype G] {Y : Type} [AddCommGroup Y]
+  [Module R Y] (σ : Representation R G V) (f : ↥(StableHom.maps ρ σ) →ₗ[R] Y) (N : Submodule R Y)
+  (hk : f.ker = Norms.image (ρ.linHom σ)) (hi : f.range = N) : Norms.Tate (ρ.linHom σ) ≃ₗ[R] ↥N
+'CommutingLifts.LieVertices.StableHom.quotient_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.torsionEquiv {R G M : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  (ρ : Representation R G M) (w : Smith.A R G) [Fintype G] [Module.Projective R M] [IsDomain R] [CharZero R]
+  (hw : StableHom.Saturates w) :
+  Norms.Tate (ρ.linHom (Smith.action w)) ≃ₗ[R]
+    ↥(Submodule.torsion R (Module.Dual R M ⧸ (LinearMap.dualMap (ρ.asAlgebraHom w)).range))
+'CommutingLifts.LieVertices.StableHom.torsionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.integral_inverse {n : ℕ} (hn : 1 ≤ n) :
+  ∃ B, Smith.right (Smith.element ℤ n) * B * Smith.right (Smith.element ℤ n) = Smith.right (Smith.element ℤ n)
+'CommutingLifts.LieVertices.StableHom.integral_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.right_inverse {n : ℕ} (R : Type) [CommRing R] (hn : 1 ≤ n) :
+  ∃ B, Smith.right (Smith.element R n) * B * Smith.right (Smith.element R n) = Smith.right (Smith.element R n)
+'CommutingLifts.LieVertices.StableHom.right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.saturated {n : ℕ} (R : Type) [CommRing R] [IsDomain R] (hn : 1 ≤ n) :
+  StableHom.Saturates (Smith.element R n)
+'CommutingLifts.LieVertices.StableHom.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.StableHom.lieEquiv {R M : Type} [CommRing R] [IsDomain R] [CharZero R] [AddCommGroup M]
+  [Module R M] [Module.Projective R M] {n : ℕ} (ρ : Representation R (Dynkin.Sn n) M) (hn : 1 ≤ n) :
+  Norms.Tate (ρ.linHom (Smith.lieRep R n)) ≃ₗ[R]
+    ↥(Submodule.torsion R (Module.Dual R M ⧸ (LinearMap.dualMap (ρ.asAlgebraHom (Smith.element R n))).range))
+'CommutingLifts.LieVertices.StableHom.lieEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]

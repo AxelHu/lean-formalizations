@@ -1,0 +1,51 @@
+CommutingLifts.LieVertices.Dynkin.pair_symm (n i j : ℕ) : Dynkin.pair n i j = Dynkin.pair n j i
+'CommutingLifts.LieVertices.Dynkin.pair_symm' depends on axioms: [propext]
+CommutingLifts.LieVertices.Dynkin.outside (n i j : ℕ) (h5 : 5 < j) (hn : n + 1 < j) : Dynkin.pair n i j = 0
+'CommutingLifts.LieVertices.Dynkin.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.step_one (n j : ℕ) (h : 4 ≤ n) : Dynkin.pair (n + 1) 1 j = Dynkin.pair n 1 j
+'CommutingLifts.LieVertices.Dynkin.step_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.edge_one (n j : ℕ) (h : 4 ≤ n) : Dynkin.pair n 1 j = Dynkin.pair 4 1 j
+'CommutingLifts.LieVertices.Dynkin.edge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.edge_two (n : ℕ) (hn : 4 ≤ n) : Dynkin.pair n 2 3 = -1
+'CommutingLifts.LieVertices.Dynkin.edge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.edge_three (n : ℕ) (hn : 4 ≤ n) : Dynkin.pair n 3 4 = ↑n - 5
+'CommutingLifts.LieVertices.Dynkin.edge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.far_two (n j : ℕ) (hn : 4 ≤ n) (hj : 7 ≤ j) : Dynkin.pair n 2 j = 0
+'CommutingLifts.LieVertices.Dynkin.far_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.far_three (n : ℕ) (hn : 4 ≤ n) : Dynkin.pair n 3 8 = 0
+'CommutingLifts.LieVertices.Dynkin.far_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.linear_pair (n : ℕ) (h : 5 ≤ n) : Dynkin.rectangle (n - 1) 4 = ↑n - 2
+'CommutingLifts.LieVertices.Dynkin.linear_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.unit_pair (n : ℕ) (h : 8 ≤ n) : Dynkin.rectangle (n - 1) 8 = 1
+'CommutingLifts.LieVertices.Dynkin.unit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.word_succ.{u_1, u_2} {R : Type u_1} [Ring R] {X : Type u_2} (c : ℕ → X → X) (m : ℕ)
+  (x : X) (a : R) :
+  (Dynkin.word c (m + 1)) (Finsupp.single x a) =
+    (Dynkin.word c m) (Finsupp.single x a) - (Dynkin.word c m) (Finsupp.single (c (m + 2) x) a)
+'CommutingLifts.LieVertices.Dynkin.word_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.basis_value.{u_3} (R : Type u_3) [Ring R] (a b i j : ℕ) :
+  (FunLike.evalAddMonoidHom (Dynkin.Pairs R) s(a, b)) (Dynkin.edge R i j) = ↑(Dynkin.hit a b i j)
+'CommutingLifts.LieVertices.Dynkin.basis_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.test_value.{u_3} (R : Type u_3) [Ring R] (i j : ℕ) :
+  (Dynkin.readPairs R 1 5 4 3) (Dynkin.edge R i j) = ↑(Dynkin.test i j)
+'CommutingLifts.LieVertices.Dynkin.test_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.pair_value.{u_3} (R : Type u_3) [Ring R] (m i j : ℕ) :
+  (Dynkin.readPairs R 1 5 4 3) ((Dynkin.word Dynkin.rowTurn m) (Dynkin.edge R i j)) = ↑(Dynkin.pair m i j)
+'CommutingLifts.LieVertices.Dynkin.pair_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.entry_eq.{u_3} (R : Type u_3) [Ring R] (n b : ℕ) :
+  Dynkin.entry R n b = ↑(Dynkin.rectangle (n - 1) b)
+'CommutingLifts.LieVertices.Dynkin.entry_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.tabloid_linear.{u_3} (R : Type u_3) [Ring R] (n : ℕ) (hn : 5 ≤ n) :
+  Dynkin.entry R n 4 = ↑n - 2
+'CommutingLifts.LieVertices.Dynkin.tabloid_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.tabloid_unit.{u_3} (R : Type u_3) [Ring R] (n : ℕ) (hn : 8 ≤ n) :
+  Dynkin.entry R n 8 = 1
+'CommutingLifts.LieVertices.Dynkin.tabloid_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.hook_value.{u_3} (R : Type u_3) [Ring R] (m i : ℕ) :
+  (Dynkin.hookTest R) ((Dynkin.word Dynkin.turn m) (Finsupp.single i 1)) = ↑(Dynkin.hookCoefficient m i)
+'CommutingLifts.LieVertices.Dynkin.hook_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.hook_six.{u_3} (R : Type u_3) [Ring R] : Dynkin.hookEntry R 6 = -9
+'CommutingLifts.LieVertices.Dynkin.hook_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dynkin.prime_multiple (n p : ℕ) (hn : 5 ≤ n) (hp : Nat.Prime p) (hd : p ∣ n) :
+  (∃ b, 4 ≤ b ∧ b ≤ n ∧ Dynkin.entry (ZMod p) n b ≠ 0) ∨ n = 6 ∧ p = 2 ∧ Dynkin.hookEntry (ZMod p) n ≠ 0
+'CommutingLifts.LieVertices.Dynkin.prime_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]

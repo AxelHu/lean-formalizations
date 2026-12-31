@@ -1,0 +1,182 @@
+CommutingLifts.LieVertices.BooleanSign.Initial {X : Type} (x : Flags.Full (Set X)) (a b : X) : Prop
+'CommutingLifts.LieVertices.BooleanSign.Initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.point_in_pair {X : Type} {x : Flags.Full (Set X)} {a b c : X} (hne : a ≠ b)
+  (h₁ : {c} ∈ ↑x) (h₂ : {a, b} ∈ ↑x) : c = a ∨ c = b
+'CommutingLifts.LieVertices.BooleanSign.point_in_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.exists_initial {X : Type} {x : Flags.Full (Set X)} [Fintype X] (h : 2 ≤ ⊤.ncard)
+  (hx : (↑x).card = ⊤.ncard + 1) : ∃ a b, BooleanSign.Initial x a b
+'CommutingLifts.LieVertices.BooleanSign.exists_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.Initial.face {X : Type} {x : Flags.Full (Set X)} {a b : X}
+  (u : BooleanSign.Initial x a b) : Flags.Full (Set X)
+'CommutingLifts.LieVertices.BooleanSign.Initial.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.Initial.fill_first {X : Type} {x : Flags.Full (Set X)} {a b : X}
+  (u : BooleanSign.Initial x a b) : Flags.Inserted {a} u.face x
+'CommutingLifts.LieVertices.BooleanSign.Initial.fill_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.Initial.pair {X : Type} {x : Flags.Full (Set X)} {a b : X}
+  (u : BooleanSign.Initial x a b) : {a, b} ∈ ↑u.face
+'CommutingLifts.LieVertices.BooleanSign.Initial.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.Initial.together {X : Type} {x : Flags.Full (Set X)} {a b : X}
+  (u : BooleanSign.Initial x a b) {A : Set X} (hA : A ∈ ↑u.face) : a ∈ A ↔ b ∈ A
+'CommutingLifts.LieVertices.BooleanSign.Initial.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.Initial.fixes {X : Type} {x : Flags.Full (Set X)} {a b : X}
+  (u : BooleanSign.Initial x a b) [DecidableEq X] : Equiv.swap a b • u.face = u.face
+'CommutingLifts.LieVertices.BooleanSign.Initial.fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.Initial.fill_second {X : Type} {x : Flags.Full (Set X)} {a b : X}
+  (u : BooleanSign.Initial x a b) [DecidableEq X] : Flags.Inserted {b} u.face (Equiv.swap a b • x)
+'CommutingLifts.LieVertices.BooleanSign.Initial.fill_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.Initial.distinct {X : Type} {x : Flags.Full (Set X)} {a b : X}
+  (u : BooleanSign.Initial x a b) [DecidableEq X] : x ≠ Equiv.swap a b • x
+'CommutingLifts.LieVertices.BooleanSign.Initial.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.Initial.fillings {X : Type} [Fintype X] [DecidableEq X]
+  {x z : Flags.Full (Set X)} {a b : X} (u : BooleanSign.Initial x a b) (hx : (↑x).card = ⊤.ncard + 1)
+  (hz : Flags.Adds ↑u.face ↑z) : z = x ∨ z = Equiv.swap a b • x
+'CommutingLifts.LieVertices.BooleanSign.Initial.fillings' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.Initial.coefficient {X : Type} [Fintype X] {x z : Flags.Full (Set X)} {a b : X}
+  (u : BooleanSign.Initial x a b) (K : Type) [Field K] {c : X} (h : Flags.Inserted {c} u.face z) :
+  Flags.incidence K ↑z ↑u.face = -1
+'CommutingLifts.LieVertices.BooleanSign.Initial.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.Initial.boundary {X : Type} [Fintype X] [DecidableEq X] {x : Flags.Full (Set X)}
+  {a b : X} (u : BooleanSign.Initial x a b) (hx : (↑x).card = ⊤.ncard + 1) (K : Type) [Field K] :
+  (Flags.Cut.d K ⊥ ⊤) (Pi.single u.face (-1)) = Pi.single x 1 + Pi.single (Equiv.swap a b • x) 1
+'CommutingLifts.LieVertices.BooleanSign.Initial.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.Coh (X K : Type) [Fintype X] [Field K] : Type
+'CommutingLifts.LieVertices.BooleanSign.Coh' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.outerAction (G X K : Type) [Group G] [Fintype X] [MulAction G X] [Field K] :
+  Representation K G (Differential.Homology (FlagAction.lin (Flags.Symmetry.mat (Set X) K)))
+'CommutingLifts.LieVertices.BooleanSign.outerAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.indicator {X : Type} [Fintype X] (K : Type) [Field K] (x : Flags.Full (Set X))
+  (hx : (↑x).card = ⊤.ncard + 1) : BooleanSign.Coh X K
+'CommutingLifts.LieVertices.BooleanSign.indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.generator (K : Type) [Field K] (X : Type) [Fintype X] :
+  ∃ x, ∃ (hx : (↑x).card = ⊤.ncard + 1), BooleanSign.indicator K x hx ≠ 0
+'CommutingLifts.LieVertices.BooleanSign.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.Initial.negates {X : Type} [Fintype X] (K : Type) [Field K]
+  {x : Flags.Full (Set X)} {a b : X} [DecidableEq X] (u : BooleanSign.Initial x a b) (hx : (↑x).card = ⊤.ncard + 1) :
+  ((BooleanSign.outerAction (Equiv.Perm X) X K) (Equiv.swap a b)) (BooleanSign.indicator K x hx) =
+    -BooleanSign.indicator K x hx
+'CommutingLifts.LieVertices.BooleanSign.Initial.negates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.Initial.on_line {X : Type} [Fintype X] [DecidableEq X] (K : Type) [Field K]
+  {x : Flags.Full (Set X)} {a b : X} (u : BooleanSign.Initial x a b) (hx : (↑x).card = ⊤.ncard + 1)
+  (hv : BooleanSign.indicator K x hx ≠ 0) : (BooleanSign.outerAction (Equiv.Perm X) X K) (Equiv.swap a b) = -1
+'CommutingLifts.LieVertices.BooleanSign.Initial.on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.swap_neg {X : Type} [Fintype X] [DecidableEq X] (K : Type) [Field K] {a b : X}
+  (hne : a ≠ b) : (BooleanSign.outerAction (Equiv.Perm X) X K) (Equiv.swap a b) = -1
+'CommutingLifts.LieVertices.BooleanSign.swap_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.permutation {X : Type} [Fintype X] [DecidableEq X] (K : Type) [Field K]
+  (σ : Equiv.Perm X) : (BooleanSign.outerAction (Equiv.Perm X) X K) σ = ↑(Equiv.Perm.sign σ) • LinearMap.id
+'CommutingLifts.LieVertices.BooleanSign.permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.byIso {X : Type} [Fintype X] [DecidableEq X] (K : Type) [Field K]
+  (σ : Equiv.Perm X) (v : BooleanSign.Coh X K) :
+  (Flags.Send.byIso K (Flags.Boolean.translation σ) ⋯ ⋯) v = ↑(Equiv.Perm.sign σ) • v
+'CommutingLifts.LieVertices.BooleanSign.byIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.pass {X : Type} [Fintype X] [DecidableEq X] (K : Type) [Field K]
+  (σ : Equiv.Perm X) :
+  ↑(Flags.Send.pass K (Flags.Boolean.translation σ).toOrderEmbedding ⋯ ⋯ ⋯) = ↑(Equiv.Perm.sign σ) • LinearMap.id
+'CommutingLifts.LieVertices.BooleanSign.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.natural {X : Type} [Fintype X] [DecidableEq X] (K : Type) [Field K] {G : Type}
+  [Group G] [MulAction G X] (g : G) :
+  (BooleanSign.outerAction G X K) g = ↑(Equiv.Perm.sign (MulAction.toPerm g)) • LinearMap.id
+'CommutingLifts.LieVertices.BooleanSign.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.hom {X : Type} [Fintype X] [DecidableEq X] (K : Type) [Field K] {G : Type}
+  [Group G] [MulAction G X] (g : G) :
+  ↑(Move.hom (MulAction.toPerm g) ⋯) = ↑(Equiv.Perm.sign (MulAction.toPerm g)) • LinearMap.id
+'CommutingLifts.LieVertices.BooleanSign.hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.rep {G : Type} [Group G] (K X : Type) [Field K] [Fintype X] [DecidableEq X]
+  [MulAction G X] (g : G) :
+  (Flags.Symmetry.up G (Set X) K).rep g = ↑(Equiv.Perm.sign (MulAction.toPerm g)) • LinearMap.id
+'CommutingLifts.LieVertices.BooleanSign.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.rep_apply {G : Type} [Group G] (K X : Type) [Field K] [Fintype X] [DecidableEq X]
+  [MulAction G X] (g : G) (v : (Flags.Symmetry.up G (Set X) K).H) :
+  ((Flags.Symmetry.up G (Set X) K).rep g) v = ↑(Equiv.Perm.sign (MulAction.toPerm g)) • v
+'CommutingLifts.LieVertices.BooleanSign.rep_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.subset_square {G : Type} [Group G] (X : Type) [MulAction G X] {P : Subgroup G}
+  (g : ↥(NormGroup P)) (A : Set (Flags.Partition.Index P X)) :
+  (Flags.Symmetry.relabel ↑g) ((Flags.Symmetry.embedding (Flags.Boolean.quotient P)) A) =
+    (Flags.Symmetry.embedding (Flags.Boolean.quotient P))
+      ((Flags.Boolean.translation ((Flags.Partition.Normal.slots P X) g)) A)
+'CommutingLifts.LieVertices.BooleanSign.subset_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.fixedFlags {G : Type} [Group G] (P : Subgroup G) (X : Type) [MulAction G X] :
+  Flags.Full (Set (Flags.Partition.Index P X)) ≃ ↑(MulAction.fixedPoints (↥P) (Flags.Full (Set X)))
+'CommutingLifts.LieVertices.BooleanSign.fixedFlags' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.flag_square {G : Type} [Group G] (X : Type) [MulAction G X] {P : Subgroup G}
+  (g : ↥(NormGroup P)) (x : Flags.Full (Set (Flags.Partition.Index P X))) :
+  ((FlagAction.weylHom P (Flags.Full (Set X))) ((Actual.toWeyl P) g)) ((BooleanSign.fixedFlags P X) x) =
+    (BooleanSign.fixedFlags P X) ((Flags.Partition.Normal.slots P X) g • x)
+'CommutingLifts.LieVertices.BooleanSign.flag_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.fixedMatrix {G : Type} [Group G] (P : Subgroup G) (X K : Type) [MulAction G X]
+  [Field K] :
+  Matrix (↑(MulAction.fixedPoints (↥P) (Flags.Chain ⊥ ⊤))) (↑(MulAction.fixedPoints (↥P) (Flags.Chain ⊥ ⊤))) K
+'CommutingLifts.LieVertices.BooleanSign.fixedMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.fixed_entries {G : Type} [Group G] (X : Type) [MulAction G X] (K : Type)
+  [Field K] (P : Subgroup G) (x y : Flags.Full (Set (Flags.Partition.Index P X))) :
+  BooleanSign.fixedMatrix P X K ((BooleanSign.fixedFlags P X) x) ((BooleanSign.fixedFlags P X) y) =
+    Flags.Symmetry.mat (Set (Flags.Partition.Index P X)) K x y
+'CommutingLifts.LieVertices.BooleanSign.fixed_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.fixed_square {G : Type} [Group G] (X : Type) [MulAction G X] (K : Type) [Field K]
+  (P : Subgroup G) [Fintype X] : BooleanSign.fixedMatrix P X K * BooleanSign.fixedMatrix P X K = 0
+'CommutingLifts.LieVertices.BooleanSign.fixed_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.FixedCoh {G : Type} [Group G] (P : Subgroup G) (X K : Type) [MulAction G X]
+  [Fintype X] [Field K] : Type
+'CommutingLifts.LieVertices.BooleanSign.FixedCoh' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.orbitLine {G : Type} [Group G] (K X : Type) [Field K] [MulAction G X] [Fintype X]
+  (P : Subgroup G) : BooleanSign.Coh (Flags.Partition.Index P X) K ≃ₗ[K] BooleanSign.FixedCoh P X K
+'CommutingLifts.LieVertices.BooleanSign.orbitLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.fixed_dimension {G : Type} [Group G] (K X : Type) [Field K] [MulAction G X]
+  [Fintype X] (P : Subgroup G) : Module.finrank K (BooleanSign.FixedCoh P X K) = 1
+'CommutingLifts.LieVertices.BooleanSign.fixed_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.fixedRep {G : Type} [Group G] (K X : Type) [Field K] [MulAction G X] [Fintype X]
+  (P : Subgroup G) : Representation K (Actual.Weyl P) (BooleanSign.FixedCoh P X K)
+'CommutingLifts.LieVertices.BooleanSign.fixedRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.transport {K A B : Type} [Field K] [Fintype A] [Fintype B] {d : Matrix A A K}
+  {e : Matrix B B K} (s : A ≃ B) (hs : ∀ (i j : A), e (s i) (s j) = d i j) (p : A ≃ A) (q : B ≃ B)
+  (hp : ∀ (i j : A), d (p i) (p j) = d i j) (hq : ∀ (i j : B), e (q i) (q j) = e i j)
+  (comm : ∀ (i : A), q (s i) = s (p i)) (n : ℤ) (u : ↑(Move.hom p hp) = n • LinearMap.id) :
+  ↑(Move.hom q hq) = n • LinearMap.id
+'CommutingLifts.LieVertices.BooleanSign.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.rho_scalar {K A : Type} [Field K] [Fintype A] {d : Matrix A A K} {T : Type}
+  [Group T] [DecidableEq A] (s : T →* Equiv.Perm A) (hs : ∀ (g : T) (i j : A), d ((s g) i) ((s g) j) = d i j)
+  (sq : d * d = 0) (g : T) (n : ℤ) (h : ↑(Move.hom (s g) ⋯) = n • LinearMap.id) :
+  (FlagAction.rho s hs sq) g = n • LinearMap.id
+'CommutingLifts.LieVertices.BooleanSign.rho_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.fixed_hom {G : Type} [Group G] (K X : Type) [Field K] [MulAction G X] [Fintype X]
+  {P : Subgroup G} (g : ↥(NormGroup P)) :
+  ↑(Move.hom ((FlagAction.weylHom P (Flags.Full (Set X))) ((Actual.toWeyl P) g)) ⋯) =
+    ↑(Equiv.Perm.sign ((Flags.Partition.Normal.slots P X) g)) • LinearMap.id
+'CommutingLifts.LieVertices.BooleanSign.fixed_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.fixed_rep {G : Type} [Group G] (K X : Type) [Field K] [MulAction G X] [Fintype X]
+  {P : Subgroup G} (g : ↥(NormGroup P)) :
+  (BooleanSign.fixedRep K X P) ((Actual.toWeyl P) g) =
+    ↑(Equiv.Perm.sign ((Flags.Partition.Normal.slots P X) g)) • LinearMap.id
+'CommutingLifts.LieVertices.BooleanSign.fixed_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.inner_eq {G : Type} [Group G] (K X : Type) [Field K] [MulAction G X] [Fintype X]
+  {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) :
+  FlagAction.inner hp ⋯ ⋯ = BooleanSign.fixedRep K X P
+'CommutingLifts.LieVertices.BooleanSign.inner_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.normalizer {G : Type} [Group G] (K X : Type) [Field K] [MulAction G X]
+  [Fintype X] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) (g : ↥(NormGroup P)) :
+  (FlagAction.inner hp ⋯ ⋯) ((Actual.toWeyl P) g) =
+    ↑(Equiv.Perm.sign ((Flags.Partition.Normal.slots P X) g)) • LinearMap.id
+'CommutingLifts.LieVertices.BooleanSign.normalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.up_inner {G : Type} [Group G] (K X : Type) [Field K] [MulAction G X] [Fintype X]
+  {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) (g : ↥(NormGroup P)) :
+  (FlagAction.inner hp ⋯ ⋯) ((Actual.toWeyl P) g) =
+    ↑(Equiv.Perm.sign ((Flags.Partition.Normal.slots P X) g)) • LinearMap.id
+'CommutingLifts.LieVertices.BooleanSign.up_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.normalizer_apply {G : Type} [Group G] (K X : Type) [Field K] [MulAction G X]
+  [Fintype X] {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) (g : ↥(NormGroup P))
+  (v : BooleanSign.FixedCoh P X K) :
+  ((FlagAction.inner hp ⋯ ⋯) ((Actual.toWeyl P) g)) v = ↑(Equiv.Perm.sign ((Flags.Partition.Normal.slots P X) g)) • v
+'CommutingLifts.LieVertices.BooleanSign.normalizer_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.fixed_weyl (K : Type) [Field K] {X : Type} [Fintype X]
+  {P : Subgroup (Equiv.Perm X)} (w : Actual.Weyl P) :
+  (BooleanSign.fixedRep K X P) w = ↑(Equiv.Perm.sign ((Flags.Partition.Normal.onSlots P) w)) • LinearMap.id
+'CommutingLifts.LieVertices.BooleanSign.fixed_weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.weyl (K : Type) [Field K] {X : Type} [Fintype X] {P : Subgroup (Equiv.Perm X)}
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) (w : Actual.Weyl P) :
+  (FlagAction.inner hp ⋯ ⋯) w = ↑(Equiv.Perm.sign ((Flags.Partition.Normal.onSlots P) w)) • LinearMap.id
+'CommutingLifts.LieVertices.BooleanSign.weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.BooleanSign.weyl_apply (K : Type) [Field K] {X : Type} [Fintype X]
+  {P : Subgroup (Equiv.Perm X)} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) (w : Actual.Weyl P)
+  (v : BooleanSign.FixedCoh P X K) :
+  ((FlagAction.inner hp ⋯ ⋯) w) v = ↑(Equiv.Perm.sign ((Flags.Partition.Normal.onSlots P) w)) • v
+'CommutingLifts.LieVertices.BooleanSign.weyl_apply' depends on axioms: [propext, Classical.choice, Quot.sound]

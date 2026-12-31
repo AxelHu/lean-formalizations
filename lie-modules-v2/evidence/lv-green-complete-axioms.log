@@ -1,0 +1,46 @@
+CommutingLifts.LieVertices.Green.vertex_class {G A : Type} [Group G] [Fintype G] [Ring A] [MulSemiringAction G A]
+  {P Q : Subgroup G} {x : ↥(invariantRing G A)} [StablePowers A] (hx : Primitive x) (hp : AtVertex P x) :
+  AtVertex Q x ↔ Counting.Conjugate P Q
+'CommutingLifts.LieVertices.Green.vertex_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.vertex_orbit {G : Type} [Group G] [Fintype G] {P Q : Subgroup G} {K U : Type} [Field K]
+  [AddCommGroup U] [Module K U] [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U]
+  [FiniteDimensional K U] (hi : Actual.Indecomposable (MonoidAlgebra K G) U) (hv : Actual.Vertex K P U) :
+  Actual.Vertex K Q U ↔ Counting.Conjugate P Q
+'CommutingLifts.LieVertices.Green.vertex_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.same_relative {K G U V : Type} [Field K] [Group G] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] [Fintype G] (e : U ≃ₗ[MonoidAlgebra K G] V)
+  (P : Subgroup G) : Actual.Relative K P U ↔ Actual.Relative K P V
+'CommutingLifts.LieVertices.Green.same_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.same_vertex {K G U V : Type} [Field K] [Group G] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] [Fintype G] (e : U ≃ₗ[MonoidAlgebra K G] V)
+  (P : Subgroup G) : Actual.Vertex K P U ↔ Actual.Vertex K P V
+'CommutingLifts.LieVertices.Green.same_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.exactly {K G U V : Type} [Field K] [Group G] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] [Fintype G] {P : Subgroup G}
+  [FiniteDimensional K U] (h : Green.Once K P U V) {ι : Type} [Fintype ι] (d : Actual.Parts K G U ι) :
+  ∃ i,
+    (∀ (k : ι), Nonempty (↥(d.summand k) ≃ₗ[MonoidAlgebra K G] V) ↔ k = i) ∧
+      (∀ (k : ι) (Q : Subgroup G), Actual.Vertex K Q ↥(d.summand k) → (Counting.Conjugate P Q ↔ k = i)) ∧
+        ∀ (k : ι) (Q : Subgroup G), Counting.Conjugate P Q → (Actual.Vertex K Q ↥(d.summand k) ↔ k = i)
+'CommutingLifts.LieVertices.Green.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.Concludes {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {ι : Type} [Fintype ι]
+  (d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (L : Catalogue.ListAt t P d) : Prop
+'CommutingLifts.LieVertices.Green.Concludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.concludes {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p]
+  (B : Flags.Partition.Normal.Grid P (Dynkin.Letter n)) (a : Dynkin.Letter n) {t : ℕ}
+  (e : Flags.Partition.Index P (Dynkin.Letter n) ≃ Dynkin.Letter t) {ι : Type} [Fintype ι]
+  (d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hn : 1 ≤ n) {L : Catalogue.ListAt t P d}
+  (hl : Green.Realizes s K B a e d L) : Green.Concludes s K B e d L
+'CommutingLifts.LieVertices.Green.concludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Green.green {n p : ℕ} {P : Subgroup (Dynkin.Sn n)} [Fact (Nat.Prime p)]
+  (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (K : Type) [Field K] [CharP K p] {t : ℕ} {ι : Type} [Fintype ι]
+  (d : Actual.Parts K (Dynkin.Sn n) (↥(Dynkin.lie K n)) ι) (hn : 1 ≤ n)
+  (count : Nat.card (Flags.Partition.Index P (Dynkin.Letter n)) = t) : ∃ B e L, Green.Concludes s K B e d L
+'CommutingLifts.LieVertices.Green.green' depends on axioms: [propext, Classical.choice, Quot.sound]

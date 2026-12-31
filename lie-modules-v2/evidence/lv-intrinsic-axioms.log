@@ -1,0 +1,243 @@
+CommutingLifts.LieVertices.Multilinear.expand (R : Type) [CommRing R] (n : ℕ) :
+  Smith.A R (Dynkin.Sn n) →ₗ[R] Word.W R (Dynkin.Letter n)
+'CommutingLifts.LieVertices.Multilinear.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.single {R : Type} [CommRing R] {n : ℕ} (g : Dynkin.Sn n) (r : R) :
+  (Multilinear.expand R n) (MonoidAlgebra.single g r) =
+    MonoidAlgebra.single { toList := List.map (⇑g) (Word.standard n) } r
+'CommutingLifts.LieVertices.Multilinear.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.atom {R : Type} [CommRing R] {n : ℕ} (g : Dynkin.Sn n) :
+  (Multilinear.expand R n) ((MonoidAlgebra.of R (Dynkin.Sn n)) g) = Word.letterWord R (List.map (⇑g) (Word.standard n))
+'CommutingLifts.LieVertices.Multilinear.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.faithful (R : Type) [CommRing R] (n : ℕ) :
+  Function.Injective ⇑(Multilinear.expand R n)
+'CommutingLifts.LieVertices.Multilinear.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.rename {R : Type} [CommRing R] {n : ℕ} (g : Dynkin.Sn n)
+  (y : Smith.A R (Dynkin.Sn n)) :
+  (Multilinear.expand R n) ((MonoidAlgebra.of R (Dynkin.Sn n)) g * y) = (Word.subst ⇑g) ((Multilinear.expand R n) y)
+'CommutingLifts.LieVertices.Multilinear.rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.expand_map {R S : Type} [CommRing R] [CommRing S] {n : ℕ} (φ : R →+* S)
+  (x : Smith.A R (Dynkin.Sn n)) :
+  (MonoidAlgebra.mapRingHom (FreeMonoid (Dynkin.Letter n)) φ) ((Multilinear.expand R n) x) =
+    (Multilinear.expand S n) ((MonoidAlgebra.mapRingHom (Dynkin.Sn n) φ) x)
+'CommutingLifts.LieVertices.Multilinear.expand_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.element_map {R S : Type} [CommRing R] [CommRing S] (φ : R →+* S) (n : ℕ) :
+  (MonoidAlgebra.mapRingHom (Dynkin.Sn n) φ) (Smith.element R n) = Smith.element S n
+'CommutingLifts.LieVertices.Multilinear.element_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.comb_map {R S : Type} [CommRing R] [CommRing S] (φ : R →+* S) {D : Type}
+  (v : List D) : (MonoidAlgebra.mapRingHom (FreeMonoid D) φ) (Word.comb R v) = Word.comb S v
+'CommutingLifts.LieVertices.Multilinear.comb_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.integral {n : ℕ} (hn : 1 ≤ n) :
+  (Multilinear.expand ℤ n) (Smith.element ℤ n) = Word.comb ℤ (Word.standard n)
+'CommutingLifts.LieVertices.Multilinear.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.expansion {n : ℕ} (R : Type) [CommRing R] (hn : 1 ≤ n) :
+  (Multilinear.expand R n) (Smith.element R n) = Word.comb R (Word.standard n)
+'CommutingLifts.LieVertices.Multilinear.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.full (n : ℕ) : Multiset (Dynkin.Letter n)
+'CommutingLifts.LieVertices.Multilinear.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.once {n : ℕ} (i : Dynkin.Letter n) : Multiset.count i (Multilinear.full n) = 1
+'CommutingLifts.LieVertices.Multilinear.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.piece (R : Type) [CommRing R] (n : ℕ) :
+  Submodule R (FreeLieAlgebra R (Dynkin.Letter n))
+'CommutingLifts.LieVertices.Multilinear.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.wordMap (R : Type) [CommRing R] (n : ℕ) :
+  ↥(Smith.ideal (Smith.element R n)) →ₗ[R] Word.W R (Dynkin.Letter n)
+'CommutingLifts.LieVertices.Multilinear.wordMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.word_injective (R : Type) [CommRing R] (n : ℕ) :
+  Function.Injective ⇑(Multilinear.wordMap R n)
+'CommutingLifts.LieVertices.Multilinear.word_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.word_move {R : Type} [CommRing R] {n : ℕ} (g : Dynkin.Sn n)
+  (x : ↥(Smith.ideal (Smith.element R n))) :
+  (Multilinear.wordMap R n) (((Smith.lieRep R n) g) x) = (Word.subst ⇑g) ((Multilinear.wordMap R n) x)
+'CommutingLifts.LieVertices.Multilinear.word_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.image {n : ℕ} (R : Type) [CommRing R] (hn : 1 ≤ n) :
+  (Multilinear.wordMap R n).range = Young.ordinary R Young.singleWeight (Multilinear.full n)
+'CommutingLifts.LieVertices.Multilinear.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.identify {n : ℕ} (R : Type) [CommRing R] (hn : 1 ≤ n) :
+  ↥(Smith.ideal (Smith.element R n)) ≃ₗ[R] ↥(Multilinear.piece R n)
+'CommutingLifts.LieVertices.Multilinear.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.identify_read {R : Type} [CommRing R] {n : ℕ} (hn : 1 ≤ n)
+  (x : ↥(Smith.ideal (Smith.element R n))) :
+  (Young.readFree R (Dynkin.Letter n)) ↑((Multilinear.identify R hn) x) = (Multilinear.wordMap R n) x
+'CommutingLifts.LieVertices.Multilinear.identify_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.letters {n : ℕ} (R : Type) [CommRing R] (g : Dynkin.Sn n) :
+  FreeLieAlgebra R (Dynkin.Letter n) →ₗ⁅R⁆ FreeLieAlgebra R (Dynkin.Letter n)
+'CommutingLifts.LieVertices.Multilinear.letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.on_letter {R : Type} [CommRing R] {n : ℕ} (g : Dynkin.Sn n)
+  (a : Dynkin.Letter n) : (Multilinear.letters R g) (FreeLieAlgebra.of R a) = FreeLieAlgebra.of R (g a)
+'CommutingLifts.LieVertices.Multilinear.on_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.read_letters {R : Type} [CommRing R] {n : ℕ} (g : Dynkin.Sn n)
+  (v : FreeLieAlgebra R (Dynkin.Letter n)) :
+  (Young.readFree R (Dynkin.Letter n)) ((Multilinear.letters R g) v) =
+    (Word.subst ⇑g) ((Young.readFree R (Dynkin.Letter n)) v)
+'CommutingLifts.LieVertices.Multilinear.read_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.identify_action {R : Type} [CommRing R] {n : ℕ} (hn : 1 ≤ n) (g : Dynkin.Sn n)
+  (v : ↥(Smith.ideal (Smith.element R n))) :
+  ↑((Multilinear.identify R hn) (((Smith.lieRep R n) g) v)) = (Multilinear.letters R g) ↑((Multilinear.identify R hn) v)
+'CommutingLifts.LieVertices.Multilinear.identify_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.preserved {R : Type} [CommRing R] {n : ℕ} (hn : 1 ≤ n) (g : Dynkin.Sn n)
+  {v : FreeLieAlgebra R (Dynkin.Letter n)} (hv : v ∈ Multilinear.piece R n) :
+  (Multilinear.letters R g) v ∈ Multilinear.piece R n
+'CommutingLifts.LieVertices.Multilinear.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.action {n : ℕ} (R : Type) [CommRing R] (hn : 1 ≤ n) :
+  Representation R (Dynkin.Sn n) ↥(Multilinear.piece R n)
+'CommutingLifts.LieVertices.Multilinear.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.equivariant {R : Type} [CommRing R] {n : ℕ} (hn : 1 ≤ n) (g : Dynkin.Sn n)
+  (v : ↥(Smith.ideal (Smith.element R n))) :
+  (Multilinear.identify R hn) (((Smith.lieRep R n) g) v) = ((Multilinear.action R hn) g) ((Multilinear.identify R hn) v)
+'CommutingLifts.LieVertices.Multilinear.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.field {n : ℕ} (K : Type) [Field K] (hn : 1 ≤ n) :
+  ↥(Dynkin.lie K n) ≃ₗ[K] ↥(Multilinear.piece K n)
+'CommutingLifts.LieVertices.Multilinear.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.field_equivariant {n : ℕ} (K : Type) [Field K] (hn : 1 ≤ n) (g : Dynkin.Sn n)
+  (x : ↥(Dynkin.lie K n)) :
+  (Multilinear.field K hn) (((Actual.act K (Dynkin.Sn n) ↥(Dynkin.lie K n)) g) x) =
+    ((Multilinear.action K hn) g) ((Multilinear.field K hn) x)
+'CommutingLifts.LieVertices.Multilinear.field_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.Order {A : Type} (a : A) (s : List A) : Type
+'CommutingLifts.LieVertices.Multilinear.Anchored.Order' does not depend on any axioms
+CommutingLifts.LieVertices.Multilinear.Anchored.reorder {A : Type} {s : List A} {a : A} (ha : a ∈ s) :
+  Multilinear.Anchored.Order a s ≃ ↥(s.erase a).permutations.toFinset
+'CommutingLifts.LieVertices.Multilinear.Anchored.reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.card {A : Type} {s : List A} {a : A} (ha : a ∈ s) (hd : s.Nodup) :
+  Nat.card (Multilinear.Anchored.Order a s) = (s.length - 1).factorial
+'CommutingLifts.LieVertices.Multilinear.Anchored.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.space {A : Type} (R : Type) [CommRing R] (s : List A) :
+  Submodule R (FreeLieAlgebra R A)
+'CommutingLifts.LieVertices.Multilinear.Anchored.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.left {A : Type} (R : Type) [CommRing R] (a : A) (w : List A) :
+  FreeLieAlgebra R A
+'CommutingLifts.LieVertices.Multilinear.Anchored.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.left_read {A : Type} (R : Type) [CommRing R] (a : A) (w : List A) :
+  (Young.readFree R A) (Multilinear.Anchored.left R a w) = Word.comb R (a :: w)
+'CommutingLifts.LieVertices.Multilinear.Anchored.left_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.left_generated {A : Type} (R : Type) [CommRing R] (a : A) (w : List A) :
+  Young.Generated R Young.singleWeight (↑(a :: w)) (Multilinear.Anchored.left R a w)
+'CommutingLifts.LieVertices.Multilinear.Anchored.left_generated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.basisWord {A : Type} {s : List A} {a : A} (R : Type) [CommRing R]
+  (v : Multilinear.Anchored.Order a s) : ↥(Multilinear.Anchored.space R s)
+'CommutingLifts.LieVertices.Multilinear.Anchored.basisWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.read {A : Type} (R : Type) [CommRing R] (s : List A) :
+  ↥(Multilinear.Anchored.space R s) →ₗ[R] Word.W R A
+'CommutingLifts.LieVertices.Multilinear.Anchored.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.column {R : Type} [CommRing R] {A : Type} {s : List A} {a : A}
+  (v : Multilinear.Anchored.Order a s) :
+  (Multilinear.Anchored.read R s) (Multilinear.Anchored.basisWord R v) = Word.comb R (a :: ↑v)
+'CommutingLifts.LieVertices.Multilinear.Anchored.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.dual {R : Type} [CommRing R] {A : Type} {s : List A} {a : A}
+  (hd : s.Nodup) (v w : Multilinear.Anchored.Order a s) :
+  (Word.atWord (a :: ↑w)) ((Multilinear.Anchored.read R s) (Multilinear.Anchored.basisWord R v)) =
+    if v = w then 1 else 0
+'CommutingLifts.LieVertices.Multilinear.Anchored.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.independent {A : Type} {s : List A} (R : Type) [CommRing R] (a : A)
+  (hd : s.Nodup) : LinearIndependent R (Multilinear.Anchored.basisWord R)
+'CommutingLifts.LieVertices.Multilinear.Anchored.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.as_span {A : Type} {s : List A} {a : A} (R : Type) [CommRing R]
+  (ha : a ∈ s) : (Multilinear.Anchored.read R s).range = Word.anchor R a s
+'CommutingLifts.LieVertices.Multilinear.Anchored.as_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.spanning {A : Type} {s : List A} {a : A} [Finite A] (R : Type)
+  [CommRing R] (ha : a ∈ s) : ⊤ ≤ Submodule.span R (Set.range (Multilinear.Anchored.basisWord R))
+'CommutingLifts.LieVertices.Multilinear.Anchored.spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.basis {A : Type} {s : List A} {a : A} [Finite A] (R : Type) [CommRing R]
+  (ha : a ∈ s) (hd : s.Nodup) : Module.Basis (Multilinear.Anchored.Order a s) R ↥(Multilinear.Anchored.space R s)
+'CommutingLifts.LieVertices.Multilinear.Anchored.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.basis_val {R : Type} [CommRing R] {A : Type} {s : List A} {a : A}
+  [Finite A] (ha : a ∈ s) (hd : s.Nodup) (v : Multilinear.Anchored.Order a s) :
+  ↑((Multilinear.Anchored.basis R ha hd) v) = Multilinear.Anchored.left R a ↑v
+'CommutingLifts.LieVertices.Multilinear.Anchored.basis_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.coordinate {R : Type} [CommRing R] {A : Type} {s : List A} {a : A}
+  [Finite A] (ha : a ∈ s) (hd : s.Nodup) (v : ↥(Multilinear.Anchored.space R s)) (i : Multilinear.Anchored.Order a s) :
+  ((Multilinear.Anchored.basis R ha hd).repr v) i = (Word.atWord (a :: ↑i)) ((Multilinear.Anchored.read R s) v)
+'CommutingLifts.LieVertices.Multilinear.Anchored.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.map_scalar {R S : Type} [CommRing R] [CommRing S] {M : Type} [Monoid M]
+  (φ : R →+* S) (r : R) (x : MonoidAlgebra R M) :
+  (MonoidAlgebra.mapRingHom M φ) (r • x) = φ r • (MonoidAlgebra.mapRingHom M φ) x
+'CommutingLifts.LieVertices.Multilinear.Anchored.map_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.extension {R : Type} [CommRing R] {A : Type} {s : List A} {a : A}
+  [Finite A] (S : Type) [CommRing S] [Algebra R S] (ha : a ∈ s) (hd : s.Nodup) :
+  TensorProduct R S ↥(Multilinear.Anchored.space R s) ≃ₗ[S] ↥(Multilinear.Anchored.space S s)
+'CommutingLifts.LieVertices.Multilinear.Anchored.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.extension_column {R : Type} [CommRing R] {A : Type} {s : List A} {a : A}
+  [Finite A] (S : Type) [CommRing S] [Algebra R S] (ha : a ∈ s) (hd : s.Nodup) (i : Multilinear.Anchored.Order a s) :
+  (Multilinear.Anchored.extension S ha hd) (1 ⊗ₜ[R] Multilinear.Anchored.basisWord R i) =
+    Multilinear.Anchored.basisWord S i
+'CommutingLifts.LieVertices.Multilinear.Anchored.extension_column' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.read_extension {R : Type} [CommRing R] {A : Type} {s : List A} {a : A}
+  [Finite A] (S : Type) [CommRing S] [Algebra R S] (ha : a ∈ s) (hd : s.Nodup) (x : ↥(Multilinear.Anchored.space R s)) :
+  (Multilinear.Anchored.read S s) ((Multilinear.Anchored.extension S ha hd) (1 ⊗ₜ[R] x)) =
+    (MonoidAlgebra.mapRingHom (FreeMonoid A) (algebraMap R S)) ((Multilinear.Anchored.read R s) x)
+'CommutingLifts.LieVertices.Multilinear.Anchored.read_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.pure {R : Type} [CommRing R] {A : Type} {s : List A} {a : A} [Finite A]
+  (S : Type) [CommRing S] [Algebra R S] (ha : a ∈ s) (hd : s.Nodup) (r : S) (x : ↥(Multilinear.Anchored.space R s)) :
+  (Multilinear.Anchored.read S s) ((Multilinear.Anchored.extension S ha hd) (r ⊗ₜ[R] x)) =
+    r • (MonoidAlgebra.mapRingHom (FreeMonoid A) (algebraMap R S)) ((Multilinear.Anchored.read R s) x)
+'CommutingLifts.LieVertices.Multilinear.Anchored.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.rank {A : Type} {s : List A} {a : A} [Finite A] (R : Type) [CommRing R]
+  [Nontrivial R] (ha : a ∈ s) (hd : s.Nodup) :
+  Module.finrank R ↥(Multilinear.Anchored.space R s) = (s.length - 1).factorial
+'CommutingLifts.LieVertices.Multilinear.Anchored.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.Anchored.independent_initial {R : Type} [CommRing R] {A : Type} {s : List A}
+  {a : A} [Finite A] (S : Type) [CommRing S] [Algebra R S] {b : A} (ha : a ∈ s) (hb : b ∈ s) (hd : s.Nodup) :
+  Multilinear.Anchored.extension S ha hd = Multilinear.Anchored.extension S hb hd
+'CommutingLifts.LieVertices.Multilinear.Anchored.independent_initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Multilinear.rank {n : ℕ} (R : Type) [CommRing R] [Nontrivial R] (hn : 1 ≤ n) :
+  Module.finrank R ↥(Multilinear.piece R n) = (n - 1).factorial
+'CommutingLifts.LieVertices.Multilinear.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.read_action {R : Type} [CommRing R] {n : ℕ} (hn : 1 ≤ n) (g : Dynkin.Sn n)
+  (x : ↥(Multilinear.piece R n)) :
+  (Multilinear.Anchored.read R (Word.standard n)) (((Multilinear.action R hn) g) x) =
+    (Word.subst ⇑g) ((Multilinear.Anchored.read R (Word.standard n)) x)
+'CommutingLifts.LieVertices.Multilinear.read_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.map_rename {R S : Type} [CommRing R] [CommRing S] {n : ℕ} (φ : R →+* S)
+  (g : Dynkin.Sn n) (v : Word.W R (Dynkin.Letter n)) :
+  (MonoidAlgebra.mapRingHom (FreeMonoid (Dynkin.Letter n)) φ) ((Word.subst ⇑g) v) =
+    (Word.subst ⇑g) ((MonoidAlgebra.mapRingHom (FreeMonoid (Dynkin.Letter n)) φ) v)
+'CommutingLifts.LieVertices.Multilinear.map_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.base {R : Type} [CommRing R] {n : ℕ} (S : Type) [CommRing S] [Algebra R S]
+  (hn : 1 ≤ n) : TensorProduct R S ↥(Multilinear.piece R n) ≃ₗ[S] ↥(Multilinear.piece S n)
+'CommutingLifts.LieVertices.Multilinear.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.base_read {R : Type} [CommRing R] {n : ℕ} (S : Type) [CommRing S] [Algebra R S]
+  (hn : 1 ≤ n) (r : S) (x : ↥(Multilinear.piece R n)) :
+  (Multilinear.Anchored.read S (Word.standard n)) ((Multilinear.base S hn) (r ⊗ₜ[R] x)) =
+    r •
+      (MonoidAlgebra.mapRingHom (FreeMonoid (Dynkin.Letter n)) (algebraMap R S))
+        ((Multilinear.Anchored.read R (Word.standard n)) x)
+'CommutingLifts.LieVertices.Multilinear.base_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.base_action {R : Type} [CommRing R] {n : ℕ} (S : Type) [CommRing S] [Algebra R S]
+  (hn : 1 ≤ n) (g : Dynkin.Sn n) (x : TensorProduct R S ↥(Multilinear.piece R n)) :
+  (Multilinear.base S hn) ((LinearMap.baseChange S ((Multilinear.action R hn) g)) x) =
+    ((Multilinear.action S hn) g) ((Multilinear.base S hn) x)
+'CommutingLifts.LieVertices.Multilinear.base_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.natural {R : Type} [CommRing R] {n : ℕ} (hn : 1 ≤ n)
+  (H : Subgroup (Dynkin.Sn n)) :
+  Higher.Equivariant (Norms.sub (Smith.lieRep R n) H) (Norms.sub (Multilinear.action R hn) H)
+    ↑(Multilinear.identify R hn)
+'CommutingLifts.LieVertices.Multilinear.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.norm_move {R : Type} [CommRing R] {n : ℕ} (hn : 1 ≤ n)
+  (H : Subgroup (Dynkin.Sn n)) (x : ↥(Smith.ideal (Smith.element R n))) :
+  (Multilinear.identify R hn) ((Norms.sub (Smith.lieRep R n) H).norm x) =
+    (Norms.sub (Multilinear.action R hn) H).norm ((Multilinear.identify R hn) x)
+'CommutingLifts.LieVertices.Multilinear.norm_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.norm_image {n : ℕ} (hn : 1 ≤ n) (H : Subgroup (Dynkin.Sn n)) :
+  Norms.fixed (Norms.sub (Multilinear.action ℤ hn) H) = LinearMap.range (Norms.sub (Multilinear.action ℤ hn) H).norm
+'CommutingLifts.LieVertices.Multilinear.norm_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.bar {n : ℕ} (R : Type) [CommRing R] (hn : 1 ≤ n) (H : Subgroup (Dynkin.Sn n))
+  (i : ℕ) :
+  (Higher.Bar.ordinary R ↥H).H (Norms.sub (Multilinear.action R hn) H) i ≃ₗ[R]
+    Higher.GroupH (Norms.sub (Smith.lieRep R n) H) i
+'CommutingLifts.LieVertices.Multilinear.bar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.integral_positive {n : ℕ} (hn : 1 ≤ n) {p : ℕ} [Fact (Nat.Prime p)]
+  {T : Subgroup (Dynkin.Sn n)} (ht : IsPGroup p ↥T) (s : ℕ) :
+  (Higher.Bar.ordinary ℤ ↥T).H (Norms.sub (Multilinear.action ℤ hn) T) (s + 1) ≃ₗ[ℤ]
+    Fin (LieLattice.RankProfile.tally p n T fun b => LieLattice.RankProfile.copies p b s) → ZMod p
+'CommutingLifts.LieVertices.Multilinear.integral_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Multilinear.first_sixteen (T : Sylow 2 (Dynkin.Sn 16)) :
+  (Higher.Bar.ordinary ℤ ↥↑T).H (Norms.sub (Multilinear.action ℤ ⋯) ↑T) 1 ≃ₗ[ℤ] Fin 16585 → ZMod 2
+'CommutingLifts.LieVertices.Multilinear.first_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,34 @@
+CommutingLifts.LieVertices.Word.reverse_comb {A K : Type} [Field K] [CharP K 2] (v : List A) :
+  Word.rev (Word.comb K v) = Word.comb K v
+'CommutingLifts.LieVertices.Word.reverse_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.reverse_lie {K : Type} [Field K] [CharP K 2] {n : ℕ} (hn : 1 ≤ n)
+  (v : ↥(Dynkin.lie K n)) : Word.rev ((Word.readLie K n) v) = (Word.readLie K n) v
+'CommutingLifts.LieVertices.Word.reverse_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.binary {A K : Type} [Field K] [CharP K 2] (v w : List A) :
+  (Word.atWord w) (Word.comb K v) * (Word.atWord w) (Word.comb K v) = (Word.atWord w) (Word.comb K v)
+'CommutingLifts.LieVertices.Word.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.commute_diag {K : Type} [Field K] {n : ℕ} (z g : Dynkin.Sn n) (h : g * z = z * g)
+  (u v : Word.W K (Dynkin.Letter n)) (hu : (Word.diagonal z) u = Word.value v) :
+  (Word.diagonal z) ((Word.subst ⇑g) u) = Word.value ((Word.subst ⇑g) v)
+'CommutingLifts.LieVertices.Word.commute_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.kills {K : Type} [Field K] {n : ℕ} {z : Dynkin.Sn n} [CharP K 2] (hn : 1 ≤ n)
+  (hz : z * z = 1) (v : ↥(Dynkin.lie K n)) :
+  (Word.diagonal z) ((Word.readLie K n) ((Actual.Involution.delta K (↥(Dynkin.lie K n)) z) v)) = 0
+'CommutingLifts.LieVertices.Word.kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.diagonal_half {K : Type} [Field K] {n : ℕ} {z : Dynkin.Sn n} [CharP K 2]
+  (v w : List (Dynkin.Letter n)) :
+  (Word.atWord (Word.mirror z w)) (Word.comb K v * Word.comb K (List.map (⇑z) v)) = (Word.atWord w) (Word.comb K v)
+'CommutingLifts.LieVertices.Word.diagonal_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.diagonal_pair {K : Type} [Field K] {n : ℕ} {z : Dynkin.Sn n} [CharP K 2]
+  (hz : z * z = 1) (v : List (Dynkin.Letter n)) :
+  (Word.diagonal z) (Word.paired K z v) = Word.value (Word.comb K v + Word.comb K (List.map (⇑z) v))
+'CommutingLifts.LieVertices.Word.diagonal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Exchange.read_fixed {n : ℕ} {a b : Dynkin.Letter n} {z : Dynkin.Sn n} {K : Type}
+  [Field K] [CharP K 2] (h : Word.Exchange z a b) (i j : Word.Fork a b) (hi : h.turn i = i) (hj : h.turn j = j) :
+  (Word.diagonal z) (Word.Cut.vec K j) (a :: i.x) = if j = i then 1 else 0
+'CommutingLifts.LieVertices.Word.Exchange.read_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Exchange.kernel_exact {n : ℕ} {a b : Dynkin.Letter n} {z : Dynkin.Sn n} {K : Type}
+  [Field K] [CharP K 2] (h : Word.Exchange z a b) (hn : 1 ≤ n) (u : ↥(Dynkin.lie K n))
+  (hu : ((Actual.act K (Dynkin.Sn n) ↥(Dynkin.lie K n)) z) u = u) :
+  (Word.observe z) u = 0 ↔ u ∈ LinearMap.range (Actual.Involution.delta K (↥(Dynkin.lie K n)) z)
+'CommutingLifts.LieVertices.Word.Exchange.kernel_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

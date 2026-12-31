@@ -1,0 +1,10 @@
+S1 subgroups=1 tests=[(1, 1)] with torsion=[]
+S2 subgroups=2 tests=[(1, 2), (2, 1)] with torsion=[(2, 1)]
+S3 subgroups=6 tests=[(1, 6), (2, 4), (3, 2)] with torsion=[(3, 2)]
+S4 subgroups=30 tests=[(1, 30), (2, 38), (3, 10), (4, 6)] with torsion=[(2, 18), (4, 6)]
+S5 subgroups=156 tests=[(1, 156), (2, 223), (3, 50), (4, 42), (5, 24), (6, 20)] with torsion=[(5, 24)]
+transitive tests 615 of which unsigned or signed 461
+S6 cyclic stabilizer character order=1 Smith [(1, 18)]
+S6 cyclic stabilizer character order=2 Smith [(1, 18), (2, 2)]
+S6 cyclic stabilizer character order=3 Smith [(1, 37), (3, 1)]
+S6 cyclic stabilizer character order=6 Smith [(1, 38), (2, 4), (6, 2)]

@@ -1,0 +1,60 @@
+import CommutingLifts.LieVerticesAbsoluteSplit
+open CommutingLifts.LieVertices
+#check CommutingLifts.LieVertices.AbsoluteSplit.radical_of_nonunit
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.radical_of_nonunit
+#check CommutingLifts.LieVertices.AbsoluteSplit.spread
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.spread
+#check CommutingLifts.LieVertices.AbsoluteSplit.in_spread
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.in_spread
+#check CommutingLifts.LieVertices.AbsoluteSplit.spread_mul
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.spread_mul
+#check CommutingLifts.LieVertices.AbsoluteSplit.spread_pow
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.spread_pow
+#check CommutingLifts.LieVertices.AbsoluteSplit.spread_zero
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.spread_zero
+#check CommutingLifts.LieVertices.AbsoluteSplit.spread_nil
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.spread_nil
+#check CommutingLifts.LieVertices.AbsoluteSplit.finite_perturbation
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.finite_perturbation
+#check CommutingLifts.LieVertices.AbsoluteSplit.alternative
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.alternative
+#check CommutingLifts.LieVertices.AbsoluteSplit.coeff
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.coeff
+#check CommutingLifts.LieVertices.AbsoluteSplit.coeff_pure
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.coeff_pure
+#check CommutingLifts.LieVertices.AbsoluteSplit.coeff_change
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.coeff_change
+#check CommutingLifts.LieVertices.AbsoluteSplit.finite_expansion
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.finite_expansion
+#check CommutingLifts.LieVertices.AbsoluteSplit.EndG
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.EndG
+#check CommutingLifts.LieVertices.AbsoluteSplit.forget
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.forget
+#check CommutingLifts.LieVertices.AbsoluteSplit.extend
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.extend
+#check CommutingLifts.LieVertices.AbsoluteSplit.extend_at
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.extend_at
+#check CommutingLifts.LieVertices.AbsoluteSplit.extend_scalar
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.extend_scalar
+#check CommutingLifts.LieVertices.AbsoluteSplit.extend_intertwiner
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.extend_intertwiner
+#check CommutingLifts.LieVertices.AbsoluteSplit.coefficient
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.coefficient
+#check CommutingLifts.LieVertices.AbsoluteSplit.coefficient_at
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.coefficient_at
+#check CommutingLifts.LieVertices.AbsoluteSplit.coefficient_hom
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.coefficient_hom
+#check CommutingLifts.LieVertices.AbsoluteSplit.finite_sum
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.finite_sum
+#check CommutingLifts.LieVertices.AbsoluteSplit.perturbation_of_sum
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.perturbation_of_sum
+#check CommutingLifts.LieVertices.AbsoluteSplit.linear_alternative
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.linear_alternative
+#check CommutingLifts.LieVertices.AbsoluteSplit.scalar_mod_radical
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.scalar_mod_radical
+#check CommutingLifts.LieVertices.AbsoluteSplit.scalar_nilpotent
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.scalar_nilpotent
+#check CommutingLifts.LieVertices.AbsoluteSplit.local_extension
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.local_extension
+#check CommutingLifts.LieVertices.AbsoluteSplit.indecomposable
+#print axioms CommutingLifts.LieVertices.AbsoluteSplit.indecomposable

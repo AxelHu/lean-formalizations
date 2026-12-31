@@ -1,0 +1,136 @@
+CommutingLifts.LieVertices.OrbitRank.level {G X : Type} [Group G] [MulAction G X] [Fintype X] [DecidableEq X] {K : Type}
+  [Field K] (a : Box.System G K X) (P : Subgroup G) : ℕ
+'CommutingLifts.LieVertices.OrbitRank.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.alt_sum {G X Y : Type} [Group G] [MulAction G X] [MulAction G Y] [Fintype X]
+  [Fintype Y] {K : Type} [Field K] (a : Box.System G K X) (b : Box.System G K Y) (P : Subgroup G) :
+  OrbitRank.alt (a.sum b).w P = OrbitRank.alt a.w P + OrbitRank.alt b.w P
+'CommutingLifts.LieVertices.OrbitRank.alt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.level_count {G X : Type} [Group G] [MulAction G X] [Fintype X] [DecidableEq X]
+  {p : ℕ} [hp : Fact (Nat.Prime p)] {K : Type} [Field K] {c : Box.System G K X} {n : ℤ} {P : Subgroup G} [CharP K p]
+  (gp : IsPGroup p ↥P) (h : c.At P n) : OrbitRank.alt c.w P = (-1) ^ n * ↑(OrbitRank.level c P)
+'CommutingLifts.LieVertices.OrbitRank.level_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.brauer_level {G X : Type} [Group G] [MulAction G X] [Fintype X] [DecidableEq X]
+  {p : ℕ} [hp : Fact (Nat.Prime p)] [Fintype G] {U : Type} [AddCommGroup U] [Module (ZMod p) U]
+  {ρ : Representation (ZMod p) G U} {s : Subgroup G → ℤ} {a : Box.System G (ZMod p) X} {P : Subgroup G}
+  (gp : IsPGroup p ↥P) (ha : OrbitRank.Affords a ρ) (hc : ∀ (V : Subgroup G), a.At V (s V)) :
+  Nat.card (Brauer P (Module.End (ZMod p) ρ.asModule)) = p ^ OrbitRank.level a P ^ 2
+'CommutingLifts.LieVertices.OrbitRank.brauer_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.same_level {G X Y : Type} [Group G] [MulAction G X] [MulAction G Y] [Fintype X]
+  [Fintype Y] [DecidableEq X] [DecidableEq Y] {p : ℕ} [hp : Fact (Nat.Prime p)] [Fintype G] {U : Type} [AddCommGroup U]
+  [Module (ZMod p) U] {ρ : Representation (ZMod p) G U} {s t : Subgroup G → ℤ} {a : Box.System G (ZMod p) X}
+  {b : Box.System G (ZMod p) Y} {P : Subgroup G} (gp : IsPGroup p ↥P) (ha : OrbitRank.Affords a ρ)
+  (hc : ∀ (V : Subgroup G), a.At V (s V)) (hb : OrbitRank.Affords b ρ) (hd : ∀ (V : Subgroup G), b.At V (t V)) :
+  OrbitRank.level a P = OrbitRank.level b P
+'CommutingLifts.LieVertices.OrbitRank.same_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.prod_trace {G Aq Bq : Type} [Group G] [AddCommGroup Aq] [Module ℚ Aq]
+  [AddCommGroup Bq] [Module ℚ Bq] {ρq : Representation ℚ G Aq} {σq : Representation ℚ G Bq} [FiniteDimensional ℚ Aq]
+  [FiniteDimensional ℚ Bq] (g : G) :
+  (LinearMap.trace ℚ (Aq × Bq)) ((ρq.prod σq) g) = (LinearMap.trace ℚ Aq) (ρq g) + (LinearMap.trace ℚ Bq) (σq g)
+'CommutingLifts.LieVertices.OrbitRank.prod_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.signed_lift {G A B Aq Bq Ap Bp : Type} [Group G] [AddCommGroup A] [AddCommGroup B]
+  [Module.Free ℤ A] [Module.Finite ℤ A] [Module.Free ℤ B] [Module.Finite ℤ B] [AddCommGroup Aq] [Module ℚ Aq]
+  [AddCommGroup Bq] [Module ℚ Bq] [AddCommGroup Ap] [AddCommGroup Bp] {ρ : Representation ℤ G A}
+  {σ : Representation ℤ G B} {ρq : Representation ℚ G Aq} {σq : Representation ℚ G Bq} {aq : A →ₗ[ℤ] Aq}
+  {bq : B →ₗ[ℤ] Bq} {ap : A →ₗ[ℤ] Ap} {bp : B →ₗ[ℤ] Bp} {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) Ap]
+  [Module (ZMod p) Bp] {ρp : Representation (ZMod p) G Ap} {σp : Representation (ZMod p) G Bp}
+  (haq : MapLift.Change ρ ρq aq) (hbq : MapLift.Change σ σq bq) (hap : MapLift.Change ρ ρp ap)
+  (hbp : MapLift.Change σ σp bp) {X Y : Type} [MulAction G X] [MulAction G Y] [Fintype X] [Fintype Y] [DecidableEq X]
+  [DecidableEq Y] [Fintype G] (gp : IsPGroup p G) {a : Box.System G (ZMod p) X} {b : Box.System G (ZMod p) Y}
+  {s : Subgroup G → ℤ} (ha : OrbitRank.Affords a ρp) (hb : OrbitRank.Affords b σp)
+  (h : ∀ (P : Subgroup G), a.At P (s P) ∧ b.At P (s P)) (r : Subgroup G → ℤ)
+  (ta :
+    ∀ (g : G),
+      (LinearMap.trace ℚ Aq) (ρq g) = (-1) ^ r (Subgroup.zpowers g) * ↑(OrbitRank.level a (Subgroup.zpowers g)))
+  (tb :
+    ∀ (g : G),
+      (LinearMap.trace ℚ Bq) (σq g) = (-1) ^ r (Subgroup.zpowers g) * ↑(OrbitRank.level b (Subgroup.zpowers g)))
+  (u : Ap →ₗ[ZMod p] Bp) (hu : u ∈ MapLift.hom ρp σp) : ∃ v ∈ MapLift.hom ρ σ, ∀ (x : A), u (ap x) = bp (v x)
+'CommutingLifts.LieVertices.OrbitRank.signed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.through (K : Type) [Field K] (n : ℕ) (x : Smith.A ℤ (Dynkin.Sn n)) :
+  (Smith.right (Smith.element K n)) ((Smith.cast K (Dynkin.Sn n)) x) =
+    (Smith.cast K (Dynkin.Sn n)) ((Smith.right (Smith.element ℤ n)) x)
+'CommutingLifts.LieVertices.LieLattice.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.lieMap (K : Type) [Field K] (n : ℕ) :
+  ↥(Smith.integralLie n) →ₗ[ℤ] ↥(Smith.ideal (Smith.element K n))
+'CommutingLifts.LieVertices.LieLattice.lieMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.cast_right (K : Type) [Field K] (n : ℕ) (x : Smith.A ℤ (Dynkin.Sn n)) :
+  (Smith.right (Smith.element K n)).rangeRestrict ((Smith.cast K (Dynkin.Sn n)) x) =
+    (LieLattice.lieMap K n) ((Smith.right (Smith.element ℤ n)).rangeRestrict x)
+'CommutingLifts.LieVertices.LieLattice.cast_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.cast_extension (K : Type) [Field K] {n : ℕ} (hn : 1 ≤ n) :
+  Smith.Extension K (LieLattice.lieMap K n)
+'CommutingLifts.LieVertices.LieLattice.cast_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.cast_change (K : Type) [Field K] {n : ℕ} (hn : 1 ≤ n) :
+  MapLift.Change (Smith.lieRep ℤ n) (Smith.lieRep K n) (LieLattice.lieMap K n)
+'CommutingLifts.LieVertices.LieLattice.cast_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.comp (K : Type) [Field K] {G H U V : Type} [Group G] [Group H] [AddCommGroup U]
+  [AddCommGroup V] [Module K V] {ρ : Representation ℤ G U} {τ : Representation K G V} {f : U →ₗ[ℤ] V}
+  (h : MapLift.Change ρ τ f) (φ : H →* G) : MapLift.Change (MonoidHom.comp ρ φ) (MonoidHom.comp τ φ) f
+'CommutingLifts.LieVertices.LieLattice.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.affine_degree {G V : Type} [Group G] [AddCommGroup V] [Finite V] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (reg : Function.Bijective s.move) (K : Type)
+  [Field K] :
+  have b := Flags.Symmetry.down G (AffineSubspace (ZMod p) V) K;
+  Cancellation.Concentrated b.w b.d (↑(Flags.Flat.Shift.height p G) + 1)
+'CommutingLifts.LieVertices.OrbitRank.affine_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.affine_trace {G V : Type} [Group G] [AddCommGroup V] [Fintype G] [Finite V] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (reg : Function.Bijective s.move)
+  (gp : IsPGroup p G) (g : G) :
+  (LinearMap.trace ℚ
+        (Differential.Homology (FlagAction.lin (Flags.Symmetry.mat (AffineSubspace (ZMod p) V) ℚ).transpose)))
+      ((s.homology ℚ) g) =
+    (-1) ^ ↑(Flags.Flat.Shift.height p ↥(Subgroup.zpowers g)) *
+      ↑(OrbitRank.level (Flags.Symmetry.down G (AffineSubspace (ZMod p) V) (ZMod p)) (Subgroup.zpowers g))
+'CommutingLifts.LieVertices.OrbitRank.affine_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.afford_iso {G : Type} [Group G] {K X M : Type} [Field K] [Fintype X]
+  [DecidableEq X] [MulAction G X] [AddCommGroup M] [Module K M] {ρ : Representation K G M} {c : Box.System G K X}
+  (e : ρ.asModule ≃ₗ[MonoidAlgebra K G] c.space) : OrbitRank.Affords c ρ
+'CommutingLifts.LieVertices.OrbitRank.afford_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.adjusted_affords {G V : Type} [Group G] [AddCommGroup V] [Fintype G] [Finite V]
+  {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (reg : Function.Bijective s.move)
+  (gp : IsPGroup p G) (X : Type) [Fintype X] [MulAction G X] :
+  OrbitRank.Affords (Flags.Flat.Shift.adjusted (ZMod p) s X) (s.homology (ZMod p))
+'CommutingLifts.LieVertices.OrbitRank.adjusted_affords' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.adjusted_trace {G V : Type} [Group G] [AddCommGroup V] [Fintype G] [Finite V]
+  {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] (s : Flags.Flat.Shift G V) (reg : Function.Bijective s.move)
+  (gp : IsPGroup p G) (X : Type) [Fintype X] [MulAction G X] {d : Subgroup G → ℤ}
+  (hd : ∀ (Q : Subgroup G), (Flags.Flat.Shift.adjusted (ZMod p) s X).At Q (d Q)) (g : G) :
+  (LinearMap.trace ℚ
+        (Differential.Homology (FlagAction.lin (Flags.Symmetry.mat (AffineSubspace (ZMod p) V) ℚ).transpose)))
+      ((s.homology ℚ) g) =
+    (-1) ^ ↑(Flags.Flat.Shift.height p ↥(Subgroup.zpowers g)) *
+      ↑(OrbitRank.level (Flags.Flat.Shift.adjusted (ZMod p) s X) (Subgroup.zpowers g))
+'CommutingLifts.LieVertices.OrbitRank.adjusted_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.into {n : ℕ} {T : Subgroup (Dynkin.Sn n)} (P : Subgroup ↥T) : ↥P →* Dynkin.Sn n
+'CommutingLifts.LieVertices.LieLattice.into' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.level_lie {n p : ℕ} [hp : Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  {P : Subgroup ↥T} (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (hn : 1 ≤ n) (K : Type) [Field K] [CharP K p]
+  (Q : Subgroup ↥P) :
+  OrbitRank.level (Flags.Symmetry.up (↥P) (Setoid (Dynkin.Letter n)) K) Q =
+    Counting.localSize p n (Flags.Flat.Shift.height p ↥Q)
+'CommutingLifts.LieVertices.LieLattice.level_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.modular_lie {n p : ℕ} [hp : Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  {P : Subgroup ↥T} (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (hn : 1 ≤ n) (K : Type) [Field K]
+  [CharP K p] :
+  OrbitRank.Affords (Flags.Symmetry.up (↥P) (Setoid (Dynkin.Letter n)) K)
+    (MonoidHom.comp (Smith.lieRep K n) (LieLattice.into P))
+'CommutingLifts.LieVertices.LieLattice.modular_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.rational_lie {n p : ℕ} [hp : Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  {P : Subgroup ↥T} (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (hn : 1 ≤ n) (g : ↥P) :
+  (LinearMap.trace ℚ ↥(Smith.ideal (Smith.element ℚ n))) ((MonoidHom.comp (Smith.lieRep ℚ n) (LieLattice.into P)) g) =
+    (-1) ^ ↑(Flags.Flat.Shift.height p ↥(Subgroup.zpowers g)) *
+      ↑(OrbitRank.level (Flags.Symmetry.up (↥P) (Setoid (Dynkin.Letter n)) (ZMod p)) (Subgroup.zpowers g))
+'CommutingLifts.LieVertices.LieLattice.rational_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LieLattice.lift_affine {n p : ℕ} [hp : Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  {P : Subgroup ↥T} (s : Flags.Partition.Supported P (Dynkin.Letter n) p) (hn : 1 ≤ n) {V A Aq Ap : Type}
+  [AddCommGroup V] [Module (ZMod p) V] [Finite V] (b : Flags.Flat.Shift (↥P) V) (reg : Function.Bijective b.move)
+  [AddCommGroup A] [Module.Free ℤ A] [Module.Finite ℤ A] [AddCommGroup Aq] [Module ℚ Aq] [AddCommGroup Ap]
+  [Module (ZMod p) Ap] {ρ : Representation ℤ (↥P) A} {ρq : Representation ℚ (↥P) Aq}
+  {ρp : Representation (ZMod p) (↥P) Ap} {aq : A →ₗ[ℤ] Aq} {ap : A →ₗ[ℤ] Ap} (haq : MapLift.Change ρ ρq aq)
+  (hap : MapLift.Change ρ ρp ap) (h1 : OrbitRank.Affords (Flags.Symmetry.down (↥P) (AffineSubspace (ZMod p) V) ℚ) ρq)
+  (h2 : OrbitRank.Affords (Flags.Symmetry.down (↥P) (AffineSubspace (ZMod p) V) (ZMod p)) ρp)
+  (u : Ap →ₗ[ZMod p] ↥(Smith.ideal (Smith.element (ZMod p) n)))
+  (hu : u ∈ MapLift.hom ρp (MonoidHom.comp (Smith.lieRep (ZMod p) n) (LieLattice.into P))) :
+  ∃ v ∈ MapLift.hom ρ (MonoidHom.comp (Smith.lieRep ℤ n) (LieLattice.into P)),
+    ∀ (x : A), u (ap x) = (LieLattice.lieMap (ZMod p) n) (v x)
+'CommutingLifts.LieVertices.LieLattice.lift_affine' depends on axioms: [propext, Classical.choice, Quot.sound]

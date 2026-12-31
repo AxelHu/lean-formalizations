@@ -1,0 +1,586 @@
+CommutingLifts.LieVertices.LocalSplit.Local {R G A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  (ρ : Representation R G A) : Prop
+'CommutingLifts.LieVertices.LocalSplit.Local' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.inv_move {R G A B : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] {ρ : Representation R G A} {τ : Representation R G B} (e : A ≃ₗ[R] B)
+  (h : ↑e ∈ MapLift.hom ρ τ) : ↑e.symm ∈ MapLift.hom τ ρ
+'CommutingLifts.LieVertices.LocalSplit.inv_move' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion {R G B : Type} [CommRing R] [Group G] [AddCommGroup B] [Module R B]
+  {I : Type} {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] (τ : Representation R G B)
+  (σ : (i : I) → Representation R G (M i)) (E : B →ₗ[R] B) (s : Finset I) : Type
+'CommutingLifts.LieVertices.LocalSplit.Expansion' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Diagonal {R G B : Type} [CommRing R] [Group G] [AddCommGroup B] [Module R B]
+  {I : Type} {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] (τ : Representation R G B)
+  (σ : (i : I) → Representation R G (M i)) (E : B →ₗ[R] B) (s : Finset I) : Type
+'CommutingLifts.LieVertices.LocalSplit.Diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.idempotent {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) (x : T) :
+  E (E x) = E x
+'CommutingLifts.LieVertices.LocalSplit.Expansion.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.move {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) :
+  E ∈ MapLift.hom τ τ
+'CommutingLifts.LieVertices.LocalSplit.Expansion.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.corner {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) (i : I) :
+  M i →ₗ[R] M i
+'CommutingLifts.LieVertices.LocalSplit.Expansion.corner' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.corner_move {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) (i : I) :
+  d.corner i ∈ MapLift.hom (σ i) (σ i)
+'CommutingLifts.LieVertices.LocalSplit.Expansion.corner_move' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.other {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) (i : I) :
+  M i →ₗ[R] M i
+'CommutingLifts.LieVertices.LocalSplit.Expansion.other' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.other_move {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) (i : I) :
+  d.other i ∈ MapLift.hom (σ i) (σ i)
+'CommutingLifts.LieVertices.LocalSplit.Expansion.other_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.remainder {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (hi : i ∈ s) (x : T) : ∑ j ∈ s.erase i, (d.col j) ((d.row j) x) = E x - (d.col i) ((d.row i) x)
+'CommutingLifts.LieVertices.LocalSplit.Expansion.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.back {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.other i)) : M i →ₗ[R] M i
+'CommutingLifts.LieVertices.LocalSplit.Expansion.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.back_apply {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.other i)) (x : M i) : (d.back h) ((d.other i) x) = x
+'CommutingLifts.LieVertices.LocalSplit.Expansion.back_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.back_move {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.other i)) : d.back h ∈ MapLift.hom (σ i) (σ i)
+'CommutingLifts.LieVertices.LocalSplit.Expansion.back_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.correct {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.other i)) : T →ₗ[R] T
+'CommutingLifts.LieVertices.LocalSplit.Expansion.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.correct_apply {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.other i)) (x : T) : (d.correct h) x = x + (d.col i) ((d.back h) ((d.row i) x))
+'CommutingLifts.LieVertices.LocalSplit.Expansion.correct_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.correct_move {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.other i)) : d.correct h ∈ MapLift.hom τ τ
+'CommutingLifts.LieVertices.LocalSplit.Expansion.correct_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.correct_fix {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.other i)) (j : I) (x : M j) :
+  E ((d.correct h) ((d.col j) x)) = (d.correct h) ((d.col j) x)
+'CommutingLifts.LieVertices.LocalSplit.Expansion.correct_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.correct_remainder {R G T I : Type} [CommRing R] [Group G]
+  [AddCommGroup T] [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)]
+  {τ : Representation R G T} {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I}
+  (d : LocalSplit.Expansion τ σ E s) {i : I} (h : Function.Bijective ⇑(d.other i)) (x : T) :
+  (d.correct h) (E x - (d.col i) ((d.row i) x)) = E x
+'CommutingLifts.LieVertices.LocalSplit.Expansion.correct_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.discard {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.other i)) (hi : i ∈ s) : LocalSplit.Expansion τ σ E (s.erase i)
+'CommutingLifts.LieVertices.LocalSplit.Expansion.discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.kept {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) : M i →ₗ[R] T
+'CommutingLifts.LieVertices.LocalSplit.Expansion.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.kept_move {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) : d.kept h ∈ MapLift.hom (σ i) τ
+'CommutingLifts.LieVertices.LocalSplit.Expansion.kept_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.kept_fix {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) (x : M i) : E ((d.kept h) x) = (d.kept h) x
+'CommutingLifts.LieVertices.LocalSplit.Expansion.kept_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.row_kept {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) (x : M i) : (d.row i) ((d.kept h) x) = x
+'CommutingLifts.LieVertices.LocalSplit.Expansion.row_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.rest {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) : T →ₗ[R] T
+'CommutingLifts.LieVertices.LocalSplit.Expansion.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.rest_apply {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) (x : T) : (d.rest h) x = E x - (d.kept h) ((d.row i) x)
+'CommutingLifts.LieVertices.LocalSplit.Expansion.rest_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.rest_move {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) : d.rest h ∈ MapLift.hom τ τ
+'CommutingLifts.LieVertices.LocalSplit.Expansion.rest_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.rest_fix {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) (x : T) : E ((d.rest h) x) = (d.rest h) x
+'CommutingLifts.LieVertices.LocalSplit.Expansion.rest_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.rest_pre {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) (x : T) : (d.rest h) (E x) = (d.rest h) x
+'CommutingLifts.LieVertices.LocalSplit.Expansion.rest_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.row_rest {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) (x : T) : (d.row i) ((d.rest h) x) = 0
+'CommutingLifts.LieVertices.LocalSplit.Expansion.row_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.rest_kept {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) (x : M i) : (d.rest h) ((d.kept h) x) = 0
+'CommutingLifts.LieVertices.LocalSplit.Expansion.rest_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.rest_idem {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) (x : T) : (d.rest h) ((d.rest h) x) = (d.rest h) x
+'CommutingLifts.LieVertices.LocalSplit.Expansion.rest_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.tail {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) (hi : i ∈ s) : LocalSplit.Expansion τ σ (d.rest h) (s.erase i)
+'CommutingLifts.LieVertices.LocalSplit.Expansion.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.old_col {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) {J : Finset I} (a : LocalSplit.Diagonal τ σ (d.rest h) J) (j : I) (x : M j) :
+  E ((a.col j) x) = (a.col j) x
+'CommutingLifts.LieVertices.LocalSplit.Expansion.old_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.old_row {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) {J : Finset I} (a : LocalSplit.Diagonal τ σ (d.rest h) J) (j : I) (x : T) :
+  (a.row j) (E x) = (a.row j) x
+'CommutingLifts.LieVertices.LocalSplit.Expansion.old_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.new_old {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) {J : Finset I} (a : LocalSplit.Diagonal τ σ (d.rest h) J) (j : I) (x : M j) :
+  (d.row i) ((a.col j) x) = 0
+'CommutingLifts.LieVertices.LocalSplit.Expansion.new_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.old_new {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) {J : Finset I} (a : LocalSplit.Diagonal τ σ (d.rest h) J) (j : I) (x : M i) :
+  (a.row j) ((d.kept h) x) = 0
+'CommutingLifts.LieVertices.LocalSplit.Expansion.old_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.restore {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) {J : Finset I} (a : LocalSplit.Diagonal τ σ (d.rest h) J) (hi : i ∉ J) :
+  LocalSplit.Expansion τ σ E (insert i J)
+'CommutingLifts.LieVertices.LocalSplit.Expansion.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.merge {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s) {i : I}
+  (h : Function.Bijective ⇑(d.corner i)) {J : Finset I} (a : LocalSplit.Diagonal τ σ (d.rest h) J) (hi : i ∉ J) :
+  LocalSplit.Diagonal τ σ E (insert i J)
+'CommutingLifts.LieVertices.LocalSplit.Expansion.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Expansion.diagonalize {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {E : T →ₗ[R] T} {s : Finset I} (d : LocalSplit.Expansion τ σ E s)
+  (h : ∀ i ∈ s, LocalSplit.Local (σ i)) : ∃ J ⊆ s, Nonempty (LocalSplit.Diagonal τ σ E J)
+'CommutingLifts.LieVertices.LocalSplit.Expansion.diagonalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Diagonal.recover {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {s : Finset I} (d : LocalSplit.Diagonal τ σ LinearMap.id s) (x : T) :
+  ∑ i, (d.col ↑i) ((d.row ↑i) x) = x
+'CommutingLifts.LieVertices.LocalSplit.Diagonal.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Diagonal.evaluate {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {s : Finset I} (d : LocalSplit.Diagonal τ σ LinearMap.id s)
+  (y : (i : ↥s) → M ↑i) (i : ↥s) : (d.row ↑i) (∑ j, (d.col ↑j) (y j)) = y i
+'CommutingLifts.LieVertices.LocalSplit.Diagonal.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Diagonal.components {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T]
+  [Module R T] {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {s : Finset I} (d : LocalSplit.Diagonal τ σ LinearMap.id s) :
+  Higher.Components τ fun i => σ ↑i
+'CommutingLifts.LieVertices.LocalSplit.Diagonal.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.of_retract {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T] [Module R T]
+  {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {A : Type} [AddCommGroup A] [Module R A] [Fintype I]
+  {ρ : Representation R G A} (D : Higher.Components ρ σ) (ins : T →ₗ[R] A) (ret : A →ₗ[R] T)
+  (hi : ins ∈ MapLift.hom τ ρ) (hr : ret ∈ MapLift.hom ρ τ) (hs : ∀ (x : T), ret (ins x) = x) :
+  LocalSplit.Expansion τ σ LinearMap.id Finset.univ
+'CommutingLifts.LieVertices.LocalSplit.of_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.summand {R G T I : Type} [CommRing R] [Group G] [AddCommGroup T] [Module R T]
+  {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {τ : Representation R G T}
+  {σ : (i : I) → Representation R G (M i)} {A : Type} [AddCommGroup A] [Module R A] [Fintype I]
+  {ρ : Representation R G A} (D : Higher.Components ρ σ) (ins : T →ₗ[R] A) (ret : A →ₗ[R] T)
+  (hi : ins ∈ MapLift.hom τ ρ) (hr : ret ∈ MapLift.hom ρ τ) (hs : ∀ (x : T), ret (ins x) = x)
+  (h : ∀ (i : I), LocalSplit.Local (σ i)) : ∃ J, Nonempty (Higher.Components τ fun j => σ ↑j)
+'CommutingLifts.LieVertices.LocalSplit.summand' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.endMap {R G A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  (ρ : Representation R G A) (u : A →ₗ[R] A) (hu : u ∈ MapLift.hom ρ ρ) : Module.End (MonoidAlgebra R G) ρ.asModule
+'CommutingLifts.LieVertices.LocalSplit.endMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.endMap_apply {R G A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  (ρ : Representation R G A) (u : A →ₗ[R] A) (hu : u ∈ MapLift.hom ρ ρ) (x : ρ.asModule) :
+  ρ.asModuleEquiv ((LocalSplit.endMap ρ u hu) x) = u (ρ.asModuleEquiv x)
+'CommutingLifts.LieVertices.LocalSplit.endMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.underlying_move {R G A : Type} [CommRing R] [Group G] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (u : Module.End (MonoidAlgebra R G) ρ.asModule) :
+  Smith.underlying ρ ρ u ∈ MapLift.hom ρ ρ
+'CommutingLifts.LieVertices.LocalSplit.underlying_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.alternative {R G A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  (ρ : Representation R G A) (h : LocalSplit.Local ρ) (u : Module.End (MonoidAlgebra R G) ρ.asModule) :
+  IsUnit u ∨ IsUnit (1 - u)
+'CommutingLifts.LieVertices.LocalSplit.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.local_ring {R G A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  (ρ : Representation R G A) [Nontrivial A] (h : LocalSplit.Local ρ) :
+  IsLocalRing (Module.End (MonoidAlgebra R G) ρ.asModule)
+'CommutingLifts.LieVertices.LocalSplit.local_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.indecomposable {R G A : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  (ρ : Representation R G A) [Nontrivial A] (h : LocalSplit.Local ρ) :
+  Actual.Indecomposable (MonoidAlgebra R G) ρ.asModule
+'CommutingLifts.LieVertices.LocalSplit.indecomposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.finite_end {K G A : Type} [Field K] [Group G] [AddCommGroup A] [Module K A]
+  [Module.Finite K A] (ρ : Representation K G A) : Module.Finite K (Module.End (MonoidAlgebra K G) ρ.asModule)
+'CommutingLifts.LieVertices.LocalSplit.finite_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.field {K G A : Type} [Field K] [Group G] [AddCommGroup A] [Module K A]
+  [Module.Finite K A] (ρ : Representation K G A) (h : Actual.Indecomposable (MonoidAlgebra K G) ρ.asModule) :
+  LocalSplit.Local ρ
+'CommutingLifts.LieVertices.LocalSplit.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.conjugate {R S A B : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B}
+  (hf : IsBaseChange S f) (u : A →ₗ[R] A) (v : B →ₗ[S] B) (h : ∀ (x : A), v (f x) = f (u x)) :
+  ↑hf.equiv ∘ₗ LinearMap.baseChange S u = v ∘ₗ ↑hf.equiv
+'CommutingLifts.LieVertices.LocalSplit.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.tensor_bijective {R S A B : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B}
+  (hf : IsBaseChange S f) (u : A →ₗ[R] A) (v : B →ₗ[S] B) (h : ∀ (x : A), v (f x) = f (u x))
+  (hv : Function.Bijective ⇑v) : Function.Bijective ⇑(LinearMap.baseChange S u)
+'CommutingLifts.LieVertices.LocalSplit.tensor_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.reflect {R S A B : Type} [CommRing R] [CommRing S] [Algebra R S] [AddCommGroup A]
+  [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B} (hf : IsBaseChange S f)
+  [Module.Free R A] [Module.Finite R A] [IsLocalHom (algebraMap R S)] (u : A →ₗ[R] A) (v : B →ₗ[S] B)
+  (h : ∀ (x : A), v (f x) = f (u x)) (hv : Function.Bijective ⇑v) : Function.Bijective ⇑u
+'CommutingLifts.LieVertices.LocalSplit.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.nontrivial_source {R S A B : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B}
+  (hf : IsBaseChange S f) (h : Nontrivial B) : Nontrivial A
+'CommutingLifts.LieVertices.LocalSplit.nontrivial_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.finite_target {R S A B : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B}
+  (hf : IsBaseChange S f) [Module.Finite R A] : Module.Finite S B
+'CommutingLifts.LieVertices.LocalSplit.finite_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.descend {R S A B : Type} [CommRing R] [CommRing S] [Algebra R S] [AddCommGroup A]
+  [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B} (hf : IsBaseChange S f)
+  {G : Type} [Group G] {ρ : Representation R G A} {σ : Representation S G B}
+  (ha : ∀ (t : G) (x : A), f ((ρ t) x) = (σ t) (f x)) (u : A →ₗ[R] A) (hu : u ∈ MapLift.hom ρ ρ) :
+  hf.lift (f ∘ₗ u) ∈ MapLift.hom σ σ
+'CommutingLifts.LieVertices.LocalSplit.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.of_base {R S A B : Type} [CommRing R] [CommRing S] [Algebra R S] [AddCommGroup A]
+  [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B} (hf : IsBaseChange S f)
+  {G : Type} [Group G] {ρ : Representation R G A} {σ : Representation S G B}
+  (ha : ∀ (t : G) (x : A), f ((ρ t) x) = (σ t) (f x)) [Module.Free R A] [Module.Finite R A]
+  [IsLocalHom (algebraMap R S)] (h : LocalSplit.Local σ) : LocalSplit.Local ρ
+'CommutingLifts.LieVertices.LocalSplit.of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.of_field {R S A B : Type} [CommRing R] [Field S] [Algebra R S] [AddCommGroup A]
+  [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B} (hf : IsBaseChange S f)
+  {G : Type} [Group G] {ρ : Representation R G A} {σ : Representation S G B}
+  (ha : ∀ (t : G) (x : A), f ((ρ t) x) = (σ t) (f x)) [Module.Free R A] [Module.Finite R A]
+  [IsLocalHom (algebraMap R S)] (h : Actual.Indecomposable (MonoidAlgebra S G) σ.asModule) : LocalSplit.Local ρ
+'CommutingLifts.LieVertices.LocalSplit.of_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.base_indecomposable {R S A B : Type} [CommRing R] [Field S] [Algebra R S]
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B}
+  (hf : IsBaseChange S f) {G : Type} [Group G] {ρ : Representation R G A} {σ : Representation S G B}
+  (ha : ∀ (t : G) (x : A), f ((ρ t) x) = (σ t) (f x)) [Module.Free R A] [Module.Finite R A]
+  [IsLocalHom (algebraMap R S)] (h : Actual.Indecomposable (MonoidAlgebra S G) σ.asModule) :
+  Actual.Indecomposable (MonoidAlgebra R G) ρ.asModule
+'CommutingLifts.LieVertices.LocalSplit.base_indecomposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.base_ring {R S A B : Type} [CommRing R] [Field S] [Algebra R S] [AddCommGroup A]
+  [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B} (hf : IsBaseChange S f)
+  {G : Type} [Group G] {ρ : Representation R G A} {σ : Representation S G B}
+  (ha : ∀ (t : G) (x : A), f ((ρ t) x) = (σ t) (f x)) [Module.Free R A] [Module.Finite R A]
+  [IsLocalHom (algebraMap R S)] (h : Actual.Indecomposable (MonoidAlgebra S G) σ.asModule) :
+  IsLocalRing (Module.End (MonoidAlgebra R G) ρ.asModule)
+'CommutingLifts.LieVertices.LocalSplit.base_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.to_prime_field (R : Type) [CommRing R] [IsLocalRing R] (p : ℕ)
+  [Fact (Nat.Prime p)] [Algebra R (ZMod p)] : IsLocalHom (algebraMap R (ZMod p))
+'CommutingLifts.LieVertices.LocalSplit.to_prime_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.of_prime_field {R G A B : Type} [CommRing R] [IsLocalRing R] [Group G] {p : ℕ}
+  [Fact (Nat.Prime p)] [Algebra R (ZMod p)] [AddCommGroup A] [Module R A] [Module.Free R A] [Module.Finite R A]
+  [AddCommGroup B] [Module R B] [Module (ZMod p) B] [IsScalarTower R (ZMod p) B] {ρ : Representation R G A}
+  {σ : Representation (ZMod p) G B} {f : A →ₗ[R] B} (hf : IsBaseChange (ZMod p) f)
+  (ha : ∀ (t : G) (x : A), f ((ρ t) x) = (σ t) (f x))
+  (h : Actual.Indecomposable (MonoidAlgebra (ZMod p) G) σ.asModule) : LocalSplit.Local ρ
+'CommutingLifts.LieVertices.LocalSplit.of_prime_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.prime_field_indecomposable {R G A B : Type} [CommRing R] [IsLocalRing R] [Group G]
+  {p : ℕ} [Fact (Nat.Prime p)] [Algebra R (ZMod p)] [AddCommGroup A] [Module R A] [Module.Free R A] [Module.Finite R A]
+  [AddCommGroup B] [Module R B] [Module (ZMod p) B] [IsScalarTower R (ZMod p) B] {ρ : Representation R G A}
+  {σ : Representation (ZMod p) G B} {f : A →ₗ[R] B} (hf : IsBaseChange (ZMod p) f)
+  (ha : ∀ (t : G) (x : A), f ((ρ t) x) = (σ t) (f x))
+  (h : Actual.Indecomposable (MonoidAlgebra (ZMod p) G) σ.asModule) :
+  Actual.Indecomposable (MonoidAlgebra R G) ρ.asModule
+'CommutingLifts.LieVertices.LocalSplit.prime_field_indecomposable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.prime_field_ring {R G A B : Type} [CommRing R] [IsLocalRing R] [Group G] {p : ℕ}
+  [Fact (Nat.Prime p)] [Algebra R (ZMod p)] [AddCommGroup A] [Module R A] [Module.Free R A] [Module.Finite R A]
+  [AddCommGroup B] [Module R B] [Module (ZMod p) B] [IsScalarTower R (ZMod p) B] {ρ : Representation R G A}
+  {σ : Representation (ZMod p) G B} {f : A →ₗ[R] B} (hf : IsBaseChange (ZMod p) f)
+  (ha : ∀ (t : G) (x : A), f ((ρ t) x) = (σ t) (f x))
+  (h : Actual.Indecomposable (MonoidAlgebra (ZMod p) G) σ.asModule) :
+  IsLocalRing (Module.End (MonoidAlgebra R G) ρ.asModule)
+'CommutingLifts.LieVertices.LocalSplit.prime_field_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.away_unit (p : ℕ) [Fact (Nat.Prime p)] (x : ↥(Smith.primeIdeal p).primeCompl) :
+  IsUnit ((Int.castRingHom (ZMod p)) ↑x)
+'CommutingLifts.LieVertices.LocalSplit.away_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residueRing (p : ℕ) [Fact (Nat.Prime p)] : Smith.Zp p →+* ZMod p
+'CommutingLifts.LieVertices.LocalSplit.residueRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residueRing_apply (p : ℕ) [Fact (Nat.Prime p)] (x : ℤ) :
+  (LocalSplit.residueRing p) ((algebraMap ℤ (Smith.Zp p)) x) = ↑x
+'CommutingLifts.LieVertices.LocalSplit.residueRing_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residueAlgebra (p : ℕ) [Fact (Nat.Prime p)] : Algebra (Smith.Zp p) (ZMod p)
+'CommutingLifts.LieVertices.LocalSplit.residueAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residueModule (p : ℕ) [Fact (Nat.Prime p)] (V : Type) [AddCommGroup V]
+  [Module (ZMod p) V] : Module (Smith.Zp p) V
+'CommutingLifts.LieVertices.LocalSplit.residueModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residueTower (p : ℕ) [Fact (Nat.Prime p)] (V : Type) [AddCommGroup V]
+  [Module (ZMod p) V] : IsScalarTower (Smith.Zp p) (ZMod p) V
+'CommutingLifts.LieVertices.LocalSplit.residueTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.localization_base {A L : Type} [AddCommGroup A] [AddCommGroup L] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] :
+  IsBaseChange (Smith.Zp p) a
+'CommutingLifts.LieVertices.LocalSplit.localization_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.linearResidue {A L V : Type} [AddCommGroup A] [AddCommGroup L] [AddCommGroup V]
+  {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] [Module (Smith.Zp p) V] (f : A →ₗ[ℤ] V) : L →ₗ[Smith.Zp p] V
+'CommutingLifts.LieVertices.LocalSplit.linearResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.linearResidue_apply {A L V : Type} [AddCommGroup A] [AddCommGroup L]
+  [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] [Module (Smith.Zp p) V] (f : A →ₗ[ℤ] V) (x : A) :
+  (LocalSplit.linearResidue a f) (a x) = f x
+'CommutingLifts.LieVertices.LocalSplit.linearResidue_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.linearResidue_eq {A L V : Type} [AddCommGroup A] [AddCommGroup L] [AddCommGroup V]
+  {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] [Module (ZMod p) V] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] [Module (Smith.Zp p) V] (f : A →ₗ[ℤ] V) :
+  ↑ℤ (LocalSplit.linearResidue a f) = MapInduce.residue a f
+'CommutingLifts.LieVertices.LocalSplit.linearResidue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residue_base {A L V : Type} [AddCommGroup A] [AddCommGroup L] [AddCommGroup V]
+  {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] [Module (ZMod p) V] (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] [Module (Smith.Zp p) V] [Algebra (Smith.Zp p) (ZMod p)]
+  [IsScalarTower (Smith.Zp p) (ZMod p) V] [Module.Free ℤ A] [Module.Finite ℤ A] {f : A →ₗ[ℤ] V}
+  (hf : Smith.Extension (ZMod p) f) : IsBaseChange (ZMod p) (LocalSplit.linearResidue a f)
+'CommutingLifts.LieVertices.LocalSplit.residue_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.local_free {A L : Type} [AddCommGroup A] [AddCommGroup L] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  [Module.Free ℤ A] : Module.Free (Smith.Zp p) L
+'CommutingLifts.LieVertices.LocalSplit.local_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.local_finite {A L : Type} [AddCommGroup A] [AddCommGroup L] {p : ℕ}
+  [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  [Module.Free ℤ A] [Module.Finite ℤ A] : Module.Finite (Smith.Zp p) L
+'CommutingLifts.LieVertices.LocalSplit.local_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residue_move {G A L V : Type} [Group G] [AddCommGroup A] [AddCommGroup L]
+  [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] [Module (ZMod p) V] {ρ : Representation ℤ G A}
+  {ρp : Representation (ZMod p) G V} {ρl : Representation (Smith.Zp p) G L} {f : A →ₗ[ℤ] V} (hf : MapLift.Change ρ ρp f)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x)) [Module (Smith.Zp p) V] (t : G) (y : L) :
+  (LocalSplit.linearResidue a f) ((ρl t) y) = (ρp t) ((LocalSplit.linearResidue a f) y)
+'CommutingLifts.LieVertices.LocalSplit.residue_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residue_surjective {G A L V : Type} [Group G] [AddCommGroup A] [AddCommGroup L]
+  [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) V] {ρ : Representation ℤ G A}
+  {ρp : Representation (ZMod p) G V} {f : A →ₗ[ℤ] V} (hf : MapLift.Change ρ ρp f) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] : Function.Surjective ⇑(MapInduce.residue a f)
+'CommutingLifts.LieVertices.LocalSplit.residue_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.localized {G A L V : Type} [Group G] [AddCommGroup A] [AddCommGroup L]
+  [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] [Module (ZMod p) V] {ρ : Representation ℤ G A}
+  {ρp : Representation (ZMod p) G V} {ρl : Representation (Smith.Zp p) G L} {f : A →ₗ[ℤ] V} (hf : MapLift.Change ρ ρp f)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x)) [Module.Free ℤ A] [Module.Finite ℤ A]
+  (h : Actual.Indecomposable (MonoidAlgebra (ZMod p) G) ρp.asModule) : LocalSplit.Local ρl
+'CommutingLifts.LieVertices.LocalSplit.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.localized_indecomposable {G A L V : Type} [Group G] [AddCommGroup A]
+  [AddCommGroup L] [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] [Module (ZMod p) V]
+  {ρ : Representation ℤ G A} {ρp : Representation (ZMod p) G V} {ρl : Representation (Smith.Zp p) G L} {f : A →ₗ[ℤ] V}
+  (hf : MapLift.Change ρ ρp f) (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x)) [Module.Free ℤ A] [Module.Finite ℤ A]
+  (h : Actual.Indecomposable (MonoidAlgebra (ZMod p) G) ρp.asModule) :
+  Actual.Indecomposable (MonoidAlgebra (Smith.Zp p) G) ρl.asModule
+'CommutingLifts.LieVertices.LocalSplit.localized_indecomposable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.localized_ring {G A L V : Type} [Group G] [AddCommGroup A] [AddCommGroup L]
+  [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] [Module (ZMod p) V] {ρ : Representation ℤ G A}
+  {ρp : Representation (ZMod p) G V} {ρl : Representation (Smith.Zp p) G L} {f : A →ₗ[ℤ] V} (hf : MapLift.Change ρ ρp f)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x)) [Module.Free ℤ A] [Module.Finite ℤ A]
+  (h : Actual.Indecomposable (MonoidAlgebra (ZMod p) G) ρp.asModule) :
+  IsLocalRing (Module.End (MonoidAlgebra (Smith.Zp p) G) ρl.asModule)
+'CommutingLifts.LieVertices.LocalSplit.localized_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.reduceEnd {R S A B : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B}
+  (hf : IsBaseChange S f) : Module.End R A →+* Module.End S B
+'CommutingLifts.LieVertices.LocalSplit.reduceEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.reduceEnd_apply {R S A B : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B}
+  (hf : IsBaseChange S f) (u : Module.End R A) (x : A) : ((LocalSplit.reduceEnd hf) u) (f x) = f (u x)
+'CommutingLifts.LieVertices.LocalSplit.reduceEnd_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.reduceEnd_local {R S A B : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B}
+  (hf : IsBaseChange S f) [Module.Free R A] [Module.Finite R A] [IsLocalHom (algebraMap R S)] :
+  IsLocalHom (LocalSplit.reduceEnd hf)
+'CommutingLifts.LieVertices.LocalSplit.reduceEnd_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.reduceEnd_iff {R S A B : Type} [CommRing R] [CommRing S] [Algebra R S]
+  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [Module S B] [IsScalarTower R S B] {f : A →ₗ[R] B}
+  (hf : IsBaseChange S f) [Module.Free R A] [Module.Finite R A] [IsLocalHom (algebraMap R S)] (u : Module.End R A) :
+  Function.Bijective ⇑((LocalSplit.reduceEnd hf) u) ↔ Function.Bijective ⇑u
+'CommutingLifts.LieVertices.LocalSplit.reduceEnd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residueEnd {G A L V : Type} [Group G] [AddCommGroup A] [AddCommGroup L]
+  [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] [Module (ZMod p) V] {ρ : Representation ℤ G A}
+  {ρp : Representation (ZMod p) G V} {f : A →ₗ[ℤ] V} (hf : MapLift.Change ρ ρp f) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] [Module.Free ℤ A] [Module.Finite ℤ A] :
+  Module.End (Smith.Zp p) L →+* Module.End (ZMod p) V
+'CommutingLifts.LieVertices.LocalSplit.residueEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residueEnd_apply {G A L V : Type} [Group G] [AddCommGroup A] [AddCommGroup L]
+  [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] [Module (ZMod p) V] {ρ : Representation ℤ G A}
+  {ρp : Representation (ZMod p) G V} {f : A →ₗ[ℤ] V} (hf : MapLift.Change ρ ρp f) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] [Module.Free ℤ A] [Module.Finite ℤ A]
+  (u : Module.End (Smith.Zp p) L) (y : L) :
+  ((LocalSplit.residueEnd hf a) u) ((MapInduce.residue a f) y) = (MapInduce.residue a f) (u y)
+'CommutingLifts.LieVertices.LocalSplit.residueEnd_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residueEnd_unique {G A L V : Type} [Group G] [AddCommGroup A] [AddCommGroup L]
+  [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] [Module (ZMod p) V] {ρ : Representation ℤ G A}
+  {ρp : Representation (ZMod p) G V} {f : A →ₗ[ℤ] V} (hf : MapLift.Change ρ ρp f) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] [Module.Free ℤ A] [Module.Finite ℤ A]
+  (u : Module.End (Smith.Zp p) L) (v : Module.End (ZMod p) V)
+  (h : ∀ (y : L), v ((MapInduce.residue a f) y) = (MapInduce.residue a f) (u y)) : v = (LocalSplit.residueEnd hf a) u
+'CommutingLifts.LieVertices.LocalSplit.residueEnd_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residueEnd_move {G A L V : Type} [Group G] [AddCommGroup A] [AddCommGroup L]
+  [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] [Module (ZMod p) V] {ρ : Representation ℤ G A}
+  {ρp : Representation (ZMod p) G V} {ρl : Representation (Smith.Zp p) G L} {f : A →ₗ[ℤ] V} (hf : MapLift.Change ρ ρp f)
+  (a : A →ₗ[ℤ] L) [IsLocalizedModule (Smith.primeIdeal p).primeCompl a]
+  (ha : ∀ (t : G) (x : A), a ((ρ t) x) = (ρl t) (a x)) [Module.Free ℤ A] [Module.Finite ℤ A]
+  (u : Module.End (Smith.Zp p) L) (hu : u ∈ MapLift.hom ρl ρl) : (LocalSplit.residueEnd hf a) u ∈ MapLift.hom ρp ρp
+'CommutingLifts.LieVertices.LocalSplit.residueEnd_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residueEnd_local {G A L V : Type} [Group G] [AddCommGroup A] [AddCommGroup L]
+  [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] [Module (ZMod p) V] {ρ : Representation ℤ G A}
+  {ρp : Representation (ZMod p) G V} {f : A →ₗ[ℤ] V} (hf : MapLift.Change ρ ρp f) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] [Module.Free ℤ A] [Module.Finite ℤ A] :
+  IsLocalHom (LocalSplit.residueEnd hf a)
+'CommutingLifts.LieVertices.LocalSplit.residueEnd_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.residueEnd_iff {G A L V : Type} [Group G] [AddCommGroup A] [AddCommGroup L]
+  [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L] [Module (ZMod p) V] {ρ : Representation ℤ G A}
+  {ρp : Representation (ZMod p) G V} {f : A →ₗ[ℤ] V} (hf : MapLift.Change ρ ρp f) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] [Module.Free ℤ A] [Module.Finite ℤ A]
+  (u : Module.End (Smith.Zp p) L) : Function.Bijective ⇑((LocalSplit.residueEnd hf a) u) ↔ Function.Bijective ⇑u
+'CommutingLifts.LieVertices.LocalSplit.residueEnd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.induced_local {G A L V : Type} [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup A] [AddCommGroup L] [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L]
+  [Module (ZMod p) V] {ρ : Representation ℤ (↥P) A} {ρp : Representation (ZMod p) (↥P) V}
+  {ρl : Representation (Smith.Zp p) (↥P) L} {f : A →ₗ[ℤ] V} (hf : MapLift.Change ρ ρp f) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (ha : ∀ (t : ↥P) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : Actual.Indecomposable (MonoidAlgebra (ZMod p) G) (Norms.act ρp).asModule) :
+  LocalSplit.Local (Norms.act ρl)
+'CommutingLifts.LieVertices.LocalSplit.induced_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.induced_indecomposable {G A L V : Type} [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup A] [AddCommGroup L] [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L]
+  [Module (ZMod p) V] {ρ : Representation ℤ (↥P) A} {ρp : Representation (ZMod p) (↥P) V}
+  {ρl : Representation (Smith.Zp p) (↥P) L} {f : A →ₗ[ℤ] V} (hf : MapLift.Change ρ ρp f) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (ha : ∀ (t : ↥P) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : Actual.Indecomposable (MonoidAlgebra (ZMod p) G) (Norms.act ρp).asModule) :
+  Actual.Indecomposable (MonoidAlgebra (Smith.Zp p) G) (Norms.act ρl).asModule
+'CommutingLifts.LieVertices.LocalSplit.induced_indecomposable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.induced_ring {G A L V : Type} [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup A] [AddCommGroup L] [AddCommGroup V] {p : ℕ} [Fact (Nat.Prime p)] [Module (Smith.Zp p) L]
+  [Module (ZMod p) V] {ρ : Representation ℤ (↥P) A} {ρp : Representation (ZMod p) (↥P) V}
+  {ρl : Representation (Smith.Zp p) (↥P) L} {f : A →ₗ[ℤ] V} (hf : MapLift.Change ρ ρp f) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (ha : ∀ (t : ↥P) (x : A), a ((ρ t) x) = (ρl t) (a x))
+  [Module.Free ℤ A] [Module.Finite ℤ A] (h : Actual.Indecomposable (MonoidAlgebra (ZMod p) G) (Norms.act ρp).asModule) :
+  IsLocalRing (Module.End (MonoidAlgebra (Smith.Zp p) G) (Norms.act ρl).asModule)
+'CommutingLifts.LieVertices.LocalSplit.induced_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.summand_induced {G I A T : Type} [Group G] [Fintype G] [Fintype I] {p : ℕ}
+  [Fact (Nat.Prime p)] [AddCommGroup A] [Module (Smith.Zp p) A] [AddCommGroup T] [Module (Smith.Zp p) T]
+  {ρ : Representation (Smith.Zp p) G A} {τ : Representation (Smith.Zp p) G T} {P : I → Subgroup G} {M L V : I → Type}
+  [(i : I) → AddCommGroup (M i)] [∀ (i : I), Module.Free ℤ (M i)] [∀ (i : I), Module.Finite ℤ (M i)]
+  [(i : I) → AddCommGroup (L i)] [(i : I) → Module (Smith.Zp p) (L i)] [(i : I) → AddCommGroup (V i)]
+  [(i : I) → Module (ZMod p) (V i)] {σ : (i : I) → Representation ℤ (↥(P i)) (M i)}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (V i)} {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (L i)}
+  {f : (i : I) → M i →ₗ[ℤ] V i} (hf : ∀ (i : I), MapLift.Change (σ i) (σp i) (f i)) (a : (i : I) → M i →ₗ[ℤ] L i)
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (a i)]
+  (ha : ∀ (i : I) (t : ↥(P i)) (x : M i), (a i) (((σ i) t) x) = ((σl i) t) ((a i) x))
+  (h : ∀ (i : I), Actual.Indecomposable (MonoidAlgebra (ZMod p) G) (Norms.act (σp i)).asModule)
+  (ins : T →ₗ[Smith.Zp p] A) (ret : A →ₗ[Smith.Zp p] T) (hi : ins ∈ MapLift.hom τ ρ) (hr : ret ∈ MapLift.hom ρ τ)
+  (hs : ∀ (x : T), ret (ins x) = x) (D : Higher.Components ρ fun i => Norms.act (σl i)) :
+  ∃ J, Nonempty (Higher.Components τ fun j => Norms.act (σl ↑j))
+'CommutingLifts.LieVertices.LocalSplit.summand_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.summand_copies {G I A T : Type} [Group G] [Fintype G] [Fintype I] {p : ℕ}
+  [Fact (Nat.Prime p)] [AddCommGroup A] [Module (Smith.Zp p) A] [AddCommGroup T] [Module (Smith.Zp p) T]
+  {ρ : Representation (Smith.Zp p) G A} {τ : Representation (Smith.Zp p) G T} {P : I → Subgroup G} {M L V : I → Type}
+  [(i : I) → AddCommGroup (M i)] [∀ (i : I), Module.Free ℤ (M i)] [∀ (i : I), Module.Finite ℤ (M i)]
+  [(i : I) → AddCommGroup (L i)] [(i : I) → Module (Smith.Zp p) (L i)] [(i : I) → AddCommGroup (V i)]
+  [(i : I) → Module (ZMod p) (V i)] {σ : (i : I) → Representation ℤ (↥(P i)) (M i)}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (V i)} {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (L i)}
+  {f : (i : I) → M i →ₗ[ℤ] V i} (hf : ∀ (i : I), MapLift.Change (σ i) (σp i) (f i)) (a : (i : I) → M i →ₗ[ℤ] L i)
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (a i)]
+  (ha : ∀ (i : I) (t : ↥(P i)) (x : M i), (a i) (((σ i) t) x) = ((σl i) t) ((a i) x))
+  (h : ∀ (i : I), Actual.Indecomposable (MonoidAlgebra (ZMod p) G) (Norms.act (σp i)).asModule)
+  (ins : T →ₗ[Smith.Zp p] A) (ret : A →ₗ[Smith.Zp p] T) (hi : ins ∈ MapLift.hom τ ρ) (hr : ret ∈ MapLift.hom ρ τ)
+  (hs : ∀ (x : T), ret (ins x) = x) {m : I → ℕ} (D : Higher.InducedCopies ρ σl m) :
+  ∃ J, Nonempty (Higher.Components τ fun j => Norms.act (σl (↑j).fst))
+'CommutingLifts.LieVertices.LocalSplit.summand_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.Fiber {I : Type} {m : I → ℕ} (J : Finset ((i : I) × Fin (m i))) (i : I) : Type
+'CommutingLifts.LieVertices.LocalSplit.Fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.count {I : Type} {m : I → ℕ} (J : Finset ((i : I) × Fin (m i))) (i : I) : ℕ
+'CommutingLifts.LieVertices.LocalSplit.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.count_le {I : Type} {m : I → ℕ} (J : Finset ((i : I) × Fin (m i))) :
+  LocalSplit.count J ≤ m
+'CommutingLifts.LieVertices.LocalSplit.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.renumber {I : Type} {m : I → ℕ} (J : Finset ((i : I) × Fin (m i))) :
+  ↥J ≃ (i : I) × Fin (LocalSplit.count J i)
+'CommutingLifts.LieVertices.LocalSplit.renumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.regroup {I : Type} {m : I → ℕ} (J : Finset ((i : I) × Fin (m i))) {R G A : Type}
+  [CommRing R] [Group G] [AddCommGroup A] [Module R A] {ρ : Representation R G A} {P : I → Subgroup G} {M : I → Type}
+  [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {σ : (i : I) → Representation R (↥(P i)) (M i)}
+  (D : Higher.Components ρ fun j => Norms.act (σ (↑j).fst)) : Higher.InducedCopies ρ σ (LocalSplit.count J)
+'CommutingLifts.LieVertices.LocalSplit.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.bounded {R G I A T : Type} [CommRing R] [Group G] [Fintype I] [AddCommGroup A]
+  [Module R A] [AddCommGroup T] [Module R T] {ρ : Representation R G A} {τ : Representation R G T} {P : I → Subgroup G}
+  {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)]
+  {σ : (i : I) → Representation R (↥(P i)) (M i)} {m : I → ℕ} (D : Higher.InducedCopies ρ σ m) (ins : T →ₗ[R] A)
+  (ret : A →ₗ[R] T) (hi : ins ∈ MapLift.hom τ ρ) (hr : ret ∈ MapLift.hom ρ τ) (hs : ∀ (x : T), ret (ins x) = x)
+  (h : ∀ (i : I), 0 < m i → LocalSplit.Local (Norms.act (σ i))) : ∃ n ≤ m, Nonempty (Higher.InducedCopies τ σ n)
+'CommutingLifts.LieVertices.LocalSplit.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalSplit.localized_bounded {G I A T : Type} [Group G] [Fintype G] [Fintype I] {p : ℕ}
+  [Fact (Nat.Prime p)] [AddCommGroup A] [Module (Smith.Zp p) A] [AddCommGroup T] [Module (Smith.Zp p) T]
+  {ρ : Representation (Smith.Zp p) G A} {τ : Representation (Smith.Zp p) G T} {P : I → Subgroup G} {M L V : I → Type}
+  [(i : I) → AddCommGroup (M i)] [∀ (i : I), Module.Free ℤ (M i)] [∀ (i : I), Module.Finite ℤ (M i)]
+  [(i : I) → AddCommGroup (L i)] [(i : I) → Module (Smith.Zp p) (L i)] [(i : I) → AddCommGroup (V i)]
+  [(i : I) → Module (ZMod p) (V i)] {σ : (i : I) → Representation ℤ (↥(P i)) (M i)}
+  {σp : (i : I) → Representation (ZMod p) (↥(P i)) (V i)} {σl : (i : I) → Representation (Smith.Zp p) (↥(P i)) (L i)}
+  {f : (i : I) → M i →ₗ[ℤ] V i} (hf : ∀ (i : I), MapLift.Change (σ i) (σp i) (f i)) (a : (i : I) → M i →ₗ[ℤ] L i)
+  [∀ (i : I), IsLocalizedModule (Smith.primeIdeal p).primeCompl (a i)]
+  (ha : ∀ (i : I) (t : ↥(P i)) (x : M i), (a i) (((σ i) t) x) = ((σl i) t) ((a i) x)) (ins : T →ₗ[Smith.Zp p] A)
+  (ret : A →ₗ[Smith.Zp p] T) (hi : ins ∈ MapLift.hom τ ρ) (hr : ret ∈ MapLift.hom ρ τ) (hs : ∀ (x : T), ret (ins x) = x)
+  {m : I → ℕ} (D : Higher.InducedCopies ρ σl m)
+  (h : ∀ (i : I), 0 < m i → Actual.Indecomposable (MonoidAlgebra (ZMod p) G) (Norms.act (σp i)).asModule) :
+  ∃ n ≤ m, Nonempty (Higher.InducedCopies τ σl n)
+'CommutingLifts.LieVertices.LocalSplit.localized_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]

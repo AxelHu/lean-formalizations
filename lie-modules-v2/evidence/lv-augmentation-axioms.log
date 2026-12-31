@@ -1,0 +1,88 @@
+CommutingLifts.LieVertices.Dade.aug_step {X K : Type} [Field K] : Cancellation.Step Dade.weight (Dade.aug X K)
+'CommutingLifts.LieVertices.Dade.aug_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.aug_square {X K : Type} [Fintype X] [Field K] : Dade.aug X K * Dade.aug X K = 0
+'CommutingLifts.LieVertices.Dade.aug_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.pivot {X : Type} (x : X) (K : Type) [Field K] :
+  Morse.Matching Dade.weight (Dade.aug X K) 1
+'CommutingLifts.LieVertices.Dade.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.both {G X K : Type} [Group G] [MulAction G X] [Fintype X] [Field K] (T : Subgroup G)
+  (n : ℤ) (m : Morse.Matching Dade.weight (Dade.aug (↑(MulAction.fixedPoints (↥T) X)) K) n) :
+  (Dade.direct G K X).At T n ∧ (Dade.reverse G K X).At T (-n)
+'CommutingLifts.LieVertices.Dade.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.fixed_iff {G : Type} [Group G] (T Q : Subgroup G) (e : ∀ (x y : G), x * y = y * x) :
+  Nonempty ↑(MulAction.fixedPoints (↥T) (G ⧸ Q)) ↔ T ≤ Q
+'CommutingLifts.LieVertices.Dade.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.degrees {G : Type} [Group G] (T Q : Subgroup G) (e : ∀ (x y : G), x * y = y * x)
+  (K : Type) [Field K] [Fintype G] :
+  (Dade.direct G K (G ⧸ Q)).At T (if T ≤ Q then 1 else 0) ∧ (Dade.reverse G K (G ⧸ Q)).At T (-if T ≤ Q then 1 else 0)
+'CommutingLifts.LieVertices.Dade.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.onKernel (G K X : Type) [Group G] [Field K] [Fintype X] [MulAction G X] :
+  Representation K G ↥(Dade.omega K X)
+'CommutingLifts.LieVertices.Dade.onKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.dual_side {X K : Type} [Fintype X] [Field K] [DecidableEq X] (v : X ⊕ Unit → K)
+  (x : X) : (FlagAction.lin (Dade.aug X K).transpose) v (Sum.inl x) = v (Sum.inr ())
+'CommutingLifts.LieVertices.Dade.dual_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.unchanged {X K : Type} [Fintype X] [Field K] [DecidableEq X]
+  (r : Differential.Retraction (FlagAction.lin (Dade.aug X K))) (v : X ⊕ Unit → K)
+  (h : (FlagAction.lin (Dade.aug X K)) v = 0) (x : X) : r.ι (r.π v) (Sum.inl x) = v (Sum.inl x)
+'CommutingLifts.LieVertices.Dade.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.surjective {X K : Type} [Fintype X] [Field K] [DecidableEq X]
+  (r : Differential.Retraction (FlagAction.lin (Dade.aug X K))) : Function.Surjective ⇑(Dade.read r)
+'CommutingLifts.LieVertices.Dade.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.injective {X K : Type} [Fintype X] [Field K] [DecidableEq X]
+  (r : Differential.Retraction (FlagAction.lin (Dade.aug X K))) [Nonempty X] : Function.Injective ⇑(Dade.read r)
+'CommutingLifts.LieVertices.Dade.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.actual {X K : Type} [Fintype X] [Field K] [DecidableEq X]
+  (r : Differential.Retraction (FlagAction.lin (Dade.aug X K))) (G : Type) [Group G] [MulAction G X] (g : G)
+  (a : (Dade.direct G K X).H) :
+  (Dade.read r) (((Dade.direct G K X).rep g) a) = ((Dade.onKernel G K X) g) ((Dade.read r) a)
+'CommutingLifts.LieVertices.Dade.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.form_injective {X K : Type} [Fintype X] [Field K] [DecidableEq X]
+  (r : Differential.Retraction (FlagAction.lin (Dade.aug X K).transpose)) [Nonempty X] :
+  Function.Injective ⇑(Dade.form r)
+'CommutingLifts.LieVertices.Dade.form_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.pairing {X K : Type} [Fintype X] [Field K] [DecidableEq X]
+  (r : Differential.Retraction (FlagAction.lin (Dade.aug X K).transpose)) (w : X ⊕ Unit → K)
+  (hw : (FlagAction.lin (Dade.aug X K).transpose) w = 0) (v : ↥(Dade.omega K X)) :
+  ((Dade.form r) (r.π w)) v = ∑ i, w (Sum.inl i) * ↑v i
+'CommutingLifts.LieVertices.Dade.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.form_action {X K : Type} [Fintype X] [Field K] [DecidableEq X]
+  (r : Differential.Retraction (FlagAction.lin (Dade.aug X K).transpose)) (G : Type) [Group G] [MulAction G X] (g : G)
+  (a : (Dade.reverse G K X).H) :
+  (Dade.form r) (((Dade.reverse G K X).rep g) a) = ((Dade.onKernel G K X).dual g) ((Dade.form r) a)
+'CommutingLifts.LieVertices.Dade.form_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.form_bijective {X K : Type} [Fintype X] [Field K] [DecidableEq X]
+  (r : Differential.Retraction (FlagAction.lin (Dade.aug X K).transpose)) [Nonempty X] :
+  Function.Bijective ⇑(Dade.form r)
+'CommutingLifts.LieVertices.Dade.form_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.tensor {G K : Type} [Group G] [Field K] (a b : Dade.Space G K) : Dade.Space G K
+'CommutingLifts.LieVertices.Dade.Space.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.Models.iso {G X K : Type} [Group G] [MulAction G X] [Fintype X] [Field K]
+  [DecidableEq X] {a : Dade.Space G K} {c : Box.System G K X} (h : a.Models c) :
+  Nonempty (a.ρ.asModule ≃ₗ[MonoidAlgebra K G] c.space)
+'CommutingLifts.LieVertices.Dade.Space.Models.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.Models.product {G X K : Type} [Group G] [MulAction G X] [Fintype X] [Field K]
+  [DecidableEq X] {Y : Type} [Fintype Y] [DecidableEq Y] [MulAction G Y] {a b : Dade.Space G K} {c : Box.System G K X}
+  {d : Box.System G K Y} (ha : a.Models c) (hb : b.Models d) {n m : ℤ} (hc : c.At ⊥ n) (hd : d.At ⊥ m) :
+  (a.tensor b).Models (c.prod d)
+'CommutingLifts.LieVertices.Dade.Space.Models.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.Witness.shift {G K : Type} [Group G] [Field K] {a : Dade.Space G K}
+  {s : Subgroup G → ℤ} (h : a.Witness s) (k : ℤ) : a.Witness fun P => s P + k
+'CommutingLifts.LieVertices.Dade.Space.Witness.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.Witness.product {G K : Type} [Group G] [Field K] {a b : Dade.Space G K}
+  {s t : Subgroup G → ℤ} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (gp : IsPGroup p G) (ha : a.Witness s)
+  (hb : b.Witness t) : (a.tensor b).Witness fun P => s P + t P
+'CommutingLifts.LieVertices.Dade.Space.Witness.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.direct_model {X K : Type} [Fintype X] [Field K] [DecidableEq X] (G : Type)
+  [Group G] [MulAction G X] [Nonempty X] : (Dade.positive G K X).Models (Dade.direct G K X)
+'CommutingLifts.LieVertices.Dade.Space.direct_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.reverse_model {X K : Type} [Fintype X] [Field K] [DecidableEq X] (G : Type)
+  [Group G] [MulAction G X] [Nonempty X] : (Dade.negative G K X).Models (Dade.reverse G K X)
+'CommutingLifts.LieVertices.Dade.Space.reverse_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.line {X K : Type} [Fintype X] [Field K] [DecidableEq X] (h : Nat.card X = 1)
+  {w : X → ℤ} {d : Matrix X X K} (hs : Cancellation.Step w d) (hd : d * d = 0) :
+  Module.finrank K (Differential.Homology (FlagAction.lin d)) = 1
+'CommutingLifts.LieVertices.Dade.Space.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Dade.Space.start {G K : Type} [Group G] [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  [Fintype G] (gp : IsPGroup p G) : (Dade.basic G K).Witness fun x => 0
+'CommutingLifts.LieVertices.Dade.Space.start' depends on axioms: [propext, Classical.choice, Quot.sound]

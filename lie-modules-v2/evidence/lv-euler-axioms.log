@@ -1,0 +1,73 @@
+CommutingLifts.LieVertices.Euler.contract {K : Type} [Field K] {A : Type} [AddCommGroup A] [Module K A]
+  [FiniteDimensional K A] {d : Module.End K A} (r : Differential.Retraction d) (f : Module.End K A)
+  (h : d * f + f * d = 0) : (LinearMap.trace K A) f = (LinearMap.trace K (Differential.Homology d)) (r.π ∘ₗ f ∘ₗ r.ι)
+'CommutingLifts.LieVertices.Euler.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.negative {K : Type} [Field K] {X : Type} [Fintype X] [DecidableEq X] {d : Matrix X X K}
+  {w : X → ℤ} (hd : Cancellation.Step w d) (x : X → K) :
+  (FlagAction.lin (Box.sign w K)) ((FlagAction.lin d) x) = -(FlagAction.lin d) ((FlagAction.lin (Box.sign w K)) x)
+'CommutingLifts.LieVertices.Euler.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.on_cycles {K : Type} [Field K] {X : Type} [Fintype X] [DecidableEq X]
+  {d : Matrix X X K} {w : X → ℤ} {n : ℤ} (r : Differential.Retraction (FlagAction.lin d)) (hd : Cancellation.Step w d)
+  (hc : Cancellation.Concentrated w d n) {x : X → K} (hx : (FlagAction.lin d) x = 0) :
+  r.π ((FlagAction.lin (Box.sign w K)) x) = (-1) ^ n • r.π x
+'CommutingLifts.LieVertices.Euler.on_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.split {K : Type} [Field K] {X : Type} [Fintype X] [DecidableEq X] {d : Matrix X X K}
+  {w : X → ℤ} {n : ℤ} (a : Morse.Matching w d n) : { i // a.Critical i } ⊕ { i // a.up i } ⊕ { i // a.up i } ≃ X
+'CommutingLifts.LieVertices.Euler.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.count {K : Type} [Field K] {X : Type} [Fintype X] [DecidableEq X] {d : Matrix X X K}
+  {w : X → ℤ} {n : ℤ} (a : Morse.Matching w d n) (hd : Cancellation.Step w d) (hs : d * d = 0) :
+  ∑ i, (-1) ^ w i = (-1) ^ n * ↑(Module.finrank K (Differential.Homology (FlagAction.lin d)))
+'CommutingLifts.LieVertices.Euler.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.shift_commute {K : Type} [Field K] {X : Type} [Fintype X] [DecidableEq X] {G : Type}
+  [Group G] [MulAction G X] (a : Box.System G K X) (g : G) :
+  FlagAction.lin a.d * ↑(Box.System.rotate g) = ↑(Box.System.rotate g) * FlagAction.lin a.d
+'CommutingLifts.LieVertices.Euler.shift_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.anti {K : Type} [Field K] {X : Type} [Fintype X] [DecidableEq X] {G : Type} [Group G]
+  [MulAction G X] (a : Box.System G K X) (g : G) :
+  FlagAction.lin a.d * Euler.signed a g + Euler.signed a g * FlagAction.lin a.d = 0
+'CommutingLifts.LieVertices.Euler.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.homology {K : Type} [Field K] {X : Type} [Fintype X] [DecidableEq X] {n : ℤ} {G : Type}
+  [Group G] [MulAction G X] (a : Box.System G K X) (hn : Cancellation.Concentrated a.w a.d n) (g : G) :
+  (LinearMap.trace K (X → K)) (Euler.signed a g) = (-1) ^ n * (LinearMap.trace K a.H) (a.rep g)
+'CommutingLifts.LieVertices.Euler.homology' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.fixes {X G : Type} [Group G] [MulAction G X] (g : G) (i : X) :
+  g⁻¹ • i = i ↔ i ∈ MulAction.fixedPoints (↥(Subgroup.zpowers g)) X
+'CommutingLifts.LieVertices.Euler.fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.fixed_trace {K : Type} [Field K] {X : Type} [Fintype X] [DecidableEq X] {G : Type}
+  [Group G] [MulAction G X] (a : Box.System G K X) (g : G) :
+  (LinearMap.trace K (X → K)) (Euler.signed a g) = ∑ i, (-1) ^ a.w ↑i
+'CommutingLifts.LieVertices.Euler.fixed_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.euler_trace {K : Type} [Field K] {X : Type} [Fintype X] [DecidableEq X] {n : ℤ}
+  {G : Type} [Group G] [MulAction G X] (a : Box.System G K X) (hn : Cancellation.Concentrated a.w a.d n) (g : G) :
+  (-1) ^ n * (LinearMap.trace K a.H) (a.rep g) = ∑ i, (-1) ^ a.w ↑i
+'CommutingLifts.LieVertices.Euler.euler_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.character_formula {n : ℕ} (g : Dynkin.Sn n) (hn : 1 ≤ n) :
+  (-1) ^ (-(↑n - 1)) * (Flags.Partition.Path.twist ℚ g * Euler.character g) = Euler.alt (Subgroup.zpowers g)
+'CommutingLifts.LieVertices.Euler.character_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.paired {n p : ℕ} [Fact (Nat.Prime p)] {P : Subgroup (Dynkin.Sn n)} (hp : IsPGroup p ↥P)
+  (x : Dynkin.Letter n) :
+  Euler.alt P =
+    (-1) ^ (-Flags.Partition.degree p P x) * ↑(Module.finrank (ZMod p) (Flags.Partition.localRep (ZMod p) hp).asModule)
+'CommutingLifts.LieVertices.Euler.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.zero_if {n p : ℕ} [Fact (Nat.Prime p)] {P : Subgroup (Dynkin.Sn n)}
+  (hp : IsPGroup p ↥P) (hn : 1 ≤ n) (h : ¬Flags.Partition.Supported P (Dynkin.Letter n) p) : Euler.alt P = 0
+'CommutingLifts.LieVertices.Euler.zero_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.prime_value {n p : ℕ} [Fact (Nat.Prime p)] {P : Subgroup (Dynkin.Sn n)}
+  (hp : IsPGroup p ↥P) (hn : 1 ≤ n) (h : Flags.Partition.Supported P (Dynkin.Letter n) p) (ha : Nat.card ↥P = p) :
+  Euler.alt P = (-1) ^ (-↑(n / p)) * ↑(Counting.localSize p n 1)
+'CommutingLifts.LieVertices.Euler.prime_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.unit {n : ℕ} (hn : 1 ≤ n) : Euler.character 1 = ↑(n - 1).factorial
+'CommutingLifts.LieVertices.Euler.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.coefficient {n p : ℕ} (g : Dynkin.Sn n)
+  (h : Equiv.Perm.cycleType g = Multiset.replicate (n / p) p) (hd : p ∣ n) :
+  (-1) ^ (-(↑n - 1)) * Flags.Partition.Path.twist ℚ g = -(-1) ^ (-↑(n / p))
+'CommutingLifts.LieVertices.Euler.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.support {n p : ℕ} [Fact (Nat.Prime p)] (g : Dynkin.Sn n) (hn : 1 ≤ n) (ne : g ≠ 1) :
+  Flags.Partition.Supported (Subgroup.zpowers g) (Dynkin.Letter n) p ↔ orderOf g = p ∧ ∀ (x : Dynkin.Letter n), g x ≠ x
+'CommutingLifts.LieVertices.Euler.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Euler.formula {n p : ℕ} [Fact (Nat.Prime p)] (g : Dynkin.Sn n) (hn : 1 ≤ n)
+  (hg : IsPGroup p ↥(Subgroup.zpowers g)) :
+  Euler.character g =
+    if g = 1 then ↑(n - 1).factorial
+    else if orderOf g = p ∧ ∀ (x : Dynkin.Letter n), g x ≠ x then -↑(Counting.localSize p n 1) else 0
+'CommutingLifts.LieVertices.Euler.formula' depends on axioms: [propext, Classical.choice, Quot.sound]

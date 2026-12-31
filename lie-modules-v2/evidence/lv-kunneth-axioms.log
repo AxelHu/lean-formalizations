@@ -1,0 +1,92 @@
+CommutingLifts.LieVertices.Box.distribute {X Y K : Type} [Field K] [Fintype X] [Fintype Y] (a : Matrix X X K)
+  (b : Matrix Y Y K) (v : X → K) (u : Y → K) :
+  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) a b).mulVec (Box.pure v u) = Box.pure (a.mulVec v) (b.mulVec u)
+'CommutingLifts.LieVertices.Box.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.product_rule {X Y K : Type} [Field K] [Fintype X] [Fintype Y] [DecidableEq X]
+  [DecidableEq Y] (w : X → ℤ) (d : Matrix X X K) (e : Matrix Y Y K) (v : X → K) (t : Y → K) :
+  (FlagAction.lin (Box.total w d e)) (Box.pure v t) =
+    Box.pure ((FlagAction.lin d) v) t + Box.pure ((FlagAction.lin (Box.sign w K)) v) ((FlagAction.lin e) t)
+'CommutingLifts.LieVertices.Box.product_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.discard_left {X Y K : Type} [Field K] [Fintype X] [Fintype Y] [DecidableEq X]
+  [DecidableEq Y] {d : Matrix X X K} {e : Matrix Y Y K} {w : X → ℤ}
+  (c : Differential.Retraction (FlagAction.lin (Box.total w d e))) (v : X → K) {t : Y → K}
+  (ht : (FlagAction.lin e) t = 0) : c.π (Box.pure ((FlagAction.lin d) v) t) = 0
+'CommutingLifts.LieVertices.Box.discard_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.discard_right {X Y K : Type} [Field K] [Fintype X] [Fintype Y] [DecidableEq X]
+  [DecidableEq Y] {d : Matrix X X K} {e : Matrix Y Y K} {w : X → ℤ}
+  (c : Differential.Retraction (FlagAction.lin (Box.total w d e))) (hd : Cancellation.Step w d) {v : X → K}
+  (hv : (FlagAction.lin d) v = 0) (t : Y → K) : c.π (Box.pure v ((FlagAction.lin e) t)) = 0
+'CommutingLifts.LieVertices.Box.discard_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.pure_class {X Y K : Type} [Field K] [Fintype X] [Fintype Y] [DecidableEq X]
+  [DecidableEq Y] {d : Matrix X X K} {e : Matrix Y Y K} {w : X → ℤ} (a : Differential.Retraction (FlagAction.lin d))
+  (b : Differential.Retraction (FlagAction.lin e)) (c : Differential.Retraction (FlagAction.lin (Box.total w d e)))
+  (hd : Cancellation.Step w d) {v : X → K} {t : Y → K} (hv : (FlagAction.lin d) v = 0) (ht : (FlagAction.lin e) t = 0) :
+  (Box.combine a b c) (a.π v ⊗ₜ[K] b.π t) = c.π (Box.pure v t)
+'CommutingLifts.LieVertices.Box.pure_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.injective {X Y K : Type} [Field K] [Fintype X] [Fintype Y] [DecidableEq X]
+  [DecidableEq Y] {d : Matrix X X K} {e : Matrix Y Y K} {w : X → ℤ} (a : Differential.Retraction (FlagAction.lin d))
+  (b : Differential.Retraction (FlagAction.lin e)) (c : Differential.Retraction (FlagAction.lin (Box.total w d e))) :
+  Function.Injective ⇑(Box.combine a b c)
+'CommutingLifts.LieVertices.Box.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.onto {X Y K : Type} [Field K] [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y]
+  {d : Matrix X X K} {e : Matrix Y Y K} {w : X → ℤ} {u : Y → ℤ} {n m : ℤ}
+  (a : Differential.Retraction (FlagAction.lin d)) (b : Differential.Retraction (FlagAction.lin e))
+  (c : Differential.Retraction (FlagAction.lin (Box.total w d e))) (hd : Cancellation.Step w d)
+  (cd : Cancellation.Concentrated w d n) (he : Cancellation.Step u e) (ce : Cancellation.Concentrated u e m) :
+  Function.Surjective ⇑(Box.combine a b c)
+'CommutingLifts.LieVertices.Box.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.kunneth {X Y K : Type} [Field K] [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y]
+  {d : Matrix X X K} {e : Matrix Y Y K} {w : X → ℤ} {u : Y → ℤ} {n m : ℤ}
+  (a : Differential.Retraction (FlagAction.lin d)) (b : Differential.Retraction (FlagAction.lin e))
+  (c : Differential.Retraction (FlagAction.lin (Box.total w d e))) (hd : Cancellation.Step w d)
+  (cd : Cancellation.Concentrated w d n) (he : Cancellation.Step u e) (ce : Cancellation.Concentrated u e m) :
+  ∃ t,
+    ∀ (v : X → K) (y : Y → K),
+      (FlagAction.lin d) v = 0 → (FlagAction.lin e) y = 0 → t (a.π v ⊗ₜ[K] b.π y) = c.π (Box.pure v y)
+'CommutingLifts.LieVertices.Box.kunneth' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.at_bot {G X K : Type} [Group G] [MulAction G X] [Field K] [Fintype X]
+  (a : Box.System G K X) [DecidableEq X] {n : ℤ} (c : a.At ⊥ n) : Cancellation.Concentrated a.w a.d n
+'CommutingLifts.LieVertices.Box.System.at_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.move {G X K : Type} [Group G] [MulAction G X] [Field K] [Fintype X]
+  (a : Box.System G K X) [DecidableEq X] (r : Differential.Retraction (FlagAction.lin a.d)) (g : G) (v : X → K)
+  (hv : (FlagAction.lin a.d) v = 0) : (a.rep g) (r.π v) = r.π ((Box.System.rotate g) v)
+'CommutingLifts.LieVertices.Box.System.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.mixed {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] (a : Box.System G K X) (b : Box.System G K Y) [DecidableEq X] [DecidableEq Y] [Fintype G]
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G} (gp : IsPGroup p ↥P)
+  (h : ∀ Q ≤ P, ∃ n, a.At Q n ∧ b.At Q n) :
+  Nonempty (Actual.Model K P (a.sum b).space (FlagAction.inner gp ⋯ ⋯).asModule)
+'CommutingLifts.LieVertices.Box.System.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.product_action {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y]
+  [Field K] [Fintype X] [Fintype Y] (a : Box.System G K X) (b : Box.System G K Y) [DecidableEq X] [DecidableEq Y]
+  {n m : ℤ} (ca : a.At ⊥ n) (cb : b.At ⊥ m) :
+  ∃ t, ∀ (g : G) (x : a.H) (y : b.H), ((a.prod b).rep g) (t (x ⊗ₜ[K] y)) = t ((a.rep g) x ⊗ₜ[K] (b.rep g) y)
+'CommutingLifts.LieVertices.Box.System.product_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.line_fixed {G K : Type} [Group G] [Field K] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] (gp : IsPGroup p G) {V : Type} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+  (r : Representation K G V) (h : Module.finrank K V = 1) (g : G) (x : V) : (r g) x = x
+'CommutingLifts.LieVertices.Box.System.line_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.with_line {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] (a : Box.System G K X) (b : Box.System G K Y) [DecidableEq X] [DecidableEq Y] [Fintype G]
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (gp : IsPGroup p G) {n m : ℤ} (ca : a.At ⊥ n) (cb : b.At ⊥ m)
+  (h : Module.finrank K b.H = 1) : Nonempty (a.space ≃ₗ[MonoidAlgebra K G] (a.prod b).space)
+'CommutingLifts.LieVertices.Box.System.with_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.Arrow.pair {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] {a : Box.System G K X} {b : Box.System G K Y} [DecidableEq X] [DecidableEq Y] (f : a.Arrow b)
+  (g : b.Arrow a) (hf : ∀ (v : X → K), g.f (f.f v) = v) : Nonempty (Actual.Retract (MonoidAlgebra K G) b.space a.space)
+'CommutingLifts.LieVertices.Box.System.Arrow.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.summands {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] (a : Box.System G K X) (b : Box.System G K Y) [DecidableEq X] [DecidableEq Y] :
+  Nonempty (Actual.Retract (MonoidAlgebra K G) (a.sum b).space a.space) ∧
+    Nonempty (Actual.Retract (MonoidAlgebra K G) (a.sum b).space b.space)
+'CommutingLifts.LieVertices.Box.System.summands' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Box.System.common {G X Y K : Type} [Group G] [MulAction G X] [MulAction G Y] [Field K]
+  [Fintype X] [Fintype Y] (a : Box.System G K X) (b : Box.System G K Y) [DecidableEq X] [DecidableEq Y] [Fintype G]
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (gp : IsPGroup p G) {U V : Type} [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V]
+  (h : ∀ (Q : Subgroup G), ∃ n, a.At Q n ∧ b.At Q n) (s : Actual.Retract (MonoidAlgebra K G) a.space U)
+  (t : Actual.Retract (MonoidAlgebra K G) b.space V) (hu : Actual.Indecomposable (MonoidAlgebra K G) U)
+  (hv : Actual.Indecomposable (MonoidAlgebra K G) V) (hs : Actual.Vertex K ⊤ U) (ht : Actual.Vertex K ⊤ V) :
+  Nonempty (U ≃ₗ[MonoidAlgebra K G] V)
+'CommutingLifts.LieVertices.Box.System.common' depends on axioms: [propext, Classical.choice, Quot.sound]

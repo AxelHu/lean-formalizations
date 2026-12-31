@@ -1,0 +1,142 @@
+CommutingLifts.LieVertices.CycloQuot.Principal.{u_1} {R : Type u_1} [CommRing R] (a : R) : Type u_1
+'CommutingLifts.LieVertices.CycloQuot.Principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.Residue.{u_1} {R : Type u_1} [CommRing R] (ζ : R) : Type u_1
+'CommutingLifts.LieVertices.CycloQuot.Residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.associated_factor.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} (hζ : IsPrimitiveRoot ζ p) {η : R} (hη : η ∈ primitiveRoots p R) :
+  Associated (1 - ζ) (1 - η)
+'CommutingLifts.LieVertices.CycloQuot.associated_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.product_formula.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} (hζ : IsPrimitiveRoot ζ p) : ∏ η ∈ primitiveRoots p R, (1 - η) = ↑p
+'CommutingLifts.LieVertices.CycloQuot.product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.associated_prime.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} (hζ : IsPrimitiveRoot ζ p) : Associated ((1 - ζ) ^ (p - 1)) ↑p
+'CommutingLifts.LieVertices.CycloQuot.associated_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.factor_nonzero.{u_1} {R : Type u_1} [CommRing R] {p : ℕ} [Fact (Nat.Prime p)]
+  {ζ : R} (hζ : IsPrimitiveRoot ζ p) : 1 - ζ ≠ 0
+'CommutingLifts.LieVertices.CycloQuot.factor_nonzero' depends on axioms: [propext]
+CommutingLifts.LieVertices.CycloQuot.factor_dvd.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} (hζ : IsPrimitiveRoot ζ p) : 1 - ζ ∣ ↑p
+'CommutingLifts.LieVertices.CycloQuot.factor_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.prime_zero.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} (hζ : IsPrimitiveRoot ζ p) : ↑p = 0
+'CommutingLifts.LieVertices.CycloQuot.prime_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.prime_kills.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} (hζ : IsPrimitiveRoot ζ p) (x : CycloQuot.Residue ζ) : p • x = 0
+'CommutingLifts.LieVertices.CycloQuot.prime_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.reduce.{u_1} {R : Type u_1} [CommRing R] (a : R) : R →+* CycloQuot.Principal a
+'CommutingLifts.LieVertices.CycloQuot.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.liftDigit.{u_1} {R : Type u_1} [CommRing R] {a : R} (x : CycloQuot.Principal a) : R
+'CommutingLifts.LieVertices.CycloQuot.liftDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.lift_spec.{u_1} {R : Type u_1} [CommRing R] {a : R} (x : CycloQuot.Principal a) :
+  (CycloQuot.reduce a) (CycloQuot.liftDigit x) = x
+'CommutingLifts.LieVertices.CycloQuot.lift_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.reduce_eq.{u_1} {R : Type u_1} [CommRing R] (a x y : R) :
+  (CycloQuot.reduce a) x = (CycloQuot.reduce a) y ↔ a ∣ x - y
+'CommutingLifts.LieVertices.CycloQuot.reduce_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.same_digit.{u_1} {R : Type u_1} [CommRing R] (a r : R)
+  (x : CycloQuot.Principal a) : (CycloQuot.reduce a) (CycloQuot.liftDigit x + a * r) = x
+'CommutingLifts.LieVertices.CycloQuot.same_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.pair.{u_1} {R : Type u_1} [CommRing R] (a b : R)
+  (x : CycloQuot.Principal a × CycloQuot.Principal b) : CycloQuot.Principal (a * b)
+'CommutingLifts.LieVertices.CycloQuot.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.pair_surjective.{u_1} {R : Type u_1} [CommRing R] (a b : R) :
+  Function.Surjective (CycloQuot.pair a b)
+'CommutingLifts.LieVertices.CycloQuot.pair_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.pair_injective.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {a : R} (ha : a ≠ 0)
+  (b : R) : Function.Injective (CycloQuot.pair a b)
+'CommutingLifts.LieVertices.CycloQuot.pair_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.pairEquiv.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {a : R} (ha : a ≠ 0)
+  (b : R) : CycloQuot.Principal a × CycloQuot.Principal b ≃ CycloQuot.Principal (a * b)
+'CommutingLifts.LieVertices.CycloQuot.pairEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.card_power.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {a : R} (ha : a ≠ 0)
+  (m : ℕ) : Nat.card (CycloQuot.Principal (a ^ m)) = Nat.card (CycloQuot.Principal a) ^ m
+'CommutingLifts.LieVertices.CycloQuot.card_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.coords.{u_2} (R : Type u_2) [CommRing R] [Module.Free ℤ R] [Module.Finite ℤ R] :
+  R ≃ₗ[ℤ] Fin (Module.finrank ℤ R) → ℤ
+'CommutingLifts.LieVertices.CycloQuot.coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.modCoords.{u_1} {R : Type u_1} [CommRing R] [Module.Free ℤ R] [Module.Finite ℤ R]
+  (p : ℕ) (x : R) : Fin (Module.finrank ℤ R) → ZMod p
+'CommutingLifts.LieVertices.CycloQuot.modCoords' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.coords_multiple.{u_1} {R : Type u_1} [CommRing R] [Module.Free ℤ R]
+  [Module.Finite ℤ R] (p : ℕ) (x : R) : (CycloQuot.coords R) (↑p * x) = ↑p • (CycloQuot.coords R) x
+'CommutingLifts.LieVertices.CycloQuot.coords_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.coords_eq.{u_1} {R : Type u_1} [CommRing R] [Module.Free ℤ R] [Module.Finite ℤ R]
+  (p : ℕ) (x y : R) :
+  CycloQuot.modCoords p x = CycloQuot.modCoords p y ↔ (CycloQuot.reduce ↑p) x = (CycloQuot.reduce ↑p) y
+'CommutingLifts.LieVertices.CycloQuot.coords_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.coords_surjective.{u_1} {R : Type u_1} [CommRing R] [Module.Free ℤ R]
+  [Module.Finite ℤ R] (p : ℕ) : Function.Surjective (CycloQuot.modCoords p)
+'CommutingLifts.LieVertices.CycloQuot.coords_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.latticeEquiv.{u_1} {R : Type u_1} [CommRing R] [Module.Free ℤ R]
+  [Module.Finite ℤ R] (p : ℕ) : CycloQuot.Principal ↑p ≃ (Fin (Module.finrank ℤ R) → ZMod p)
+'CommutingLifts.LieVertices.CycloQuot.latticeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.lattice_card.{u_2} (R : Type u_2) [CommRing R] [Module.Free ℤ R]
+  [Module.Finite ℤ R] (p : ℕ) : Nat.card (CycloQuot.Principal ↑p) = p ^ Module.finrank ℤ R
+'CommutingLifts.LieVertices.CycloQuot.lattice_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.cardinal_relation.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} [Module.Free ℤ R] [Module.Finite ℤ R] (hζ : IsPrimitiveRoot ζ p) :
+  Nat.card (CycloQuot.Residue ζ) ^ (p - 1) = p ^ Module.finrank ℤ R
+'CommutingLifts.LieVertices.CycloQuot.cardinal_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.residue_finite.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} [Module.Free ℤ R] [Module.Finite ℤ R] (hζ : IsPrimitiveRoot ζ p) :
+  Finite (CycloQuot.Residue ζ)
+'CommutingLifts.LieVertices.CycloQuot.residue_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.residueModule.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} (hζ : IsPrimitiveRoot ζ p) : Module (ZMod p) (CycloQuot.Residue ζ)
+'CommutingLifts.LieVertices.CycloQuot.residueModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.dimension.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} [Module.Free ℤ R] [Module.Finite ℤ R] (hζ : IsPrimitiveRoot ζ p) :
+  have x := CycloQuot.residueModule hζ;
+  Module.finrank (ZMod p) (CycloQuot.Residue ζ) * (p - 1) = Module.finrank ℤ R
+'CommutingLifts.LieVertices.CycloQuot.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.rank_dvd.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} [Module.Free ℤ R] [Module.Finite ℤ R] (hζ : IsPrimitiveRoot ζ p) :
+  p - 1 ∣ Module.finrank ℤ R
+'CommutingLifts.LieVertices.CycloQuot.rank_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.residue_rank.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} [Module.Free ℤ R] [Module.Finite ℤ R] (hζ : IsPrimitiveRoot ζ p) :
+  have x := CycloQuot.residueModule hζ;
+  Module.finrank (ZMod p) (CycloQuot.Residue ζ) = Module.finrank ℤ R / (p - 1)
+'CommutingLifts.LieVertices.CycloQuot.residue_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.residueEquiv.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} [Module.Free ℤ R] [Module.Finite ℤ R] (hζ : IsPrimitiveRoot ζ p) :
+  CycloQuot.Residue ζ ≃ₗ[ℤ] Fin (Module.finrank ℤ R / (p - 1)) → ZMod p
+'CommutingLifts.LieVertices.CycloQuot.residueEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.elementary.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : ℕ}
+  [Fact (Nat.Prime p)] {ζ : R} [Module.Free ℤ R] [Module.Finite ℤ R] (hζ : IsPrimitiveRoot ζ p) {n : ℕ}
+  (hn : Module.finrank ℤ R = n) :
+  Associated ((1 - ζ) ^ (p - 1)) ↑p ∧
+    (∀ (x : CycloQuot.Residue ζ), p • x = 0) ∧
+      p - 1 ∣ n ∧ Nonempty (CycloQuot.Residue ζ ≃ₗ[ℤ] Fin (n / (p - 1)) → ZMod p)
+'CommutingLifts.LieVertices.CycloQuot.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.integer_rank.{u_1} (m : ℕ) [NeZero m] (K : Type u_1) [Field K] [NumberField K]
+  [IsCyclotomicExtension {m} ℚ K] : Module.finrank ℤ (NumberField.RingOfIntegers K) = m.totient
+'CommutingLifts.LieVertices.CycloQuot.integer_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.integralZeta.{u_1} (m : ℕ) [NeZero m] (K : Type u_1) [Field K] [NumberField K]
+  [IsCyclotomicExtension {m} ℚ K] : NumberField.RingOfIntegers K
+'CommutingLifts.LieVertices.CycloQuot.integralZeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.integralZeta_spec.{u_1} (m : ℕ) [NeZero m] (K : Type u_1) [Field K] [NumberField K]
+  [IsCyclotomicExtension {m} ℚ K] : IsPrimitiveRoot (CycloQuot.integralZeta m K) m
+'CommutingLifts.LieVertices.CycloQuot.integralZeta_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.divisor_root.{u_1} (m : ℕ) [NeZero m] (K : Type u_1) [Field K] [NumberField K]
+  [IsCyclotomicExtension {m} ℚ K] {p : ℕ} (hd : p ∣ m) : IsPrimitiveRoot (CycloQuot.integralZeta m K ^ (m / p)) p
+'CommutingLifts.LieVertices.CycloQuot.divisor_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.exists_root.{u_1} (m : ℕ) [NeZero m] (K : Type u_1) [Field K] [NumberField K]
+  [IsCyclotomicExtension {m} ℚ K] {p : ℕ} (hd : p ∣ m) : ∃ ζ, IsPrimitiveRoot ζ p
+'CommutingLifts.LieVertices.CycloQuot.exists_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.totient_dvd (m : ℕ) {p : ℕ} [Fact (Nat.Prime p)] (hd : p ∣ m) : p - 1 ∣ m.totient
+'CommutingLifts.LieVertices.CycloQuot.totient_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.integerEquiv.{u_1} (m : ℕ) [NeZero m] (K : Type u_1) [Field K] [NumberField K]
+  [IsCyclotomicExtension {m} ℚ K] {p : ℕ} [Fact (Nat.Prime p)] {ζ : NumberField.RingOfIntegers K}
+  (hζ : IsPrimitiveRoot ζ p) : CycloQuot.Residue ζ ≃ₗ[ℤ] Fin (m.totient / (p - 1)) → ZMod p
+'CommutingLifts.LieVertices.CycloQuot.integerEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.CycloQuot.cyclotomic_factors.{u_1} (m : ℕ) [NeZero m] (K : Type u_1) [Field K]
+  [NumberField K] [IsCyclotomicExtension {m} ℚ K] {p : ℕ} [Fact (Nat.Prime p)] (hd : p ∣ m) :
+  p - 1 ∣ m.totient ∧
+    ∃ ζ,
+      IsPrimitiveRoot ζ p ∧
+        Associated ((1 - ζ) ^ (p - 1)) ↑p ∧
+          (∀ (x : CycloQuot.Residue ζ), p • x = 0) ∧
+            Nonempty (CycloQuot.Residue ζ ≃ₗ[ℤ] Fin (m.totient / (p - 1)) → ZMod p)
+'CommutingLifts.LieVertices.CycloQuot.cyclotomic_factors' depends on axioms: [propext, Classical.choice, Quot.sound]

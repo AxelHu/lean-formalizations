@@ -1,0 +1,45 @@
+CommutingLifts.LieVertices.Flags.Partition.Path.transport {X : Type} [LinearOrder X] [Fintype X] [Nonempty X] (K : Type)
+  [Field K] (g : Equiv.Perm X) (e f : X → X) (h : ∀ (i : X), e (g i) = g (f i)) (x : Flags.Full (Setoid X)) :
+  Flags.Partition.Path.weight K e (g • x) = Flags.Partition.Path.twist K g * Flags.Partition.Path.weight K f x
+'CommutingLifts.LieVertices.Flags.Partition.Path.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.equivariant {X : Type} [LinearOrder X] [Fintype X] [Nonempty X]
+  (K : Type) [Field K] (g : Equiv.Perm X) (e f : X → X) (h : ∀ (i : X), e (g i) = g (f i))
+  (v : Flags.Partition.Path.Coh X K) :
+  (Flags.Partition.Path.evaluate K e) (((Flags.Partition.Path.Rho X K) g) v) =
+    Flags.Partition.Path.twist K g * (Flags.Partition.Path.evaluate K f) v
+'CommutingLifts.LieVertices.Flags.Partition.Path.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.canonical {X : Type} [LinearOrder X] [Fintype X] [Nonempty X] (i : X) :
+  Flags.Partition.Path.line (Flags.Partition.Path.collapse i) = i
+'CommutingLifts.LieVertices.Flags.Partition.Path.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.value {X : Type} [LinearOrder X] [Fintype X] [Nonempty X] (K : Type)
+  [Field K] (e : X → X) :
+  (Flags.Partition.Path.evaluate K e) (Flags.Partition.Path.standard X K) =
+    (Flags.Partition.Path.table K e (Flags.Partition.Path.stair X)).det
+'CommutingLifts.LieVertices.Flags.Partition.Path.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.prev_map {X : Type} [LinearOrder X] (g : Equiv.Perm X) (l : List X)
+  (i : X) : Flags.Partition.Path.prev (List.map (⇑g) l) (g i) = g (Flags.Partition.Path.prev l i)
+'CommutingLifts.LieVertices.Flags.Partition.Path.prev_map' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.complete {X : Type} [LinearOrder X] (K : Type) [Field K] [Fintype X]
+  [Nonempty X] (w : List X) (h : ∀ (i : X), i ∈ w) :
+  (Flags.Partition.Path.evaluate K (Flags.Partition.Path.prev w)) (Flags.Partition.Path.standard X K) =
+    Flags.Partition.Path.score K w
+'CommutingLifts.LieVertices.Flags.Partition.Path.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.push_right {X : Type} [LinearOrder X] (K : Type) [Field K] [Fintype X]
+  (x : X) (l : List X) (h : ∀ a ∈ l, a < x) (hl : l ≠ []) :
+  Flags.Partition.Path.score K (l ++ [x]) = Flags.Partition.Path.score K l
+'CommutingLifts.LieVertices.Flags.Partition.Path.push_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.push_left {X : Type} [LinearOrder X] (K : Type) [Field K] [Fintype X]
+  (x b : X) (l : List X) (hx : x ∉ b :: l) (hb : b < x) :
+  Flags.Partition.Path.score K (x :: b :: l) = -Flags.Partition.Path.score K (b :: l)
+'CommutingLifts.LieVertices.Flags.Partition.Path.push_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.inside {X : Type} [LinearOrder X] (K : Type) [Field K] [Fintype X]
+  (x y : X) (l r : List X) (hl : l ≠ []) (h : ∀ a ∈ l, a < x) (hy : y < x) (hm : y ∉ l) :
+  Flags.Partition.Path.score K (l ++ x :: y :: r) = 0
+'CommutingLifts.LieVertices.Flags.Partition.Path.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.singleton {X : Type} [LinearOrder X] (K : Type) [Field K] [Fintype X]
+  (a : X) (ha : ∀ (b : X), a ≤ b) : Flags.Partition.Path.score K [a] = 1
+'CommutingLifts.LieVertices.Flags.Partition.Path.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Path.at_score {X : Type} [LinearOrder X] (K : Type) [Field K] [Fintype X]
+  (v w : List X) (hne : v ≠ []) (hs : List.Pairwise (fun x1 x2 => x1 < x2) v) (hm : ∃ a ∈ v, ∀ (b : X), a ≤ b)
+  (hw : w.Perm v) : (Word.atWord w) (Word.comb K v) = Flags.Partition.Path.score K w
+'CommutingLifts.LieVertices.Flags.Partition.Path.at_score' depends on axioms: [propext, Classical.choice, Quot.sound]

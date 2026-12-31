@@ -1,0 +1,1391 @@
+CommutingLifts.LieVertices.AffineRegular.changeWalk {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {E Y x : P} {a : List P} {D : P} (hs : Relative.Walk E Y x a) (ha : Relative.finish x a ⊓ D = ⊥) :
+  Relative.Walk E D x a
+'CommutingLifts.LieVertices.AffineRegular.changeWalk' does not depend on any axioms
+CommutingLifts.LieVertices.AffineRegular.forget {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E Y : P}
+  [Fintype P] {A : Type} [AddCommGroup A] {f : List P → A} (hy : Relative.Geometry.dim Y = 1)
+  (hf : Relative.Cycle E Y f) : Relative.ShortCycle E ⊥ f
+'CommutingLifts.LieVertices.AffineRegular.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.avoid {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E Y : P}
+  [Fintype P] {A : Type} [AddCommGroup A] {f : List P → A} (hy : Relative.Geometry.dim Y = 1)
+  (hf : Relative.ShortCycle E ⊥ f) (h : ∀ (a : List P), f a ≠ 0 → ¬Y ≤ Relative.finish ⊥ a) : Relative.Cycle E Y f
+'CommutingLifts.LieVertices.AffineRegular.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Row {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] (E H Y : P) :
+  Type
+'CommutingLifts.LieVertices.AffineRegular.Row' does not depend on any axioms
+CommutingLifts.LieVertices.AffineRegular.next {P : Type} [Lattice P] (H Y x : P) : P
+'CommutingLifts.LieVertices.AffineRegular.next' does not depend on any axioms
+CommutingLifts.LieVertices.AffineRegular.next_atom {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  (h : Relative.Cut E H) (hy : Relative.Point E H Y) (r : AffineRegular.Row E H Y) :
+  Relative.Geometry.dim (AffineRegular.next H Y ↑r) = 1
+'CommutingLifts.LieVertices.AffineRegular.next_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.next_iff {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {E H Y x u : P} (h : Relative.Cut E H) (hy : Relative.Point E H Y) (hx : Relative.Point E H x) (ha : u ≤ H) :
+  AffineRegular.next H Y x ≤ u ↔ Y ≤ x ⊔ u
+'CommutingLifts.LieVertices.AffineRegular.next_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.finish_raise {P : Type} [Lattice P] [OrderBot P] (x : P) (s : List P) :
+  Relative.finish ⊥ (x :: Relative.raiseBy x s) = x ⊔ Relative.finish ⊥ s
+'CommutingLifts.LieVertices.AffineRegular.finish_raise' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.row_cycle {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  [Fintype P] {A : Type} [AddCommGroup A] {f : List P → A} (h : Relative.Cut E H) (hy : Relative.Point E H Y)
+  (hf : Relative.Cycle E Y f) (r : AffineRegular.Row E H Y) :
+  Relative.Cycle H (AffineRegular.next H Y ↑r) (Relative.shortRead E H f ↑r)
+'CommutingLifts.LieVertices.AffineRegular.row_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.row {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  [Fintype P] (R : Type) [CommRing R] (h : Relative.Cut E H) (hy : Relative.Point E H Y) (r : AffineRegular.Row E H Y) :
+  ↥(Relative.St R E Y) →ₗ[R] ↥(Relative.St R H (AffineRegular.next H Y ↑r))
+'CommutingLifts.LieVertices.AffineRegular.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.row_at {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  {a : List P} [Fintype P] (R : Type) [CommRing R] (h : Relative.Cut E H) (hy : Relative.Point E H Y)
+  (r : AffineRegular.Row E H Y) (f : ↥(Relative.St R E Y)) (ha : Relative.Inside H a) :
+  ↑((AffineRegular.row R h hy r) f) a = ↑f (↑r :: Relative.raiseBy (↑r) a)
+'CommutingLifts.LieVertices.AffineRegular.row_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.through {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H x : P}
+  {a b : List P} [Fintype P] {A : Type} [AddCommGroup A] {f : List P → A} (D : P → Prop) (h : Relative.Cut E H)
+  (hf : Relative.ShortCycle E ⊥ f)
+  (hf' :
+    ∀ ⦃l : P⦄ ⦃s : List P⦄,
+      Relative.Point E H l →
+        Relative.Inside H s → f (l :: Relative.raiseBy l s) ≠ 0 → ¬D (Relative.finish ⊥ (l :: Relative.raiseBy l s)))
+  (ha : Relative.Inside H a) (hx : ¬x ≤ H) (hy : D (Relative.finish x b)) : f (a ++ x :: b) = 0
+'CommutingLifts.LieVertices.AffineRegular.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.affine_of_front {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {E H Y : P} [Fintype P] {A : Type} [AddCommGroup A] {f : List P → A} (h : Relative.Cut E H)
+  (hy : Relative.Point E H Y) (hf : Relative.ShortCycle E ⊥ f)
+  (hf' :
+    ∀ ⦃l : P⦄ ⦃s : List P⦄,
+      Relative.Point E H l →
+        Relative.Inside H s → f (l :: Relative.raiseBy l s) ≠ 0 → ¬Y ≤ Relative.finish ⊥ (l :: Relative.raiseBy l s)) :
+  Relative.Cycle E Y f
+'CommutingLifts.LieVertices.AffineRegular.affine_of_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.front_zero {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {E H Y : P} [Fintype P] {A : Type} [AddCommGroup A] {f : List P → A} (hy : Relative.Point E H Y)
+  (hf : Relative.Cycle E Y f) (ha : List P) : f (Y :: ha) = 0
+'CommutingLifts.LieVertices.AffineRegular.front_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.row_ext {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  [Fintype P] (R : Type) [CommRing R] (h : Relative.Cut E H) (hy : Relative.Point E H Y)
+  (hd : 0 < Relative.Geometry.dim H) {u : ↥(Relative.St R E Y)}
+  (hz : ∀ (r : AffineRegular.Row E H Y), (AffineRegular.row R h hy r) u = 0) : u = 0
+'CommutingLifts.LieVertices.AffineRegular.row_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.row_surj {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  [Fintype P] (R : Type) [CommRing R] (h : Relative.Cut E H) (hy : Relative.Point E H Y)
+  (w : (r : AffineRegular.Row E H Y) → ↥(Relative.St R H (AffineRegular.next H Y ↑r))) :
+  ∃ u, ∀ (r : AffineRegular.Row E H Y), (AffineRegular.row R h hy r) u = w r
+'CommutingLifts.LieVertices.AffineRegular.row_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.rows {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  [Fintype P] (R : Type) [CommRing R] (h : Relative.Cut E H) (hy : Relative.Point E H Y)
+  (hd : 0 < Relative.Geometry.dim H) :
+  ↥(Relative.St R E Y) ≃ₗ[R] (r : AffineRegular.Row E H Y) → ↥(Relative.St R H (AffineRegular.next H Y ↑r))
+'CommutingLifts.LieVertices.AffineRegular.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.B {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] [Fintype P]
+  (R : Type) [CommRing R] (H : P) : Submodule R (List P → R)
+'CommutingLifts.LieVertices.AffineRegular.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Col {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] (H z : P) : Type
+'CommutingLifts.LieVertices.AffineRegular.Col' does not depend on any axioms
+CommutingLifts.LieVertices.AffineRegular.last_at {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H : P}
+  [Fintype P] {A : Type} [AddCommGroup A] {f : List P → A} (hf : Relative.Interior H ⊥ f) (a : List P) :
+  Relative.Translations.lastFace f a = f (a ++ [H])
+'CommutingLifts.LieVertices.AffineRegular.last_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.rear {P : Type} [Lattice P] {A : Type} [AddCommGroup A] (u : P)
+  (f : List P → A) (a : List P) : A
+'CommutingLifts.LieVertices.AffineRegular.rear' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.rear_interior {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {H u : P} [Fintype P] {A : Type} [AddCommGroup A] {f : List P → A} (h : Relative.Cut H u)
+  (hf : Relative.ShortCycle H ⊥ f) : Relative.Interior u ⊥ (AffineRegular.rear u f)
+'CommutingLifts.LieVertices.AffineRegular.rear_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.col {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H z : P}
+  [Fintype P] (R : Type) [CommRing R] (c : AffineRegular.Col H z) : ↥(AffineRegular.B R H) →ₗ[R] ↥(AffineRegular.B R ↑c)
+'CommutingLifts.LieVertices.AffineRegular.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.col_at {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H z : P}
+  {a : List P} [Fintype P] (R : Type) [CommRing R] (c : AffineRegular.Col H z) (b : ↥(AffineRegular.B R H))
+  (ha : Relative.Inside (↑c) a) : ↑((AffineRegular.col R c) b) a = ↑b (a ++ [H])
+'CommutingLifts.LieVertices.AffineRegular.col_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.step_atom {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {H x z u : P} (hz : Relative.Geometry.dim z = 1) (hx : Relative.Step H ⊥ u x) (hu : ¬z ≤ u) (he : z ≤ x) : z ⊔ u = x
+'CommutingLifts.LieVertices.AffineRegular.step_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.seek {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H z : P}
+  {a b : List P} [Fintype P] {A : Type} [AddCommGroup A] {f : List P → A} (hz : Relative.Geometry.dim z = 1)
+  (hf : Relative.ShortCycle H ⊥ f) (hw : ∀ (s : List P), ¬z ≤ Relative.finish ⊥ s → f s = 0)
+  (ha : ¬z ≤ Relative.finish ⊥ a) : f (a ++ b) = 0
+'CommutingLifts.LieVertices.AffineRegular.seek' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.col_ext {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H z : P}
+  [Fintype P] (R : Type) [CommRing R] (hz : Relative.Geometry.dim z = 1) (he : z ≤ H) {v : ↥(AffineRegular.B R H)}
+  (hw : ∀ (c : AffineRegular.Col H z), (AffineRegular.col R c) v = 0) : v = 0
+'CommutingLifts.LieVertices.AffineRegular.col_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.last_cut {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H u : P}
+  {a : List P} (h : Relative.Cut H u) (hs : Relative.Short H ⊥ a) (ha : Relative.Inside u a) : Relative.finish ⊥ a = u
+'CommutingLifts.LieVertices.AffineRegular.last_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.suspension {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H z : P}
+  [Fintype P] (R : Type) [CommRing R] (hz : Relative.Geometry.dim z = 1) (he : z ≤ H) (c : AffineRegular.Col H z)
+  (v : ↥(AffineRegular.B R ↑c)) :
+  ∃ w, (AffineRegular.col R c) w = v ∧ ∀ (d : AffineRegular.Col H z), d ≠ c → (AffineRegular.col R d) w = 0
+'CommutingLifts.LieVertices.AffineRegular.suspension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.col_surj {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H z : P}
+  [Fintype P] (R : Type) [CommRing R] (hz : Relative.Geometry.dim z = 1) (he : z ≤ H)
+  (v : (c : AffineRegular.Col H z) → ↥(AffineRegular.B R ↑c)) :
+  ∃ w, ∀ (c : AffineRegular.Col H z), (AffineRegular.col R c) w = v c
+'CommutingLifts.LieVertices.AffineRegular.col_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.cols {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H z : P}
+  [Fintype P] (R : Type) [CommRing R] (hz : Relative.Geometry.dim z = 1) (he : z ≤ H) :
+  ↥(AffineRegular.B R H) ≃ₗ[R] (c : AffineRegular.Col H z) → ↥(AffineRegular.B R ↑c)
+'CommutingLifts.LieVertices.AffineRegular.cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Pair {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] (E H Y : P) :
+  Type
+'CommutingLifts.LieVertices.AffineRegular.Pair' does not depend on any axioms
+CommutingLifts.LieVertices.AffineRegular.Hom {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] [Fintype P]
+  (R : Type) [CommRing R] (E H Y : P) : Type
+'CommutingLifts.LieVertices.AffineRegular.Hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Block {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  [Fintype P] (R : Type) [CommRing R] (i : AffineRegular.Pair E H Y) : Type
+'CommutingLifts.LieVertices.AffineRegular.Block' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.insertCol {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H z : P}
+  [Fintype P] (R : Type) [CommRing R] (hz : Relative.Geometry.dim z = 1) (he : z ≤ H) (c : AffineRegular.Col H z) :
+  ↥(AffineRegular.B R ↑c) →ₗ[R] ↥(AffineRegular.B R H)
+'CommutingLifts.LieVertices.AffineRegular.insertCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.col_insert {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H z : P}
+  [Fintype P] (R : Type) [CommRing R] (hz : Relative.Geometry.dim z = 1) (he : z ≤ H) (c : AffineRegular.Col H z)
+  (w : ↥(AffineRegular.B R ↑c)) : (AffineRegular.col R c) ((AffineRegular.insertCol R hz he c) w) = w
+'CommutingLifts.LieVertices.AffineRegular.col_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.col_insert_ne {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {H z : P} [Fintype P] (R : Type) [CommRing R] (hz : Relative.Geometry.dim z = 1) (he : z ≤ H)
+  (c d : AffineRegular.Col H z) (hd : d ≠ c) (w : ↥(AffineRegular.B R ↑c)) :
+  (AffineRegular.col R d) ((AffineRegular.insertCol R hz he c) w) = 0
+'CommutingLifts.LieVertices.AffineRegular.col_insert_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.sum_insert {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H z : P}
+  [Fintype P] (R : Type) [CommRing R] (hz : Relative.Geometry.dim z = 1) (he : z ≤ H) (w : ↥(AffineRegular.B R H)) :
+  ∑ c, (AffineRegular.insertCol R hz he c) ((AffineRegular.col R c) w) = w
+'CommutingLifts.LieVertices.AffineRegular.sum_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.block {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  [Fintype P] (R : Type) [CommRing R] (h : Relative.Cut E H) (hy : Relative.Point E H Y)
+  (i : AffineRegular.Pair E H Y) : AffineRegular.Hom R E H Y →ₗ[R] AffineRegular.Block R i
+'CommutingLifts.LieVertices.AffineRegular.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.paste {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  [Fintype P] (R : Type) [CommRing R] (h : Relative.Cut E H) (hy : Relative.Point E H Y)
+  (hd : 0 < Relative.Geometry.dim H) (S : (i : AffineRegular.Pair E H Y) → AffineRegular.Block R i) :
+  AffineRegular.Hom R E H Y
+'CommutingLifts.LieVertices.AffineRegular.paste' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.row_paste {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  [Fintype P] (R : Type) [CommRing R] (h : Relative.Cut E H) (hy : Relative.Point E H Y)
+  (hd : 0 < Relative.Geometry.dim H) (S : (i : AffineRegular.Pair E H Y) → AffineRegular.Block R i)
+  (r : AffineRegular.Row E H Y) (w : ↥(AffineRegular.B R H)) :
+  (AffineRegular.row R h hy r) ((AffineRegular.paste R h hy hd S) w) = ∑ c, (S ⟨r, c⟩) ((AffineRegular.col R c) w)
+'CommutingLifts.LieVertices.AffineRegular.row_paste' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.blocks {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  [Fintype P] (R : Type) [CommRing R] (h : Relative.Cut E H) (hy : Relative.Point E H Y)
+  (hd : 0 < Relative.Geometry.dim H) :
+  AffineRegular.Hom R E H Y ≃ₗ[R] (i : AffineRegular.Pair E H Y) → AffineRegular.Block R i
+'CommutingLifts.LieVertices.AffineRegular.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move (P : Type) [Lattice P] [OrderBot P] [Relative.Geometry P] : Type
+'CommutingLifts.LieVertices.AffineRegular.Move' depends on axioms: [Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.inv {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  (m : AffineRegular.Move P) : AffineRegular.Move P
+'CommutingLifts.LieVertices.AffineRegular.Move.inv' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.walk {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E Y : P}
+  (m : AffineRegular.Move P) {E' Y' : P} (hE : m.e E = E') (hY : m.e Y = Y') (x : P) (a : List P) :
+  Relative.Walk E' Y' (m.e x) (List.map (⇑m.e) a) ↔ Relative.Walk E Y x a
+'CommutingLifts.LieVertices.AffineRegular.Move.walk' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.chamber {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {E Y : P} (m : AffineRegular.Move P) {E' Y' : P} (hE : m.e E = E') (hY : m.e Y = Y') (a : List P) :
+  Relative.Chamber E' Y' (List.map (⇑m.e) a) ↔ Relative.Chamber E Y a
+'CommutingLifts.LieVertices.AffineRegular.Move.chamber' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.inside {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H : P}
+  (m : AffineRegular.Move P) {H' : P} (hH : m.e H = H') (a : List P) :
+  Relative.Inside H' (List.map (⇑m.e) a) ↔ Relative.Inside H a
+'CommutingLifts.LieVertices.AffineRegular.Move.inside' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.cycle {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E Y : P}
+  [Fintype P] {A : Type} [AddCommGroup A] {f : List P → A} (m : AffineRegular.Move P) {E' Y' : P} (hE : m.e E = E')
+  (hY : m.e Y = Y') (hf : Relative.Cycle E' Y' f) : Relative.Cycle E Y fun a => f (List.map (⇑m.e) a)
+'CommutingLifts.LieVertices.AffineRegular.Move.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.interior {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H : P}
+  [Fintype P] {A : Type} [AddCommGroup A] {f : List P → A} (m : AffineRegular.Move P) {H' : P} (hH : m.e H = H')
+  (hf : Relative.Interior H' ⊥ f) : Relative.Interior H ⊥ fun a => f (List.map (⇑m.e) a)
+'CommutingLifts.LieVertices.AffineRegular.Move.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.pull {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E Y : P}
+  [Fintype P] (m : AffineRegular.Move P) {E' Y' : P} (R : Type) [CommRing R] (hE : m.e E = E') (hY : m.e Y = Y') :
+  ↥(Relative.St R E' Y') ≃ₗ[R] ↥(Relative.St R E Y)
+'CommutingLifts.LieVertices.AffineRegular.Move.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.readB {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H : P}
+  [Fintype P] (m : AffineRegular.Move P) {H' : P} (R : Type) [CommRing R] (hH : m.e H = H') :
+  ↥(AffineRegular.B R H') ≃ₗ[R] ↥(AffineRegular.B R H)
+'CommutingLifts.LieVertices.AffineRegular.Move.readB' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.transport {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {E H Y : P} [Fintype P] (m : AffineRegular.Move P) {E' H' Y' : P} (R : Type) [CommRing R] (hE : m.e E = E')
+  (hH : m.e H = H') (hY : m.e Y = Y') : AffineRegular.Hom R E' H' Y' ≃ₗ[R] AffineRegular.Hom R E H Y
+'CommutingLifts.LieVertices.AffineRegular.Move.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.map_next {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {H Y x y : P} (m : AffineRegular.Move P) {H' Y' : P} (hH : m.e H = H') (hY : m.e Y = Y') (hx : m.e x = y) :
+  m.e (AffineRegular.next H Y x) = AffineRegular.next H' Y' y
+'CommutingLifts.LieVertices.AffineRegular.Move.map_next' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.raise {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {x y : P}
+  (m : AffineRegular.Move P) (hx : m.e x = y) (a : List P) :
+  List.map (⇑m.e) (Relative.raiseBy x a) = Relative.raiseBy y (List.map (⇑m.e) a)
+'CommutingLifts.LieVertices.AffineRegular.Move.raise' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.row_pull {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {E H Y : P} [Fintype P] (m : AffineRegular.Move P) (R : Type) [CommRing R] {E' H' Y' : P} (hE : m.e E = E')
+  (hH : m.e H = H') (hY : m.e Y = Y') (h : Relative.Cut E H) (hy : Relative.Point E H Y) (h' : Relative.Cut E' H')
+  (hy' : Relative.Point E' H' Y') (r : AffineRegular.Row E H Y) (r' : AffineRegular.Row E' H' Y') (hr : m.e ↑r = ↑r')
+  (f : ↥(Relative.St R E' Y')) :
+  (AffineRegular.row R h hy r) ((m.pull R hE hY) f) = (m.pull R hH ⋯) ((AffineRegular.row R h' hy' r') f)
+'CommutingLifts.LieVertices.AffineRegular.Move.row_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.col_pull {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {H z : P} [Fintype P] (m : AffineRegular.Move P) (R : Type) [CommRing R] {H' z' : P} (hH : m.e H = H')
+  (c : AffineRegular.Col H z) (d : AffineRegular.Col H' z') (hc : m.e ↑c = ↑d) (v : ↥(AffineRegular.B R H')) :
+  (AffineRegular.col R c) ((m.readB R hH) v) = (m.readB R hc) ((AffineRegular.col R d) v)
+'CommutingLifts.LieVertices.AffineRegular.Move.col_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.column {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H z : P}
+  (m : AffineRegular.Move P) {H' z' : P} (hH : m.e H = H') (hz : m.e z = z') (c : AffineRegular.Col H z) :
+  Relative.Cut H' (m.e ↑c) ∧ ¬z' ≤ m.e ↑c
+'CommutingLifts.LieVertices.AffineRegular.Move.column' depends on axioms: [Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.insert_pull {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {H z : P} [Fintype P] (m : AffineRegular.Move P) (R : Type) [CommRing R] {H' z' : P} (hH : m.e H = H')
+  (hz : m.e z = z') (ha : Relative.Geometry.dim z = 1) (he : z ≤ H) (ha' : Relative.Geometry.dim z' = 1) (he' : z' ≤ H')
+  (c : AffineRegular.Col H z) (d : AffineRegular.Col H' z') (hc : m.e ↑c = ↑d) (v : ↥(AffineRegular.B R ↑d)) :
+  (m.readB R hH) ((AffineRegular.insertCol R ha' he' d) v) = (AffineRegular.insertCol R ha he c) ((m.readB R hc) v)
+'CommutingLifts.LieVertices.AffineRegular.Move.insert_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Move.block_pull {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  {E H Y : P} [Fintype P] (m : AffineRegular.Move P) (R : Type) [CommRing R] {E' H' Y' : P} (hE : m.e E = E')
+  (hH : m.e H = H') (hY : m.e Y = Y') (h : Relative.Cut E H) (hy : Relative.Point E H Y) (h' : Relative.Cut E' H')
+  (hy' : Relative.Point E' H' Y') (i : AffineRegular.Pair E H Y) (j : AffineRegular.Pair E' H' Y')
+  (hr : m.e ↑i.fst = ↑j.fst) (hc : m.e ↑i.snd = ↑j.snd) (T : AffineRegular.Hom R E' H' Y') :
+  (AffineRegular.block R h hy i) ((m.transport R hE hH hY) T) =
+    (m.transport R hH hc ⋯) ((AffineRegular.block R h' hy' j) T)
+'CommutingLifts.LieVertices.AffineRegular.Move.block_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart (K W V : Type) [Field K] [AddCommGroup W] [AddCommGroup V] [Module K W]
+  [Module K V] : Type
+'CommutingLifts.LieVertices.AffineRegular.Chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.time {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] (s : AffineRegular.Chart K W V) : W →ₗ[K] K
+'CommutingLifts.LieVertices.AffineRegular.Chart.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.space {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] (s : AffineRegular.Chart K W V) : W →ₗ[K] V
+'CommutingLifts.LieVertices.AffineRegular.Chart.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.E {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W] [Module K V]
+  [Module K W] (s : AffineRegular.Chart K W V) : (Submodule K W)ᵒᵈ
+'CommutingLifts.LieVertices.AffineRegular.Chart.E' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.H {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W] [Module K V]
+  [Module K W] (s : AffineRegular.Chart K W V) : (Submodule K W)ᵒᵈ
+'CommutingLifts.LieVertices.AffineRegular.Chart.H' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Y {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W] [Module K V]
+  [Module K W] (s : AffineRegular.Chart K W V) : (Submodule K W)ᵒᵈ
+'CommutingLifts.LieVertices.AffineRegular.Chart.Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.find {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] (s : AffineRegular.Chart K W V) (t : K) (v : V) : ∃ w, s.time w = t ∧ s.space w = v
+'CommutingLifts.LieVertices.AffineRegular.Chart.find' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.space_onto {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] (s : AffineRegular.Chart K W V) : Function.Surjective ⇑s.space
+'CommutingLifts.LieVertices.AffineRegular.Chart.space_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.time_onto {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] (s : AffineRegular.Chart K W V) : Function.Surjective ⇑s.time
+'CommutingLifts.LieVertices.AffineRegular.Chart.time_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.child {K V W U : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [AddCommGroup U] [Module K V] [Module K W] [Module K U] (s : AffineRegular.Chart K W V) (e : V ≃ₗ[K] K × U) :
+  AffineRegular.Chart K W U
+'CommutingLifts.LieVertices.AffineRegular.Chart.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.hyperplane {K V W U : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [AddCommGroup U] [Module K V] [Module K W] [Module K U] (s : AffineRegular.Chart K W V) (e : V ≃ₗ[K] K × U) :
+  (Submodule K W)ᵒᵈ
+'CommutingLifts.LieVertices.AffineRegular.Chart.hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.mem_plane {K V W U : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [AddCommGroup U] [Module K V] [Module K W] [Module K U] (s : AffineRegular.Chart K W V) (e : V ≃ₗ[K] K × U) (x : W) :
+  x ∈ OrderDual.ofDual (s.hyperplane e) ↔ s.time x = (e (s.space x)).1
+'CommutingLifts.LieVertices.AffineRegular.Chart.mem_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.mem_axis {K V W U : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [AddCommGroup U] [Module K V] [Module K W] [Module K U] (s : AffineRegular.Chart K W V) (e : V ≃ₗ[K] K × U) (x : W) :
+  x ∈ OrderDual.ofDual (s.child e).H ↔ (e (s.space x)).2 = 0
+'CommutingLifts.LieVertices.AffineRegular.Chart.mem_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.child_E {K V W U : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [AddCommGroup U] [Module K V] [Module K W] [Module K U] (s : AffineRegular.Chart K W V) (e : V ≃ₗ[K] K × U) :
+  (s.child e).E = s.H
+'CommutingLifts.LieVertices.AffineRegular.Chart.child_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.child_Y {K V W U : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [AddCommGroup U] [Module K V] [Module K W] [Module K U] (s : AffineRegular.Chart K W V) (e : V ≃ₗ[K] K × U) :
+  (s.child e).Y = AffineRegular.next s.H s.Y (s.hyperplane e)
+'CommutingLifts.LieVertices.AffineRegular.Chart.child_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.dim_kernel {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] (f : W →ₗ[K] V) (hf : Function.Surjective ⇑f) :
+  Relative.Geometry.dim (OrderDual.toDual f.ker) = Module.finrank K V
+'CommutingLifts.LieVertices.AffineRegular.Chart.dim_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.height {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] (s : AffineRegular.Chart K W V) [FiniteDimensional K W] :
+  Relative.Geometry.dim s.H = Module.finrank K V
+'CommutingLifts.LieVertices.AffineRegular.Chart.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.cut {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] (s : AffineRegular.Chart K W V) [FiniteDimensional K W] [FiniteDimensional K V] :
+  Relative.Cut s.E s.H
+'CommutingLifts.LieVertices.AffineRegular.Chart.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.point {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] (s : AffineRegular.Chart K W V) [FiniteDimensional K W] : Relative.Point s.E s.H s.Y
+'CommutingLifts.LieVertices.AffineRegular.Chart.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.plane_point {K V W U : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [AddCommGroup U] [Module K V] [Module K W] [Module K U] (s : AffineRegular.Chart K W V) (e : V ≃ₗ[K] K × U)
+  [FiniteDimensional K W] : Relative.Point s.E s.H (s.hyperplane e)
+'CommutingLifts.LieVertices.AffineRegular.Chart.plane_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.plane_ne {K V W U : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [AddCommGroup U] [Module K V] [Module K W] [Module K U] (s : AffineRegular.Chart K W V) (e : V ≃ₗ[K] K × U) :
+  s.hyperplane e ≠ s.Y
+'CommutingLifts.LieVertices.AffineRegular.Chart.plane_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.pair {K V W U : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [AddCommGroup U] [Module K V] [Module K W] [Module K U] (s : AffineRegular.Chart K W V) (e : V ≃ₗ[K] K × U)
+  [FiniteDimensional K W] [FiniteDimensional K U] : AffineRegular.Pair s.E s.H s.Y
+'CommutingLifts.LieVertices.AffineRegular.Chart.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.direction {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] (s : AffineRegular.Chart K W V)
+  (r : AffineRegular.Row s.E s.H s.Y) : Submodule K V
+'CommutingLifts.LieVertices.AffineRegular.Chart.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.dir_mem {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] (s : AffineRegular.Chart K W V) (r : AffineRegular.Row s.E s.H s.Y)
+  (x : W) : s.space x ∈ s.direction r ↔ x ∈ OrderDual.ofDual (AffineRegular.next s.H s.Y ↑r)
+'CommutingLifts.LieVertices.AffineRegular.Chart.dir_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.lift_space {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] (s : AffineRegular.Chart K W V) (r : AffineRegular.Row s.E s.H s.Y)
+  (v : V) : ∃ x ∈ OrderDual.ofDual ↑r, s.space x = v
+'CommutingLifts.LieVertices.AffineRegular.Chart.lift_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.anchor {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] (s : AffineRegular.Chart K W V) (r : AffineRegular.Row s.E s.H s.Y)
+  (c : AffineRegular.Col s.H (AffineRegular.next s.H s.Y ↑r)) :
+  ∃ a ∈ OrderDual.ofDual ↑r, a ∈ OrderDual.ofDual ↑c ∧ s.time a = 1 ∧ s.space a ∉ s.direction r
+'CommutingLifts.LieVertices.AffineRegular.Chart.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.remainders {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] (s : AffineRegular.Chart K W V) (r : AffineRegular.Row s.E s.H s.Y)
+  {a : W} (ha : a ∈ OrderDual.ofDual ↑r) (ht : s.time a = 1) {x : W} (hx : x ∈ OrderDual.ofDual ↑r) :
+  s.space x - s.time x • s.space a ∈ s.direction r
+'CommutingLifts.LieVertices.AffineRegular.Chart.remainders' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.split_equiv {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+  (D : Submodule K V) (u : V) (hu : u ∉ D) (hs : ∀ (v : V), ∃ t, v - t • u ∈ D) :
+  ∃ e, (∀ (v : V) (t : K), v - t • u ∈ D → (e v).1 = t) ∧ ∀ (v : V), (e v).2 = 0 → v = (e v).1 • u
+'CommutingLifts.LieVertices.AffineRegular.Chart.split_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.pair_eq {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  {i j : AffineRegular.Pair E H Y} (hr : ↑i.fst = ↑j.fst) (hc : ↑i.snd = ↑j.snd) : i = j
+'CommutingLifts.LieVertices.AffineRegular.pair_eq' does not depend on any axioms
+CommutingLifts.LieVertices.AffineRegular.Chart.pair_surjective {K V W U : Type} [Field K] [AddCommGroup V]
+  [AddCommGroup W] [AddCommGroup U] [Module K V] [Module K W] [Module K U] [FiniteDimensional K W]
+  [FiniteDimensional K V] [FiniteDimensional K U] (s : AffineRegular.Chart K W V) (e₀ : V ≃ₗ[K] K × U) :
+  Function.Surjective fun e => s.pair e
+'CommutingLifts.LieVertices.AffineRegular.Chart.pair_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.pair_coordinates {K V W U : Type} [Field K] [AddCommGroup V]
+  [AddCommGroup W] [AddCommGroup U] [Module K V] [Module K W] [Module K U] [FiniteDimensional K W]
+  [FiniteDimensional K U] (s : AffineRegular.Chart K W V) (e f : V ≃ₗ[K] K × U) (h : s.pair e = s.pair f) (v : V) :
+  (e v).1 = (f v).1 ∧ ((e v).2 = 0 ↔ (f v).2 = 0)
+'CommutingLifts.LieVertices.AffineRegular.Chart.pair_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.diag {K U : Type} [Field K] [AddCommGroup U] [Module K U] (d : U ≃ₗ[K] U) :
+  (K × U) ≃ₗ[K] K × U
+'CommutingLifts.LieVertices.AffineRegular.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.diagonal {K U : Type} [Field K] [AddCommGroup U] [Module K U]
+  (g : (K × U) ≃ₗ[K] K × U) (ht : ∀ (x : K × U), (g x).1 = x.1) (hz : ∀ (x : K × U), (g x).2 = 0 ↔ x.2 = 0) :
+  ∃ d, g = AffineRegular.diag d
+'CommutingLifts.LieVertices.AffineRegular.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.bridge {K V U : Type} [Field K] [AddCommGroup V] [AddCommGroup U] [Module K V]
+  [Module K U] (e f : V ≃ₗ[K] K × U) (d : U ≃ₗ[K] U) : V ≃ₗ[K] V
+'CommutingLifts.LieVertices.AffineRegular.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.bridge_at {K V U : Type} [Field K] [AddCommGroup V] [AddCommGroup U]
+  [Module K V] [Module K U] (e f : V ≃ₗ[K] K × U) (d : U ≃ₗ[K] U) (v : V) :
+  f ((AffineRegular.bridge e f d) v) = ((e v).1, d (e v).2)
+'CommutingLifts.LieVertices.AffineRegular.bridge_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.stabilizer {K V U : Type} [Field K] [AddCommGroup V] [AddCommGroup U]
+  [Module K V] [Module K U] (e : V ≃ₗ[K] K × U) : (U ≃ₗ[K] U) →* V ≃ₗ[K] V
+'CommutingLifts.LieVertices.AffineRegular.stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.bridge_mul {K V U : Type} [Field K] [AddCommGroup V] [AddCommGroup U]
+  [Module K V] [Module K U] (e f : V ≃ₗ[K] K × U) (d : U ≃ₗ[K] U) :
+  AffineRegular.bridge e f d = AffineRegular.bridge e f 1 * (AffineRegular.stabilizer e) d
+'CommutingLifts.LieVertices.AffineRegular.bridge_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.eq_pair {K V W U : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [AddCommGroup U] [Module K V] [Module K W] [Module K U] [FiniteDimensional K W] [FiniteDimensional K U]
+  (s : AffineRegular.Chart K W V) (e f : V ≃ₗ[K] K × U)
+  (h : ∀ (v : V), (e v).1 = (f v).1 ∧ ((e v).2 = 0 ↔ (f v).2 = 0)) : s.pair e = s.pair f
+'CommutingLifts.LieVertices.AffineRegular.Chart.eq_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.fibre {K V W U : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [AddCommGroup U] [Module K V] [Module K W] [Module K U] [FiniteDimensional K W] [FiniteDimensional K U]
+  (s : AffineRegular.Chart K W V) (e : V ≃ₗ[K] K × U) (g : V ≃ₗ[K] V) (f : V ≃ₗ[K] K × U) :
+  s.pair (g.symm ≪≫ₗ e) = s.pair f ↔ ∃ d, g = AffineRegular.bridge e f d
+'CommutingLifts.LieVertices.AffineRegular.Chart.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.atlas {K V W U : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [AddCommGroup U] [Module K V] [Module K W] [Module K U] [FiniteDimensional K W] [FiniteDimensional K U]
+  (s : AffineRegular.Chart K W V) (e : V ≃ₗ[K] K × U) [FiniteDimensional K V] :
+  ∃ f,
+    (∀ (i : AffineRegular.Pair s.E s.H s.Y), s.pair (f i) = i) ∧
+      Function.Bijective fun t => AffineRegular.bridge e (f t.1) t.2
+'CommutingLifts.LieVertices.AffineRegular.Chart.atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] (s : AffineRegular.Chart K W V) : Type
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.shrink {K V W U : Type} [Field K] [AddCommGroup V]
+  [AddCommGroup W] [AddCommGroup U] [Module K V] [Module K W] [Module K U] {s : AffineRegular.Chart K W V}
+  (A : s.Action) (e : V ≃ₗ[K] K × U) : (s.child e).Action
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.shrink' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.move {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] {s : AffineRegular.Chart K W V} (A : s.Action) [FiniteDimensional K W] (g : V ≃ₗ[K] V) :
+  AffineRegular.Move (Relative.Primal.Space K W)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.move_at {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] {s : AffineRegular.Chart K W V} (A : s.Action) [FiniteDimensional K W] (g : V ≃ₗ[K] V)
+  {x y : Relative.Primal.Space K W} (h : ∀ (w : W), w ∈ OrderDual.ofDual x ↔ (A.lift g) w ∈ OrderDual.ofDual y) :
+  (A.move g).e x = y
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.move_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.high {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] {s : AffineRegular.Chart K W V} (A : s.Action) [FiniteDimensional K W] (g : V ≃ₗ[K] V) :
+  (A.move g).e s.E = s.E
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.middle {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] {s : AffineRegular.Chart K W V} (A : s.Action) [FiniteDimensional K W] (g : V ≃ₗ[K] V) :
+  (A.move g).e s.H = s.H
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.base {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] {s : AffineRegular.Chart K W V} (A : s.Action) [FiniteDimensional K W] (g : V ≃ₗ[K] V) :
+  (A.move g).e s.Y = s.Y
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.row_move {K V W U : Type} [Field K] [AddCommGroup V]
+  [AddCommGroup W] [AddCommGroup U] [Module K V] [Module K W] [Module K U] {s : AffineRegular.Chart K W V}
+  (A : s.Action) [FiniteDimensional K W] [FiniteDimensional K U] (e f : V ≃ₗ[K] K × U) (d : U ≃ₗ[K] U) :
+  (A.move (AffineRegular.bridge e f d)).e ↑(s.pair e).fst = ↑(s.pair f).fst
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.row_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.col_move {K V W U : Type} [Field K] [AddCommGroup V]
+  [AddCommGroup W] [AddCommGroup U] [Module K V] [Module K W] [Module K U] {s : AffineRegular.Chart K W V}
+  (A : s.Action) [FiniteDimensional K W] [FiniteDimensional K U] (e f : V ≃ₗ[K] K × U) (d : U ≃ₗ[K] U) :
+  (A.move (AffineRegular.bridge e f d)).e ↑(s.pair e).snd = ↑(s.pair f).snd
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.col_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Reads {R G X : Type} [CommRing R] [AddCommMonoid X] [Module R X]
+  (op : G → X ≃ₗ[R] X) : Prop
+'CommutingLifts.LieVertices.AffineRegular.Reads' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.advance {R X I G D : Type} [CommRing R] [AddCommMonoid X] [Module R X]
+  {V : I → Type} [(i : I) → AddCommMonoid (V i)] [(i : I) → Module R (V i)] (op : G → X ≃ₗ[R] X)
+  (q : X ≃ₗ[R] (i : I) → V i) (o : I) (res : D → V o ≃ₗ[R] V o) (hr : AffineRegular.Reads res) (g : I × D → G)
+  (hg : Function.Bijective g) (x : (i : I) → V i ≃ₗ[R] V o)
+  (h : ∀ (i : I) (d : D) (u : X), q ((op (g (i, d))) u) o = (res d) ((x i) (q u i))) : AffineRegular.Reads op
+'CommutingLifts.LieVertices.AffineRegular.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.move_mul {K V W : Type} [Field K] [AddCommGroup V]
+  [AddCommGroup W] [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action)
+  (g d : V ≃ₗ[K] V) (x : Relative.Primal.Space K W) : (A.move (g * d)).e x = (A.move g).e ((A.move d).e x)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.move_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.move_one {K V W : Type} [Field K] [AddCommGroup V]
+  [AddCommGroup W] [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action)
+  (x : Relative.Primal.Space K W) : (A.move 1).e x = x
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.move_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.lin {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action) (R : Type)
+  [CommRing R] [Fintype (Relative.Primal.Space K W)] (g : V ≃ₗ[K] V) :
+  ↥(AffineRegular.B R s.H) ≃ₗ[R] ↥(AffineRegular.B R s.H)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.aff {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action) (R : Type)
+  [CommRing R] [Fintype (Relative.Primal.Space K W)] (g : V ≃ₗ[K] V) :
+  ↥(Relative.St R s.E s.Y) ≃ₗ[R] ↥(Relative.St R s.E s.Y)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.op {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action) (R : Type)
+  [CommRing R] [Fintype (Relative.Primal.Space K W)] (g : V ≃ₗ[K] V) :
+  AffineRegular.Hom R s.E s.H s.Y ≃ₗ[R] AffineRegular.Hom R s.E s.H s.Y
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.op' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.lin_mul {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action) (R : Type)
+  [CommRing R] [Fintype (Relative.Primal.Space K W)] (g d : V ≃ₗ[K] V) (u : ↥(AffineRegular.B R s.H)) :
+  (A.lin R (g * d)) u = (A.lin R d) ((A.lin R g) u)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.lin_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.aff_mul {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action) (R : Type)
+  [CommRing R] [Fintype (Relative.Primal.Space K W)] (g d : V ≃ₗ[K] V) (u : ↥(Relative.St R s.E s.Y)) :
+  (A.aff R (g * d)) u = (A.aff R d) ((A.aff R g) u)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.aff_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.op_mul {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action) (R : Type)
+  [CommRing R] [Fintype (Relative.Primal.Space K W)] (g d : V ≃ₗ[K] V) (u : AffineRegular.Hom R s.E s.H s.Y) :
+  (A.op R (g * d)) u = (A.op R d) ((A.op R g) u)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.op_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.lin_one {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action) (R : Type)
+  [CommRing R] [Fintype (Relative.Primal.Space K W)] (u : ↥(AffineRegular.B R s.H)) : (A.lin R 1) u = u
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.lin_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.aff_one {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action) (R : Type)
+  [CommRing R] [Fintype (Relative.Primal.Space K W)] (u : ↥(Relative.St R s.E s.Y)) : (A.aff R 1) u = u
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.aff_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.op_one {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action) (R : Type)
+  [CommRing R] [Fintype (Relative.Primal.Space K W)] (u : AffineRegular.Hom R s.E s.H s.Y) : (A.op R 1) u = u
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.op_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.reads_transfer {P G : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  [Fintype P] {E H Y E' H' Y' : P} (R : Type) [CommRing R] (m : G → AffineRegular.Move P)
+  (he : ∀ (g : G), (m g).e E = E) (hh : ∀ (g : G), (m g).e H = H) (hy : ∀ (g : G), (m g).e Y = Y)
+  (he' : ∀ (g : G), (m g).e E' = E') (hh' : ∀ (g : G), (m g).e H' = H') (hy' : ∀ (g : G), (m g).e Y' = Y') (e : E = E')
+  (h : H = H') (y : Y = Y') (hr : AffineRegular.Reads fun g => (m g).transport R ⋯ ⋯ ⋯) :
+  AffineRegular.Reads fun g => (m g).transport R ⋯ ⋯ ⋯
+'CommutingLifts.LieVertices.AffineRegular.reads_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.step {K V W U : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [AddCommGroup U] [Module K V] [Module K W] [Module K U] [FiniteDimensional K W] [FiniteDimensional K V]
+  [FiniteDimensional K U] {s : AffineRegular.Chart K W V} (A : s.Action) (R : Type) [CommRing R]
+  [Fintype (Relative.Primal.Space K W)] (e : V ≃ₗ[K] K × U) (hd : 0 < Relative.Geometry.dim s.H)
+  (hr : AffineRegular.Reads ((A.shrink e).op R)) : AffineRegular.Reads (A.op R)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.emptyB {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {H : P}
+  [Fintype P] (R : Type) [CommRing R] (h : Relative.Geometry.dim H = 0) : ↥(AffineRegular.B R H) ≃ₗ[R] R
+'CommutingLifts.LieVertices.AffineRegular.emptyB' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.ordinary_free {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  [Fintype P] (R : Type) [CommRing R] (H : P) :
+  Module.Free R ↥(AffineRegular.B R H) ∧ Module.Finite R ↥(AffineRegular.B R H)
+'CommutingLifts.LieVertices.AffineRegular.ordinary_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.emptyPair {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P] {E H Y : P}
+  [Fintype P] (R : Type) [CommRing R] (h : Relative.Cut E H) (hy : Relative.Point E H Y)
+  (hd : Relative.Geometry.dim H = 0) : AffineRegular.Hom R E H Y ≃ₗ[R] R
+'CommutingLifts.LieVertices.AffineRegular.emptyPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.start (R : Type) [CommRing R] {K V W : Type} [Field K]
+  [AddCommGroup V] [AddCommGroup W] [Module K V] [Module K W] [FiniteDimensional K W]
+  [Fintype (Relative.Primal.Space K W)] [FiniteDimensional K V] {s : AffineRegular.Chart K W V} (A : s.Action)
+  (hd : Module.finrank K V = 0) : AffineRegular.Reads (A.op R)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.reads (R : Type) [CommRing R] {K V W : Type} [Field K]
+  [AddCommGroup V] [AddCommGroup W] [Module K V] [Module K W] [FiniteDimensional K W]
+  [Fintype (Relative.Primal.Space K W)] [FiniteDimensional K V] {s : AffineRegular.Chart K W V} (A : s.Action) :
+  AffineRegular.Reads (A.op R)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis {R G X : Type} [CommRing R] [Group G] [AddCommMonoid X] [Module R X]
+  (ρ : Representation R G X) : Type
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.via {R G X Y : Type} [CommRing R] [Group G] [AddCommMonoid X]
+  [AddCommMonoid Y] [Module R X] [Module R Y] {ρ : Representation R G X} (b : AffineRegular.OrbitBasis ρ)
+  (σ : Representation R G Y) (e : Y ≃ₗ[R] X) (h : ∀ (g : G) (y : Y), e ((σ g) y) = (ρ g) (e y)) :
+  AffineRegular.OrbitBasis σ
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.via' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.changeGroup {R G J X : Type} [CommRing R] [Group G] [Group J]
+  [AddCommMonoid X] [Module R X] {ρ : Representation R G X} (b : AffineRegular.OrbitBasis ρ) (u : J ≃* G) :
+  AffineRegular.OrbitBasis (MonoidHom.comp ρ u.toMonoidHom)
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.changeGroup' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.regular {R G X : Type} [CommRing R] [Group G] [AddCommMonoid X]
+  [Module R X] {ρ : Representation R G X} (b : AffineRegular.OrbitBasis ρ) [Finite G] : X ≃ₗ[R] MonoidAlgebra R G
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.coeff {R G X : Type} [CommRing R] [Group G] [AddCommMonoid X]
+  [Module R X] {ρ : Representation R G X} (b : AffineRegular.OrbitBasis ρ) [Finite G] (x : X) (g : G) :
+  (b.regular x).coeff g = b.coord x g
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.intertwine {R G X : Type} [CommRing R] [Group G] [AddCommMonoid X]
+  [Module R X] {ρ : Representation R G X} (b : AffineRegular.OrbitBasis ρ) [Finite G] (g : G) (x : X) :
+  b.regular ((ρ g) x) = ((Representation.leftRegular R G) g) (b.regular x)
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.intertwine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.basis {R G X : Type} [CommRing R] [Group G] [AddCommMonoid X]
+  [Module R X] {ρ : Representation R G X} (b : AffineRegular.OrbitBasis ρ) [Finite G] : Module.Basis G R X
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.regular_basis {R G X : Type} [CommRing R] [Group G]
+  [AddCommMonoid X] [Module R X] {ρ : Representation R G X} (b : AffineRegular.OrbitBasis ρ) [Finite G] (g : G) :
+  b.regular (b.basis g) = MonoidAlgebra.single g 1
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.regular_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.action {R G X : Type} [CommRing R] [Group G] [AddCommMonoid X]
+  [Module R X] {ρ : Representation R G X} (b : AffineRegular.OrbitBasis ρ) [Finite G] (g h : G) :
+  (ρ g) (b.basis h) = b.basis (g * h)
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.onAffine {K V W : Type} [Field K] [AddCommGroup V]
+  [AddCommGroup W] [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action)
+  (R : Type) [CommRing R] [Fintype (Relative.Primal.Space K W)] : Representation R (V ≃ₗ[K] V) ↥(Relative.St R s.E s.Y)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.onAffine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.onBuilding {K V W : Type} [Field K] [AddCommGroup V]
+  [AddCommGroup W] [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action)
+  (R : Type) [CommRing R] [Fintype (Relative.Primal.Space K W)] : Representation R (V ≃ₗ[K] V) ↥(AffineRegular.B R s.H)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.onBuilding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.paired {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action) (R : Type)
+  [CommRing R] [Fintype (Relative.Primal.Space K W)] :
+  Representation R (V ≃ₗ[K] V) (TensorProduct R (↥(Relative.St R s.E s.Y)) (Module.Dual R ↥(AffineRegular.B R s.H)))
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.paired' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.contract {K V W : Type} [Field K] [AddCommGroup V]
+  [AddCommGroup W] [Module K V] [Module K W] [FiniteDimensional K W] (R : Type) [CommRing R]
+  [Fintype (Relative.Primal.Space K W)] (s : AffineRegular.Chart K W V) :
+  TensorProduct R (↥(Relative.St R s.E s.Y)) (Module.Dual R ↥(AffineRegular.B R s.H)) ≃ₗ[R]
+    AffineRegular.Hom R s.E s.H s.Y
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.apply_contract {K V W : Type} [Field K] [AddCommGroup V]
+  [AddCommGroup W] [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (R : Type)
+  [CommRing R] [Fintype (Relative.Primal.Space K W)] (a : ↥(Relative.St R s.E s.Y))
+  (b : Module.Dual R ↥(AffineRegular.B R s.H)) (v : ↥(AffineRegular.B R s.H)) :
+  ((AffineRegular.Chart.Action.contract R s) (a ⊗ₜ[R] b)) v = b v • a
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.apply_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.contract_move {K V W : Type} [Field K] [AddCommGroup V]
+  [AddCommGroup W] [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action)
+  (R : Type) [CommRing R] [Fintype (Relative.Primal.Space K W)] (g : V ≃ₗ[K] V)
+  (z : TensorProduct R (↥(Relative.St R s.E s.Y)) (Module.Dual R ↥(AffineRegular.B R s.H))) :
+  (AffineRegular.Chart.Action.contract R s) (((A.paired R) g) z) =
+    (A.op R g⁻¹) ((AffineRegular.Chart.Action.contract R s) z)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.contract_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Chart.Action.regularBasis {K V W : Type} [Field K] [AddCommGroup V]
+  [AddCommGroup W] [Module K V] [Module K W] [FiniteDimensional K W] {s : AffineRegular.Chart K W V} (A : s.Action)
+  (R : Type) [CommRing R] [Fintype (Relative.Primal.Space K W)] [FiniteDimensional K V] :
+  AffineRegular.OrbitBasis (A.paired R)
+'CommutingLifts.LieVertices.AffineRegular.Chart.Action.regularBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Direction.from_chamber {P Q : Type} [Lattice P] [OrderBot P]
+  [Relative.Geometry P] [Lattice Q] [BoundedOrder Q] [Relative.Geometry Q] {H : P} (c : Relative.Interval H Q)
+  [Fintype P] [Fintype Q] {R : Type} [CommRing R] {f : List P → R} (hf : Relative.Interior H ⊥ f) :
+  Relative.Interior ⊤ ⊥ fun s => f (List.map c.up s)
+'CommutingLifts.LieVertices.AffineRegular.Direction.from_chamber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Direction.to_chamber {P Q : Type} [Lattice P] [OrderBot P]
+  [Relative.Geometry P] [Lattice Q] [BoundedOrder Q] [Relative.Geometry Q] {H : P} (c : Relative.Interval H Q)
+  [Fintype P] [Fintype Q] {R : Type} [CommRing R] {f : List Q → R} (hf : Relative.Interior ⊤ ⊥ f) :
+  Relative.Interior H ⊥ (c.push f)
+'CommutingLifts.LieVertices.AffineRegular.Direction.to_chamber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Direction.read {P Q : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  [Lattice Q] [BoundedOrder Q] [Relative.Geometry Q] {H : P} (c : Relative.Interval H Q) [Fintype P] [Fintype Q]
+  (R : Type) [CommRing R] : ↥(AffineRegular.B R H) ≃ₗ[R] ↥(AffineRegular.B R ⊤)
+'CommutingLifts.LieVertices.AffineRegular.Direction.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.relabel {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] (g : V ≃ₗ[K] V) : AffineRegular.Move (Relative.Primal.Space K V)
+'CommutingLifts.LieVertices.AffineRegular.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.image_at {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] (g : V ≃ₗ[K] V) (u : Relative.Primal.Space K V) (v : V) :
+  v ∈ OrderDual.ofDual ((AffineRegular.relabel g).e u) ↔ g.symm v ∈ OrderDual.ofDual u
+'CommutingLifts.LieVertices.AffineRegular.image_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.relabel_up {K V W : Type} [Field K] [AddCommGroup V] [AddCommGroup W]
+  [Module K V] [Module K W] [FiniteDimensional K V] [FiniteDimensional K W] {q : W →ₗ[K] V} (h : Function.Surjective ⇑q)
+  (g : V ≃ₗ[K] V) (f : W ≃ₗ[K] W) (he : ∀ (x : W), q (f x) = g (q x)) (u : Relative.Primal.Space K V) :
+  (AffineRegular.relabel f).e ((Relative.Primal.interval h ⋯).up u) =
+    (Relative.Primal.interval h ⋯).up ((AffineRegular.relabel g).e u)
+'CommutingLifts.LieVertices.AffineRegular.relabel_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.reindex {R G X Y : Type} [CommRing R] [Group G] [AddCommMonoid X]
+  [AddCommMonoid Y] [Module R X] [Module R Y] (e : X ≃ₗ[R] Y) (ρ : Representation R G Y) : Representation R G X
+'CommutingLifts.LieVertices.AffineRegular.reindex' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.reindex_at {R G X Y : Type} [CommRing R] [Group G] [AddCommMonoid X]
+  [AddCommMonoid Y] [Module R X] [Module R Y] (e : X ≃ₗ[R] Y) (ρ : Representation R G Y) (g : G) (x : X) :
+  e (((AffineRegular.reindex e ρ) g) x) = (ρ g) (e x)
+'CommutingLifts.LieVertices.AffineRegular.reindex_at' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.tensor {R G X Y U V : Type} [CommRing R] [Group G] [AddCommMonoid X]
+  [AddCommMonoid Y] [AddCommMonoid U] [AddCommMonoid V] [Module R X] [Module R Y] [Module R U] [Module R V]
+  {ρ : Representation R G Y} {τ : Representation R G V} (b : AffineRegular.OrbitBasis (ρ.tprod τ))
+  (ρ' : Representation R G X) (τ' : Representation R G U) (e : X ≃ₗ[R] Y) (f : U ≃ₗ[R] V)
+  (he : ∀ (g : G) (x : X), e ((ρ' g) x) = (ρ g) (e x)) (hf : ∀ (g : G) (u : U), f ((τ' g) u) = (τ g) (f u)) :
+  AffineRegular.OrbitBasis (ρ'.tprod τ')
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.reindexPair {R G X Y U V : Type} [CommRing R] [Group G]
+  [AddCommMonoid X] [AddCommMonoid Y] [AddCommMonoid U] [AddCommMonoid V] [Module R X] [Module R Y] [Module R U]
+  [Module R V] {ρ : Representation R G Y} {τ : Representation R G V} (b : AffineRegular.OrbitBasis (ρ.tprod τ.dual))
+  (e : X ≃ₗ[R] Y) (f : V ≃ₗ[R] U) :
+  AffineRegular.OrbitBasis ((AffineRegular.reindex e ρ).tprod (AffineRegular.reindex f.symm τ).dual)
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.reindexPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.full (K V : Type) [Field K] [AddCommGroup V] [Module K V] :
+  AffineRegular.Chart K (K × V) V
+'CommutingLifts.LieVertices.AffineRegular.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.diagonalAction (K V : Type) [Field K] [AddCommGroup V] [Module K V] :
+  (AffineRegular.full K V).Action
+'CommutingLifts.LieVertices.AffineRegular.diagonalAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.M (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K (K × V))] :
+  Submodule R (List (Relative.Primal.Space K (K × V)) → R)
+'CommutingLifts.LieVertices.AffineRegular.M' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Building (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K V)] : Submodule R (List (Relative.Primal.Space K V) → R)
+'CommutingLifts.LieVertices.AffineRegular.Building' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.identify (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K (K × V))] :
+  ↥(AffineRegular.M K R V) ≃ₗ[R] ↥(Relative.St R (AffineRegular.full K V).E (AffineRegular.full K V).Y)
+'CommutingLifts.LieVertices.AffineRegular.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.direction (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K (K × V))] [Fintype (Relative.Primal.Space K V)] :
+  ↥(AffineRegular.B R (AffineRegular.full K V).H) ≃ₗ[R] ↥(AffineRegular.Building K R V)
+'CommutingLifts.LieVertices.AffineRegular.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.affineRep (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K (K × V))] :
+  Representation R (V ≃ₗ[K] V) ↥(AffineRegular.M K R V)
+'CommutingLifts.LieVertices.AffineRegular.affineRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.buildingRep (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K (K × V))] [Fintype (Relative.Primal.Space K V)] :
+  Representation R (V ≃ₗ[K] V) ↥(AffineRegular.Building K R V)
+'CommutingLifts.LieVertices.AffineRegular.buildingRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.affine_at (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K (K × V))] (g : V ≃ₗ[K] V) (f : ↥(AffineRegular.M K R V))
+  (a : List (Relative.Primal.Space K (K × V))) :
+  ↑(((AffineRegular.affineRep K R V) g) f) a = ↑f (List.map (⇑(AffineRegular.relabel (AffineRegular.diag g⁻¹)).e) a)
+'CommutingLifts.LieVertices.AffineRegular.affine_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.building_at (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K (K × V))] [Fintype (Relative.Primal.Space K V)]
+  (g : V ≃ₗ[K] V) (f : ↥(AffineRegular.Building K R V)) (a : List (Relative.Primal.Space K V)) :
+  ↑(((AffineRegular.buildingRep K R V) g) f) a = ↑f (List.map (⇑(AffineRegular.relabel g⁻¹).e) a)
+'CommutingLifts.LieVertices.AffineRegular.building_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.tensorRep (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K (K × V))] [Fintype (Relative.Primal.Space K V)] :
+  Representation R (V ≃ₗ[K] V)
+    (TensorProduct R (↥(AffineRegular.M K R V)) (Module.Dual R ↥(AffineRegular.Building K R V)))
+'CommutingLifts.LieVertices.AffineRegular.tensorRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.regularBasis (K R V : Type) [Field K] [CommRing R] [AddCommGroup V]
+  [Module K V] [FiniteDimensional K V] [Fintype (Relative.Primal.Space K (K × V))]
+  [Fintype (Relative.Primal.Space K V)] : AffineRegular.OrbitBasis (AffineRegular.tensorRep K R V)
+'CommutingLifts.LieVertices.AffineRegular.regularBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Reduced (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K V)] : Submodule R (List (Relative.Primal.Space K V) → R)
+'CommutingLifts.LieVertices.AffineRegular.Reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.remove (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K V)] (h : 0 < Module.finrank K V) :
+  ↥(AffineRegular.Building K R V) ≃ₗ[R] ↥(AffineRegular.Reduced K R V)
+'CommutingLifts.LieVertices.AffineRegular.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.remove_at (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K V)] (h : 0 < Module.finrank K V)
+  (v : ↥(AffineRegular.Building K R V)) (s : List (Relative.Primal.Space K V)) :
+  ↑((AffineRegular.remove K R V h) v) s = ↑v (s ++ [⊤])
+'CommutingLifts.LieVertices.AffineRegular.remove_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.top_ne (K V : Type) [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] (h : 0 < Module.finrank K V) : ⊤ ≠ ⊥
+'CommutingLifts.LieVertices.AffineRegular.top_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.simplicial (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K V)] (h : 0 < Module.finrank K V) :
+  Relative.Simplicial.reduced R R (Relative.Primal.DeletedFace ⊤) (Module.finrank K V - 1) ≃ₗ[R]
+    ↥(AffineRegular.Reduced K R V)
+'CommutingLifts.LieVertices.AffineRegular.simplicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.reducedRep (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K V)] [Fintype (Relative.Primal.Space K (K × V))]
+  (h : 0 < Module.finrank K V) : Representation R (V ≃ₗ[K] V) ↥(AffineRegular.Reduced K R V)
+'CommutingLifts.LieVertices.AffineRegular.reducedRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.reduced_at (K R V : Type) [Field K] [CommRing R] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [Fintype (Relative.Primal.Space K V)] (h : 0 < Module.finrank K V)
+  [Fintype (Relative.Primal.Space K (K × V))] (g : V ≃ₗ[K] V) (v : ↥(AffineRegular.Reduced K R V))
+  (a : List (Relative.Primal.Space K V)) :
+  ↑(((AffineRegular.reducedRep K R V h) g) v) a = ↑v (List.map (⇑(AffineRegular.relabel g⁻¹).e) a)
+'CommutingLifts.LieVertices.AffineRegular.reduced_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.reducedBasis (K R V : Type) [Field K] [CommRing R] [AddCommGroup V]
+  [Module K V] [FiniteDimensional K V] [Fintype (Relative.Primal.Space K V)] (h : 0 < Module.finrank K V)
+  [Fintype (Relative.Primal.Space K (K × V))] :
+  AffineRegular.OrbitBasis ((AffineRegular.affineRep K R V).tprod (AffineRegular.reducedRep K R V h).dual)
+'CommutingLifts.LieVertices.AffineRegular.reducedBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.primeBasis (R : Type) [CommRing R] (p : ℕ) [Fact (Nat.Prime p)] (U : Type)
+  [AddCommGroup U] [Module (ZMod p) U] [Finite U] (hu : 0 < Module.finrank (ZMod p) U) :
+  AffineRegular.OrbitBasis
+    ((AffineRegular.affineRep (ZMod p) R U).tprod (AffineRegular.reducedRep (ZMod p) R U hu).dual)
+'CommutingLifts.LieVertices.AffineRegular.primeBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.gl {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) : MulAut G ≃* Additive G ≃ₗ[ZMod p] Additive G
+'CommutingLifts.LieVertices.AffineRegular.Elementary.gl' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.subspaces {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) : Subgroup G ≃o Submodule (ZMod p) (Additive G)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.subspaces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.St {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (R : Type) [CommRing R] : Type
+'CommutingLifts.LieVertices.AffineRegular.Elementary.St' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.affine {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (R : Type) [CommRing R] : Representation R (MulAut G) (h.lattice R)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.linear {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (R : Type) [CommRing R] :
+  Representation R (MulAut G) (AffineRegular.Elementary.St h R)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.tensor {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (R : Type) [CommRing R] :
+  Representation R (MulAut G) (TensorProduct R (h.lattice R) (Module.Dual R (AffineRegular.Elementary.St h R)))
+'CommutingLifts.LieVertices.AffineRegular.Elementary.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.regular {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (R : Type) [CommRing R] :
+  AffineRegular.OrbitBasis (AffineRegular.Elementary.tensor h R)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.regular_move {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (R : Type) [CommRing R] (g : MulAut G)
+  (x : TensorProduct R (h.lattice R) (Module.Dual R (AffineRegular.Elementary.St h R))) :
+  (AffineRegular.Elementary.regular h R).regular (((AffineRegular.Elementary.tensor h R) g) x) =
+    ((Representation.leftRegular R (MulAut G)) g) ((AffineRegular.Elementary.regular h R).regular x)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.regular_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.regular_orbit {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (R : Type) [CommRing R] (g k : MulAut G) :
+  ((AffineRegular.Elementary.tensor h R) g) ((AffineRegular.Elementary.regular h R).basis k) =
+    (AffineRegular.Elementary.regular h R).basis (g * k)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.regular_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.affine_apply {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (R : Type) [CommRing R] (g : MulAut G) (x : h.lattice R)
+  (a : List (Relative.Primal.Space (ZMod p) (ZMod p × Additive G))) :
+  ↑(((AffineRegular.Elementary.affine h R) g) x) a =
+    ↑x (List.map (⇑(AffineRegular.relabel (AffineRegular.diag ((AffineRegular.Elementary.gl h) g)⁻¹)).e) a)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.affine_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.linear_apply {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (R : Type) [CommRing R] (g : MulAut G) (x : AffineRegular.Elementary.St h R)
+  (a : List (Relative.Primal.Space (ZMod p) (Additive G))) :
+  ↑(((AffineRegular.Elementary.linear h R) g) x) a =
+    ↑x (List.map (⇑(AffineRegular.relabel ((AffineRegular.Elementary.gl h) g)⁻¹).e) a)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.linear_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.reduce_move {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (R : Type) [CommRing R] (g : MulAut G) (x : h.lattice ℤ) :
+  (h.reduceMap R) (((AffineRegular.Elementary.affine h ℤ) g) x) =
+    ((AffineRegular.Elementary.affine h R) g) ((h.reduceMap R) x)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.reduce_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.tag {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) (x : P) : D
+'CommutingLifts.LieVertices.AffineRegular.View.tag' depends on axioms: [Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.back {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) (i : D) : P
+'CommutingLifts.LieVertices.AffineRegular.View.back' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.back_tag {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) (x : P) :
+  AffineRegular.View.back d (AffineRegular.View.tag d x) = x
+'CommutingLifts.LieVertices.AffineRegular.View.back_tag' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.tag_back {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) (i : D) :
+  AffineRegular.View.tag d (AffineRegular.View.back d i) = i
+'CommutingLifts.LieVertices.AffineRegular.View.tag_back' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.tag_le {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) {x y : P} :
+  AffineRegular.View.tag d x ≤ AffineRegular.View.tag d y ↔ y ≤ x
+'CommutingLifts.LieVertices.AffineRegular.View.tag_le' depends on axioms: [Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.tag_lt {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) {x y : P} :
+  AffineRegular.View.tag d x < AffineRegular.View.tag d y ↔ y < x
+'CommutingLifts.LieVertices.AffineRegular.View.tag_lt' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.back_le {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) {i j : D} :
+  AffineRegular.View.back d i ≤ AffineRegular.View.back d j ↔ j ≤ i
+'CommutingLifts.LieVertices.AffineRegular.View.back_le' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.back_lt {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) {i j : D} :
+  AffineRegular.View.back d i < AffineRegular.View.back d j ↔ j < i
+'CommutingLifts.LieVertices.AffineRegular.View.back_lt' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.tag_inj {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) :
+  Function.Injective (AffineRegular.View.tag d)
+'CommutingLifts.LieVertices.AffineRegular.View.tag_inj' depends on axioms: [Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.tag_bot {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ)
+  [BoundedOrder P] [BoundedOrder D] : AffineRegular.View.tag d ⊥ = ⊤
+'CommutingLifts.LieVertices.AffineRegular.View.tag_bot' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.tag_top {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ)
+  [BoundedOrder P] [BoundedOrder D] : AffineRegular.View.tag d ⊤ = ⊥
+'CommutingLifts.LieVertices.AffineRegular.View.tag_top' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.back_top {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ)
+  [BoundedOrder P] [BoundedOrder D] : AffineRegular.View.back d ⊤ = ⊥
+'CommutingLifts.LieVertices.AffineRegular.View.back_top' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.back_bot {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ)
+  [BoundedOrder P] [BoundedOrder D] : AffineRegular.View.back d ⊥ = ⊤
+'CommutingLifts.LieVertices.AffineRegular.View.back_bot' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.height {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ)
+  [BoundedOrder P] [Relative.Geometry P] (i : D) : ℕ
+'CommutingLifts.LieVertices.AffineRegular.View.height' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.increasing {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ)
+  [BoundedOrder P] [Relative.Geometry P] : StrictMono (AffineRegular.View.height d)
+'CommutingLifts.LieVertices.AffineRegular.View.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.whole {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) [BoundedOrder P]
+  [BoundedOrder D] [Relative.Geometry P] : AffineRegular.View.height d ⊤ = Relative.Geometry.dim ⊤
+'CommutingLifts.LieVertices.AffineRegular.View.whole' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.is_column {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) {z H : P}
+  [BoundedOrder P] [BoundedOrder D] [Relative.Geometry P] (hz : Relative.Geometry.dim z = 1) (he : z ≤ H) (x : P) :
+  AffineRegular.View.tag d x ⊔ AffineRegular.View.tag d z = ⊤ ∧
+      AffineRegular.View.tag d x ⊓ AffineRegular.View.tag d z = AffineRegular.View.tag d H ↔
+    Relative.Cut H x ∧ ¬z ≤ x
+'CommutingLifts.LieVertices.AffineRegular.View.is_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.C {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) [BoundedOrder D]
+  (H z : P) : Type
+'CommutingLifts.LieVertices.AffineRegular.View.C' depends on axioms: [Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.split {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) {z H : P}
+  [BoundedOrder P] [BoundedOrder D] [Relative.Geometry P] (hz : Relative.Geometry.dim z = 1) (he : z ≤ H)
+  (i : AffineRegular.View.C d H z) : Relative.Cut H (AffineRegular.View.back d ↑i) ∧ ¬z ≤ AffineRegular.View.back d ↑i
+'CommutingLifts.LieVertices.AffineRegular.View.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.equivCol {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) {z H : P}
+  [BoundedOrder P] [BoundedOrder D] [Relative.Geometry P] (hz : Relative.Geometry.dim z = 1) (he : z ≤ H) :
+  AffineRegular.View.C d H z ≃ AffineRegular.Col H z
+'CommutingLifts.LieVertices.AffineRegular.View.equivCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.anti {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) {z H : P}
+  [BoundedOrder P] [BoundedOrder D] [Relative.Geometry P] (hz : Relative.Geometry.dim z = 1) (he : z ≤ H)
+  (i j : AffineRegular.View.C d H z) (h : ↑i ≤ ↑j) : i = j
+'CommutingLifts.LieVertices.AffineRegular.View.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.short {P D : Type} [Lattice P] [Lattice D] (d : P ≃o Dᵒᵈ) {z H : P}
+  [BoundedOrder P] [BoundedOrder D] [Relative.Geometry P] (hz : Relative.Geometry.dim z = 1) (he : z ≤ H)
+  (i : AffineRegular.View.C d H z) : Flags.Short (AffineRegular.View.tag d H) ↑i
+'CommutingLifts.LieVertices.AffineRegular.View.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.counted {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) (K : Type) [Field K] [Fintype P] [Fintype D] (H : P) :
+  ∃ a, a.Single ↑(Relative.Geometry.dim H) ∧ Fintype.card a.cells = Module.finrank K ↥(AffineRegular.B K H)
+'CommutingLifts.LieVertices.AffineRegular.View.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.equal_rank {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) (K : Type) [Field K] [Fintype P] [Fintype D] :
+  Module.finrank K (Flags.Cut.H K ⊥ ⊤) = Module.finrank K ↥(AffineRegular.B K ⊤)
+'CommutingLifts.LieVertices.AffineRegular.View.equal_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.Complete {P : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  (a : List P) : Prop
+'CommutingLifts.LieVertices.AffineRegular.View.Complete' does not depend on any axioms
+CommutingLifts.LieVertices.AffineRegular.View.pack {P D : Type} [Lattice P] [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ)
+  (a : List P) : Finset D
+'CommutingLifts.LieVertices.AffineRegular.View.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.mem_pack {P D : Type} [Lattice P] [Lattice D] [BoundedOrder D]
+  (d : P ≃o Dᵒᵈ) {a : List P} {i : D} :
+  i ∈ AffineRegular.View.pack d a ↔ i = ⊤ ∨ ∃ x ∈ a, AffineRegular.View.tag d x = i
+'CommutingLifts.LieVertices.AffineRegular.View.mem_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.proper {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) {a : List P} {x : P} (ha : AffineRegular.View.Complete a) (hx : x ∈ a) :
+  AffineRegular.View.tag d x ≠ ⊤
+'CommutingLifts.LieVertices.AffineRegular.View.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.tagged {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] (d : P ≃o Dᵒᵈ) {a : List P} (ha : AffineRegular.View.Complete a) :
+  List.Pairwise (fun x1 x2 => x1 > x2) (List.map (AffineRegular.View.tag d) a)
+'CommutingLifts.LieVertices.AffineRegular.View.tagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.valid {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) {a : List P} (ha : AffineRegular.View.Complete a) :
+  Flags.Valid ⊥ ⊤ (AffineRegular.View.pack d a)
+'CommutingLifts.LieVertices.AffineRegular.View.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.pack_length {P D : Type} [Lattice P] [BoundedOrder P]
+  [Relative.Geometry P] [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) {a : List P} (ha : AffineRegular.View.Complete a) :
+  (AffineRegular.View.pack d a).card = AffineRegular.View.height d ⊤ + 1
+'CommutingLifts.LieVertices.AffineRegular.View.pack_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.mem_word {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) {a b : List P} {x : P} (ha : AffineRegular.View.Complete a) (hx : x ∈ a)
+  (h : AffineRegular.View.tag d x ∈ AffineRegular.View.pack d b) : x ∈ b
+'CommutingLifts.LieVertices.AffineRegular.View.mem_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.pack_inj {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) {a b : List P} (ha : AffineRegular.View.Complete a)
+  (hb : AffineRegular.View.Complete b) (he : AffineRegular.View.pack d a = AffineRegular.View.pack d b) : a = b
+'CommutingLifts.LieVertices.AffineRegular.View.pack_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.add {P D : Type} [Lattice P] [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ)
+  (a b : List P) (x : P) :
+  insert (AffineRegular.View.tag d x) (AffineRegular.View.pack d (a ++ b)) = AffineRegular.View.pack d (a ++ x :: b)
+'CommutingLifts.LieVertices.AffineRegular.View.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.missing {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) {a b : List P} {x : P} (ha : AffineRegular.View.Complete (a ++ x :: b)) :
+  AffineRegular.View.tag d x ∉ AffineRegular.View.pack d (a ++ b)
+'CommutingLifts.LieVertices.AffineRegular.View.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.position {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) {a b : List P} {x : P} (ha : AffineRegular.View.Complete (a ++ x :: b)) :
+  Flags.position (AffineRegular.View.pack d (a ++ b)) (AffineRegular.View.tag d x) = b.length
+'CommutingLifts.LieVertices.AffineRegular.View.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.sign {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) {a b : List P} {x : P} (K : Type) [Field K]
+  (ha : AffineRegular.View.Complete (a ++ x :: b)) :
+  Flags.incidence K (AffineRegular.View.pack d (a ++ x :: b)) (AffineRegular.View.pack d (a ++ b)) = (-1) ^ b.length
+'CommutingLifts.LieVertices.AffineRegular.View.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.erase {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) {t : List P} (ht : AffineRegular.View.Complete t) {s : Flags.Full D}
+  (h : Flags.Adds (↑s) (AffineRegular.View.pack d t)) :
+  ∃ a x v b, t = a ++ x :: v :: b ∧ ↑s = AffineRegular.View.pack d (a ++ v :: b)
+'CommutingLifts.LieVertices.AffineRegular.View.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.complete {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) {a b t : List P} {x : P} (ha : AffineRegular.View.Complete (a ++ x :: b))
+  (ht : AffineRegular.View.Complete t) (h : AffineRegular.View.pack d (a ++ b) ⊆ AffineRegular.View.pack d t) :
+  ∃ y, t = a ++ y :: b
+'CommutingLifts.LieVertices.AffineRegular.View.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.write {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] (K : Type) [Field K] :
+  ↥(AffineRegular.B K ⊤) →ₗ[K] Flags.Full D → K
+'CommutingLifts.LieVertices.AffineRegular.View.write' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.write_at {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) {a : List P} [Fintype P] {K : Type} [Field K] (f : ↥(AffineRegular.B K ⊤))
+  (ha : AffineRegular.View.Complete a) (s : Flags.Full D) (he : AffineRegular.View.pack d a = ↑s) :
+  (AffineRegular.View.write d K) f s = ↑f a
+'CommutingLifts.LieVertices.AffineRegular.View.write_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.support {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] {K : Type} [Field K] {f : ↥(AffineRegular.B K ⊤)}
+  {s : Flags.Full D} (hn : (AffineRegular.View.write d K) f s ≠ 0) :
+  ∃ t, AffineRegular.View.Complete t ∧ AffineRegular.View.pack d t = ↑s
+'CommutingLifts.LieVertices.AffineRegular.View.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.panel {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) {a b : List P} {x : P} [Fintype P] {K : Type} [Field K] [Fintype D]
+  (f : ↥(AffineRegular.B K ⊤)) (hc : AffineRegular.View.Complete (a ++ x :: b)) :
+  ∑ s, Flags.incidence K (↑s) (AffineRegular.View.pack d (a ++ b)) * (AffineRegular.View.write d K) f s =
+    ∑ y, (-1) ^ b.length * ↑f (a ++ y :: b)
+'CommutingLifts.LieVertices.AffineRegular.View.panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.boundary {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] {K : Type} [Field K] [Fintype D] (f : ↥(AffineRegular.B K ⊤))
+  (t : Flags.Full D) : ∑ s, Flags.incidence K ↑s ↑t * (AffineRegular.View.write d K) f s = 0
+'CommutingLifts.LieVertices.AffineRegular.View.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.Coh (K D : Type) [Field K] [Lattice D] [BoundedOrder D] [Fintype D] : Type
+'CommutingLifts.LieVertices.AffineRegular.View.Coh' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.Z (K D : Type) [Field K] [Lattice D] [BoundedOrder D] [Fintype D] :
+  Submodule K (Flags.Chain ⊥ ⊤ → K)
+'CommutingLifts.LieVertices.AffineRegular.View.Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.value {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] [Fintype D] {K : Type} [Field K]
+  (f : ↥(AffineRegular.B K ⊤)) : Module.Dual K ↥(AffineRegular.View.Z K D)
+'CommutingLifts.LieVertices.AffineRegular.View.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.vanishes {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] [Fintype D] {K : Type} [Field K]
+  (f : ↥(AffineRegular.B K ⊤)) :
+  Differential.boundaries (Flags.Cut.d K ⊥ ⊤) ≤ LinearMap.ker (AffineRegular.View.value d f)
+'CommutingLifts.LieVertices.AffineRegular.View.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.functional {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] [Fintype D] {K : Type} [Field K]
+  (f : ↥(AffineRegular.B K ⊤)) : Module.Dual K (AffineRegular.View.Coh K D)
+'CommutingLifts.LieVertices.AffineRegular.View.functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.value_at {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] [Fintype D] {K : Type} [Field K] (f : ↥(AffineRegular.B K ⊤))
+  (v : ↥(AffineRegular.View.Z K D)) :
+  (AffineRegular.View.functional d f) ((Flags.Cut.q K) v) = ∑ t, ↑v t * (AffineRegular.View.write d K) f t
+'CommutingLifts.LieVertices.AffineRegular.View.value_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.pair {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] [Fintype D] (K : Type) [Field K] :
+  ↥(AffineRegular.B K ⊤) →ₗ[K] Module.Dual K (AffineRegular.View.Coh K D)
+'CommutingLifts.LieVertices.AffineRegular.View.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.unit_at {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] [Fintype D] (K : Type) [Field K] (f : ↥(AffineRegular.B K ⊤))
+  (x : Flags.Full D) (h : (↑x).card = AffineRegular.View.height d ⊤ + 1) :
+  ((AffineRegular.View.pair d K) f) ((Flags.Cut.q K) (Flags.Ranked.unitCycle K ⋯ x h)) =
+    (AffineRegular.View.write d K) f x
+'CommutingLifts.LieVertices.AffineRegular.View.unit_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.injective {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] [Fintype D] (K : Type) [Field K] :
+  Function.Injective ⇑(AffineRegular.View.pair d K)
+'CommutingLifts.LieVertices.AffineRegular.View.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.perfect {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] [Fintype D] (K : Type) [Field K] :
+  ↥(AffineRegular.B K ⊤) ≃ₗ[K] Module.Dual K (AffineRegular.View.Coh K D)
+'CommutingLifts.LieVertices.AffineRegular.View.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.cohomology {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] [Fintype D] (K : Type) [Field K] :
+  AffineRegular.View.Coh K D ≃ₗ[K] Module.Dual K ↥(AffineRegular.B K ⊤)
+'CommutingLifts.LieVertices.AffineRegular.View.cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.cohomology_at {P D : Type} [Lattice P] [BoundedOrder P]
+  [Relative.Geometry P] [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] [Fintype D] (K : Type) [Field K]
+  (v : ↥(AffineRegular.View.Z K D)) (f : ↥(AffineRegular.B K ⊤)) :
+  ((AffineRegular.View.cohomology d K) ((Flags.Cut.q K) v)) f = ∑ t, ↑v t * (AffineRegular.View.write d K) f t
+'CommutingLifts.LieVertices.AffineRegular.View.cohomology_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.pack_relabel {P D : Type} [Lattice P] [BoundedOrder P]
+  [Relative.Geometry P] [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) (m : AffineRegular.Move P) (σ : D ≃o D)
+  (h : ∀ (x : P), AffineRegular.View.tag d (m.e x) = σ (AffineRegular.View.tag d x)) (a : List P) :
+  AffineRegular.View.pack d (List.map (⇑m.e) a) =
+    Finset.map σ.toOrderEmbedding.toEmbedding (AffineRegular.View.pack d a)
+'CommutingLifts.LieVertices.AffineRegular.View.pack_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.write_relabel {P D : Type} [Lattice P] [BoundedOrder P]
+  [Relative.Geometry P] [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) (m : AffineRegular.Move P) [Fintype P] {K : Type}
+  [Field K] (σ : D ≃o D) (h : ∀ (x : P), AffineRegular.View.tag d (m.e x) = σ (AffineRegular.View.tag d x))
+  {f g : ↥(AffineRegular.B K ⊤)} (he : ∀ (a : List P), ↑g (List.map (⇑m.e) a) = ↑f a) {s t : Flags.Full D}
+  (ht : ↑t = Finset.map σ.toOrderEmbedding.toEmbedding ↑s) :
+  (AffineRegular.View.write d K) g t = (AffineRegular.View.write d K) f s
+'CommutingLifts.LieVertices.AffineRegular.View.write_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.dual_ext {P D : Type} [Lattice P] [BoundedOrder P] [Relative.Geometry P]
+  [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) [Fintype P] {K : Type} [Field K] [Fintype D]
+  (f g : Module.Dual K (AffineRegular.View.Coh K D))
+  (h :
+    ∀ (x : Flags.Full D) (hx : (↑x).card = AffineRegular.View.height d ⊤ + 1),
+      f ((Flags.Cut.q K) (Flags.Ranked.unitCycle K ⋯ x hx)) = g ((Flags.Cut.q K) (Flags.Ranked.unitCycle K ⋯ x hx))) :
+  f = g
+'CommutingLifts.LieVertices.AffineRegular.View.dual_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.outer (K G D : Type) [Field K] [Group G] [Lattice D] [BoundedOrder D]
+  [Fintype D] [Flags.Symmetry G D] : Representation K G (AffineRegular.View.Coh K D)
+'CommutingLifts.LieVertices.AffineRegular.View.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.View.cohomology_move {P D : Type} [Lattice P] [BoundedOrder P]
+  [Relative.Geometry P] [Lattice D] [BoundedOrder D] (d : P ≃o Dᵒᵈ) (m : AffineRegular.Move P) [Fintype P] {K : Type}
+  [Field K] [Fintype D] {G : Type} [Group G] [Flags.Symmetry G D] (γ : G)
+  (h : ∀ (x : P), AffineRegular.View.tag d (m.e x) = (Flags.Symmetry.relabel γ) (AffineRegular.View.tag d x))
+  {f g : ↥(AffineRegular.B K ⊤)} (he : ∀ (a : List P), ↑g (List.map (⇑m.e) a) = ↑f a) (x : AffineRegular.View.Coh K D) :
+  ((AffineRegular.View.cohomology d K) (((AffineRegular.View.outer K G D) γ) x)) g =
+    ((AffineRegular.View.cohomology d K) x) f
+'CommutingLifts.LieVertices.AffineRegular.View.cohomology_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.view {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) : Relative.Primal.Space (ZMod p) (Additive G) ≃o (Subgroup G)ᵒᵈ
+'CommutingLifts.LieVertices.AffineRegular.Elementary.view' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.view_move {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (g : MulAut G) (x : Relative.Primal.Space (ZMod p) (Additive G)) :
+  AffineRegular.View.tag (AffineRegular.Elementary.view h)
+      ((AffineRegular.relabel ((AffineRegular.Elementary.gl h) g)).e x) =
+    (Flags.Symmetry.relabel g) (AffineRegular.View.tag (AffineRegular.Elementary.view h) x)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.view_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.change {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (K : Type) [Field K] :
+  Flags.Partition.Building K G ≃ₗ[K] Module.Dual K (AffineRegular.Elementary.St h K)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.change_move {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (K : Type) [Field K] (g : MulAut G) (v : Flags.Partition.Building K G) :
+  (AffineRegular.Elementary.change h K) (((Flags.Partition.Normal.upperAction K G) g) v) =
+    ((AffineRegular.Elementary.linear h K).dual g) ((AffineRegular.Elementary.change h K) v)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.change_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.upper {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (K : Type) [Field K] :
+  Representation K (MulAut G) (TensorProduct K (h.lattice K) (Flags.Partition.Building K G))
+'CommutingLifts.LieVertices.AffineRegular.Elementary.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.upperBasis {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (K : Type) [Field K] :
+  AffineRegular.OrbitBasis (AffineRegular.Elementary.upper h K)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.upperBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.upper_move {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (K : Type) [Field K] (g : MulAut G)
+  (x : TensorProduct K (h.lattice K) (Flags.Partition.Building K G)) :
+  (AffineRegular.Elementary.upperBasis h K).regular (((AffineRegular.Elementary.upper h K) g) x) =
+    ((Representation.leftRegular K (MulAut G)) g) ((AffineRegular.Elementary.upperBasis h K).regular x)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.upper_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.upper_orbit {G : Type} [Group G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) [Fintype G] (K : Type) [Field K] (g k : MulAut G) :
+  ((AffineRegular.Elementary.upper h K) g) ((AffineRegular.Elementary.upperBasis h K).basis k) =
+    (AffineRegular.Elementary.upperBasis h K).basis (g * k)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.upper_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.basis {S X U : Type} [CommRing S] [AddCommGroup X] [AddCommGroup U]
+  [Module S U] {a : X →ₗ[ℤ] U} (ha : IsBaseChange S a) {I : Type} (d : Module.Basis I ℤ X) : Module.Basis I S U
+'CommutingLifts.LieVertices.AffineRegular.Change.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.basis_at {S X U : Type} [CommRing S] [AddCommGroup X] [AddCommGroup U]
+  [Module S U] {a : X →ₗ[ℤ] U} (ha : IsBaseChange S a) {I : Type} (d : Module.Basis I ℤ X) (i : I) :
+  (AffineRegular.Change.basis ha d) i = a (d i)
+'CommutingLifts.LieVertices.AffineRegular.Change.basis_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.dual {S X U : Type} [CommRing S] [AddCommGroup X] [AddCommGroup U]
+  [Module S U] {a : X →ₗ[ℤ] U} (ha : IsBaseChange S a) : Module.Dual ℤ X →ₗ[ℤ] Module.Dual S U
+'CommutingLifts.LieVertices.AffineRegular.Change.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.dual_at {S X U : Type} [CommRing S] [AddCommGroup X] [AddCommGroup U]
+  [Module S U] {a : X →ₗ[ℤ] U} (ha : IsBaseChange S a) (l : Module.Dual ℤ X) (x : X) :
+  ((AffineRegular.Change.dual ha) l) (a x) = ↑(l x)
+'CommutingLifts.LieVertices.AffineRegular.Change.dual_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.dual_base {S X U : Type} [CommRing S] [AddCommGroup X] [AddCommGroup U]
+  [Module S U] {a : X →ₗ[ℤ] U} [Module.Free ℤ X] [Module.Finite ℤ X] (ha : IsBaseChange S a) :
+  IsBaseChange S (AffineRegular.Change.dual ha)
+'CommutingLifts.LieVertices.AffineRegular.Change.dual_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.tensor {S X Y U V : Type} [CommRing S] [AddCommGroup X] [AddCommGroup Y]
+  [AddCommGroup U] [AddCommGroup V] [Module S U] [Module S V] (a : X →ₗ[ℤ] U) (b : Y →ₗ[ℤ] V) :
+  TensorProduct ℤ X Y →ₗ[ℤ] TensorProduct S U V
+'CommutingLifts.LieVertices.AffineRegular.Change.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.tensor_pure {S X Y U V : Type} [CommRing S] [AddCommGroup X]
+  [AddCommGroup Y] [AddCommGroup U] [AddCommGroup V] [Module S U] [Module S V] {a : X →ₗ[ℤ] U} {b : Y →ₗ[ℤ] V} (x : X)
+  (y : Y) : (AffineRegular.Change.tensor a b) (x ⊗ₜ[ℤ] y) = a x ⊗ₜ[S] b y
+'CommutingLifts.LieVertices.AffineRegular.Change.tensor_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.tensor_base {S X Y U V : Type} [CommRing S] [AddCommGroup X]
+  [AddCommGroup Y] [AddCommGroup U] [AddCommGroup V] [Module S U] [Module S V] {a : X →ₗ[ℤ] U} {b : Y →ₗ[ℤ] V}
+  [Module.Free ℤ X] [Module.Free ℤ Y] (ha : IsBaseChange S a) (hb : IsBaseChange S b) :
+  IsBaseChange S (AffineRegular.Change.tensor a b)
+'CommutingLifts.LieVertices.AffineRegular.Change.tensor_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.dual_move {G S X U : Type} [Group G] [CommRing S] [AddCommGroup X]
+  [AddCommGroup U] [Module S U] {a : X →ₗ[ℤ] U} {ρ : Representation ℤ G X} {σ : Representation S G U}
+  (ha : IsBaseChange S a) (he : ∀ (g : G) (x : X), a ((ρ g) x) = (σ g) (a x)) (g : G) (l : Module.Dual ℤ X) :
+  (AffineRegular.Change.dual ha) ((ρ.dual g) l) = (σ.dual g) ((AffineRegular.Change.dual ha) l)
+'CommutingLifts.LieVertices.AffineRegular.Change.dual_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.tensor_move {G S X Y U V : Type} [Group G] [CommRing S] [AddCommGroup X]
+  [AddCommGroup Y] [AddCommGroup U] [AddCommGroup V] [Module S U] [Module S V] {a : X →ₗ[ℤ] U} {b : Y →ₗ[ℤ] V}
+  {ρ : Representation ℤ G X} {σ : Representation S G U} {τ : Representation ℤ G Y} {υ : Representation S G V}
+  (he : ∀ (g : G) (x : X), a ((ρ g) x) = (σ g) (a x)) (hk : ∀ (g : G) (y : Y), b ((τ g) y) = (υ g) (b y)) (g : G)
+  (z : TensorProduct ℤ X Y) :
+  (AffineRegular.Change.tensor a b) (((ρ.tprod τ) g) z) = ((σ.tprod υ) g) ((AffineRegular.Change.tensor a b) z)
+'CommutingLifts.LieVertices.AffineRegular.Change.tensor_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.cast (S G : Type) [CommRing S] : (G → ℤ) →ₗ[ℤ] G → S
+'CommutingLifts.LieVertices.AffineRegular.Change.cast' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.cast_base (S G : Type) [CommRing S] [Fintype G] :
+  IsBaseChange S (AffineRegular.Change.cast S G)
+'CommutingLifts.LieVertices.AffineRegular.Change.cast_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.extend {G S X U : Type} [Group G] [Fintype G] [CommRing S]
+  [AddCommGroup X] [AddCommGroup U] [Module ℤ X] [Module S U] {a : X →ₗ[ℤ] U} {ρ : Representation ℤ G X}
+  (b : AffineRegular.OrbitBasis ρ) (σ : Representation S G U) (ha : IsBaseChange S a)
+  (he : ∀ (g : G) (x : X), a ((ρ g) x) = (σ g) (a x)) : AffineRegular.OrbitBasis σ
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.extend_coeff {G S X U : Type} [Group G] [Fintype G] [CommRing S]
+  [AddCommGroup X] [AddCommGroup U] [Module ℤ X] [Module S U] {a : X →ₗ[ℤ] U} {ρ : Representation ℤ G X}
+  (b : AffineRegular.OrbitBasis ρ) (σ : Representation S G U) (ha : IsBaseChange S a)
+  (he : ∀ (g : G) (x : X), a ((ρ g) x) = (σ g) (a x)) (x : X) (t : G) :
+  (b.extend σ ha he).coord (a x) t = ↑(b.coord x t)
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.extend_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.extend_basis {G S X U : Type} [Group G] [Fintype G] [CommRing S]
+  [AddCommGroup X] [AddCommGroup U] [Module ℤ X] [Module S U] {a : X →ₗ[ℤ] U} {ρ : Representation ℤ G X}
+  (b : AffineRegular.OrbitBasis ρ) (σ : Representation S G U) (ha : IsBaseChange S a)
+  (he : ∀ (g : G) (x : X), a ((ρ g) x) = (σ g) (a x)) (g : G) : (b.extend σ ha he).basis g = a (b.basis g)
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.extend_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.building {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  [Fintype P] (S : Type) [CommRing S] (H : P) : ↥(AffineRegular.B ℤ H) →ₗ[ℤ] ↥(AffineRegular.B S H)
+'CommutingLifts.LieVertices.AffineRegular.Change.building' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.building_at {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  [Fintype P] (S : Type) [CommRing S] (H : P) (v : ↥(AffineRegular.B ℤ H)) (a : List P) :
+  ↑((AffineRegular.Change.building S H) v) a = ↑(↑v a)
+'CommutingLifts.LieVertices.AffineRegular.Change.building_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.building_col {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  [Fintype P] (S : Type) [CommRing S] {H z : P} (c : AffineRegular.Col H z) (v : ↥(AffineRegular.B ℤ H)) :
+  (AffineRegular.col S c) ((AffineRegular.Change.building S H) v) =
+    (AffineRegular.Change.building S ↑c) ((AffineRegular.col ℤ c) v)
+'CommutingLifts.LieVertices.AffineRegular.Change.building_col' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.building_base {P : Type} [Lattice P] [OrderBot P] [Relative.Geometry P]
+  [Fintype P] (S : Type) [CommRing S] (H : P) : IsBaseChange S (AffineRegular.Change.building S H)
+'CommutingLifts.LieVertices.AffineRegular.Change.building_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Change.affine_base (S : Type) [CommRing S] (p : ℕ) [Fact (Nat.Prime p)]
+  (V : Type) [AddCommGroup V] [Module (ZMod p) V] [Finite V] : IsBaseChange S (Relative.Affine.reduce p S V)
+'CommutingLifts.LieVertices.AffineRegular.Change.affine_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.castLinear {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S] :
+  AffineRegular.Elementary.St h ℤ →ₗ[ℤ] AffineRegular.Elementary.St h S
+'CommutingLifts.LieVertices.AffineRegular.Elementary.castLinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.linear_base {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S] :
+  IsBaseChange S (AffineRegular.Elementary.castLinear h S)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.linear_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.linear_cast_move {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S] (g : MulAut G)
+  (x : AffineRegular.Elementary.St h ℤ) :
+  (AffineRegular.Elementary.castLinear h S) (((AffineRegular.Elementary.linear h ℤ) g) x) =
+    ((AffineRegular.Elementary.linear h S) g) ((AffineRegular.Elementary.castLinear h S) x)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.linear_cast_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.affine_base {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S] : IsBaseChange S (h.reduceMap S)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.affine_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.castDual {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S] :
+  Module.Dual ℤ (AffineRegular.Elementary.St h ℤ) →ₗ[ℤ] Module.Dual S (AffineRegular.Elementary.St h S)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.castDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.castDual_apply {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S]
+  (l : Module.Dual ℤ (AffineRegular.Elementary.St h ℤ)) (x : AffineRegular.Elementary.St h ℤ) :
+  ((AffineRegular.Elementary.castDual h S) l) ((AffineRegular.Elementary.castLinear h S) x) = ↑(l x)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.castDual_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.castTensor {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S] :
+  TensorProduct ℤ (h.lattice ℤ) (Module.Dual ℤ (AffineRegular.Elementary.St h ℤ)) →ₗ[ℤ]
+    TensorProduct S (h.lattice S) (Module.Dual S (AffineRegular.Elementary.St h S))
+'CommutingLifts.LieVertices.AffineRegular.Elementary.castTensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.castTensor_pure {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S] (x : h.lattice ℤ)
+  (l : Module.Dual ℤ (AffineRegular.Elementary.St h ℤ)) :
+  (AffineRegular.Elementary.castTensor h S) (x ⊗ₜ[ℤ] l) =
+    (h.reduceMap S) x ⊗ₜ[S] (AffineRegular.Elementary.castDual h S) l
+'CommutingLifts.LieVertices.AffineRegular.Elementary.castTensor_pure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.tensor_base {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S] :
+  IsBaseChange S (AffineRegular.Elementary.castTensor h S)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.tensor_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.tensor_cast_move {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S] (g : MulAut G)
+  (z : TensorProduct ℤ (h.lattice ℤ) (Module.Dual ℤ (AffineRegular.Elementary.St h ℤ))) :
+  (AffineRegular.Elementary.castTensor h S) (((AffineRegular.Elementary.tensor h ℤ) g) z) =
+    ((AffineRegular.Elementary.tensor h S) g) ((AffineRegular.Elementary.castTensor h S) z)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.tensor_cast_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.OrbitBasis.extend_pair {G S X Y U V : Type} [Group G] [Fintype G] [CommRing S]
+  [AddCommGroup X] [AddCommGroup Y] [AddCommGroup U] [AddCommGroup V] [Module S U] [Module S V]
+  {ρ : Representation ℤ G (TensorProduct ℤ X Y)} (b : AffineRegular.OrbitBasis ρ)
+  (σ : Representation S G (TensorProduct S U V)) (a : TensorProduct ℤ X Y →ₗ[ℤ] TensorProduct S U V)
+  (ha : IsBaseChange S a) (he : ∀ (g : G) (x : TensorProduct ℤ X Y), a ((ρ g) x) = (σ g) (a x)) :
+  ∃ c, (∀ (g : G), c.basis g = a (b.basis g)) ∧ ∀ (x : TensorProduct ℤ X Y) (g : G), c.coord (a x) g = ↑(b.coord x g)
+'CommutingLifts.LieVertices.AffineRegular.OrbitBasis.extend_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.existsIntegral {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S] :
+  ∃ c,
+    (∀ (g : MulAut G),
+        c.basis g = (AffineRegular.Elementary.castTensor h S) ((AffineRegular.Elementary.regular h ℤ).basis g)) ∧
+      ∀ (x : TensorProduct ℤ (h.lattice ℤ) (Module.Dual ℤ (AffineRegular.Elementary.St h ℤ))) (g : MulAut G),
+        c.coord ((AffineRegular.Elementary.castTensor h S) x) g = ↑((AffineRegular.Elementary.regular h ℤ).coord x g)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.existsIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.integralBasis {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S] :
+  AffineRegular.OrbitBasis (AffineRegular.Elementary.tensor h S)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.integralBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.integral_same {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S] (g : MulAut G) :
+  (AffineRegular.Elementary.integralBasis h S).basis g =
+    (AffineRegular.Elementary.castTensor h S) ((AffineRegular.Elementary.regular h ℤ).basis g)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.integral_same' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.integral_coeff {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S]
+  (x : TensorProduct ℤ (h.lattice ℤ) (Module.Dual ℤ (AffineRegular.Elementary.St h ℤ))) (g : MulAut G) :
+  (AffineRegular.Elementary.integralBasis h S).coord ((AffineRegular.Elementary.castTensor h S) x) g =
+    ↑((AffineRegular.Elementary.regular h ℤ).coord x g)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.integral_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.integral_move {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (S : Type) [CommRing S] (g : MulAut G)
+  (x : TensorProduct S (h.lattice S) (Module.Dual S (AffineRegular.Elementary.St h S))) :
+  (AffineRegular.Elementary.integralBasis h S).regular (((AffineRegular.Elementary.tensor h S) g) x) =
+    ((Representation.leftRegular S (MulAut G)) g) ((AffineRegular.Elementary.integralBasis h S).regular x)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.integral_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.integralUpper {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (K : Type) [Field K] :
+  AffineRegular.OrbitBasis (AffineRegular.Elementary.upper h K)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.integralUpper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.integralUpper_same {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (K : Type) [Field K] (g : MulAut G) :
+  (TensorProduct.congr (LinearEquiv.refl K (h.lattice K)) (AffineRegular.Elementary.change h K))
+      ((AffineRegular.Elementary.integralUpper h K).basis g) =
+    (AffineRegular.Elementary.castTensor h K) ((AffineRegular.Elementary.regular h ℤ).basis g)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.integralUpper_same' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.integralUpper_move {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (K : Type) [Field K] (g : MulAut G)
+  (x : TensorProduct K (h.lattice K) (Flags.Partition.Building K G)) :
+  (AffineRegular.Elementary.integralUpper h K).regular (((AffineRegular.Elementary.upper h K) g) x) =
+    ((Representation.leftRegular K (MulAut G)) g) ((AffineRegular.Elementary.integralUpper h K).regular x)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.integralUpper_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AffineRegular.Elementary.integralUpper_orbit {G : Type} [Group G] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Source.Elementary G p) (K : Type) [Field K] (g k : MulAut G) :
+  ((AffineRegular.Elementary.upper h K) g) ((AffineRegular.Elementary.integralUpper h K).basis k) =
+    (AffineRegular.Elementary.integralUpper h K).basis (g * k)
+'CommutingLifts.LieVertices.AffineRegular.Elementary.integralUpper_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

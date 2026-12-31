@@ -1,0 +1,56 @@
+CommutingLifts.LieVertices.OrbitRank.realize {G X V K : Type} [Group G] [Ring V] [Field K] [Module K V]
+  [MulSemiringAction G V] (b : Module.Basis X K V) (h : ∀ (g : G) (x : X), ∃ y, g • b x = b y) :
+  ∃ x, ∀ (g : G) (x_1 : X), g • b x_1 = b (g • x_1)
+'CommutingLifts.LieVertices.OrbitRank.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.coefficients {G X V K : Type} [Group G] [Ring V] [Field K] [Module K V]
+  [MulSemiringAction G V] [Fintype X] (b : Module.Basis X K V) [MulAction G X]
+  (act : ∀ (g : G) (x : X), g • b x = b (g • x)) (scale : ∀ (g : G) (c : K) (v : V), g • c • v = c • g • v) (g : G)
+  (v : V) (x : X) : b.equivFun (g • v) (g • x) = b.equivFun v x
+'CommutingLifts.LieVertices.OrbitRank.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.fixed_iff {G X V K : Type} [Group G] [Ring V] [Field K] [Module K V]
+  [MulSemiringAction G V] [Fintype X] (b : Module.Basis X K V) [MulAction G X]
+  (act : ∀ (g : G) (x : X), g • b x = b (g • x)) (scale : ∀ (g : G) (c : K) (v : V), g • c • v = c • g • v) (v : V)
+  (g : G) : g • v = v ↔ ∀ (i : X), b.equivFun v (g • i) = b.equivFun v i
+'CommutingLifts.LieVertices.OrbitRank.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.orbits {G X V K : Type} [Group G] [Ring V] [Field K] [Module K V]
+  [MulSemiringAction G V] [Fintype X] (b : Module.Basis X K V) [MulAction G X]
+  (act : ∀ (g : G) (x : X), g • b x = b (g • x)) (scale : ∀ (g : G) (c : K) (v : V), g • c • v = c • g • v) :
+  Nonempty (↥(invariantRing G V) ≃ (Packet.Orb G X → K))
+'CommutingLifts.LieVertices.OrbitRank.orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.vanishing {G X V K : Type} [Group G] [Ring V] [Field K] [Module K V]
+  [MulSemiringAction G V] [Fintype X] (b : Module.Basis X K V) [MulAction G X]
+  (act : ∀ (g : G) (x : X), g • b x = b (g • x)) (scale : ∀ (g : G) (c : K) (v : V), g • c • v = c • g • v) [Fintype G]
+  {P : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) (u : ↥(invariantRing (↥P) V)) :
+  (br P) u = 0 ↔ ∀ (i : ↑(MulAction.fixedPoints (↥P) X)), b.equivFun ↑u ↑i = 0
+'CommutingLifts.LieVertices.OrbitRank.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.extend {G X V K : Type} [Group G] [Ring V] [Field K] [Module K V]
+  [MulSemiringAction G V] [Fintype X] (b : Module.Basis X K V) [MulAction G X]
+  (act : ∀ (g : G) (x : X), g • b x = b (g • x)) (scale : ∀ (g : G) (c : K) (v : V), g • c • v = c • g • v)
+  {P : Subgroup G} (z : ↑(MulAction.fixedPoints (↥P) X) → K) :
+  ∃ v, ∀ (i : ↑(MulAction.fixedPoints (↥P) X)), b.equivFun ↑v ↑i = z i
+'CommutingLifts.LieVertices.OrbitRank.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.brauer {G X V K : Type} [Group G] [Ring V] [Field K] [Module K V]
+  [MulSemiringAction G V] [Fintype X] (b : Module.Basis X K V) [MulAction G X]
+  (act : ∀ (g : G) (x : X), g • b x = b (g • x)) (scale : ∀ (g : G) (c : K) (v : V), g • c • v = c • g • v)
+  {P : Subgroup G} [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) :
+  Nonempty (Brauer P V ≃ (↑(MulAction.fixedPoints (↥P) X) → K))
+'CommutingLifts.LieVertices.OrbitRank.brauer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.burnside {G X V : Type} [Group G] [Ring V] [MulSemiringAction G V] [Fintype G]
+  [Fintype X] {p : ℕ} [hp : Fact (Nat.Prime p)] [Module (ZMod p) V] (gp : IsPGroup p G) (b : Module.Basis X (ZMod p) V)
+  (perm : ∀ (g : G) (x : X), ∃ y, g • b x = b y) (scale : ∀ (g : G) (c : ZMod p) (v : V), g • c • v = c • g • v)
+  {d : G → ℕ} (h : ∀ (g : G), Nat.card (Brauer (Subgroup.zpowers g) V) = p ^ d g) :
+  ∃ m, Nat.card ↥(invariantRing G V) = p ^ m ∧ ∑ g, d g = m * Nat.card G
+'CommutingLifts.LieVertices.OrbitRank.burnside' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.size {G M : Type} [Group G] [Fintype G] {p : ℕ} [hp : Fact (Nat.Prime p)]
+  [AddCommGroup M] [Module (ZMod p) M] [Module (MonoidAlgebra (ZMod p) G) M]
+  [IsScalarTower (ZMod p) (MonoidAlgebra (ZMod p) G) M] {P : Subgroup G} {Y : Type} [AddCommGroup Y] [Module (ZMod p) Y]
+  [Module.Finite (ZMod p) Y] (e : Brauer P (Module.End (ZMod p) M) ≃+* Module.End (ZMod p) Y) :
+  Nat.card (Brauer P (Module.End (ZMod p) M)) = p ^ (Module.finrank (ZMod p) Y * Module.finrank (ZMod p) Y)
+'CommutingLifts.LieVertices.OrbitRank.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.centralizer {G M : Type} [Group G] [Fintype G] {p : ℕ} [hp : Fact (Nat.Prime p)]
+  [AddCommGroup M] [Module (ZMod p) M] [Module (MonoidAlgebra (ZMod p) G) M]
+  [IsScalarTower (ZMod p) (MonoidAlgebra (ZMod p) G) M] (gp : IsPGroup p G)
+  (he : FlagAction.EndoPermutation (ZMod p) ⊤ M) {d : G → ℕ}
+  (h : ∀ (g : G), Nat.card (Brauer (Subgroup.zpowers g) (Module.End (ZMod p) M)) = p ^ d g) :
+  ∃ m, Nat.card (Module.End (MonoidAlgebra (ZMod p) G) M) = p ^ m ∧ ∑ g, d g = m * Nat.card G
+'CommutingLifts.LieVertices.OrbitRank.centralizer' depends on axioms: [propext, Classical.choice, Quot.sound]

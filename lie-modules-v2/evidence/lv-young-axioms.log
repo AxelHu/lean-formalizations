@@ -1,0 +1,997 @@
+CommutingLifts.LieVertices.Young.X {A : Type} (K : Type) [CommRing K] (a : A) : Word.W K A
+'CommutingLifts.LieVertices.Young.X' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.nil_eq_one {A K : Type} [CommRing K] : Word.letterWord K [] = 1
+'CommutingLifts.LieVertices.Young.nil_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.cons_eq_mul {A K : Type} [CommRing K] (a : A) (v : List A) :
+  Word.letterWord K (a :: v) = Young.X K a * Word.letterWord K v
+'CommutingLifts.LieVertices.Young.cons_eq_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.on_words {A K : Type} [CommRing K] {motive : Word.W K A → Prop} (z : Word.W K A)
+  (word : ∀ (u : List A), motive (Word.letterWord K u))
+  (add : ∀ (u v : Word.W K A), motive u → motive v → motive (u + v))
+  (smul : ∀ (r : K) (u : Word.W K A), motive u → motive (r • u)) : motive z
+'CommutingLifts.LieVertices.Young.on_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.on_cons {A K : Type} [CommRing K] {motive : Word.W K A → Prop} (z : Word.W K A)
+  (one : motive 1) (cons : ∀ (a : A) (u : Word.W K A), motive u → motive (Young.X K a * u))
+  (add : ∀ (u v : Word.W K A), motive u → motive v → motive (u + v))
+  (smul : ∀ (r : K) (u : Word.W K A), motive u → motive (r • u)) : motive z
+'CommutingLifts.LieVertices.Young.on_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.extend {A K : Type} [CommRing K] {U : Type} [AddCommGroup U] [Module K U]
+  (f : List A → U) : Word.W K A →ₗ[K] U
+'CommutingLifts.LieVertices.Young.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.extend_word {A K : Type} [CommRing K] {U : Type} [AddCommGroup U] [Module K U]
+  (f : List A → U) (w : List A) : (Young.extend f) (Word.letterWord K w) = f w
+'CommutingLifts.LieVertices.Young.extend_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.insertLetters {A K S : Type} [CommRing K] [Ring S] [Algebra K S] (f : A → S) :
+  Word.W K A →ₐ[K] S
+'CommutingLifts.LieVertices.Young.insertLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.insert_X {A K S : Type} [CommRing K] [Ring S] [Algebra K S] (f : A → S) (a : A) :
+  (Young.insertLetters f) (Young.X K a) = f a
+'CommutingLifts.LieVertices.Young.insert_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.ext_words {A K : Type} [CommRing K] (u v : Word.W K A)
+  (h : ∀ (w : List A), (Word.atWord w) u = (Word.atWord w) v) : u = v
+'CommutingLifts.LieVertices.Young.ext_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.coeff_one {A K : Type} [CommRing K] (u : List A) :
+  (Word.atWord u) 1 = if [] = u then 1 else 0
+'CommutingLifts.LieVertices.Young.coeff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.Square (K A : Type) [CommRing K] : Type
+'CommutingLifts.LieVertices.Young.Square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.delta {A K : Type} [CommRing K] : Word.W K A →ₐ[K] Young.Square K A
+'CommutingLifts.LieVertices.Young.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.linearPart {A K : Type} [CommRing K] : Word.W K A →ₗ[K] Young.Square K A
+'CommutingLifts.LieVertices.Young.linearPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.linearPart_apply {A K : Type} [CommRing K] (u : Word.W K A) :
+  Young.linearPart u = u ⊗ₜ[K] 1 + 1 ⊗ₜ[K] u
+'CommutingLifts.LieVertices.Young.linearPart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.primitives (K A : Type) [CommRing K] : Submodule K (Word.W K A)
+'CommutingLifts.LieVertices.Young.primitives' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.prim_iff {A K : Type} [CommRing K] (u : Word.W K A) :
+  u ∈ Young.primitives K A ↔ Young.delta u = u ⊗ₜ[K] 1 + 1 ⊗ₜ[K] u
+'CommutingLifts.LieVertices.Young.prim_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.prim_X {A K : Type} [CommRing K] (a : A) : Young.X K a ∈ Young.primitives K A
+'CommutingLifts.LieVertices.Young.prim_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.delta_X {A K : Type} [CommRing K] (a : A) :
+  Young.delta (Young.X K a) = Young.X K a ⊗ₜ[K] 1 + 1 ⊗ₜ[K] Young.X K a
+'CommutingLifts.LieVertices.Young.delta_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.prim_bracket {A K : Type} [CommRing K] {u v : Word.W K A}
+  (hu : u ∈ Young.primitives K A) (hv : v ∈ Young.primitives K A) : Word.bracket u v ∈ Young.primitives K A
+'CommutingLifts.LieVertices.Young.prim_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.prim_comb {A K : Type} [CommRing K] (v : List A) : Word.comb K v ∈ Young.primitives K A
+'CommutingLifts.LieVertices.Young.prim_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.delta_natural {A B K : Type} [CommRing K] (f : Word.W K A →ₐ[K] Word.W K B)
+  (hf : ∀ (a : A), f (Young.X K a) ∈ Young.primitives K B) (u : Word.W K A) :
+  Young.delta (f u) = (Algebra.TensorProduct.map f f) (Young.delta u)
+'CommutingLifts.LieVertices.Young.delta_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.prim_map {A B K : Type} [CommRing K] (f : Word.W K A →ₐ[K] Word.W K B)
+  (hf : ∀ (a : A), f (Young.X K a) ∈ Young.primitives K B) {u : Word.W K A} (hu : u ∈ Young.primitives K A) :
+  f u ∈ Young.primitives K B
+'CommutingLifts.LieVertices.Young.prim_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.prim_reflect {A B K : Type} [CommRing K] (f : Word.W K A →ₐ[K] Word.W K B)
+  (hf : ∀ (a : A), f (Young.X K a) ∈ Young.primitives K B) (g : Word.W K B →ₗ[K] Word.W K A)
+  (hg : ∀ (u : Word.W K A), g (f u) = u) {u : Word.W K A} (hu : f u ∈ Young.primitives K B) : u ∈ Young.primitives K A
+'CommutingLifts.LieVertices.Young.prim_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.Rest {A : Type} (x : A) : Type
+'CommutingLifts.LieVertices.Young.Rest' does not depend on any axioms
+CommutingLifts.LieVertices.Young.up {A : Type} {x : A} (b : Young.Rest x) : Young.Rest x
+'CommutingLifts.LieVertices.Young.up' does not depend on any axioms
+CommutingLifts.LieVertices.Young.adWord {A : Type} (K : Type) [CommRing K] (x a : A) : ℕ → Word.W K A
+'CommutingLifts.LieVertices.Young.adWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.expand {A K : Type} [CommRing K] (x : A) : Word.W K (Young.Rest x) →ₐ[K] Word.W K A
+'CommutingLifts.LieVertices.Young.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.expand_X {A K : Type} [CommRing K] {x : A} (b : Young.Rest x) :
+  (Young.expand x) (Young.X K b) = Young.adWord K x (↑b.1) b.2
+'CommutingLifts.LieVertices.Young.expand_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.expand_up {A K : Type} [CommRing K] {x : A} (b : Young.Rest x) :
+  (Young.expand x) (Young.X K (Young.up b)) = Word.bracket (Young.X K x) ((Young.expand x) (Young.X K b))
+'CommutingLifts.LieVertices.Young.expand_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.expand_prim_X {A K : Type} [CommRing K] {x : A} (b : Young.Rest x) :
+  (Young.expand x) (Young.X K b) ∈ Young.primitives K A
+'CommutingLifts.LieVertices.Young.expand_prim_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.expand_prim {A K : Type} [CommRing K] {x : A} {v : Word.W K (Young.Rest x)}
+  (h : v ∈ Young.primitives K (Young.Rest x)) : (Young.expand x) v ∈ Young.primitives K A
+'CommutingLifts.LieVertices.Young.expand_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.raiseWord {A : Type} {x : A} (K : Type) [CommRing K] :
+  List (Young.Rest x) → Word.W K (Young.Rest x)
+'CommutingLifts.LieVertices.Young.raiseWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.raiseIndex {A K : Type} [CommRing K] {x : A} :
+  Word.W K (Young.Rest x) →ₗ[K] Word.W K (Young.Rest x)
+'CommutingLifts.LieVertices.Young.raiseIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.raise_one {A K : Type} [CommRing K] {x : A} : Young.raiseIndex 1 = 0
+'CommutingLifts.LieVertices.Young.raise_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.raise_cons {A K : Type} [CommRing K] {x : A} (b : Young.Rest x)
+  (u : Word.W K (Young.Rest x)) :
+  Young.raiseIndex (Young.X K b * u) = Young.X K (Young.up b) * u + Young.X K b * Young.raiseIndex u
+'CommutingLifts.LieVertices.Young.raise_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.expand_raise {A K : Type} [CommRing K] {x : A} (u : Word.W K (Young.Rest x)) :
+  (Young.expand x) (Young.raiseIndex u) = Word.bracket (Young.X K x) ((Young.expand x) u)
+'CommutingLifts.LieVertices.Young.expand_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.actLetter {A : Type} (K : Type) [CommRing K] (x a : A) :
+  Module.End K (Word.W K (Young.Rest x))
+'CommutingLifts.LieVertices.Young.actLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.compress {A K : Type} [CommRing K] (x : A) : Word.W K A →ₗ[K] Word.W K (Young.Rest x)
+'CommutingLifts.LieVertices.Young.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.compress_one {A K : Type} [CommRing K] {x : A} : (Young.compress x) 1 = 1
+'CommutingLifts.LieVertices.Young.compress_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.compress_cons {A K : Type} [CommRing K] {x : A} (a : A) (u : Word.W K A) :
+  (Young.compress x) (Young.X K a * u) = (Young.actLetter K x a) ((Young.compress x) u)
+'CommutingLifts.LieVertices.Young.compress_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.compress_pivot {A K : Type} [CommRing K] {x : A} (u : Word.W K A) :
+  (Young.compress x) (Young.X K x * u) = Young.raiseIndex ((Young.compress x) u)
+'CommutingLifts.LieVertices.Young.compress_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.compress_other {A K : Type} [CommRing K] {x a : A} (ha : a ≠ x) (u : Word.W K A) :
+  (Young.compress x) (Young.X K a * u) = Young.X K (⟨a, ha⟩, 0) * (Young.compress x) u
+'CommutingLifts.LieVertices.Young.compress_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.compress_ad {A K : Type} [CommRing K] {x : A} (b : Young.Rest x) (u : Word.W K A) :
+  (Young.compress x) ((Young.expand x) (Young.X K b) * u) = Young.X K b * (Young.compress x) u
+'CommutingLifts.LieVertices.Young.compress_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.compress_mul {A K : Type} [CommRing K] {x : A} (v : Word.W K (Young.Rest x))
+  (u : Word.W K A) : (Young.compress x) ((Young.expand x) v * u) = v * (Young.compress x) u
+'CommutingLifts.LieVertices.Young.compress_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.compress_expand {A K : Type} [CommRing K] {x : A} (v : Word.W K (Young.Rest x)) :
+  (Young.compress x) ((Young.expand x) v) = v
+'CommutingLifts.LieVertices.Young.compress_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.expand_injective {A K : Type} [CommRing K] {x : A} :
+  Function.Injective ⇑(Young.expand x)
+'CommutingLifts.LieVertices.Young.expand_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.prim_of_expand {A K : Type} [CommRing K] {x : A} {v : Word.W K (Young.Rest x)}
+  (h : (Young.expand x) v ∈ Young.primitives K A) : v ∈ Young.primitives K (Young.Rest x)
+'CommutingLifts.LieVertices.Young.prim_of_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.axis {A K : Type} [CommRing K] (x : A) : Word.W K A →ₐ[K] Word.W K A
+'CommutingLifts.LieVertices.Young.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.axis_X {A K : Type} [CommRing K] (x a : A) :
+  (Young.axis x) (Young.X K a) = if a = x then Young.X K x else 0
+'CommutingLifts.LieVertices.Young.axis_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.axis_prim {A K : Type} [CommRing K] {x : A} {u : Word.W K A}
+  (hu : u ∈ Young.primitives K A) : (Young.axis x) u ∈ Young.primitives K A
+'CommutingLifts.LieVertices.Young.axis_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.assemble {A K : Type} [CommRing K] (x : A) : Young.Square K A →ₗ[K] Word.W K A
+'CommutingLifts.LieVertices.Young.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.assemble_pair {A K : Type} [CommRing K] {x : A} (u v : Word.W K A) :
+  (Young.assemble x) (u ⊗ₜ[K] v) = (Young.expand x) ((Young.compress x) u) * (Young.axis x) v
+'CommutingLifts.LieVertices.Young.assemble_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.assemble_letter {A K : Type} [CommRing K] {x : A} (a : A) (z : Young.Square K A) :
+  (Young.assemble x) (Young.delta (Young.X K a) * z) = Young.X K a * (Young.assemble x) z
+'CommutingLifts.LieVertices.Young.assemble_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.assemble_delta {A K : Type} [CommRing K] (x : A) (u : Word.W K A) :
+  (Young.assemble x) (Young.delta u) = u
+'CommutingLifts.LieVertices.Young.assemble_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.prim_split {A K : Type} [CommRing K] (x : A) {u : Word.W K A}
+  (hu : u ∈ Young.primitives K A) : (Young.expand x) ((Young.compress x) u) + (Young.axis x) u = u
+'CommutingLifts.LieVertices.Young.prim_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.compress_axis {A K : Type} [CommRing K] (x : A) {u : Word.W K A}
+  (hu : u ∈ Young.primitives K A) : (Young.compress x) ((Young.axis x) u) = 0
+'CommutingLifts.LieVertices.Young.compress_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.compress_prim {A K : Type} [CommRing K] {x : A} {u : Word.W K A}
+  (hu : u ∈ Young.primitives K A) : (Young.compress x) u ∈ Young.primitives K (Young.Rest x)
+'CommutingLifts.LieVertices.Young.compress_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.degree {A D : Type} (w : A → Multiset D) (u : List A) : Multiset D
+'CommutingLifts.LieVertices.Young.degree' depends on axioms: [Quot.sound]
+CommutingLifts.LieVertices.Young.degree_nil {A D : Type} {w : A → Multiset D} : Young.degree w [] = 0
+'CommutingLifts.LieVertices.Young.degree_nil' depends on axioms: [Quot.sound]
+CommutingLifts.LieVertices.Young.degree_cons {A D : Type} {w : A → Multiset D} (a : A) (u : List A) :
+  Young.degree w (a :: u) = w a + Young.degree w u
+'CommutingLifts.LieVertices.Young.degree_cons' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Young.degree_append {A D : Type} {w : A → Multiset D} (u v : List A) :
+  Young.degree w (u ++ v) = Young.degree w u + Young.degree w v
+'CommutingLifts.LieVertices.Young.degree_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.degree_perm {A D : Type} {w : A → Multiset D} {u v : List A} (h : u.Perm v) :
+  Young.degree w u = Young.degree w v
+'CommutingLifts.LieVertices.Young.degree_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.degree_replicate {A D : Type} {w : A → Multiset D} (m : ℕ) (a : A) :
+  Young.degree w (List.replicate m a) = m • w a
+'CommutingLifts.LieVertices.Young.degree_replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.homogeneous {A D : Type} (K : Type) [CommRing K] (w : A → Multiset D)
+  (α : Multiset D) : Submodule K (Word.W K A)
+'CommutingLifts.LieVertices.Young.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.piece {A D : Type} (K : Type) [CommRing K] (w : A → Multiset D) (α : Multiset D) :
+  Submodule K (Word.W K A)
+'CommutingLifts.LieVertices.Young.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.ordinary {A D : Type} (K : Type) [CommRing K] (w : A → Multiset D) (α : Multiset D) :
+  Submodule K (Word.W K A)
+'CommutingLifts.LieVertices.Young.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.word_degree {A D K : Type} [CommRing K] (w : A → Multiset D) (u : List A) :
+  Word.letterWord K u ∈ Young.homogeneous K w (Young.degree w u)
+'CommutingLifts.LieVertices.Young.word_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.X_degree {A D K : Type} [CommRing K] (w : A → Multiset D) (a : A) :
+  Young.X K a ∈ Young.homogeneous K w (w a)
+'CommutingLifts.LieVertices.Young.X_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.rearrange_le {A D K : Type} [CommRing K] (w : A → Multiset D) (u : List A) :
+  Word.rearrangements K u ≤ Young.homogeneous K w (Young.degree w u)
+'CommutingLifts.LieVertices.Young.rearrange_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.ordinary_le {A D : Type} (K : Type) [CommRing K] (w : A → Multiset D)
+  (α : Multiset D) : Young.ordinary K w α ≤ Young.piece K w α
+'CommutingLifts.LieVertices.Young.ordinary_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.degree_mul {A D K : Type} [CommRing K] {w : A → Multiset D} {α β : Multiset D}
+  {u v : Word.W K A} (hu : u ∈ Young.homogeneous K w α) (hv : v ∈ Young.homogeneous K w β) :
+  u * v ∈ Young.homogeneous K w (α + β)
+'CommutingLifts.LieVertices.Young.degree_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.degree_bracket {A D K : Type} [CommRing K] {w : A → Multiset D} {α β : Multiset D}
+  {u v : Word.W K A} (hu : u ∈ Young.homogeneous K w α) (hv : v ∈ Young.homogeneous K w β) :
+  Word.bracket u v ∈ Young.homogeneous K w (α + β)
+'CommutingLifts.LieVertices.Young.degree_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.newWeight {A D : Type} (w : A → Multiset D) (x : A) (b : Young.Rest x) : Multiset D
+'CommutingLifts.LieVertices.Young.newWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.newWeight_up {A D : Type} {x : A} (w : A → Multiset D) (b : Young.Rest x) :
+  Young.newWeight w x (Young.up b) = w x + Young.newWeight w x b
+'CommutingLifts.LieVertices.Young.newWeight_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.newWeight_zero {A D : Type} {x : A} (w : A → Multiset D) (b : { a // a ≠ x }) :
+  Young.newWeight w x (b, 0) = w ↑b
+'CommutingLifts.LieVertices.Young.newWeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.expand_X_degree {A D K : Type} [CommRing K] {x : A} (w : A → Multiset D)
+  (b : Young.Rest x) : (Young.expand x) (Young.X K b) ∈ Young.homogeneous K w (Young.newWeight w x b)
+'CommutingLifts.LieVertices.Young.expand_X_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.expand_degree {A D K : Type} [CommRing K] {w : A → Multiset D} {α : Multiset D} {x : A}
+  {u : Word.W K (Young.Rest x)} (hu : u ∈ Young.homogeneous K (Young.newWeight w x) α) :
+  (Young.expand x) u ∈ Young.homogeneous K w α
+'CommutingLifts.LieVertices.Young.expand_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.raise_degree {A D K : Type} [CommRing K] {w : A → Multiset D} {α : Multiset D} {x : A}
+  {u : Word.W K (Young.Rest x)} (hu : u ∈ Young.homogeneous K (Young.newWeight w x) α) :
+  Young.raiseIndex u ∈ Young.homogeneous K (Young.newWeight w x) (w x + α)
+'CommutingLifts.LieVertices.Young.raise_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.compress_degree {A D K : Type} [CommRing K] {w : A → Multiset D} {α : Multiset D}
+  {x : A} {u : Word.W K A} (hu : u ∈ Young.homogeneous K w α) :
+  (Young.compress x) u ∈ Young.homogeneous K (Young.newWeight w x) α
+'CommutingLifts.LieVertices.Young.compress_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.X_ordinary {A D K : Type} [CommRing K] (w : A → Multiset D) (a : A) :
+  Young.X K a ∈ Young.ordinary K w (w a)
+'CommutingLifts.LieVertices.Young.X_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.ordinary_bracket {A D K : Type} [CommRing K] {w : A → Multiset D} {α β : Multiset D}
+  {u v : Word.W K A} (hu : u ∈ Young.ordinary K w α) (hv : v ∈ Young.ordinary K w β) :
+  Word.bracket u v ∈ Young.ordinary K w (α + β)
+'CommutingLifts.LieVertices.Young.ordinary_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.expand_X_ordinary {A D K : Type} [CommRing K] {x : A} (w : A → Multiset D)
+  (b : Young.Rest x) : (Young.expand x) (Young.X K b) ∈ Young.ordinary K w (Young.newWeight w x b)
+'CommutingLifts.LieVertices.Young.expand_X_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.expand_ordinary {A D K : Type} [CommRing K] {w : A → Multiset D} {α : Multiset D}
+  {x : A} {u : Word.W K (Young.Rest x)} (hu : u ∈ Young.ordinary K (Young.newWeight w x) α) :
+  (Young.expand x) u ∈ Young.ordinary K w α
+'CommutingLifts.LieVertices.Young.expand_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.tensorBasis (K A : Type) [CommRing K] :
+  Module.Basis (FreeMonoid A × FreeMonoid A) K (Young.Square K A)
+'CommutingLifts.LieVertices.Young.tensorBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.entry {A K : Type} [CommRing K] (u v : List A) : Young.Square K A →ₗ[K] K
+'CommutingLifts.LieVertices.Young.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.entry_pair {A K : Type} [CommRing K] (u v : List A) (a b : Word.W K A) :
+  (Young.entry u v) (a ⊗ₜ[K] b) = (Word.atWord u) a * (Word.atWord v) b
+'CommutingLifts.LieVertices.Young.entry_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.tensor_ext {A K : Type} [CommRing K] (a b : Young.Square K A)
+  (h : ∀ (u v : List A), (Young.entry u v) a = (Young.entry u v) b) : a = b
+'CommutingLifts.LieVertices.Young.tensor_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.prim_coeffs {A K : Type} [CommRing K] (a : Word.W K A) :
+  a ∈ Young.primitives K A ↔
+    ∀ (u v : List A),
+      (Young.entry u v) (Young.delta a) =
+        ((Word.atWord u) a * if [] = v then 1 else 0) + (if [] = u then 1 else 0) * (Word.atWord v) a
+'CommutingLifts.LieVertices.Young.prim_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.scalar_primitive {A K : Type} [CommRing K] (r : K) (h : r • 1 ∈ Young.primitives K A) :
+  r = 0
+'CommutingLifts.LieVertices.Young.scalar_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.power_word {A K : Type} [CommRing K] (a : A) (m : ℕ) :
+  Young.X K a ^ m = Word.letterWord K (List.replicate m a)
+'CommutingLifts.LieVertices.Young.power_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.power_at {A K : Type} [CommRing K] (a : A) (m i : ℕ) :
+  (Word.atWord (List.replicate i a)) (Young.X K a ^ m) = if m = i then 1 else 0
+'CommutingLifts.LieVertices.Young.power_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.power_ne_zero {A K : Type} [CommRing K] [Nontrivial K] (a : A) (m : ℕ) :
+  Young.X K a ^ m ≠ 0
+'CommutingLifts.LieVertices.Young.power_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.bounded {A D : Type} (w : A → Multiset D) (N : ℕ) : Set (List A)
+'CommutingLifts.LieVertices.Young.bounded' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Young.inflate {A : Type} (x : A) : List (Young.Rest x) → List A
+'CommutingLifts.LieVertices.Young.inflate' does not depend on any axioms
+CommutingLifts.LieVertices.Young.readRuns {A : Type} (x : A) : ℕ → List A → List (Young.Rest x)
+'CommutingLifts.LieVertices.Young.readRuns' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.read_replicate {A : Type} (x : A) (u : List A) (i k : ℕ) :
+  Young.readRuns x i (List.replicate k x ++ u) = Young.readRuns x (i + k) u
+'CommutingLifts.LieVertices.Young.read_replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.read_inflate {A : Type} (x : A) (v : List (Young.Rest x)) :
+  Young.readRuns x 0 (Young.inflate x v) = v
+'CommutingLifts.LieVertices.Young.read_inflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.inflate_injective {A : Type} (x : A) : Function.Injective (Young.inflate x)
+'CommutingLifts.LieVertices.Young.inflate_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.inflate_misses {A : Type} (x : A) (v : List (Young.Rest x)) : Young.inflate x v ≠ [x]
+'CommutingLifts.LieVertices.Young.inflate_misses' depends on axioms: [propext]
+CommutingLifts.LieVertices.Young.inflate_degree {A D : Type} {x : A} (w : A → Multiset D) (v : List (Young.Rest x)) :
+  Young.degree w (Young.inflate x v) = Young.degree (Young.newWeight w x) v
+'CommutingLifts.LieVertices.Young.inflate_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.bounded_rest {A D : Type} {w : A → Multiset D} {N : ℕ} (x : A)
+  (hf : (Young.bounded w N).Finite) : (Young.bounded (Young.newWeight w x) N).Finite
+'CommutingLifts.LieVertices.Young.bounded_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.bounded_lt {A D : Type} {w : A → Multiset D} {x : A} {N : ℕ}
+  (hf : (Young.bounded w N).Finite) (hx : (w x).card ≤ N) :
+  (Young.bounded (Young.newWeight w x) N).ncard < (Young.bounded w N).ncard
+'CommutingLifts.LieVertices.Young.bounded_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.piece_finite {A D : Type} {w : A → Multiset D} {α : Multiset D} {N : ℕ} (K : Type)
+  [Field K] (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N) : FiniteDimensional K ↥(Young.piece K w α)
+'CommutingLifts.LieVertices.Young.piece_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.delta_power {A K : Type} [Field K] {u : Word.W K A} (hu : u ∈ Young.primitives K A)
+  (m : ℕ) : Young.delta (u ^ m) = ∑ i ∈ Finset.range (m + 1), ↑(m.choose i) • (u ^ i) ⊗ₜ[K] (u ^ (m - i))
+'CommutingLifts.LieVertices.Young.delta_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.power_entry {A K : Type} [Field K] (x : A) (m i : ℕ) (hi : i ≤ m) :
+  (Young.entry (List.replicate i x) (List.replicate (m - i) x)) (Young.delta (Young.X K x ^ m)) = ↑(m.choose i)
+'CommutingLifts.LieVertices.Young.power_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.interior_zero {A K : Type} [Field K] {m : ℕ} (x : A)
+  (h : Young.X K x ^ m ∈ Young.primitives K A) (i : ℕ) (hi : i ∈ Finset.Icc 1 (m - 1)) : ↑(m.choose i) = 0
+'CommutingLifts.LieVertices.Young.interior_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.prim_power {A K : Type} [Field K] {m : ℕ} {u : Word.W K A}
+  (hu : u ∈ Young.primitives K A) (hm : 0 < m) (hz : ∀ (i : ℕ), i ≠ 0 → i ≠ m → ↑(m.choose i) = 0) :
+  u ^ m ∈ Young.primitives K A
+'CommutingLifts.LieVertices.Young.prim_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.prim_p_power {A K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {u : Word.W K A} (hu : u ∈ Young.primitives K A) (j : ℕ) : u ^ p ^ j ∈ Young.primitives K A
+'CommutingLifts.LieVertices.Young.prim_p_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.X_modular {A K : Type} [Field K] {m p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (x : A)
+  (hm : 0 < m) : Young.X K x ^ m ∈ Young.primitives K A ↔ ∃ j, m = p ^ j
+'CommutingLifts.LieVertices.Young.X_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.X_charZero {A K : Type} [Field K] {m : ℕ} [CharZero K] (x : A) (hm : 0 < m) :
+  Young.X K x ^ m ∈ Young.primitives K A ↔ m = 1
+'CommutingLifts.LieVertices.Young.X_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.Positive {A D : Type} (w : A → Multiset D) : Prop
+'CommutingLifts.LieVertices.Young.Positive' depends on axioms: [propext]
+CommutingLifts.LieVertices.Young.Positive.rest {A D : Type} {w : A → Multiset D} (hw : Young.Positive w) (x : A) :
+  Young.Positive (Young.newWeight w x)
+'CommutingLifts.LieVertices.Young.Positive.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.copies_injective {D : Type} {α : Multiset D} (h : 0 < α.card) :
+  Function.Injective fun n => n • α
+'CommutingLifts.LieVertices.Young.copies_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.axis_word {A K : Type} [Field K] (x : A) (v : List A)
+  (h : (Young.axis x) (Word.letterWord K v) ≠ 0) : v = List.replicate v.length x
+'CommutingLifts.LieVertices.Young.axis_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.axis_power {A K : Type} [Field K] (x : A) (i : ℕ) :
+  (Young.axis x) (Young.X K x ^ i) = Young.X K x ^ i
+'CommutingLifts.LieVertices.Young.axis_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.axis_of_grade {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D} {x : A}
+  (hw : Young.Positive w) {u : Word.W K A} (hu : u ∈ Young.homogeneous K w α) (hn : (Young.axis x) u ≠ 0) :
+  ∃ m, m • w x = α ∧ ∃ r, (Young.axis x) u = r • Young.X K x ^ m
+'CommutingLifts.LieVertices.Young.axis_of_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.axis_witness {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D} {x : A}
+  (hw : Young.Positive w) {u : Word.W K A} (hu : u ∈ Young.piece K w α) (hn : (Young.axis x) u ≠ 0) :
+  ∃ m, 0 < m ∧ m • w x = α ∧ Young.X K x ^ m ∈ Young.primitives K A ∧ ∃ r, (Young.axis x) u = r • Young.X K x ^ m
+'CommutingLifts.LieVertices.Young.axis_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.axisPart {A D : Type} (K : Type) [Field K] (w : A → Multiset D) (x : A)
+  (α : Multiset D) : Submodule K (Word.W K A)
+'CommutingLifts.LieVertices.Young.axisPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.derivedPart {A D : Type} (K : Type) [Field K] (w : A → Multiset D) (x : A)
+  (α : Multiset D) : Submodule K (Word.W K A)
+'CommutingLifts.LieVertices.Young.derivedPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.derived_le {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D} (x : A) :
+  Young.derivedPart K w x α ≤ Young.piece K w α
+'CommutingLifts.LieVertices.Young.derived_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.axis_le {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D} (x : A) :
+  Young.axisPart K w x α ≤ Young.piece K w α
+'CommutingLifts.LieVertices.Young.axis_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.decomposition {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D} (x : A) :
+  Young.piece K w α = Young.derivedPart K w x α ⊔ Young.axisPart K w x α
+'CommutingLifts.LieVertices.Young.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.independent {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D} (x : A) :
+  Disjoint (Young.derivedPart K w x α) (Young.axisPart K w x α)
+'CommutingLifts.LieVertices.Young.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.Contributes {A D : Type} (K : Type) [Field K] (w : A → Multiset D) (x : A)
+  (α : Multiset D) : Prop
+'CommutingLifts.LieVertices.Young.Contributes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.axis_rank {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D}
+  (hw : Young.Positive w) (x : A) :
+  Module.finrank K ↥(Young.axisPart K w x α) = if Young.Contributes K w x α then 1 else 0
+'CommutingLifts.LieVertices.Young.axis_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.rank_step {A D : Type} {w : A → Multiset D} {α : Multiset D} {N : ℕ} (K : Type)
+  [Field K] (hw : Young.Positive w) (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N) (x : A) :
+  Module.finrank K ↥(Young.piece K w α) =
+    Module.finrank K ↥(Young.piece K (Young.newWeight w x) α) + if Young.Contributes K w x α then 1 else 0
+'CommutingLifts.LieVertices.Young.rank_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.no_short_words {A D : Type} {w : A → Multiset D} {N : ℕ}
+  (hw : ∀ (a : A), N < (w a).card) {v : List A} (hv : (Young.degree w v).card ≤ N) : v = []
+'CommutingLifts.LieVertices.Young.no_short_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.piece_empty {A D : Type} {w : A → Multiset D} {α : Multiset D} {N : ℕ} (K : Type)
+  [Field K] (hw : ∀ (a : A), N < (w a).card) (hα : α.card ≤ N) : Young.piece K w α = ⊥
+'CommutingLifts.LieVertices.Young.piece_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.piece_zero {A D : Type} {w : A → Multiset D} (K : Type) [Field K]
+  (hw : Young.Positive w) : Young.piece K w 0 = ⊥
+'CommutingLifts.LieVertices.Young.piece_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.elimination {D : Type} (N : ℕ) (motive : {T : Type} → (T → Multiset D) → Prop)
+  (base :
+    ∀ {T : Type} (w : T → Multiset D),
+      Young.Positive w → (Young.bounded w N).Finite → (∀ (a : T), N < (w a).card) → motive w)
+  (step :
+    ∀ {T : Type} (w : T → Multiset D),
+      Young.Positive w →
+        (Young.bounded w N).Finite → ∀ (x : T), (w x).card ≤ N → motive (Young.newWeight w x) → motive w)
+  {A : Type} (w : A → Multiset D) (hw : Young.Positive w) (hf : (Young.bounded w N).Finite) : motive w
+'CommutingLifts.LieVertices.Young.elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.piece_eq_ordinary {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D}
+  {N : ℕ} (hw : Young.Positive w) (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N)
+  (hpow :
+    ∀ (T : Type) (x : T) (m : ℕ) (β : Multiset D),
+      0 < m → 0 < β.card → m • β = α → Young.X K x ^ m ∈ Young.primitives K T → m = 1) :
+  Young.piece K w α = Young.ordinary K w α
+'CommutingLifts.LieVertices.Young.piece_eq_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.Divides {D : Type} (k : ℕ) (α : Multiset D) : Prop
+'CommutingLifts.LieVertices.Young.Divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.quotient {D : Type} (k : ℕ) (α : Multiset D) : Multiset D
+'CommutingLifts.LieVertices.Young.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.quotient_spec {D : Type} {α : Multiset D} {k : ℕ} (h : Young.Divides k α) :
+  k • Young.quotient k α = α
+'CommutingLifts.LieVertices.Young.quotient_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.quotient_missing {D : Type} {α : Multiset D} {k : ℕ} (h : ¬Young.Divides k α) :
+  Young.quotient k α = 0
+'CommutingLifts.LieVertices.Young.quotient_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.quotient_eq {D : Type} {α β : Multiset D} {k : ℕ} (hk : 0 < k) (he : k • β = α) :
+  Young.quotient k α = β
+'CommutingLifts.LieVertices.Young.quotient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.quotient_iff {D : Type} {α β : Multiset D} {k : ℕ} (hk : 0 < k) (hβ : 0 < β.card) :
+  β = Young.quotient k α ↔ k • β = α
+'CommutingLifts.LieVertices.Young.quotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.quotient_one {D : Type} (α : Multiset D) : Young.quotient 1 α = α
+'CommutingLifts.LieVertices.Young.quotient_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.quotient_card {D : Type} {k : ℕ} (hk : 0 < k) (α : Multiset D) :
+  (Young.quotient k α).card ≤ α.card
+'CommutingLifts.LieVertices.Young.quotient_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.divides_counts {D : Type} {α : Multiset D} {k : ℕ} [DecidableEq D] :
+  Young.Divides k α ↔ ∀ (d : D), k ∣ Multiset.count d α
+'CommutingLifts.LieVertices.Young.divides_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.quotient_count {D : Type} {α : Multiset D} {k : ℕ} [DecidableEq D] (hk : 0 < k)
+  (h : Young.Divides k α) (d : D) : Multiset.count d (Young.quotient k α) = Multiset.count d α / k
+'CommutingLifts.LieVertices.Young.quotient_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.rational_contributes {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D}
+  {x : A} [CharZero K] : Young.Contributes K w x α ↔ w x = α
+'CommutingLifts.LieVertices.Young.rational_contributes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.modular_contributes {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D}
+  {x : A} {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] : Young.Contributes K w x α ↔ ∃ j, p ^ j • w x = α
+'CommutingLifts.LieVertices.Young.modular_contributes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.power_bound {D : Type} {α β : Multiset D} {p : ℕ} [Fact (Nat.Prime p)]
+  (hβ : 0 < β.card) {j : ℕ} (he : p ^ j • β = α) : j < α.card
+'CommutingLifts.LieVertices.Young.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.power_unique {D : Type} {α β : Multiset D} {p : ℕ} [Fact (Nat.Prime p)]
+  (hβ : 0 < β.card) {i j : ℕ} (hi : p ^ i • β = α) (hj : p ^ j • β = α) : i = j
+'CommutingLifts.LieVertices.Young.power_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.contribution_sum {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D}
+  {N p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hw : Young.Positive w) (hα : α.card ≤ N) (x : A) :
+  (if Young.Contributes K w x α then 1 else 0) =
+    ∑ j ∈ Finset.range (N + 1), if Young.Contributes ℚ w x (Young.quotient (p ^ j) α) then 1 else 0
+'CommutingLifts.LieVertices.Young.contribution_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.rational_ordinary {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D}
+  {N : ℕ} [CharZero K] (hw : Young.Positive w) (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N) :
+  Young.piece K w α = Young.ordinary K w α
+'CommutingLifts.LieVertices.Young.rational_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.nodup_copies {D : Type} {α β : Multiset D} (hα : α.Nodup) (hβ : 0 < β.card) {m : ℕ}
+  (hm : 0 < m) (he : m • β = α) : m = 1
+'CommutingLifts.LieVertices.Young.nodup_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.multilinear_ordinary {A D : Type} {w : A → Multiset D} {α : Multiset D} {N : ℕ}
+  (K : Type) [Field K] (hw : Young.Positive w) (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N) (ht : α.Nodup) :
+  Young.piece K w α = Young.ordinary K w α
+'CommutingLifts.LieVertices.Young.multilinear_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.primitive_rank {A D : Type} {w : A → Multiset D} {α : Multiset D} {N : ℕ} (K : Type)
+  [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (hw : Young.Positive w) (hf : (Young.bounded w N).Finite)
+  (hα : α.card ≤ N) :
+  Module.finrank K ↥(Young.piece K w α) =
+    ∑ j ∈ Finset.range (N + 1), Module.finrank ℚ ↥(Young.piece ℚ w (Young.quotient (p ^ j) α))
+'CommutingLifts.LieVertices.Young.primitive_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.rank_excess {A D : Type} {w : A → Multiset D} {α : Multiset D} {N : ℕ} (K : Type)
+  [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (hw : Young.Positive w) (hf : (Young.bounded w N).Finite)
+  (hα : α.card ≤ N) :
+  Module.finrank K ↥(Young.piece K w α) - Module.finrank ℚ ↥(Young.piece ℚ w α) =
+    ∑ i ∈ Finset.range N, Module.finrank ℚ ↥(Young.ordinary ℚ w (Young.quotient (p ^ (i + 1)) α))
+'CommutingLifts.LieVertices.Young.rank_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.rank_monotone {A D : Type} {w : A → Multiset D} {α : Multiset D} {N : ℕ} (K : Type)
+  [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (hw : Young.Positive w) (hf : (Young.bounded w N).Finite)
+  (hα : α.card ≤ N) : Module.finrank ℚ ↥(Young.piece ℚ w α) ≤ Module.finrank K ↥(Young.piece K w α)
+'CommutingLifts.LieVertices.Young.rank_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.restrictedPiece {A D : Type} (K : Type) [Field K] (p : ℕ) (w : A → Multiset D)
+  (α : Multiset D) : Submodule K (Word.W K A)
+'CommutingLifts.LieVertices.Young.restrictedPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.degree_power {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D}
+  {u : Word.W K A} (h : u ∈ Young.homogeneous K w α) (m : ℕ) : u ^ m ∈ Young.homogeneous K w (m • α)
+'CommutingLifts.LieVertices.Young.degree_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.restricted_le {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D} {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] : Young.restrictedPiece K p w α ≤ Young.piece K w α
+'CommutingLifts.LieVertices.Young.restricted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.expand_restricted {A D K : Type} [Field K] {w : A → Multiset D} {α : Multiset D}
+  {x : A} {p : ℕ} {u : Word.W K (Young.Rest x)} (hu : u ∈ Young.restrictedPiece K p (Young.newWeight w x) α) :
+  (Young.expand x) u ∈ Young.restrictedPiece K p w α
+'CommutingLifts.LieVertices.Young.expand_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.primitive_powers {A D : Type} {w : A → Multiset D} {α : Multiset D} {N : ℕ} (K : Type)
+  [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] (hw : Young.Positive w) (hf : (Young.bounded w N).Finite)
+  (hα : α.card ≤ N) : Young.piece K w α = Young.restrictedPiece K p w α
+'CommutingLifts.LieVertices.Young.primitive_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.singleWeight {A : Type} (a : A) : Multiset A
+'CommutingLifts.LieVertices.Young.singleWeight' depends on axioms: [Quot.sound]
+CommutingLifts.LieVertices.Young.single_positive (A : Type) : Young.Positive Young.singleWeight
+'CommutingLifts.LieVertices.Young.single_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.degree_single {A : Type} (v : List A) : Young.degree Young.singleWeight v = ↑v
+'CommutingLifts.LieVertices.Young.degree_single' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Young.single_bounded (A : Type) [Finite A] (N : ℕ) :
+  (Young.bounded Young.singleWeight N).Finite
+'CommutingLifts.LieVertices.Young.single_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.single_grade {A : Type} (K : Type) [Field K] (s : List A) :
+  Young.homogeneous K Young.singleWeight ↑s = Word.rearrangements K s
+'CommutingLifts.LieVertices.Young.single_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.single_ordinary {A : Type} (K : Type) [Field K] (s : List A) :
+  Young.ordinary K Young.singleWeight ↑s = Submodule.span K (Word.comb K '' {v | v.Perm s})
+'CommutingLifts.LieVertices.Young.single_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.single_piece {A : Type} (K : Type) [Field K] [Finite A] {s : List A} (hs : s.Nodup) :
+  Young.piece K Young.singleWeight ↑s = Submodule.span K (Word.comb K '' {v | v.Perm s})
+'CommutingLifts.LieVertices.Young.single_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.witt {A : Type} (α : Multiset A) : ℕ
+'CommutingLifts.LieVertices.Young.witt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.witt_zero (A : Type) : Young.witt 0 = 0
+'CommutingLifts.LieVertices.Young.witt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.excess {A : Type} (p : ℕ) (α : Multiset A) : ℕ
+'CommutingLifts.LieVertices.Young.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.excess_eq {A : Type} (p : ℕ) (α : Multiset A) :
+  Young.excess p α = ∑ i ∈ Finset.range α.card, Young.witt (Young.quotient (p ^ (i + 1)) α)
+'CommutingLifts.LieVertices.Young.excess_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.primitive_excess {A : Type} [Finite A] (K : Type) [Field K] (p : ℕ)
+  [Fact (Nat.Prime p)] [CharP K p] (α : Multiset A) :
+  Module.finrank K ↥(Young.piece K Young.singleWeight α) - Module.finrank ℚ ↥(Young.piece ℚ Young.singleWeight α) =
+    Young.excess p α
+'CommutingLifts.LieVertices.Young.primitive_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.coeff_prefix {A K : Type} [Field K] (a b : A) (v : List A) (z : Word.W K A) :
+  (Word.atWord (a :: v)) (Young.X K b * z) = if b = a then (Word.atWord v) z else 0
+'CommutingLifts.LieVertices.Young.coeff_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.coeff_prefix_nil {A K : Type} [Field K] (a : A) (z : Word.W K A) :
+  (Word.atWord []) (Young.X K a * z) = 0
+'CommutingLifts.LieVertices.Young.coeff_prefix_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.tailAt {A K : Type} [Field K] (a : A) : Word.W K A →ₗ[K] Word.W K A
+'CommutingLifts.LieVertices.Young.tailAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.tail_one {A K : Type} [Field K] (a : A) : (Young.tailAt a) 1 = 0
+'CommutingLifts.LieVertices.Young.tail_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.tail_prefix {A K : Type} [Field K] (a b : A) (z : Word.W K A) :
+  (Young.tailAt a) (Young.X K b * z) = if b = a then z else 0
+'CommutingLifts.LieVertices.Young.tail_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.tail_coeff {A K : Type} [Field K] (a : A) (u : List A) (z : Word.W K A) :
+  (Word.atWord u) ((Young.tailAt a) z) = (Word.atWord (a :: u)) z
+'CommutingLifts.LieVertices.Young.tail_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.entry_empty_prefix {A K : Type} [Field K] (a : A) (t : Young.Square K A) :
+  (Young.entry [] []) (Young.delta (Young.X K a) * t) = 0
+'CommutingLifts.LieVertices.Young.entry_empty_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.entry_left_prefix {A K : Type} [Field K] (a b : A) (v : List A)
+  (t : Young.Square K A) :
+  (Young.entry [] (b :: v)) (Young.delta (Young.X K a) * t) = if a = b then (Young.entry [] v) t else 0
+'CommutingLifts.LieVertices.Young.entry_left_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.entry_right_prefix {A K : Type} [Field K] (a b : A) (v : List A)
+  (t : Young.Square K A) :
+  (Young.entry (b :: v) []) (Young.delta (Young.X K a) * t) = if a = b then (Young.entry v []) t else 0
+'CommutingLifts.LieVertices.Young.entry_right_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.left_empty {A K : Type} [Field K] (z : Word.W K A) (v : List A) :
+  (Young.entry [] v) (Young.delta z) = (Word.atWord v) z
+'CommutingLifts.LieVertices.Young.left_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.right_empty {A K : Type} [Field K] (z : Word.W K A) (v : List A) :
+  (Young.entry v []) (Young.delta z) = (Word.atWord v) z
+'CommutingLifts.LieVertices.Young.right_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.entry_prefix {A K : Type} [Field K] (a b c : A) (u v : List A) (t : Young.Square K A) :
+  (Young.entry (a :: u) (b :: v)) (Young.delta (Young.X K c) * t) =
+    (if c = a then (Young.entry u (b :: v)) t else 0) + if c = b then (Young.entry (a :: u) v) t else 0
+'CommutingLifts.LieVertices.Young.entry_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.entry_rec {A K : Type} [Field K] (a b : A) (u v : List A) (z : Word.W K A) :
+  (Young.entry (a :: u) (b :: v)) (Young.delta z) =
+    (Young.entry u (b :: v)) (Young.delta ((Young.tailAt a) z)) +
+      (Young.entry (a :: u) v) (Young.delta ((Young.tailAt b) z))
+'CommutingLifts.LieVertices.Young.entry_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.unshuffle {A B K : Type} [Field K] (f : A → B) (u v : List A) (z : Word.W K A)
+  (t : Word.W K B) (h : ∀ (w : List A), w.Perm (u ++ v) → (Word.atWord w) z = (Word.atWord (List.map f w)) t) :
+  (Young.entry u v) (Young.delta z) = (Young.entry (List.map f u) (List.map f v)) (Young.delta t)
+'CommutingLifts.LieVertices.Young.unshuffle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.shuffle_support {A K : Type} [Field K] {s : List A} {z : Word.W K A}
+  (hz : z ∈ Word.rearrangements K s) (u v : List A) (h : ¬(u ++ v).Perm s) : (Young.entry u v) (Young.delta z) = 0
+'CommutingLifts.LieVertices.Young.shuffle_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.lift_perm {A B : Type} (f : A → B) {v : List B} {s : List A}
+  (h : v.Perm (List.map f s)) : ∃ w, v = List.map f w ∧ w.Perm s
+'CommutingLifts.LieVertices.Young.lift_perm' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Young.lift_split {A B : Type} (f : A → B) {u v : List B} {s : List A}
+  (h : (u ++ v).Perm (List.map f s)) : ∃ a b, (a ++ b).Perm s ∧ List.map f a = u ∧ List.map f b = v
+'CommutingLifts.LieVertices.Young.lift_split' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Young.endpoint {A B K : Type} [Field K] (f : A → B) (u v : List A) (z : Word.W K A)
+  (t : Word.W K B) (h : (Word.atWord (u ++ v)) z = (Word.atWord (List.map f (u ++ v))) t) :
+  (Young.entry u v) (Young.linearPart z) = (Young.entry (List.map f u) (List.map f v)) (Young.linearPart t)
+'CommutingLifts.LieVertices.Young.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.prim_on_degree {A K : Type} [Field K] {s : List A} {z : Word.W K A}
+  (hz : z ∈ Word.rearrangements K s) :
+  z ∈ Young.primitives K A ↔
+    ∀ (u v : List A), (u ++ v).Perm s → (Young.entry u v) (Young.delta z) = (Young.entry u v) (Young.linearPart z)
+'CommutingLifts.LieVertices.Young.prim_on_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.marking_iff {A B K : Type} [Field K] (f : A → B) {s : List A} {z : Word.W K A}
+  {t : Word.W K B} (hz : z ∈ Word.rearrangements K s) (ht : t ∈ Word.rearrangements K (List.map f s))
+  (h : ∀ (w : List A), w.Perm s → (Word.atWord w) z = (Word.atWord (List.map f w)) t) :
+  z ∈ Young.primitives K A ↔ t ∈ Young.primitives K B
+'CommutingLifts.LieVertices.Young.marking_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.fromCoeffs {A K : Type} [Field K] (s : List A) (c : List A → K) : Word.W K A
+'CommutingLifts.LieVertices.Young.fromCoeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.fromCoeffs_mem {A K : Type} [Field K] (s : List A) (c : List A → K) :
+  Young.fromCoeffs s c ∈ Word.rearrangements K s
+'CommutingLifts.LieVertices.Young.fromCoeffs_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.fromCoeffs_at {A K : Type} [Field K] {s u : List A} (hu : u.Perm s) (c : List A → K) :
+  (Word.atWord u) (Young.fromCoeffs s c) = c u
+'CommutingLifts.LieVertices.Young.fromCoeffs_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.ext_degree {A K : Type} [Field K] {s : List A} {x y : Word.W K A}
+  (hx : x ∈ Word.rearrangements K s) (hy : y ∈ Word.rearrangements K s)
+  (h : ∀ (u : List A), u.Perm s → (Word.atWord u) x = (Word.atWord u) y) : x = y
+'CommutingLifts.LieVertices.Young.ext_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.polarize {A B K : Type} [Field K] (f : A → B) (s : List A) :
+  Word.W K B →ₗ[K] Word.W K A
+'CommutingLifts.LieVertices.Young.polarize' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.polarize_mem {A B K : Type} [Field K] (f : A → B) (s : List A) (t : Word.W K B) :
+  (Young.polarize f s) t ∈ Word.rearrangements K s
+'CommutingLifts.LieVertices.Young.polarize_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.polarize_at {A B K : Type} [Field K] {s : List A} (f : A → B) {u : List A}
+  (hu : u.Perm s) (t : Word.W K B) : (Word.atWord u) ((Young.polarize f s) t) = (Word.atWord (List.map f u)) t
+'CommutingLifts.LieVertices.Young.polarize_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.polarize_prim {A B K : Type} [Field K] {s : List A} (f : A → B) {t : Word.W K B}
+  (ht : t ∈ Word.rearrangements K (List.map f s)) :
+  (Young.polarize f s) t ∈ Young.primitives K A ↔ t ∈ Young.primitives K B
+'CommutingLifts.LieVertices.Young.polarize_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.polarize_inj {A B K : Type} [Field K] {s : List A} (f : A → B) {x y : Word.W K B}
+  (hx : x ∈ Word.rearrangements K (List.map f s)) (hy : y ∈ Word.rearrangements K (List.map f s))
+  (he : (Young.polarize f s) x = (Young.polarize f s) y) : x = y
+'CommutingLifts.LieVertices.Young.polarize_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.subgroup {D : Type} {n : ℕ} (f : Dynkin.Letter n → D) : Subgroup (Dynkin.Sn n)
+'CommutingLifts.LieVertices.Young.subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.mem_subgroup {D : Type} {n : ℕ} {f : Dynkin.Letter n → D} {g : Dynkin.Sn n} :
+  g ∈ Young.subgroup f ↔ ∀ (a : Dynkin.Letter n), f (g a) = f a
+'CommutingLifts.LieVertices.Young.mem_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.content {D : Type} {n : ℕ} (f : Dynkin.Letter n → D) : Multiset D
+'CommutingLifts.LieVertices.Young.content' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.content_card {D : Type} {n : ℕ} (f : Dynkin.Letter n → D) : (Young.content f).card = n
+'CommutingLifts.LieVertices.Young.content_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.color_orbit {D : Type} {n : ℕ} (f : Dynkin.Letter n → D) {u v : List (Dynkin.Letter n)}
+  (hu : u.Perm (Word.standard n)) (hv : v.Perm (Word.standard n)) (h : List.map f u = List.map f v) :
+  ∃ g ∈ Young.subgroup f, List.map (⇑g) u = v
+'CommutingLifts.LieVertices.Young.color_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.perm_rename {n : ℕ} {u : List (Dynkin.Letter n)} (hu : u.Perm (Word.standard n))
+  (g : Dynkin.Sn n) : (List.map (⇑g) u).Perm (Word.standard n)
+'CommutingLifts.LieVertices.Young.perm_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.subst_mem {K : Type} [Field K] {n : ℕ} {z : Word.W K (Dynkin.Letter n)}
+  (hz : z ∈ Word.rearrangements K (Word.standard n)) (g : Dynkin.Sn n) :
+  (Word.subst ⇑g) z ∈ Word.rearrangements K (Word.standard n)
+'CommutingLifts.LieVertices.Young.subst_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.polarize_fixed {D K : Type} [Field K] {n : ℕ} {f : Dynkin.Letter n → D}
+  {g : Dynkin.Sn n} (hg : g ∈ Young.subgroup f) (t : Word.W K D) :
+  (Word.subst ⇑g) ((Young.polarize f (Word.standard n)) t) = (Young.polarize f (Word.standard n)) t
+'CommutingLifts.LieVertices.Young.polarize_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.fixed_coeffs {D K : Type} [Field K] {n : ℕ} {f : Dynkin.Letter n → D}
+  {z : Word.W K (Dynkin.Letter n)} (h : ∀ g ∈ Young.subgroup f, (Word.subst ⇑g) z = z) {u v : List (Dynkin.Letter n)}
+  (hu : u.Perm (Word.standard n)) (hv : v.Perm (Word.standard n)) (he : List.map f u = List.map f v) :
+  (Word.atWord u) z = (Word.atWord v) z
+'CommutingLifts.LieVertices.Young.fixed_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.chooseMarking {D : Type} {n : ℕ} (f : Dynkin.Letter n → D) (v : List D) :
+  List (Dynkin.Letter n)
+'CommutingLifts.LieVertices.Young.chooseMarking' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.chooseMarking_spec {D : Type} {n : ℕ} {f : Dynkin.Letter n → D} {v : List D}
+  (hv : v.Perm (List.map f (Word.standard n))) :
+  v = List.map f (Young.chooseMarking f v) ∧ (Young.chooseMarking f v).Perm (Word.standard n)
+'CommutingLifts.LieVertices.Young.chooseMarking_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.unmark {D K : Type} [Field K] {n : ℕ} {f : Dynkin.Letter n → D}
+  {z : Word.W K (Dynkin.Letter n)} (hz : z ∈ Word.rearrangements K (Word.standard n))
+  (h : ∀ g ∈ Young.subgroup f, (Word.subst ⇑g) z = z) :
+  ∃ t ∈ Word.rearrangements K (List.map f (Word.standard n)), (Young.polarize f (Word.standard n)) t = z
+'CommutingLifts.LieVertices.Young.unmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.multilin (K : Type) [Field K] (n : ℕ) : Submodule K (Word.W K (Dynkin.Letter n))
+'CommutingLifts.LieVertices.Young.multilin' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.mem_multilin {K : Type} [Field K] {n : ℕ} (z : Word.W K (Dynkin.Letter n)) :
+  z ∈ Young.multilin K n ↔ z ∈ Word.rearrangements K (Word.standard n) ∧ z ∈ Young.primitives K (Dynkin.Letter n)
+'CommutingLifts.LieVertices.Young.mem_multilin' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.colored_grade {D K : Type} [Field K] {n : ℕ} {f : Dynkin.Letter n → D} {u : Word.W K D}
+  (h : u ∈ Young.piece K Young.singleWeight (Young.content f)) :
+  u ∈ Word.rearrangements K (List.map f (Word.standard n))
+'CommutingLifts.LieVertices.Young.colored_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.markPiece {D : Type} {n : ℕ} (K : Type) [Field K] (f : Dynkin.Letter n → D) :
+  ↥(Young.piece K Young.singleWeight (Young.content f)) →ₗ[K] Word.W K (Dynkin.Letter n)
+'CommutingLifts.LieVertices.Young.markPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.markPiece_injective {D : Type} {n : ℕ} (K : Type) [Field K] (f : Dynkin.Letter n → D) :
+  Function.Injective ⇑(Young.markPiece K f)
+'CommutingLifts.LieVertices.Young.markPiece_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.markPiece_range {D K : Type} [Field K] {n : ℕ} (f : Dynkin.Letter n → D)
+  (z : Word.W K (Dynkin.Letter n)) :
+  z ∈ (Young.markPiece K f).range ↔ z ∈ Young.multilin K n ∧ ∀ g ∈ Young.subgroup f, (Word.subst ⇑g) z = z
+'CommutingLifts.LieVertices.Young.markPiece_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.vector (K : Type) [Field K] (n : ℕ) : Submodule K (Smith.A K (Dynkin.Sn n))
+'CommutingLifts.LieVertices.Young.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.vector_mem {K : Type} [Field K] {n : ℕ} (u : Dynkin.GroupRing K n) :
+  u ∈ Young.vector K n ↔ u ∈ Dynkin.lie K n
+'CommutingLifts.LieVertices.Young.vector_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readVector (K : Type) [Field K] (n : ℕ) :
+  ↥(Young.vector K n) →ₗ[K] Word.W K (Dynkin.Letter n)
+'CommutingLifts.LieVertices.Young.readVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readVector_inj (K : Type) [Field K] (n : ℕ) :
+  Function.Injective ⇑(Young.readVector K n)
+'CommutingLifts.LieVertices.Young.readVector_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readVector_action {K : Type} [Field K] {n : ℕ} (g : Dynkin.Sn n)
+  (u : ↥(Young.vector K n)) :
+  (Young.readVector K n) (((Smith.lieRep K n) g) u) = (Word.subst ⇑g) ((Young.readVector K n) u)
+'CommutingLifts.LieVertices.Young.readVector_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readVector_range {K : Type} [Field K] {n : ℕ} (hn : 1 ≤ n) :
+  (Young.readVector K n).range = Young.multilin K n
+'CommutingLifts.LieVertices.Young.readVector_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.invariants {D : Type} {n : ℕ} (K : Type) [Field K] (f : Dynkin.Letter n → D) :
+  Submodule K ↥(Smith.ideal (Smith.element K n))
+'CommutingLifts.LieVertices.Young.invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.mem_invariants {D K : Type} [Field K] {n : ℕ} (f : Dynkin.Letter n → D)
+  (u : ↥(Young.vector K n)) :
+  u ∈ Young.invariants K f ↔
+    ∀ g ∈ Young.subgroup f, (Word.subst ⇑g) ((Young.readVector K n) u) = (Young.readVector K n) u
+'CommutingLifts.LieVertices.Young.mem_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readFixed {D : Type} {n : ℕ} (K : Type) [Field K] (f : Dynkin.Letter n → D) :
+  ↥(Young.invariants K f) →ₗ[K] Word.W K (Dynkin.Letter n)
+'CommutingLifts.LieVertices.Young.readFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readFixed_inj {D : Type} {n : ℕ} (K : Type) [Field K] (f : Dynkin.Letter n → D) :
+  Function.Injective ⇑(Young.readFixed K f)
+'CommutingLifts.LieVertices.Young.readFixed_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.same_image {D : Type} {n : ℕ} (K : Type) [Field K] (hn : 1 ≤ n)
+  (f : Dynkin.Letter n → D) : (Young.readFixed K f).range = (Young.markPiece K f).range
+'CommutingLifts.LieVertices.Young.same_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.fixedEquiv {D : Type} {n : ℕ} (K : Type) [Field K] (hn : 1 ≤ n)
+  (f : Dynkin.Letter n → D) : ↥(Young.invariants K f) ≃ₗ[K] ↥(Young.piece K Young.singleWeight (Young.content f))
+'CommutingLifts.LieVertices.Young.fixedEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.fixedEquiv_apply {D K : Type} [Field K] {n : ℕ} (hn : 1 ≤ n) (f : Dynkin.Letter n → D)
+  (u : ↥(Young.invariants K f)) : (Young.markPiece K f) ((Young.fixedEquiv K hn f) u) = (Young.readFixed K f) u
+'CommutingLifts.LieVertices.Young.fixedEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.marked_coefficient {D K : Type} [Field K] {n : ℕ} (hn : 1 ≤ n)
+  (f : Dynkin.Letter n → D) (u : ↥(Young.invariants K f)) {s : List (Dynkin.Letter n)} (hs : s.Perm (Word.standard n)) :
+  (Word.atWord s) ((Young.readFixed K f) u) = (Word.atWord (List.map f s)) ↑((Young.fixedEquiv K hn f) u)
+'CommutingLifts.LieVertices.Young.marked_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.invariant_rank {D : Type} {n : ℕ} (K : Type) [Field K] (hn : 1 ≤ n)
+  (f : Dynkin.Letter n → D) :
+  Module.finrank K ↥(Young.invariants K f) = Module.finrank K ↥(Young.piece K Young.singleWeight (Young.content f))
+'CommutingLifts.LieVertices.Young.invariant_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.rational_rank {D : Type} {n : ℕ} [Finite D] (hn : 1 ≤ n) (f : Dynkin.Letter n → D) :
+  Module.finrank ℚ ↥(Young.invariants ℚ f) = Young.witt (Young.content f)
+'CommutingLifts.LieVertices.Young.rational_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.modular_rank {D : Type} {n : ℕ} [Finite D] (K : Type) [Field K] (p : ℕ)
+  [Fact (Nat.Prime p)] [CharP K p] (hn : 1 ≤ n) (f : Dynkin.Letter n → D) :
+  Module.finrank K ↥(Young.invariants K f) = Young.witt (Young.content f) + Young.excess p (Young.content f)
+'CommutingLifts.LieVertices.Young.modular_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.young_excess {D : Type} {n : ℕ} [Finite D] (p : ℕ) [Fact (Nat.Prime p)] (hn : 1 ≤ n)
+  (f : Dynkin.Letter n → D) :
+  Module.finrank (ZMod p) ↥(Higher.fixedSub (MonoidHom.comp (Smith.lieRep (ZMod p) n) (Young.subgroup f).subtype)) -
+      Module.finrank ℚ ↥(Higher.fixedSub (MonoidHom.comp (Smith.lieRep ℚ n) (Young.subgroup f).subtype)) =
+    Young.excess p (Young.content f)
+'CommutingLifts.LieVertices.Young.young_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.oneColor (n : ℕ) : Dynkin.Letter n → Unit
+'CommutingLifts.LieVertices.Young.oneColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.oneColor_subgroup (n : ℕ) : Young.subgroup (Young.oneColor n) = ⊤
+'CommutingLifts.LieVertices.Young.oneColor_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.oneColor_fixed (K : Type) [Field K] (n : ℕ) :
+  Young.invariants K (Young.oneColor n) = Higher.fixedSub (Smith.lieRep K n)
+'CommutingLifts.LieVertices.Young.oneColor_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.oneColor_content (n : ℕ) : Young.content (Young.oneColor n) = n • {()}
+'CommutingLifts.LieVertices.Young.oneColor_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.full_rank {n : ℕ} (K : Type) [Field K] (hn : 1 ≤ n) :
+  Module.finrank K ↥(Higher.fixedSub (Smith.lieRep K n)) = if Young.X K () ^ n ∈ Young.primitives K Unit then 1 else 0
+'CommutingLifts.LieVertices.Young.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.full_rational {n : ℕ} (hn : 1 ≤ n) :
+  Module.finrank ℚ ↥(Higher.fixedSub (Smith.lieRep ℚ n)) = if n = 1 then 1 else 0
+'CommutingLifts.LieVertices.Young.full_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.full_modular {n : ℕ} (p : ℕ) [Fact (Nat.Prime p)] (hn : 1 ≤ n) :
+  Module.finrank (ZMod p) ↥(Higher.fixedSub (Smith.lieRep (ZMod p) n)) = if ∃ j, n = p ^ j then 1 else 0
+'CommutingLifts.LieVertices.Young.full_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.single_witt {n : ℕ} (hn : 1 ≤ n) : Young.witt (n • {()}) = if n = 1 then 1 else 0
+'CommutingLifts.LieVertices.Young.single_witt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.full_excess {n : ℕ} (p : ℕ) [Fact (Nat.Prime p)] (hn : 1 ≤ n) :
+  Module.finrank (ZMod p) ↥(Higher.fixedSub (Smith.lieRep (ZMod p) n)) -
+      Module.finrank ℚ ↥(Higher.fixedSub (Smith.lieRep ℚ n)) =
+    if ∃ j, 0 < j ∧ n = p ^ j then 1 else 0
+'CommutingLifts.LieVertices.Young.full_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.Generated {A D : Type} (R : Type) [CommRing R] (w : A → Multiset D) :
+  Multiset D → FreeLieAlgebra R A → Prop
+'CommutingLifts.LieVertices.Young.Generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.Generated.letter {A D R : Type} [CommRing R] {w : A → Multiset D} (a : A) :
+  Young.Generated R w (w a) (FreeLieAlgebra.of R a)
+'CommutingLifts.LieVertices.Young.Generated.letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.Generated.zero {A D R : Type} [CommRing R] {w : A → Multiset D} (α : Multiset D) :
+  Young.Generated R w α 0
+'CommutingLifts.LieVertices.Young.Generated.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.Generated.add {A D R : Type} [CommRing R] {w : A → Multiset D} {α : Multiset D}
+  {u v : FreeLieAlgebra R A} : Young.Generated R w α u → Young.Generated R w α v → Young.Generated R w α (u + v)
+'CommutingLifts.LieVertices.Young.Generated.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.Generated.scale {A D R : Type} [CommRing R] {w : A → Multiset D} (r : R)
+  {α : Multiset D} {u : FreeLieAlgebra R A} : Young.Generated R w α u → Young.Generated R w α (r • u)
+'CommutingLifts.LieVertices.Young.Generated.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.Generated.lie {A D R : Type} [CommRing R] {w : A → Multiset D} {α β : Multiset D}
+  {u v : FreeLieAlgebra R A} : Young.Generated R w α u → Young.Generated R w β v → Young.Generated R w (α + β) ⁅u, v⁆
+'CommutingLifts.LieVertices.Young.Generated.lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.freePiece {A D : Type} (R : Type) [CommRing R] (w : A → Multiset D) (α : Multiset D) :
+  Submodule R (FreeLieAlgebra R A)
+'CommutingLifts.LieVertices.Young.freePiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.free_mem {A D R : Type} [CommRing R] {w : A → Multiset D} {α : Multiset D}
+  (u : FreeLieAlgebra R A) : u ∈ Young.freePiece R w α ↔ Young.Generated R w α u
+'CommutingLifts.LieVertices.Young.free_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readFree (R A : Type) [CommRing R] : FreeLieAlgebra R A →ₗ⁅R⁆ Word.W R A
+'CommutingLifts.LieVertices.Young.readFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readFree_letter {A R : Type} [CommRing R] (a : A) :
+  (Young.readFree R A) (FreeLieAlgebra.of R a) = Young.X R a
+'CommutingLifts.LieVertices.Young.readFree_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readFree_lie {A R : Type} [CommRing R] (u v : FreeLieAlgebra R A) :
+  (Young.readFree R A) ⁅u, v⁆ = Word.bracket ((Young.readFree R A) u) ((Young.readFree R A) v)
+'CommutingLifts.LieVertices.Young.readFree_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readFree_generated {A D R : Type} [CommRing R] {w : A → Multiset D} {α : Multiset D}
+  {u : FreeLieAlgebra R A} (hu : Young.Generated R w α u) : (Young.readFree R A) u ∈ Young.ordinary R w α
+'CommutingLifts.LieVertices.Young.readFree_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.lift_comb {A D : Type} (R : Type) [CommRing R] (w : A → Multiset D) (v : List A) :
+  ∃ u, Young.Generated R w (Young.degree w v) u ∧ (Young.readFree R A) u = Word.comb R v
+'CommutingLifts.LieVertices.Young.lift_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readFree_image {A D : Type} (R : Type) [CommRing R] (w : A → Multiset D)
+  (α : Multiset D) : Submodule.map (↑(Young.readFree R A)) (Young.freePiece R w α) = Young.ordinary R w α
+'CommutingLifts.LieVertices.Young.readFree_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.adFree {A : Type} (R : Type) [CommRing R] (x a : A) : ℕ → FreeLieAlgebra R A
+'CommutingLifts.LieVertices.Young.adFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.liftRest {A R : Type} [CommRing R] (x : A) :
+  FreeLieAlgebra R (Young.Rest x) →ₗ⁅R⁆ FreeLieAlgebra R A
+'CommutingLifts.LieVertices.Young.liftRest' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.liftRest_letter {A R : Type} [CommRing R] {x : A} (b : Young.Rest x) :
+  (Young.liftRest x) (FreeLieAlgebra.of R b) = Young.adFree R x (↑b.1) b.2
+'CommutingLifts.LieVertices.Young.liftRest_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.liftRest_up {A R : Type} [CommRing R] {x : A} (b : Young.Rest x) :
+  (Young.liftRest x) (FreeLieAlgebra.of R (Young.up b)) =
+    ⁅FreeLieAlgebra.of R x, (Young.liftRest x) (FreeLieAlgebra.of R b)⁆
+'CommutingLifts.LieVertices.Young.liftRest_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readFree_liftRest {A R : Type} [CommRing R] (x : A)
+  (v : FreeLieAlgebra R (Young.Rest x)) :
+  (Young.readFree R A) ((Young.liftRest x) v) = (Young.expand x) ((Young.readFree R (Young.Rest x)) v)
+'CommutingLifts.LieVertices.Young.readFree_liftRest' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.liftRest_letter_mem {A D R : Type} [CommRing R] {x : A} (w : A → Multiset D)
+  (b : Young.Rest x) : Young.Generated R w (Young.newWeight w x b) ((Young.liftRest x) (FreeLieAlgebra.of R b))
+'CommutingLifts.LieVertices.Young.liftRest_letter_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.liftRest_mem {A D R : Type} [CommRing R] {w : A → Multiset D} {α : Multiset D} {x : A}
+  {v : FreeLieAlgebra R (Young.Rest x)} (hv : Young.Generated R (Young.newWeight w x) α v) :
+  Young.Generated R w α ((Young.liftRest x) v)
+'CommutingLifts.LieVertices.Young.liftRest_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.liftRest_ad {A D R : Type} [CommRing R] {w : A → Multiset D} {α : Multiset D} {x : A}
+  {v : FreeLieAlgebra R (Young.Rest x)} (hv : Young.Generated R (Young.newWeight w x) α v) :
+  ∃ z,
+    Young.Generated R (Young.newWeight w x) (w x + α) z ∧
+      ⁅FreeLieAlgebra.of R x, (Young.liftRest x) v⁆ = (Young.liftRest x) z
+'CommutingLifts.LieVertices.Young.liftRest_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.Generated.neg {A D R : Type} [CommRing R] {w : A → Multiset D} {α : Multiset D}
+  {u : FreeLieAlgebra R A} (h : Young.Generated R w α u) : Young.Generated R w α (-u)
+'CommutingLifts.LieVertices.Young.Generated.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.scaled_ad {A D R : Type} [CommRing R] {w : A → Multiset D} {α β : Multiset D} {x : A}
+  {r : R} (hr : r ≠ 0 → w x = α) {v : FreeLieAlgebra R (Young.Rest x)}
+  (hv : Young.Generated R (Young.newWeight w x) β v) :
+  ∃ z,
+    Young.Generated R (Young.newWeight w x) (α + β) z ∧
+      ⁅r • FreeLieAlgebra.of R x, (Young.liftRest x) v⁆ = (Young.liftRest x) z
+'CommutingLifts.LieVertices.Young.scaled_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.liftRest_bracket {A D R : Type} [CommRing R] {w : A → Multiset D} {α β : Multiset D}
+  {x : A} {r s : R} (hr : r ≠ 0 → w x = α) (hs : s ≠ 0 → w x = β) {u v : FreeLieAlgebra R (Young.Rest x)}
+  (hu : Young.Generated R (Young.newWeight w x) α u) (hv : Young.Generated R (Young.newWeight w x) β v) :
+  ∃ z,
+    Young.Generated R (Young.newWeight w x) (α + β) z ∧
+      ⁅r • FreeLieAlgebra.of R x + (Young.liftRest x) u, s • FreeLieAlgebra.of R x + (Young.liftRest x) v⁆ =
+        (Young.liftRest x) z
+'CommutingLifts.LieVertices.Young.liftRest_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.free_split {A D R : Type} [CommRing R] {w : A → Multiset D} {α : Multiset D} (x : A)
+  {u : FreeLieAlgebra R A} (hu : Young.Generated R w α u) :
+  ∃ r,
+    (r ≠ 0 → w x = α) ∧
+      ∃ v, Young.Generated R (Young.newWeight w x) α v ∧ u = r • FreeLieAlgebra.of R x + (Young.liftRest x) v
+'CommutingLifts.LieVertices.Young.free_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.free_empty {A D R : Type} [CommRing R] {w : A → Multiset D} {α : Multiset D} {N : ℕ}
+  (hw : ∀ (a : A), N < (w a).card) {u : FreeLieAlgebra R A} (hu : Young.Generated R w α u) (hα : α.card ≤ N) : u = 0
+'CommutingLifts.LieVertices.Young.free_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.compress_X {A R : Type} [CommRing R] (x : A) : (Young.compress x) (Young.X R x) = 0
+'CommutingLifts.LieVertices.Young.compress_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readFree_separate {A R : Type} [CommRing R] {x : A} {r : R}
+  {v : FreeLieAlgebra R (Young.Rest x)}
+  (h : (Young.readFree R A) (r • FreeLieAlgebra.of R x + (Young.liftRest x) v) = 0) :
+  r = 0 ∧ (Young.readFree R (Young.Rest x)) v = 0
+'CommutingLifts.LieVertices.Young.readFree_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readFree_zero {A D R : Type} [CommRing R] {w : A → Multiset D} {α : Multiset D} {N : ℕ}
+  (hw : Young.Positive w) (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N) {u : FreeLieAlgebra R A}
+  (hu : Young.Generated R w α u) (he : (Young.readFree R A) u = 0) : u = 0
+'CommutingLifts.LieVertices.Young.readFree_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readFree_inj {A D : Type} {w : A → Multiset D} {α : Multiset D} {N : ℕ} (R : Type)
+  [CommRing R] (hw : Young.Positive w) (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N) :
+  Function.Injective ⇑((↑(Young.readFree R A)).domRestrict (Young.freePiece R w α))
+'CommutingLifts.LieVertices.Young.readFree_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.freeEquiv {A D : Type} {w : A → Multiset D} {α : Multiset D} {N : ℕ} (R : Type)
+  [CommRing R] (hw : Young.Positive w) (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N) :
+  ↥(Young.freePiece R w α) ≃ₗ[R] ↥(Young.ordinary R w α)
+'CommutingLifts.LieVertices.Young.freeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.freeEquiv_val {A D R : Type} [CommRing R] {w : A → Multiset D} {α : Multiset D} {N : ℕ}
+  (hw : Young.Positive w) (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N) (u : ↥(Young.freePiece R w α)) :
+  ↑((Young.freeEquiv R hw hf hα) u) = (Young.readFree R A) ↑u
+'CommutingLifts.LieVertices.Young.freeEquiv_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.insertBlock {A D : Type} (R : Type) [CommRing R] (w : A → Multiset D) (x : A)
+  (α : Multiset D) : ↥(Young.freePiece R (Young.newWeight w x) α) →ₗ[R] ↥(Young.freePiece R w α)
+'CommutingLifts.LieVertices.Young.insertBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.insertBoth {A D : Type} {w : A → Multiset D} {α : Multiset D} {x : A} (R : Type)
+  [CommRing R] (h : w x = α) : R × ↥(Young.freePiece R (Young.newWeight w x) α) →ₗ[R] ↥(Young.freePiece R w α)
+'CommutingLifts.LieVertices.Young.insertBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.separate_blocks {A D R : Type} [CommRing R] {w : A → Multiset D} {α : Multiset D}
+  {x : A} {N : ℕ} (hw : Young.Positive w) (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N) {r : R}
+  {u : ↥(Young.freePiece R (Young.newWeight w x) α)} (he : r • FreeLieAlgebra.of R x + (Young.liftRest x) ↑u = 0) :
+  r = 0 ∧ u = 0
+'CommutingLifts.LieVertices.Young.separate_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.freeSkip {A D : Type} {w : A → Multiset D} {α : Multiset D} {x : A} {N : ℕ} (R : Type)
+  [CommRing R] (hw : Young.Positive w) (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N) (hx : w x ≠ α) :
+  ↥(Young.freePiece R (Young.newWeight w x) α) ≃ₗ[R] ↥(Young.freePiece R w α)
+'CommutingLifts.LieVertices.Young.freeSkip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.freeTake {A D : Type} {w : A → Multiset D} {α : Multiset D} {x : A} {N : ℕ} (R : Type)
+  [CommRing R] (hw : Young.Positive w) (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N) (hx : w x = α) :
+  (R × ↥(Young.freePiece R (Young.newWeight w x) α)) ≃ₗ[R] ↥(Young.freePiece R w α)
+'CommutingLifts.LieVertices.Young.freeTake' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.universal_coordinates {A D : Type} {w : A → Multiset D} {α : Multiset D} {N : ℕ}
+  (hw : Young.Positive w) (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N) :
+  ∃ I, Finite I ∧ ∀ (R : Type) [inst : CommRing R], Nonempty (↥(Young.freePiece R w α) ≃ₗ[R] I → R)
+'CommutingLifts.LieVertices.Young.universal_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.free_rank_independent {A D : Type} {w : A → Multiset D} {α : Multiset D} {N : ℕ}
+  (R S : Type) [CommRing R] [CommRing S] [Nontrivial R] [Nontrivial S] (hw : Young.Positive w)
+  (hf : (Young.bounded w N).Finite) (hα : α.card ≤ N) :
+  Module.finrank R ↥(Young.freePiece R w α) = Module.finrank S ↥(Young.freePiece S w α)
+'CommutingLifts.LieVertices.Young.free_rank_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.witt_free {A : Type} [Finite A] (R : Type) [CommRing R] [Nontrivial R]
+  (α : Multiset A) : Young.witt α = Module.finrank R ↥(Young.freePiece R Young.singleWeight α)
+'CommutingLifts.LieVertices.Young.witt_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.witt_integral {A : Type} [Finite A] (α : Multiset A) :
+  Young.witt α = Module.finrank ℤ ↥(Young.freePiece ℤ Young.singleWeight α)
+'CommutingLifts.LieVertices.Young.witt_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.witt_ordinary {A : Type} [Finite A] (R : Type) [CommRing R] [Nontrivial R]
+  (α : Multiset A) : Young.witt α = Module.finrank R ↥(Young.ordinary R Young.singleWeight α)
+'CommutingLifts.LieVertices.Young.witt_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.sup_bracket {A D R : Type} [CommRing R] {w : A → Multiset D} {u v : FreeLieAlgebra R A}
+  (hu : u ∈ ⨆ α, Young.freePiece R w α) (hv : v ∈ ⨆ β, Young.freePiece R w β) : ⁅u, v⁆ ∈ ⨆ γ, Young.freePiece R w γ
+'CommutingLifts.LieVertices.Young.sup_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.free_sup {A D : Type} (R : Type) [CommRing R] (w : A → Multiset D) :
+  ⨆ α, Young.freePiece R w α = ⊤
+'CommutingLifts.LieVertices.Young.free_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.project {A D R : Type} [CommRing R] (w : A → Multiset D) (α : Multiset D) :
+  Word.W R A →ₗ[R] Word.W R A
+'CommutingLifts.LieVertices.Young.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.project_grade {A D R : Type} [CommRing R] {w : A → Multiset D} {β : Multiset D}
+  (α : Multiset D) {u : Word.W R A} (h : u ∈ Young.homogeneous R w β) : (Young.project w α) u = if β = α then u else 0
+'CommutingLifts.LieVertices.Young.project_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.project_read {A D R : Type} [CommRing R] {w : A → Multiset D} {β : Multiset D}
+  (α : Multiset D) {u : FreeLieAlgebra R A} (h : u ∈ Young.freePiece R w β) :
+  (Young.project w α) ((Young.readFree R A) u) = if β = α then (Young.readFree R A) u else 0
+'CommutingLifts.LieVertices.Young.project_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.free_independent (R A : Type) [CommRing R] [Finite A] :
+  iSupIndep (Young.freePiece R Young.singleWeight)
+'CommutingLifts.LieVertices.Young.free_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.readFree_injective (R A : Type) [CommRing R] [Finite A] :
+  Function.Injective ⇑(Young.readFree R A)
+'CommutingLifts.LieVertices.Young.readFree_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.content_count {D : Type} {n : ℕ} [DecidableEq D] (f : Dynkin.Letter n → D) (d : D) :
+  Multiset.count d (Young.content f) = {a | f a = d}.card
+'CommutingLifts.LieVertices.Young.content_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.color_word {D : Type} {n : ℕ} (v : List D) (hv : v.length = n) :
+  ∃ f, List.map f (Word.standard n) = v
+'CommutingLifts.LieVertices.Young.color_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.realize_content {D : Type} {n : ℕ} (α : Multiset D) (hα : α.card = n) :
+  ∃ f, Young.content f = α
+'CommutingLifts.LieVertices.Young.realize_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.ofCounts {D : Type} [Fintype D] (a : D → ℕ) : Multiset D
+'CommutingLifts.LieVertices.Young.ofCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.count_ofCounts {D : Type} [Fintype D] [DecidableEq D] (a : D → ℕ) (d : D) :
+  Multiset.count d (Young.ofCounts a) = a d
+'CommutingLifts.LieVertices.Young.count_ofCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.card_ofCounts {D : Type} [Fintype D] (a : D → ℕ) : (Young.ofCounts a).card = ∑ d, a d
+'CommutingLifts.LieVertices.Young.card_ofCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.realize_composition {D : Type} {n : ℕ} [Fintype D] [DecidableEq D] (a : D → ℕ)
+  (h : ∑ d, a d = n) : ∃ f, ∀ (d : D), {i | f i = d}.card = a d
+'CommutingLifts.LieVertices.Young.realize_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.fixedRestrictedEquiv {D : Type} [Fintype D] {n : ℕ} (K : Type) [Field K] (p : ℕ)
+  [Fact (Nat.Prime p)] [CharP K p] (hn : 1 ≤ n) (f : Dynkin.Letter n → D) :
+  ↥(Young.invariants K f) ≃ₗ[K] ↥(Young.restrictedPiece K p Young.singleWeight (Young.content f))
+'CommutingLifts.LieVertices.Young.fixedRestrictedEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.divides_ofCounts {D : Type} [Fintype D] (a : D → ℕ) (k : ℕ) :
+  Young.Divides k (Young.ofCounts a) ↔ ∀ (d : D), k ∣ a d
+'CommutingLifts.LieVertices.Young.divides_ofCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.quotient_ofCounts {D : Type} [Fintype D] (a : D → ℕ) {k : ℕ} (hk : 0 < k)
+  (h : ∀ (d : D), k ∣ a d) : Young.quotient k (Young.ofCounts a) = Young.ofCounts fun d => a d / k
+'CommutingLifts.LieVertices.Young.quotient_ofCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.content_ofCounts {D : Type} [Fintype D] {n : ℕ} [DecidableEq D]
+  (f : Dynkin.Letter n → D) (a : D → ℕ) (ha : ∀ (d : D), {i | f i = d}.card = a d) : Young.content f = Young.ofCounts a
+'CommutingLifts.LieVertices.Young.content_ofCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.excess_integral {D : Type} [Fintype D] {n p : ℕ} (hp : 0 < p) (a : D → ℕ)
+  (ha : (Young.ofCounts a).card = n) :
+  Young.excess p (Young.ofCounts a) =
+    ∑ j ∈ Finset.Icc 1 n with ∀ (d : D), p ^ j ∣ a d,
+      Module.finrank ℤ ↥(Young.freePiece ℤ Young.singleWeight (Young.ofCounts fun d => a d / p ^ j))
+'CommutingLifts.LieVertices.Young.excess_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.composition_formula {D : Type} [Fintype D] {n : ℕ} [DecidableEq D] (p : ℕ)
+  [Fact (Nat.Prime p)] (hn : 1 ≤ n) (f : Dynkin.Letter n → D) (a : D → ℕ) (ha : ∀ (d : D), {i | f i = d}.card = a d) :
+  Module.finrank (ZMod p) ↥(Higher.fixedSub (MonoidHom.comp (Smith.lieRep (ZMod p) n) (Young.subgroup f).subtype)) -
+      Module.finrank ℚ ↥(Higher.fixedSub (MonoidHom.comp (Smith.lieRep ℚ n) (Young.subgroup f).subtype)) =
+    ∑ j ∈ Finset.Icc 1 n with ∀ (d : D), p ^ j ∣ a d,
+      Module.finrank ℤ ↥(Young.freePiece ℤ Young.singleWeight (Young.ofCounts fun d => a d / p ^ j))
+'CommutingLifts.LieVertices.Young.composition_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Young.exponent_bound {D : Type} [Fintype D] {n p : ℕ} {a : D → ℕ} (ha : ∑ d, a d = n)
+  (hn : 1 ≤ n) [Fact (Nat.Prime p)] {j : ℕ} (hj : ∀ (d : D), p ^ j ∣ a d) : j < n
+'CommutingLifts.LieVertices.Young.exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

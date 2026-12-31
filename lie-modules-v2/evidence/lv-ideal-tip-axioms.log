@@ -1,0 +1,74 @@
+CommutingLifts.LieVertices.Packed.Wrap.kills {A V : Type} [Ring A] [AddCommGroup V] [Module A V] {a b : A}
+  (h : Packed.Wrap a b) {x : V} (hx : ∀ (u : A), a • u • x = 0) (u : A) : b • u • x = 0
+'CommutingLifts.LieVertices.Packed.Wrap.kills' depends on axioms: [propext]
+CommutingLifts.LieVertices.Packed.Wrap.hits {A V : Type} [Ring A] [AddCommGroup V] [Module A V] {a b : A}
+  (h : Packed.Wrap a b) {x : V} (hx : ∀ (y : V), ∃ u, u • x = a • y) (y : V) : ∃ u, u • x = b • y
+'CommutingLifts.LieVertices.Packed.Wrap.hits' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Wrap.simple {A V : Type} [Ring A] [AddCommGroup V] [Module A V] {a b : A} (K : Type)
+  [Field K] [Algebra K A] [Module K V] [IsScalarTower K A V] [Nontrivial V] (h : Packed.Wrap a b)
+  (hr : Module.finrank K ↥(LinearMap.range ((Algebra.lsmul K K V) a)) = 1) (hb : Function.Bijective fun v => b • v) :
+  IsSimpleModule A V
+'CommutingLifts.LieVertices.Packed.Wrap.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.action {K : Type} [Field K] {d n : ℕ}
+  (f : Dynkin.GroupRing K n →ₐ[K] Packed.Mat K d) : Representation K (Dynkin.Sn n) (Fin d → K)
+'CommutingLifts.LieVertices.Packed.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Space {K : Type} [Field K] {d n : ℕ} (f : Dynkin.GroupRing K n →ₐ[K] Packed.Mat K d) :
+  Type
+'CommutingLifts.LieVertices.Packed.Space' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.coords {K : Type} [Field K] {d n : ℕ}
+  (f : Dynkin.GroupRing K n →ₐ[K] Packed.Mat K d) : Packed.Space f ≃ₗ[K] Fin d → K
+'CommutingLifts.LieVertices.Packed.coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.dim {K : Type} [Field K] {d n : ℕ} (f : Dynkin.GroupRing K n →ₐ[K] Packed.Mat K d) :
+  Module.finrank K (Packed.Space f) = d
+'CommutingLifts.LieVertices.Packed.dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.toLin {K : Type} [Field K] {d n : ℕ} (f : Dynkin.GroupRing K n →ₐ[K] Packed.Mat K d) :
+  (Packed.action f).asAlgebraHom = (↑Matrix.toLinAlgEquiv').comp f
+'CommutingLifts.LieVertices.Packed.toLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.coords_smul {K : Type} [Field K] {d n : ℕ}
+  (f : Dynkin.GroupRing K n →ₐ[K] Packed.Mat K d) (a : Dynkin.GroupRing K n) (v : Packed.Space f) :
+  (Packed.coords f) (a • v) = Matrix.mulVec (f a) ((Packed.coords f) v)
+'CommutingLifts.LieVertices.Packed.coords_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.rank {K : Type} [Field K] {d n : ℕ} (f : Dynkin.GroupRing K n →ₐ[K] Packed.Mat K d)
+  (a : Dynkin.GroupRing K n) :
+  Module.finrank K ↥(LinearMap.range ((Algebra.lsmul K K (Packed.Space f)) a)) = Matrix.rank (f a)
+'CommutingLifts.LieVertices.Packed.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.full {K : Type} [Field K] {d n : ℕ} (f : Dynkin.GroupRing K n →ₐ[K] Packed.Mat K d)
+  {b : Dynkin.GroupRing K n} {c : Packed.Mat K d} (h : f b * c = 1) : Function.Bijective fun v => b • v
+'CommutingLifts.LieVertices.Packed.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.simple {K : Type} [Field K] {d n : ℕ} (f : Dynkin.GroupRing K n →ₐ[K] Packed.Mat K d)
+  {a b : Dynkin.GroupRing K n} {c : Packed.Mat K d} (hd : 0 < d) (h : Packed.Wrap a b) (hr : Matrix.rank (f a) = 1)
+  (hb : f b * c = 1) : IsSimpleModule (Dynkin.GroupRing K n) (Packed.Space f)
+'CommutingLifts.LieVertices.Packed.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Mix : Type
+'CommutingLifts.LieVertices.Packed.Mix' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Path : Type
+'CommutingLifts.LieVertices.Packed.Path' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.word {α : Type} (o : Packed.Ops α) (d n : ℕ) (g : ℕ → α) : List ℕ → α
+'CommutingLifts.LieVertices.Packed.word' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.mix {α : Type} (o : Packed.Ops α) (d n : ℕ) (g : ℕ → α) : Packed.Mix → α
+'CommutingLifts.LieVertices.Packed.mix' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.grow {α : Type} (o : Packed.Ops α) (d n : ℕ) (g : ℕ → α) (a : α) : Packed.Path → α
+'CommutingLifts.LieVertices.Packed.grow' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.word_mem {α K : Type} [Field K] {d n : ℕ} {o : Packed.Ops α} {g : ℕ → α}
+  [DecidableEq α] (r : Packed.Realizes K o d) (h : Packed.coxeter o d n g = true) (w : List ℕ) :
+  r.read (Packed.word o d n g w) ∈ Set.range ⇑(Packed.algebra r h)
+'CommutingLifts.LieVertices.Packed.word_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.mix_mem {α K : Type} [Field K] {d n : ℕ} {o : Packed.Ops α} {g : ℕ → α}
+  [DecidableEq α] (r : Packed.Realizes K o d) (h : Packed.coxeter o d n g = true) (m : Packed.Mix) :
+  r.read (Packed.mix o d n g m) ∈ Set.range ⇑(Packed.algebra r h)
+'CommutingLifts.LieVertices.Packed.mix_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.grow_mem {α K : Type} [Field K] {d n : ℕ} {o : Packed.Ops α} {g : ℕ → α}
+  [DecidableEq α] (r : Packed.Realizes K o d) (h : Packed.coxeter o d n g = true) (a : Dynkin.GroupRing K n) {b : α}
+  (hb : (Packed.algebra r h) a = r.read b) (p : Packed.Path) :
+  ∃ x, Packed.Wrap a x ∧ (Packed.algebra r h) x = r.read (Packed.grow o d n g b p)
+'CommutingLifts.LieVertices.Packed.grow_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packed.Seed (α : Type) : Type
+'CommutingLifts.LieVertices.Packed.Seed' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Seed.test {α : Type} [DecidableEq α] (s : Packed.Seed α) (o : Packed.Ops α) (d n : ℕ)
+  (g : ℕ → α) (b : α) : Bool
+'CommutingLifts.LieVertices.Packed.Seed.test' does not depend on any axioms
+CommutingLifts.LieVertices.Packed.Seed.simple {α K : Type} [Field K] {d n : ℕ} {o : Packed.Ops α} {g : ℕ → α}
+  [DecidableEq α] (r : Packed.Realizes K o d) (h : Packed.coxeter o d n g = true) (s : Packed.Seed α)
+  (a : Dynkin.GroupRing K n) {b : α} (hb : (Packed.algebra r h) a = r.read b) (hc : s.test o d n g b = true) :
+  IsSimpleModule (Dynkin.GroupRing K n) (Packed.Space (Packed.algebra r h)) ∧ Matrix.rank ((Packed.algebra r h) a) = 1
+'CommutingLifts.LieVertices.Packed.Seed.simple' depends on axioms: [propext, Classical.choice, Quot.sound]

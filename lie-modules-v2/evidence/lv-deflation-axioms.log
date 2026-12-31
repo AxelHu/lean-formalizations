@@ -1,0 +1,284 @@
+CommutingLifts.LieVertices.Deflation.amount (p b r : ℕ) : ℕ
+'CommutingLifts.LieVertices.Deflation.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.basis {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V] [Module (ZMod p) V]
+  [Finite V] (U : Submodule (ZMod p) V) : Relative.Frame ⊤ (OrderDual.toDual U)
+'CommutingLifts.LieVertices.Deflation.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.count {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V] [Module (ZMod p) V]
+  [Finite V] {r : ℕ} (U : Submodule (ZMod p) V) (h : Module.finrank (ZMod p) (V ⧸ U) = r) :
+  Fintype.card (Deflation.basis U).Index = Deflation.amount p (Module.finrank (ZMod p) V) r
+'CommutingLifts.LieVertices.Deflation.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.positions {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] [Finite V] (R : Type) [CommRing R] {r : ℕ} (U : Submodule (ZMod p) V)
+  (h : Module.finrank (ZMod p) (V ⧸ U) = r) :
+  ↥(Relative.Primal.relative R U) ≃ₗ[R] Fin (Deflation.amount p (Module.finrank (ZMod p) V) r) → R
+'CommutingLifts.LieVertices.Deflation.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.columns {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] [Finite V] (R : Type) [CommRing R] {r : ℕ} (U : Submodule (ZMod p) V) (A : Type) [AddCommGroup A]
+  [Module R A] (h : Module.finrank (ZMod p) (V ⧸ U) = r) :
+  TensorProduct R A ↥(Relative.Primal.relative R U) ≃ₗ[R] Fin (Deflation.amount p (Module.finrank (ZMod p) V) r) → A
+'CommutingLifts.LieVertices.Deflation.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.pure {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V] [Module (ZMod p) V]
+  [Finite V] (R : Type) [CommRing R] {r : ℕ} (U : Submodule (ZMod p) V) (A : Type) [AddCommGroup A] [Module R A]
+  (h : Module.finrank (ZMod p) (V ⧸ U) = r) (x : A) (y : ↥(Relative.Primal.relative R U)) :
+  (Deflation.columns R U A h) (x ⊗ₜ[R] y) = fun i => (Deflation.positions R U h) y i • x
+'CommutingLifts.LieVertices.Deflation.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.natural {p : ℕ} [Fact (Nat.Prime p)] {V : Type} [AddCommGroup V]
+  [Module (ZMod p) V] [Finite V] (R : Type) [CommRing R] {r : ℕ} (U : Submodule (ZMod p) V) (A : Type) [AddCommGroup A]
+  [Module R A] (h : Module.finrank (ZMod p) (V ⧸ U) = r) (f : A →ₗ[R] A)
+  (x : TensorProduct R A ↥(Relative.Primal.relative R U)) (i : Fin (Deflation.amount p (Module.finrank (ZMod p) V) r)) :
+  (Deflation.columns R U A h) ((TensorProduct.map f LinearMap.id) x) i = f ((Deflation.columns R U A h) x i)
+'CommutingLifts.LieVertices.Deflation.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.copies (p : ℕ) [Fact (Nat.Prime p)] (V W : Type) [AddCommGroup V] [AddCommGroup W]
+  [Module (ZMod p) V] [Module (ZMod p) W] : Type
+'CommutingLifts.LieVertices.Deflation.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.split {p : ℕ} [Fact (Nat.Prime p)] {V W : Type} [AddCommGroup V] [AddCommGroup W]
+  [Module (ZMod p) V] [Module (ZMod p) W] [Finite V] [Finite W] (R : Type) [CommRing R] {U : Submodule (ZMod p) V}
+  (e : (V ⧸ U) ≃ₗ[ZMod p] W) :
+  ↥(Relative.Affine.norm p R U).range ≃ₗ[R] Deflation.copies p V W → Relative.Affine.M p R W
+'CommutingLifts.LieVertices.Deflation.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.split_action {p : ℕ} [Fact (Nat.Prime p)] {V W : Type} [AddCommGroup V]
+  [AddCommGroup W] [Module (ZMod p) V] [Module (ZMod p) W] [Finite V] [Finite W] {G : Type} [Group G] (R : Type)
+  [CommRing R] {U : Submodule (ZMod p) V} (e : (V ⧸ U) ≃ₗ[ZMod p] W) (s : Flags.Flat.Shift G V)
+  (t : Flags.Flat.Shift G W) (he : ∀ (g : G), e (U.mkQ (s.move g)) = t.move g) (g : G)
+  (x : ↥(Relative.Affine.norm p R U).range) (i : Deflation.copies p V W) :
+  (Deflation.split R e) ((Relative.Affine.normTranslation p R U (s.move g⁻¹)) x) i =
+    ((Relative.Affine.rep p R t) g) ((Deflation.split R e) x i)
+'CommutingLifts.LieVertices.Deflation.split_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.takeFixed {p : ℕ} [Fact (Nat.Prime p)] {V W : Type} [AddCommGroup V]
+  [AddCommGroup W] [Module (ZMod p) V] [Module (ZMod p) W] [Finite V] [Finite W] (R : Type) [CommRing R]
+  {U : Submodule (ZMod p) V} (e : (V ⧸ U) ≃ₗ[ZMod p] W) (hp : ∀ (x : R), ↑p * x = 0 → x = 0) :
+  ↥(Relative.Affine.fixed p R U) ≃ₗ[R] Deflation.copies p V W → Relative.Affine.M p R W
+'CommutingLifts.LieVertices.Deflation.takeFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.takeFixed_action {p : ℕ} [Fact (Nat.Prime p)] {V W : Type} [AddCommGroup V]
+  [AddCommGroup W] [Module (ZMod p) V] [Module (ZMod p) W] [Finite V] [Finite W] {G : Type} [Group G] (R : Type)
+  [CommRing R] {U : Submodule (ZMod p) V} (e : (V ⧸ U) ≃ₗ[ZMod p] W) (hp : ∀ (x : R), ↑p * x = 0 → x = 0)
+  (s : Flags.Flat.Shift G V) (t : Flags.Flat.Shift G W) (he : ∀ (g : G), e (U.mkQ (s.move g)) = t.move g) (g : G)
+  (x : ↥(Relative.Affine.fixed p R U)) (i : Deflation.copies p V W) :
+  (Deflation.takeFixed R e hp) (((Relative.Affine.fixedRep p R U s) g) x) i =
+    ((Relative.Affine.rep p R t) g) ((Deflation.takeFixed R e hp) x i)
+'CommutingLifts.LieVertices.Deflation.takeFixed_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.along {W : Type} [AddCommGroup W] {G T : Type} [Group G] [Group T]
+  (t : Flags.Flat.Shift T W) (φ : G →* T) : Flags.Flat.Shift G W
+'CommutingLifts.LieVertices.Deflation.along' does not depend on any axioms
+CommutingLifts.LieVertices.Deflation.linear {V W : Type} [AddCommGroup V] [AddCommGroup W] {G T : Type} [Group G]
+  [Group T] (s : Flags.Flat.Shift G V) (t : Flags.Flat.Shift T W) (φ : G →* T) (p : ℕ) [Fact (Nat.Prime p)]
+  [Module (ZMod p) V] [Module (ZMod p) W] (hs : Function.Bijective s.move) : V →ₗ[ZMod p] W
+'CommutingLifts.LieVertices.Deflation.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.linear_apply {p : ℕ} [Fact (Nat.Prime p)] {V W : Type} [AddCommGroup V]
+  [AddCommGroup W] [Module (ZMod p) V] [Module (ZMod p) W] {G T : Type} [Group G] [Group T] (s : Flags.Flat.Shift G V)
+  (t : Flags.Flat.Shift T W) (φ : G →* T) (hs : Function.Bijective s.move) (g : G) :
+  (Deflation.linear s t φ p hs) (s.move g) = t.move (φ g)
+'CommutingLifts.LieVertices.Deflation.linear_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.linear_onto {p : ℕ} [Fact (Nat.Prime p)] {V W : Type} [AddCommGroup V]
+  [AddCommGroup W] [Module (ZMod p) V] [Module (ZMod p) W] {G T : Type} [Group G] [Group T] (s : Flags.Flat.Shift G V)
+  (t : Flags.Flat.Shift T W) (φ : G →* T) (hφ : Function.Surjective ⇑φ) (hs : Function.Bijective s.move)
+  (ht : Function.Bijective t.move) : Function.Surjective ⇑(Deflation.linear s t φ p hs)
+'CommutingLifts.LieVertices.Deflation.linear_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.direction {V W : Type} [AddCommGroup V] [AddCommGroup W] {G T : Type} [Group G]
+  [Group T] (s : Flags.Flat.Shift G V) (t : Flags.Flat.Shift T W) (φ : G →* T) (p : ℕ) [Fact (Nat.Prime p)]
+  [Module (ZMod p) V] [Module (ZMod p) W] (hs : Function.Bijective s.move) (ht : Function.Bijective t.move) :
+  ↥φ.ker ≃ ↥(Deflation.linear s t φ p hs).ker
+'CommutingLifts.LieVertices.Deflation.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.along_rep {p : ℕ} [Fact (Nat.Prime p)] {W : Type} [AddCommGroup W]
+  [Module (ZMod p) W] [Finite W] {G T : Type} [Group G] [Group T] (R : Type) [CommRing R] (t : Flags.Flat.Shift T W)
+  (φ : G →* T) (g : G) : (Relative.Affine.rep p R (Deflation.along t φ)) g = (Relative.Affine.rep p R t) (φ g)
+'CommutingLifts.LieVertices.Deflation.along_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.induced_norm {p : ℕ} [Fact (Nat.Prime p)] {V W : Type} [AddCommGroup V]
+  [AddCommGroup W] [Module (ZMod p) V] [Module (ZMod p) W] [Finite V] {G T : Type} [Group G] [Group T] (R : Type)
+  [CommRing R] (s : Flags.Flat.Shift G V) (t : Flags.Flat.Shift T W) (φ : G →* T) [Fintype ↥φ.ker]
+  (hs : Function.Bijective s.move) (ht : Function.Bijective t.move) :
+  (Norms.sub (Relative.Affine.rep p R s) φ.ker).norm = Relative.Affine.norm p R (Deflation.linear s t φ p hs).ker
+'CommutingLifts.LieVertices.Deflation.induced_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.induced_fixed {p : ℕ} [Fact (Nat.Prime p)] {V W : Type} [AddCommGroup V]
+  [AddCommGroup W] [Module (ZMod p) V] [Module (ZMod p) W] [Finite V] {G T : Type} [Group G] [Group T] (R : Type)
+  [CommRing R] (s : Flags.Flat.Shift G V) (t : Flags.Flat.Shift T W) (φ : G →* T) (hs : Function.Bijective s.move)
+  (ht : Function.Bijective t.move) :
+  Norms.fixed (Norms.sub (Relative.Affine.rep p R s) φ.ker) =
+    Relative.Affine.fixed p R (Deflation.linear s t φ p hs).ker
+'CommutingLifts.LieVertices.Deflation.induced_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.quotient {V W : Type} [AddCommGroup V] [AddCommGroup W] {G T : Type} [Group G]
+  [Group T] (s : Flags.Flat.Shift G V) (t : Flags.Flat.Shift T W) (φ : G →* T) (p : ℕ) [Fact (Nat.Prime p)]
+  [Module (ZMod p) V] [Module (ZMod p) W] (hφ : Function.Surjective ⇑φ) (hs : Function.Bijective s.move)
+  (ht : Function.Bijective t.move) : (V ⧸ (Deflation.linear s t φ p hs).ker) ≃ₗ[ZMod p] W
+'CommutingLifts.LieVertices.Deflation.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.quotient_move {p : ℕ} [Fact (Nat.Prime p)] {V W : Type} [AddCommGroup V]
+  [AddCommGroup W] [Module (ZMod p) V] [Module (ZMod p) W] {G T : Type} [Group G] [Group T] (s : Flags.Flat.Shift G V)
+  (t : Flags.Flat.Shift T W) (φ : G →* T) (hφ : Function.Surjective ⇑φ) (hs : Function.Bijective s.move)
+  (ht : Function.Bijective t.move) (g : G) :
+  (Deflation.quotient s t φ p hφ hs ht) ((Deflation.linear s t φ p hs).ker.mkQ (s.move g)) =
+    (Deflation.along t φ).move g
+'CommutingLifts.LieVertices.Deflation.quotient_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.coordinates {p : ℕ} [Fact (Nat.Prime p)] {V W : Type} [AddCommGroup V]
+  [AddCommGroup W] [Module (ZMod p) V] [Module (ZMod p) W] [Finite V] [Finite W] {G T : Type} [Group G] [Group T]
+  (R : Type) [CommRing R] (s : Flags.Flat.Shift G V) (t : Flags.Flat.Shift T W) (φ : G →* T)
+  (hφ : Function.Surjective ⇑φ) (hs : Function.Bijective s.move) (ht : Function.Bijective t.move)
+  (hp : ∀ (x : R), ↑p * x = 0 → x = 0) :
+  ↥(IndFixed.invariants (Relative.Affine.rep p R s) φ) ≃ₗ[R] Deflation.copies p V W → Relative.Affine.M p R W
+'CommutingLifts.LieVertices.Deflation.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.factors {p : ℕ} [Fact (Nat.Prime p)] {V W : Type} [AddCommGroup V] [AddCommGroup W]
+  [Module (ZMod p) V] [Module (ZMod p) W] [Finite V] [Finite W] {G T : Type} [Group G] [Group T] (R : Type) [CommRing R]
+  (s : Flags.Flat.Shift G V) (t : Flags.Flat.Shift T W) (φ : G →* T) (hφ : Function.Surjective ⇑φ)
+  (hs : Function.Bijective s.move) (ht : Function.Bijective t.move) (hp : ∀ (x : R), ↑p * x = 0 → x = 0) :
+  Higher.Components (IndFixed.deflate (Relative.Affine.rep p R s) φ hφ) fun x => Relative.Affine.rep p R t
+'CommutingLifts.LieVertices.Deflation.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.push {G T : Type} [Group G] [Group T] {p : ℕ} (φ : G →* T)
+  (hφ : Function.Surjective ⇑φ) (h : Source.Elementary G p) : Source.Elementary T p
+'CommutingLifts.LieVertices.Deflation.push' depends on axioms: [propext]
+CommutingLifts.LieVertices.Deflation.image {G T : Type} [Group G] [Group T] {p : ℕ} (φ : G →* T) {V : Subgroup G}
+  (h : Source.Elementary (↥V) p) : Source.Elementary (↥(Subgroup.map φ V)) p
+'CommutingLifts.LieVertices.Deflation.image' depends on axioms: [propext]
+CommutingLifts.LieVertices.Deflation.between {G T : Type} [Group G] [Group T] {p : ℕ} [Fact (Nat.Prime p)] (φ : G →* T)
+  (hφ : Function.Surjective ⇑φ) [Fintype G] [Fintype T] {R : Type} [CommRing R] (hp : ∀ (x : R), ↑p * x = 0 → x = 0)
+  (h : Source.Elementary G p) (b : Source.Elementary T p) :
+  Higher.Components (IndFixed.deflate (h.translation R) φ hφ) fun x => b.translation R
+'CommutingLifts.LieVertices.Deflation.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.actual {G T : Type} [Group G] [Group T] {p : ℕ} [Fact (Nat.Prime p)] (φ : G →* T)
+  (hφ : Function.Surjective ⇑φ) [Fintype G] [Fintype T] (h : Source.Elementary G p) :
+  Higher.Components (IndFixed.deflate (h.translation (Smith.Zp p)) φ hφ) fun x => ⋯.translation (Smith.Zp p)
+'CommutingLifts.LieVertices.Deflation.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.occurrences {G T : Type} [Group G] [Group T] (p : ℕ) (φ : G →* T)
+  (V : Subgroup G) : ℕ
+'CommutingLifts.LieVertices.Deflation.occurrences' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.indexed {G T : Type} [Group G] [Group T] {p : ℕ} [Fact (Nat.Prime p)] (φ : G →* T)
+  (hφ : Function.Surjective ⇑φ) [Fintype G] [Fintype T] {I A : Type} [AddCommGroup A] [Module (Smith.Zp p) A]
+  {ρ : Higher.Rep (Smith.Zp p) G A} {V : I → Subgroup G} (h : ∀ (i : I), Source.Elementary (↥(V i)) p)
+  (D : Higher.Components ρ fun i => Norms.act (⋯.translation (Smith.Zp p))) :
+  LieLattice.copies ⋯ (Smith.Zp p) (IndFixed.deflate ρ φ hφ) fun i => Deflation.occurrences p φ (V i)
+'CommutingLifts.LieVertices.Deflation.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.grouped {G T : Type} [Group G] [Group T] {p : ℕ} [Fact (Nat.Prime p)] (φ : G →* T)
+  (hφ : Function.Surjective ⇑φ) [Fintype G] [Fintype T] {I A : Type} [AddCommGroup A] [Module (Smith.Zp p) A]
+  {ρ : Higher.Rep (Smith.Zp p) G A} {V : I → Subgroup G} (h : ∀ (i : I), Source.Elementary (↥(V i)) p) {m : I → ℕ}
+  (D : LieLattice.copies h (Smith.Zp p) ρ m) :
+  LieLattice.copies ⋯ (Smith.Zp p) (IndFixed.deflate ρ φ hφ) fun i => m i * Deflation.occurrences p φ (V i)
+'CommutingLifts.LieVertices.Deflation.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.same_submodule {G T J : Type} [Group G] [Group T] [Group J] {A R : Type}
+  [CommRing R] [AddCommGroup A] [Module R A] (ρ : Higher.Rep R G A) (σ : Higher.Rep R J A) (φ : G →* T) (ψ : J →* T)
+  (e : G ≃* J) (he : ∀ (g : G), ψ (e g) = φ g) (ha : ∀ (g : G), σ (e g) = ρ g) :
+  IndFixed.invariants ρ φ = IndFixed.invariants σ ψ
+'CommutingLifts.LieVertices.Deflation.same_submodule' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Deflation.identify {G T J : Type} [Group G] [Group T] [Group J] {A R : Type} [CommRing R]
+  [AddCommGroup A] [Module R A] (ρ : Higher.Rep R G A) (σ : Higher.Rep R J A) (φ : G →* T) (ψ : J →* T) (e : G ≃* J)
+  (he : ∀ (g : G), ψ (e g) = φ g) (ha : ∀ (g : G), σ (e g) = ρ g) :
+  ↥(IndFixed.invariants ρ φ) ≃ₗ[R] ↥(IndFixed.invariants σ ψ)
+'CommutingLifts.LieVertices.Deflation.identify' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Deflation.identify_move {G T J : Type} [Group G] [Group T] [Group J] {A R : Type}
+  [CommRing R] [AddCommGroup A] [Module R A] (ρ : Higher.Rep R G A) (σ : Higher.Rep R J A) (φ : G →* T) (ψ : J →* T)
+  (hφ : Function.Surjective ⇑φ) (hψ : Function.Surjective ⇑ψ) (e : G ≃* J) (he : ∀ (g : G), ψ (e g) = φ g)
+  (ha : ∀ (g : G), σ (e g) = ρ g) (t : T) (x : ↥(IndFixed.invariants ρ φ)) :
+  (Deflation.identify ρ σ φ ψ e he ha) (((IndFixed.deflate ρ φ hφ) t) x) =
+    ((IndFixed.deflate σ ψ hψ) t) ((Deflation.identify ρ σ φ ψ e he ha) x)
+'CommutingLifts.LieVertices.Deflation.identify_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.matchFactors {G T J : Type} [Group G] [Group T] [Group J] {A R : Type} [CommRing R]
+  [AddCommGroup A] [Module R A] (ρ : Higher.Rep R G A) (σ : Higher.Rep R J A) (φ : G →* T) (ψ : J →* T)
+  (hφ : Function.Surjective ⇑φ) (hψ : Function.Surjective ⇑ψ) (e : G ≃* J) {I : Type} {N : I → Type}
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)] {τ : (i : I) → Higher.Rep R T (N i)}
+  (he : ∀ (g : G), ψ (e g) = φ g) (ha : ∀ (g : G), σ (e g) = ρ g) (D : Higher.Components (IndFixed.deflate σ ψ hψ) τ) :
+  Higher.Components (IndFixed.deflate ρ φ hφ) τ
+'CommutingLifts.LieVertices.Deflation.matchFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.quotientLie {n : ℕ} {H : Subgroup (Dynkin.Sn n)} {T : Type} [Group T] (R : Type)
+  [CommRing R] (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) :
+  Representation R T ↥(IndFixed.invariants (Norms.sub (Smith.lieRep R n) H) φ)
+'CommutingLifts.LieVertices.Deflation.quotientLie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.SupportedCopies {J A : Type} [Group J] [Fintype J] (p : ℕ) [Fact (Nat.Prime p)]
+  {R : Type} [CommRing R] [AddCommGroup A] [Module R A] (ρ : Higher.Rep R J A) : Prop
+'CommutingLifts.LieVertices.Deflation.SupportedCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.by_restriction {p : ℕ} [Fact (Nat.Prime p)] {J A : Type} [Group J] [Fintype J]
+  {R : Type} [CommRing R] [AddCommGroup A] [Module R A] {ρ : Higher.Rep R J A} (d : Deflation.SupportedCopies p ρ) :
+  Higher.ByRestriction (Higher.PrimeLine.B p) ρ
+'CommutingLifts.LieVertices.Deflation.by_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.on_pgroup {n p : ℕ} [Fact (Nat.Prime p)] {H : Subgroup (Dynkin.Sn n)} {T : Type}
+  [Group T] [Fintype T] (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) (hn : 1 ≤ n) (hg : IsPGroup p ↥H) :
+  ∃ I x V,
+    ∃ (h : ∀ (i : I), Flags.Partition.Supported (V i) (Dynkin.Letter n) p),
+      Counting.Copies p (Dynkin.Letter n) V (Counting.localSize p n) ∧
+        Nonempty
+          (LieLattice.copies ⋯ (Smith.Zp p) (Deflation.quotientLie (Smith.Zp p) φ hφ) fun i =>
+            Deflation.occurrences p φ (V i))
+'CommutingLifts.LieVertices.Deflation.on_pgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.pgroup {n p : ℕ} [Fact (Nat.Prime p)] {H : Subgroup (Dynkin.Sn n)} {T : Type}
+  [Group T] [Fintype T] (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) (hn : 1 ≤ n) (hg : IsPGroup p ↥H) :
+  Deflation.SupportedCopies p (Deflation.quotientLie (Smith.Zp p) φ hφ)
+'CommutingLifts.LieVertices.Deflation.pgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.cut {T : Type} [Group T] [Fintype T] {p : ℕ} [Fact (Nat.Prime p)] {A B : Type}
+  [AddCommGroup A] [Module (Smith.Zp p) A] [AddCommGroup B] [Module (Smith.Zp p) B] {ρ : Higher.Rep (Smith.Zp p) T A}
+  {τ : Higher.Rep (Smith.Zp p) T B} (ht : IsPGroup p T) (s : IndFixed.Retract τ ρ) (d : Deflation.SupportedCopies p ρ) :
+  Deflation.SupportedCopies p τ
+'CommutingLifts.LieVertices.Deflation.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.cover {G J T : Type} [Group G] [Group T] [Fintype T] [Group J] {p : ℕ}
+  [Fact (Nat.Prime p)] {A : Type} [AddCommGroup A] [Module (Smith.Zp p) A] (ρ : Higher.Rep (Smith.Zp p) G A)
+  (σ : Higher.Rep (Smith.Zp p) J A) (φ : G →* T) (ψ : J →* T) (hφ : Function.Surjective ⇑φ)
+  (hψ : Function.Surjective ⇑ψ) (e : G ≃* J) (he : ∀ (g : G), ψ (e g) = φ g) (ha : ∀ (g : G), σ (e g) = ρ g)
+  (d : Deflation.SupportedCopies p (IndFixed.deflate σ ψ hψ)) : Deflation.SupportedCopies p (IndFixed.deflate ρ φ hφ)
+'CommutingLifts.LieVertices.Deflation.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.section_p {n p : ℕ} [Fact (Nat.Prime p)] {H : Subgroup (Dynkin.Sn n)} {T : Type}
+  [Group T] [Fintype T] (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) (hn : 1 ≤ n) (ht : IsPGroup p T) :
+  Deflation.SupportedCopies p (Deflation.quotientLie (Smith.Zp p) φ hφ)
+'CommutingLifts.LieVertices.Deflation.section_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.decomposes {n p : ℕ} [Fact (Nat.Prime p)] {H : Subgroup (Dynkin.Sn n)} {T : Type}
+  [Group T] [Fintype T] (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) (hn : 1 ≤ n) (ht : IsPGroup p T) :
+  Higher.ByRestriction (Higher.PrimeLine.B p) (Deflation.quotientLie (Smith.Zp p) φ hφ)
+'CommutingLifts.LieVertices.Deflation.decomposes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.pre {G T J : Type} [Group G] [Group T] [Group J] {H : Subgroup G} (φ : ↥H →* T)
+  (i : J →* T) : Subgroup G
+'CommutingLifts.LieVertices.Deflation.pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.into {G T J : Type} [Group G] [Group T] [Group J] {H : Subgroup G} (φ : ↥H →* T)
+  (i : J →* T) : ↥(Deflation.pre φ i) →* ↥H
+'CommutingLifts.LieVertices.Deflation.into' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.within {G T J : Type} [Group G] [Group T] [Group J] {H : Subgroup G} (φ : ↥H →* T)
+  (i : J →* T) (g : ↥(Deflation.pre φ i)) : φ ((Deflation.into φ i) g) ∈ i.range
+'CommutingLifts.LieVertices.Deflation.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.iso {T J : Type} [Group T] [Group J] (i : J →* T) (hi : Function.Injective ⇑i) :
+  J ≃* ↥i.range
+'CommutingLifts.LieVertices.Deflation.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.onto {G T J : Type} [Group G] [Group T] [Group J] {H : Subgroup G} (φ : ↥H →* T)
+  (i : J →* T) (hi : Function.Injective ⇑i) : ↥(Deflation.pre φ i) →* J
+'CommutingLifts.LieVertices.Deflation.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.square {G T J : Type} [Group G] [Group T] [Group J] {H : Subgroup G} (φ : ↥H →* T)
+  (i : J →* T) (hi : Function.Injective ⇑i) (g : ↥(Deflation.pre φ i)) :
+  i ((Deflation.onto φ i hi) g) = φ ((Deflation.into φ i) g)
+'CommutingLifts.LieVertices.Deflation.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.select {G T J : Type} [Group G] [Group T] [Group J] {H : Subgroup G} (φ : ↥H →* T)
+  (i : J →* T) (hi : Function.Injective ⇑i) (g : ↥H) (t : J) (h : φ g = i t) :
+  ∃ u, (Deflation.into φ i) u = g ∧ (Deflation.onto φ i hi) u = t
+'CommutingLifts.LieVertices.Deflation.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.surj {G T J : Type} [Group G] [Group T] [Group J] {H : Subgroup G} (φ : ↥H →* T)
+  (hφ : Function.Surjective ⇑φ) (i : J →* T) (hi : Function.Injective ⇑i) : Function.Surjective ⇑(Deflation.onto φ i hi)
+'CommutingLifts.LieVertices.Deflation.surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.pull_eq {G T J : Type} [Group G] [Group T] [Group J] {H : Subgroup G} (φ : ↥H →* T)
+  (i : J →* T) (hi : Function.Injective ⇑i) {A R : Type} [CommRing R] [AddCommGroup A] [Module R A]
+  (ρ : Higher.Rep R G A) :
+  IndFixed.invariants (Norms.sub ρ H) φ = IndFixed.invariants (Norms.sub ρ (Deflation.pre φ i)) (Deflation.onto φ i hi)
+'CommutingLifts.LieVertices.Deflation.pull_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.pull {G T J : Type} [Group G] [Group T] [Group J] {H : Subgroup G} (φ : ↥H →* T)
+  (i : J →* T) {A R : Type} [CommRing R] [AddCommGroup A] [Module R A] (ρ : Higher.Rep R G A)
+  (hi : Function.Injective ⇑i) :
+  ↥(IndFixed.invariants (Norms.sub ρ H) φ) ≃ₗ[R]
+    ↥(IndFixed.invariants (Norms.sub ρ (Deflation.pre φ i)) (Deflation.onto φ i hi))
+'CommutingLifts.LieVertices.Deflation.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.pull_move {G T J : Type} [Group G] [Group T] [Group J] {H : Subgroup G}
+  (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) (i : J →* T) (hi : Function.Injective ⇑i) {A R : Type} [CommRing R]
+  [AddCommGroup A] [Module R A] (ρ : Higher.Rep R G A) (t : J) (x : ↥(IndFixed.invariants (Norms.sub ρ H) φ)) :
+  (Deflation.pull φ i ρ hi) (((IndFixed.deflate (Norms.sub ρ H) φ hφ) (i t)) x) =
+    ((IndFixed.deflate (Norms.sub ρ (Deflation.pre φ i)) (Deflation.onto φ i hi) ⋯) t) ((Deflation.pull φ i ρ hi) x)
+'CommutingLifts.LieVertices.Deflation.pull_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.pullFactors {G T J : Type} [Group G] [Group T] [Group J] {H : Subgroup G}
+  (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) (i : J →* T) {A R : Type} [CommRing R] [AddCommGroup A] [Module R A]
+  (ρ : Higher.Rep R G A) {I : Type} {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)]
+  {τ : (i : I) → Higher.Rep R J (N i)} (hi : Function.Injective ⇑i)
+  (D : Higher.Components (IndFixed.deflate (Norms.sub ρ (Deflation.pre φ i)) (Deflation.onto φ i hi) ⋯) τ) :
+  Higher.Components (MonoidHom.comp (IndFixed.deflate (Norms.sub ρ H) φ hφ) i) τ
+'CommutingLifts.LieVertices.Deflation.pullFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.section_sub {n p : ℕ} [Fact (Nat.Prime p)] {H : Subgroup (Dynkin.Sn n)} {T : Type}
+  [Group T] (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {J : Type} [Group J] [Fintype J] (i : J →* T)
+  (hi : Function.Injective ⇑i) (hn : 1 ≤ n) (hj : IsPGroup p J) :
+  Deflation.SupportedCopies p (MonoidHom.comp (Deflation.quotientLie (Smith.Zp p) φ hφ) i)
+'CommutingLifts.LieVertices.Deflation.section_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.section_list {n p : ℕ} [Fact (Nat.Prime p)] {H : Subgroup (Dynkin.Sn n)} {T : Type}
+  [Group T] (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {J : Type} [Group J] [Fintype J] (i : J →* T)
+  (hi : Function.Injective ⇑i) (hn : 1 ≤ n) (hj : IsPGroup p J) :
+  Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp (Deflation.quotientLie (Smith.Zp p) φ hφ) i)
+'CommutingLifts.LieVertices.Deflation.section_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Deflation.quotient_sub {n p : ℕ} [Fact (Nat.Prime p)] {H : Subgroup (Dynkin.Sn n)}
+  (K : Subgroup ↥H) [K.Normal] (V : Subgroup (↥H ⧸ K)) (hn : 1 ≤ n) (hv : IsPGroup p ↥V) :
+  Deflation.SupportedCopies p (MonoidHom.comp (Deflation.quotientLie (Smith.Zp p) (QuotientGroup.mk' K) ⋯) V.subtype)
+'CommutingLifts.LieVertices.Deflation.quotient_sub' depends on axioms: [propext, Classical.choice, Quot.sound]

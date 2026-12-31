@@ -1,0 +1,185 @@
+CommutingLifts.LieVertices.LocalDefect.changedCokernel {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  (K : Type) [Field K] [Algebra R K] (F : Module.End R A) :
+  TensorProduct R K (A ⧸ LinearMap.range F) ≃ₗ[K] TensorProduct R K A ⧸ (LinearMap.baseChange K F).range
+'CommutingLifts.LieVertices.LocalDefect.changedCokernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.dimension {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  (K : Type) [Field K] [Algebra R K] [Module.Finite R A] [Module.Free R A] [StrongRankCondition R]
+  (F : Module.End R A) :
+  Module.finrank K (TensorProduct R K (A ⧸ LinearMap.range F)) + Module.finrank K ↥(LinearMap.baseChange K F).range =
+    Module.finrank R A
+'CommutingLifts.LieVertices.LocalDefect.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.changeProd {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  {B : Type} [AddCommGroup B] [Module R B] (K : Type) [Field K] [Algebra R K] :
+  TensorProduct R K (A × B) ≃ₗ[K] TensorProduct R K A × TensorProduct R K B
+'CommutingLifts.LieVertices.LocalDefect.changeProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.splitTorsion (R A : Type) [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+  [AddCommGroup A] [Module R A] [Module.Finite R A] : A ≃ₗ[R] ↥(Submodule.torsion R A) × A ⧸ Submodule.torsion R A
+'CommutingLifts.LieVertices.LocalDefect.splitTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.split_rank {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [Module.Finite R A] (K : Type) [Field K] [Algebra R K] :
+  Module.finrank K (TensorProduct R K A) =
+    Module.finrank K (TensorProduct R K ↥(Submodule.torsion R A)) + Module.finrank R (A ⧸ Submodule.torsion R A)
+'CommutingLifts.LieVertices.LocalDefect.split_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.generic_vanish {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  (K : Type) [Field K] [Algebra R K] (hK : Function.Injective ⇑(algebraMap R K)) [IsDomain R]
+  (z : TensorProduct R K ↥(Submodule.torsion R A)) : z = 0
+'CommutingLifts.LieVertices.LocalDefect.generic_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.generic_rank {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  (K : Type) [Field K] [Algebra R K] (hK : Function.Injective ⇑(algebraMap R K)) [IsDomain R] :
+  Module.finrank K (TensorProduct R K ↥(Submodule.torsion R A)) = 0
+'CommutingLifts.LieVertices.LocalDefect.generic_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.cyclic {R : Type} [CommRing R] (k : Type) [Field k] [Algebra R k] (π : R)
+  (hπ : (algebraMap R k) π = 0) : TensorProduct R k (R ⧸ Ideal.span {π}) ≃ₗ[k] k
+'CommutingLifts.LieVertices.LocalDefect.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.special {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  (k : Type) [Field k] [Algebra R k] (π : R) {d : ℕ} (hπ : (algebraMap R k) π = 0)
+  (e : ↥(Submodule.torsion R A) ≃ₗ[R] Fin d → R ⧸ Ideal.span {π}) :
+  TensorProduct R k ↥(Submodule.torsion R A) ≃ₗ[k] Fin d → k
+'CommutingLifts.LieVertices.LocalDefect.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.special_rank {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  (k : Type) [Field k] [Algebra R k] (π : R) (hπ : (algebraMap R k) π = 0) {d : ℕ}
+  (e : ↥(Submodule.torsion R A) ≃ₗ[R] Fin d → R ⧸ Ideal.span {π}) :
+  Module.finrank k (TensorProduct R k ↥(Submodule.torsion R A)) = d
+'CommutingLifts.LieVertices.LocalDefect.special_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.rank_fields {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [Module.Finite R A] [Module.Free R A] (K k : Type) [Field K] [Field k]
+  [Algebra R K] [Algebra R k] (hK : Function.Injective ⇑(algebraMap R K)) (F : Module.End R A) {π : R} {d : ℕ}
+  (hπ : (algebraMap R k) π = 0) (e : ↥(Submodule.torsion R (A ⧸ LinearMap.range F)) ≃ₗ[R] Fin d → R ⧸ Ideal.span {π}) :
+  Module.finrank K ↥(LinearMap.baseChange K F).range = Module.finrank k ↥(LinearMap.baseChange k F).range + d
+'CommutingLifts.LieVertices.LocalDefect.rank_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.zeroModel {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  (F : Module.End R A) (ht : Submodule.torsion R (A ⧸ LinearMap.range F) = ⊥) :
+  ↥(Submodule.torsion R (A ⧸ LinearMap.range F)) ≃ₗ[R] Fin 0 → R ⧸ Ideal.span {0}
+'CommutingLifts.LieVertices.LocalDefect.zeroModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.rank_zero {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [Module.Finite R A] [Module.Free R A] (K k : Type) [Field K] [Field k]
+  [Algebra R K] [Algebra R k] (hK : Function.Injective ⇑(algebraMap R K)) (F : Module.End R A)
+  (ht : Submodule.torsion R (A ⧸ LinearMap.range F) = ⊥) :
+  Module.finrank K ↥(LinearMap.baseChange K F).range = Module.finrank k ↥(LinearMap.baseChange k F).range
+'CommutingLifts.LieVertices.LocalDefect.rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.compare_fields {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [Module.Finite R A] [Module.Free R A] (K k : Type) [Field K] [Field k]
+  [Algebra R K] [Algebra R k] (hK : Function.Injective ⇑(algebraMap R K)) (F : Module.End R A) {π : R} {d : ℕ}
+  (hπ : (algebraMap R k) π = 0) (e : ↥(Submodule.torsion R (A ⧸ LinearMap.range F)) ≃ₗ[R] Fin d → R ⧸ Ideal.span {π})
+  (F' : Module.End R A) (he : LinearMap.baseChange k F = LinearMap.baseChange k F')
+  (ht : Submodule.torsion R (A ⧸ LinearMap.range F') = ⊥) :
+  Module.finrank K ↥(LinearMap.baseChange K F).range = Module.finrank K ↥(LinearMap.baseChange K F').range + d
+'CommutingLifts.LieVertices.LocalDefect.compare_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.nonunit_zero {R : Type} [CommRing R] [IsLocalRing R] {π : R} (hπ : ¬IsUnit π) :
+  (algebraMap R (IsLocalRing.ResidueField R)) π = 0
+'CommutingLifts.LieVertices.LocalDefect.nonunit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.rank_residue {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [IsLocalRing R] [Module.Finite R A] [Module.Free R A] (K : Type) [Field K]
+  [Algebra R K] (hK : Function.Injective ⇑(algebraMap R K)) (F : Module.End R A) {π : R} {d : ℕ} (hπ : ¬IsUnit π)
+  (e : ↥(Submodule.torsion R (A ⧸ LinearMap.range F)) ≃ₗ[R] Fin d → R ⧸ Ideal.span {π}) :
+  Module.finrank K ↥(LinearMap.baseChange K F).range =
+    Module.finrank (IsLocalRing.ResidueField R) ↥(LinearMap.baseChange (IsLocalRing.ResidueField R) F).range + d
+'CommutingLifts.LieVertices.LocalDefect.rank_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.rank_residue_zero {R : Type} [CommRing R] {A : Type} [AddCommGroup A]
+  [Module R A] [IsDomain R] [IsPrincipalIdealRing R] [IsLocalRing R] [Module.Finite R A] [Module.Free R A] (K : Type)
+  [Field K] [Algebra R K] (hK : Function.Injective ⇑(algebraMap R K)) (F : Module.End R A)
+  (ht : Submodule.torsion R (A ⧸ LinearMap.range F) = ⊥) :
+  Module.finrank K ↥(LinearMap.baseChange K F).range =
+    Module.finrank (IsLocalRing.ResidueField R) ↥(LinearMap.baseChange (IsLocalRing.ResidueField R) F).range
+'CommutingLifts.LieVertices.LocalDefect.rank_residue_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.compare_residue {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [IsLocalRing R] [Module.Finite R A] [Module.Free R A] (K : Type) [Field K]
+  [Algebra R K] (hK : Function.Injective ⇑(algebraMap R K)) (F : Module.End R A) {π : R} {d : ℕ} (hπ : ¬IsUnit π)
+  (e : ↥(Submodule.torsion R (A ⧸ LinearMap.range F)) ≃ₗ[R] Fin d → R ⧸ Ideal.span {π}) (F' : Module.End R A)
+  (he : LinearMap.baseChange (IsLocalRing.ResidueField R) F = LinearMap.baseChange (IsLocalRing.ResidueField R) F')
+  (ht : Submodule.torsion R (A ⧸ LinearMap.range F') = ⊥) :
+  Module.finrank K ↥(LinearMap.baseChange K F).range = Module.finrank K ↥(LinearMap.baseChange K F').range + d
+'CommutingLifts.LieVertices.LocalDefect.compare_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.difference {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [IsLocalRing R] [Module.Finite R A] [Module.Free R A] (K : Type) [Field K]
+  [Algebra R K] (hK : Function.Injective ⇑(algebraMap R K)) (F : Module.End R A) {π : R} {d : ℕ} (hπ : ¬IsUnit π)
+  (e : ↥(Submodule.torsion R (A ⧸ LinearMap.range F)) ≃ₗ[R] Fin d → R ⧸ Ideal.span {π}) (F' : Module.End R A)
+  (he : LinearMap.baseChange (IsLocalRing.ResidueField R) F = LinearMap.baseChange (IsLocalRing.ResidueField R) F')
+  (ht : Submodule.torsion R (A ⧸ LinearMap.range F') = ⊥) :
+  Module.finrank K ↥(LinearMap.baseChange K F).range - Module.finrank K ↥(LinearMap.baseChange K F').range = d
+'CommutingLifts.LieVertices.LocalDefect.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.complete {α β ι : Type} [Fintype α] [Fintype β] [Fintype ι] (f : α ↪ ι)
+  (h : Fintype.card (β ⊕ α) = Fintype.card ι) : ∃ e, ∀ (i : α), e (Sum.inr i) = f i
+'CommutingLifts.LieVertices.LocalDefect.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.split_range {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [Module.Finite R A] [Module.Free R A] (F : Module.End R A) :
+  ∃ e, ∀ (x : ↥(LinearMap.ker F) × ↥(LinearMap.range F)), F (e.symm x) = ↑x.2
+'CommutingLifts.LieVertices.LocalDefect.split_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.diagonal {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [Module.Finite R A] [Module.Free R A] (F : Module.End R A) :
+  ∃ ι x u v a, ∀ (i : ι), F (u i) = a i • v i
+'CommutingLifts.LieVertices.LocalDefect.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.map_torsion {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  {B : Type} [AddCommGroup B] [Module R B] (e : A ≃ₗ[R] B) :
+  Submodule.map (↑e) (Submodule.torsion R A) = Submodule.torsion R B
+'CommutingLifts.LieVertices.LocalDefect.map_torsion' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.torsionCongr {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  {B : Type} [AddCommGroup B] [Module R B] (e : A ≃ₗ[R] B) : ↥(Submodule.torsion R A) ≃ₗ[R] ↥(Submodule.torsion R B)
+'CommutingLifts.LieVertices.LocalDefect.torsionCongr' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.map_image {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  {B : Type} [AddCommGroup B] [Module R B] (F : Module.End R A) (T : Module.End R B) (l r : A ≃ₗ[R] B)
+  (h : ∀ (x : A), l (F x) = T (r x)) : Submodule.map (↑l) (LinearMap.range F) = LinearMap.range T
+'CommutingLifts.LieVertices.LocalDefect.map_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.cokernelCongr {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  {B : Type} [AddCommGroup B] [Module R B] (F : Module.End R A) (T : Module.End R B) (l r : A ≃ₗ[R] B)
+  (h : ∀ (x : A), l (F x) = T (r x)) : (A ⧸ LinearMap.range F) ≃ₗ[R] B ⧸ LinearMap.range T
+'CommutingLifts.LieVertices.LocalDefect.cokernelCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.dual_pair {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [Module.Finite R A] [Module.Free R A] (F : Module.End R A) :
+  ∃ l r, ∀ (x : A), l (F x) = (LinearMap.dualMap F) (r x)
+'CommutingLifts.LieVertices.LocalDefect.dual_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.dualCokernel {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [Module.Finite R A] [Module.Free R A] (F : Module.End R A) :
+  (A ⧸ LinearMap.range F) ≃ₗ[R] Module.Dual R A ⧸ (LinearMap.dualMap F).range
+'CommutingLifts.LieVertices.LocalDefect.dualCokernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.dualTorsion {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [Module.Finite R A] [Module.Free R A] (F : Module.End R A) :
+  ↥(Submodule.torsion R (A ⧸ LinearMap.range F)) ≃ₗ[R]
+    ↥(Submodule.torsion R (Module.Dual R A ⧸ (LinearMap.dualMap F).range))
+'CommutingLifts.LieVertices.LocalDefect.dualTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.adjointCokernel {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [Module.Finite R A] [Module.Free R A] (F : Module.End R A) {B : Type}
+  [AddCommGroup B] [Module R B] (T : Module.End R B) (e : B ≃ₗ[R] Module.Dual R A)
+  (he : ∀ (y : B) (x : A), (e (T y)) x = (e y) (F x)) : (A ⧸ LinearMap.range F) ≃ₗ[R] B ⧸ LinearMap.range T
+'CommutingLifts.LieVertices.LocalDefect.adjointCokernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.adjointTorsion {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  [IsDomain R] [IsPrincipalIdealRing R] [Module.Finite R A] [Module.Free R A] (F : Module.End R A) {B : Type}
+  [AddCommGroup B] [Module R B] (T : Module.End R B) (e : B ≃ₗ[R] Module.Dual R A)
+  (he : ∀ (y : B) (x : A), (e (T y)) x = (e y) (F x)) :
+  ↥(Submodule.torsion R (A ⧸ LinearMap.range F)) ≃ₗ[R] ↥(Submodule.torsion R (B ⧸ LinearMap.range T))
+'CommutingLifts.LieVertices.LocalDefect.adjointTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.pairing {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  {B ι : Type} [AddCommGroup B] [Module R B] [Fintype ι] [DecidableEq ι] (u : Module.Basis ι R A)
+  (v : Module.Basis ι R B) : B ≃ₗ[R] Module.Dual R A
+'CommutingLifts.LieVertices.LocalDefect.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.pairing_at {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  {B ι : Type} [AddCommGroup B] [Module R B] [Fintype ι] [DecidableEq ι] (u : Module.Basis ι R A)
+  (v : Module.Basis ι R B) (y : B) (j : ι) : ((LocalDefect.pairing u v) y) (u j) = (v.repr y) j
+'CommutingLifts.LieVertices.LocalDefect.pairing_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.pairing_basis {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  {B ι : Type} [AddCommGroup B] [Module R B] [Fintype ι] [DecidableEq ι] (u : Module.Basis ι R A)
+  (v : Module.Basis ι R B) (i : ι) : (LocalDefect.pairing u v) (v i) = u.dualBasis i
+'CommutingLifts.LieVertices.LocalDefect.pairing_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.transpose_pairing {R : Type} [CommRing R] {A : Type} [AddCommGroup A]
+  [Module R A] {B ι : Type} [AddCommGroup B] [Module R B] [Fintype ι] [DecidableEq ι] (u : Module.Basis ι R A)
+  (v : Module.Basis ι R B) (F : Module.End R A) (T : Module.End R B)
+  (ht : (LinearMap.toMatrix v v) T = ((LinearMap.toMatrix u u) F).transpose) (y : B) (x : A) :
+  ((LocalDefect.pairing u v) (T y)) x = ((LocalDefect.pairing u v) y) (F x)
+'CommutingLifts.LieVertices.LocalDefect.transpose_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.transposeCokernel {R : Type} [CommRing R] {A : Type} [AddCommGroup A]
+  [Module R A] {B ι : Type} [AddCommGroup B] [Module R B] [Fintype ι] [DecidableEq ι] (u : Module.Basis ι R A)
+  (v : Module.Basis ι R B) (F : Module.End R A) (T : Module.End R B) [IsDomain R] [IsPrincipalIdealRing R]
+  [Module.Finite R A] [Module.Free R A] (ht : (LinearMap.toMatrix v v) T = ((LinearMap.toMatrix u u) F).transpose) :
+  (A ⧸ LinearMap.range F) ≃ₗ[R] B ⧸ LinearMap.range T
+'CommutingLifts.LieVertices.LocalDefect.transposeCokernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.transposeTorsion {R : Type} [CommRing R] {A : Type} [AddCommGroup A] [Module R A]
+  {B ι : Type} [AddCommGroup B] [Module R B] [Fintype ι] [DecidableEq ι] (u : Module.Basis ι R A)
+  (v : Module.Basis ι R B) (F : Module.End R A) (T : Module.End R B) [IsDomain R] [IsPrincipalIdealRing R]
+  [Module.Finite R A] [Module.Free R A] (ht : (LinearMap.toMatrix v v) T = ((LinearMap.toMatrix u u) F).transpose) :
+  ↥(Submodule.torsion R (A ⧸ LinearMap.range F)) ≃ₗ[R] ↥(Submodule.torsion R (B ⧸ LinearMap.range T))
+'CommutingLifts.LieVertices.LocalDefect.transposeTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.LocalDefect.transposePiTorsion {R : Type} [CommRing R] {ι : Type} [Fintype ι] [DecidableEq ι]
+  [IsDomain R] [IsPrincipalIdealRing R] (F T : Module.End R (ι → R))
+  (ht : LinearMap.toMatrix' T = (LinearMap.toMatrix' F).transpose) :
+  ↥(Submodule.torsion R ((ι → R) ⧸ LinearMap.range F)) ≃ₗ[R] ↥(Submodule.torsion R ((ι → R) ⧸ LinearMap.range T))
+'CommutingLifts.LieVertices.LocalDefect.transposePiTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]

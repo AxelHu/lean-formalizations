@@ -1,0 +1,126 @@
+CommutingLifts.LieVertices.AbsoluteSplit.radical_of_nonunit {E : Type} [Ring E] [IsArtinianRing E] [IsLocalRing E]
+  {x : E} (hx : ¬IsUnit x) : x ∈ Ring.jacobson E
+'CommutingLifts.LieVertices.AbsoluteSplit.radical_of_nonunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.spread {E B : Type} [Ring E] [Ring B] (K : Type) [Field K] [Algebra K B]
+  (φ : E →+* B) (I : Ideal E) : Submodule K B
+'CommutingLifts.LieVertices.AbsoluteSplit.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.in_spread {E B : Type} [Ring E] [Ring B] (K : Type) [Field K] [Algebra K B]
+  (φ : E →+* B) {I : Ideal E} {x : E} (hx : x ∈ I) : φ x ∈ AbsoluteSplit.spread K φ I
+'CommutingLifts.LieVertices.AbsoluteSplit.in_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.spread_mul {E B : Type} [Ring E] [Ring B] (K : Type) [Field K] [Algebra K B]
+  (φ : E →+* B) {I J : Ideal E} {x y : B} (hx : x ∈ AbsoluteSplit.spread K φ I) (hy : y ∈ AbsoluteSplit.spread K φ J) :
+  x * y ∈ AbsoluteSplit.spread K φ (I * J)
+'CommutingLifts.LieVertices.AbsoluteSplit.spread_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.spread_pow {E B : Type} [Ring E] [Ring B] (K : Type) [Field K] [Algebra K B]
+  (φ : E →+* B) {I : Ideal E} {x : B} (hx : x ∈ AbsoluteSplit.spread K φ I) (n : ℕ) :
+  x ^ n ∈ AbsoluteSplit.spread K φ (I ^ n)
+'CommutingLifts.LieVertices.AbsoluteSplit.spread_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.spread_zero {E B : Type} [Ring E] [Ring B] (K : Type) [Field K] [Algebra K B]
+  (φ : E →+* B) : AbsoluteSplit.spread K φ 0 = ⊥
+'CommutingLifts.LieVertices.AbsoluteSplit.spread_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.spread_nil {E B : Type} [Ring E] [Ring B] (K : Type) [Field K] [Algebra K B]
+  (φ : E →+* B) [IsArtinianRing E] {x : B} (hx : x ∈ AbsoluteSplit.spread K φ (Ring.jacobson E)) : IsNilpotent x
+'CommutingLifts.LieVertices.AbsoluteSplit.spread_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.finite_perturbation {E B : Type} [Ring E] [Ring B] (K : Type) [Field K]
+  [Algebra K B] (φ : E →+* B) [IsArtinianRing E] {ι : Type}
+  (h : ∀ (e : E), ∃ a, φ e - a • 1 ∈ AbsoluteSplit.spread K φ (Ring.jacobson E)) (s : Finset ι) (c : ι → K)
+  (f : ι → E) : ∃ a, IsNilpotent (∑ i ∈ s, c i • φ (f i) - a • 1)
+'CommutingLifts.LieVertices.AbsoluteSplit.finite_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.alternative {B : Type} [Ring B] (K : Type) [Field K] [Algebra K B] {x : B}
+  {a : K} (h : IsNilpotent (x - a • 1)) : IsUnit x ∨ IsUnit (1 - x)
+'CommutingLifts.LieVertices.AbsoluteSplit.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.coeff {k K V : Type} [Field k] [Field K] [Algebra k K] [AddCommGroup V]
+  [Module k V] {ι : Type} (b : Module.Basis ι k K) (i : ι) : TensorProduct k K V →ₗ[k] V
+'CommutingLifts.LieVertices.AbsoluteSplit.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.coeff_pure {k K V : Type} [Field k] [Field K] [Algebra k K] [AddCommGroup V]
+  [Module k V] {ι : Type} (b : Module.Basis ι k K) (i : ι) (c : K) (v : V) :
+  (AbsoluteSplit.coeff b i) (c ⊗ₜ[k] v) = (b.repr c) i • v
+'CommutingLifts.LieVertices.AbsoluteSplit.coeff_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.coeff_change {k K V : Type} [Field k] [Field K] [Algebra k K] [AddCommGroup V]
+  [Module k V] {ι : Type} (b : Module.Basis ι k K) (i : ι) (u : Module.End k V) (z : TensorProduct k K V) :
+  (AbsoluteSplit.coeff b i) ((LinearMap.baseChange K u) z) = u ((AbsoluteSplit.coeff b i) z)
+'CommutingLifts.LieVertices.AbsoluteSplit.coeff_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.finite_expansion {k K V : Type} [Field k] [Field K] [Algebra k K]
+  [AddCommGroup V] [Module k V] {ι : Type} (b : Module.Basis ι k K) (z : TensorProduct k K V) :
+  ∃ s, ∀ (t : Finset ι), s ⊆ t → ∑ i ∈ t, b i ⊗ₜ[k] (AbsoluteSplit.coeff b i) z = z
+'CommutingLifts.LieVertices.AbsoluteSplit.finite_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.EndG {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
+  (ρ : Representation k G V) : Type
+'CommutingLifts.LieVertices.AbsoluteSplit.EndG' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.forget {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
+  (ρ : Representation k G V) : AbsoluteSplit.EndG ρ →+* Module.End k V
+'CommutingLifts.LieVertices.AbsoluteSplit.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.extend {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
+  (K : Type) [Field K] [Algebra k K] (ρ : Representation k G V) :
+  AbsoluteSplit.EndG ρ →+* Module.End K (TensorProduct k K V)
+'CommutingLifts.LieVertices.AbsoluteSplit.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.extend_at {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
+  (K : Type) [Field K] [Algebra k K] (ρ : Representation k G V) (f : AbsoluteSplit.EndG ρ) :
+  (AbsoluteSplit.extend K ρ) f = LinearMap.baseChange K (Smith.underlying ρ ρ f)
+'CommutingLifts.LieVertices.AbsoluteSplit.extend_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.extend_scalar {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
+  (K : Type) [Field K] [Algebra k K] (ρ : Representation k G V) (a : k) :
+  (AbsoluteSplit.extend K ρ) (a • 1) = (algebraMap k K) a • 1
+'CommutingLifts.LieVertices.AbsoluteSplit.extend_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.extend_intertwiner {k G V : Type} [Field k] [Group G] [AddCommGroup V]
+  [Module k V] (K : Type) [Field K] [Algebra k K] (ρ : Representation k G V) (u : Module.End k V)
+  (hu : u ∈ MapLift.hom ρ ρ) : (AbsoluteSplit.extend K ρ) (LocalSplit.endMap ρ u hu) = LinearMap.baseChange K u
+'CommutingLifts.LieVertices.AbsoluteSplit.extend_intertwiner' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.coefficient {k K V : Type} [Field k] [Field K] [Algebra k K] [AddCommGroup V]
+  [Module k V] {ι : Type} (b : Module.Basis ι k K) (u : Module.End K (TensorProduct k K V)) (i : ι) : Module.End k V
+'CommutingLifts.LieVertices.AbsoluteSplit.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.coefficient_at {k K V : Type} [Field k] [Field K] [Algebra k K]
+  [AddCommGroup V] [Module k V] {ι : Type} (b : Module.Basis ι k K) (u : Module.End K (TensorProduct k K V)) (i : ι)
+  (v : V) : (AbsoluteSplit.coefficient b u i) v = (AbsoluteSplit.coeff b i) (u (1 ⊗ₜ[k] v))
+'CommutingLifts.LieVertices.AbsoluteSplit.coefficient_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.coefficient_hom {k K V : Type} [Field k] [Field K] [Algebra k K]
+  [AddCommGroup V] [Module k V] {ι : Type} (b : Module.Basis ι k K) {G : Type} [Group G] (ρ : Representation k G V)
+  (u : Module.End K (TensorProduct k K V)) (hu : u ∈ MapLift.hom (CycleCount.baseRep K ρ) (CycleCount.baseRep K ρ))
+  (i : ι) : AbsoluteSplit.coefficient b u i ∈ MapLift.hom ρ ρ
+'CommutingLifts.LieVertices.AbsoluteSplit.coefficient_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.finite_sum {k K V : Type} [Field k] [Field K] [Algebra k K] [AddCommGroup V]
+  [Module k V] {ι : Type} (b : Module.Basis ι k K) {G : Type} [Group G] (ρ : Representation k G V)
+  (u : Module.End K (TensorProduct k K V)) [Module.Finite k V]
+  (hu : u ∈ MapLift.hom (CycleCount.baseRep K ρ) (CycleCount.baseRep K ρ)) :
+  ∃ s f, u = ∑ i ∈ s, b i • (AbsoluteSplit.extend K ρ) (f i)
+'CommutingLifts.LieVertices.AbsoluteSplit.finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.perturbation_of_sum {E W : Type} [Ring E] [IsArtinianRing E] (K : Type)
+  [Field K] [AddCommGroup W] [Module K W] (φ : E →+* Module.End K W) {ι : Type}
+  (h : ∀ (e : E), ∃ a, φ e - a • 1 ∈ AbsoluteSplit.spread K φ (Ring.jacobson E)) (s : Finset ι) (c : ι → K) (f : ι → E)
+  (u : Module.End K W) (he : u = ∑ i ∈ s, c i • φ (f i)) : ∃ a, IsNilpotent (u - a • 1)
+'CommutingLifts.LieVertices.AbsoluteSplit.perturbation_of_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.linear_alternative {W : Type} (K : Type) [Field K] [AddCommGroup W]
+  [Module K W] {u : Module.End K W} {a : K} (ha : IsNilpotent (u - a • 1)) :
+  Function.Bijective ⇑u ∨ Function.Bijective ⇑(LinearMap.id - u)
+'CommutingLifts.LieVertices.AbsoluteSplit.linear_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.scalar_mod_radical {k G V : Type} [Field k] [Group G] [AddCommGroup V]
+  [Module k V] (K : Type) [Field K] [Algebra k K] (ρ : Representation k G V) [Module.Finite k V]
+  (hi : Actual.Indecomposable (MonoidAlgebra k G) ρ.asModule)
+  (hs : ∀ (f : Module.End (MonoidAlgebra k G) ρ.asModule), ∃ a, ¬IsUnit (f - a • 1)) (f : AbsoluteSplit.EndG ρ) :
+  ∃ a,
+    (AbsoluteSplit.extend K ρ) f - a • 1 ∈
+      AbsoluteSplit.spread K (AbsoluteSplit.extend K ρ) (Ring.jacobson (AbsoluteSplit.EndG ρ))
+'CommutingLifts.LieVertices.AbsoluteSplit.scalar_mod_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.scalar_nilpotent {k G V : Type} [Field k] [Group G] [AddCommGroup V]
+  [Module k V] (K : Type) [Field K] [Algebra k K] (ρ : Representation k G V) [Module.Finite k V]
+  (hi : Actual.Indecomposable (MonoidAlgebra k G) ρ.asModule)
+  (hs : ∀ (f : Module.End (MonoidAlgebra k G) ρ.asModule), ∃ a, ¬IsUnit (f - a • 1))
+  (u : Module.End K (TensorProduct k K V)) (hu : u ∈ MapLift.hom (CycleCount.baseRep K ρ) (CycleCount.baseRep K ρ)) :
+  ∃ a, IsNilpotent (u - a • 1)
+'CommutingLifts.LieVertices.AbsoluteSplit.scalar_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.local_extension {k G V : Type} [Field k] [Group G] [AddCommGroup V]
+  [Module k V] (K : Type) [Field K] [Algebra k K] (ρ : Representation k G V) [Module.Finite k V]
+  (hi : Actual.Indecomposable (MonoidAlgebra k G) ρ.asModule)
+  (hs : ∀ (f : Module.End (MonoidAlgebra k G) ρ.asModule), ∃ a, ¬IsUnit (f - a • 1)) :
+  LocalSplit.Local (CycleCount.baseRep K ρ)
+'CommutingLifts.LieVertices.AbsoluteSplit.local_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AbsoluteSplit.indecomposable {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
+  (K : Type) [Field K] [Algebra k K] (ρ : Representation k G V) [Module.Finite k V]
+  (hi : Actual.Indecomposable (MonoidAlgebra k G) ρ.asModule)
+  (hs : ∀ (f : Module.End (MonoidAlgebra k G) ρ.asModule), ∃ a, ¬IsUnit (f - a • 1)) :
+  Actual.Indecomposable (MonoidAlgebra K G) (CycleCount.baseRep K ρ).asModule
+'CommutingLifts.LieVertices.AbsoluteSplit.indecomposable' depends on axioms: [propext, Classical.choice, Quot.sound]

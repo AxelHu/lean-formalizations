@@ -1,0 +1,51 @@
+CommutingLifts.LieVertices.Word.realize {n : ℕ} {v : List (Dynkin.Letter n)} (hv : v.Perm (Word.standard n)) :
+  ∃ g, List.map (⇑g) (Word.standard n) = v
+'CommutingLifts.LieVertices.Word.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.cycle_front {n m : ℕ} (hm : m + 1 ≤ n) :
+  List.map (⇑(Dynkin.cycle n (m + 1))) (Word.initial n (m + 1) hm) = Word.endLetter hm :: Word.initial n m ⋯
+'CommutingLifts.LieVertices.Word.cycle_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.spell_faithful {K : Type} [Field K] {n : ℕ} :
+  Function.Injective ⇑(Word.spell (Word.standard n))
+'CommutingLifts.LieVertices.Word.spell_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.omega {K : Type} [Field K] {n : ℕ} (hn : 1 ≤ n) :
+  (Word.spell (Word.standard n)) (Dynkin.omegaElement K n) = Word.comb K (Word.standard n)
+'CommutingLifts.LieVertices.Word.omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.read_action {K : Type} [Field K] {n : ℕ} (g : Dynkin.Sn n) (x : ↥(Dynkin.lie K n)) :
+  (Word.readLie K n) (((Actual.act K (Dynkin.Sn n) ↥(Dynkin.lie K n)) g) x) = (Word.subst ⇑g) ((Word.readLie K n) x)
+'CommutingLifts.LieVertices.Word.read_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.has_bracket {K : Type} [Field K] {n : ℕ} (hn : 1 ≤ n) (x y : List (Dynkin.Letter n))
+  (hx : x ≠ []) (hp : (x ++ y).Perm (Word.standard n)) :
+  Word.bracket (Word.comb K x) (Word.comb K y) ∈ (Word.readLie K n).range
+'CommutingLifts.LieVertices.Word.has_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.forks {K : Type} [Field K] {n : ℕ} (hn : 1 ≤ n) {a b : Dynkin.Letter n} (hab : a ≠ b) :
+  (Word.readLie K n).range = Word.pairsSpan K a b (Word.standard n)
+'CommutingLifts.LieVertices.Word.forks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.expand {K : Type} [Field K] {n : ℕ} (hn : 1 ≤ n) {a b : Dynkin.Letter n} (hab : a ≠ b)
+  (u : ↥(Dynkin.lie K n)) : ∃ f, ∑ i, f i • Word.Cut.vec K i = (Word.readLie K n) u
+'CommutingLifts.LieVertices.Word.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Exchange.signed {n : ℕ} {a b : Dynkin.Letter n} {z : Dynkin.Sn n} {K : Type} [Field K]
+  (h : Word.Exchange z a b) (i : Word.Fork a b) : (Word.subst ⇑z) (Word.Cut.vec K i) = -Word.Cut.vec K (h.turn i)
+'CommutingLifts.LieVertices.Word.Exchange.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Exchange.unsigned {n : ℕ} {a b : Dynkin.Letter n} {z : Dynkin.Sn n} {K : Type} [Field K]
+  [CharP K 2] (h : Word.Exchange z a b) (i : Word.Fork a b) :
+  (Word.subst ⇑z) (Word.Cut.vec K i) = Word.Cut.vec K (h.turn i)
+'CommutingLifts.LieVertices.Word.Exchange.unsigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Exchange.weights {n : ℕ} {a b : Dynkin.Letter n} {z : Dynkin.Sn n} {K : Type} [Field K]
+  [CharP K 2] (h : Word.Exchange z a b) {u : ↥(Dynkin.lie K n)}
+  (hu : ((Actual.act K (Dynkin.Sn n) ↥(Dynkin.lie K n)) z) u = u) {f : Word.Fork a b → K}
+  (hf : ∑ i, f i • Word.Cut.vec K i = (Word.readLie K n) u) (i : Word.Fork a b) : f (h.turn i) = f i
+'CommutingLifts.LieVertices.Word.Exchange.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Exchange.trace_sum {n : ℕ} {a b : Dynkin.Letter n} {z : Dynkin.Sn n} {K : Type}
+  [Field K] [CharP K 2] (h : Word.Exchange z a b) (hn : 1 ≤ n) (f : Word.Fork a b → K)
+  (hf : ∀ (i : Word.Fork a b), f (h.turn i) = f i) (s : Finset (Word.Fork a b)) (hs : ∀ i ∈ s, h.turn i ∈ s)
+  (hf0 : ∀ i ∈ s, h.turn i ≠ i) :
+  ∃ v, ∑ i ∈ s, f i • Word.Cut.vec K i = (Word.readLie K n) ((Actual.Involution.delta K (↥(Dynkin.lie K n)) z) v)
+'CommutingLifts.LieVertices.Word.Exchange.trace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Word.Exchange.fixed_sum {n : ℕ} {a b : Dynkin.Letter n} {z : Dynkin.Sn n} {K : Type}
+  [Field K] [CharP K 2] (h : Word.Exchange z a b) (hn : 1 ≤ n) {u : ↥(Dynkin.lie K n)}
+  (hu : ((Actual.act K (Dynkin.Sn n) ↥(Dynkin.lie K n)) z) u = u) :
+  ∃ f v,
+    (Word.readLie K n) u =
+      ∑ i with h.turn i = i, f i • Word.Cut.vec K i +
+        (Word.readLie K n) ((Actual.Involution.delta K (↥(Dynkin.lie K n)) z) v)
+'CommutingLifts.LieVertices.Word.Exchange.fixed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

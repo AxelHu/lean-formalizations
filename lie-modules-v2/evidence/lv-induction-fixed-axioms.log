@@ -1,0 +1,381 @@
+CommutingLifts.LieVertices.IndFixed.invariants {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) : Submodule R A
+'CommutingLifts.LieVertices.IndFixed.invariants' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.lift {G T : Type} [Group G] [Group T] (φ : G →* T) (hφ : Function.Surjective ⇑φ)
+  (t : T) : G
+'CommutingLifts.LieVertices.IndFixed.lift' depends on axioms: [Classical.choice]
+CommutingLifts.LieVertices.IndFixed.lift_eq {G T : Type} [Group G] [Group T] (φ : G →* T) (hφ : Function.Surjective ⇑φ)
+  (t : T) : φ (IndFixed.lift φ hφ t) = t
+'CommutingLifts.LieVertices.IndFixed.lift_eq' depends on axioms: [Classical.choice]
+CommutingLifts.LieVertices.IndFixed.fixed_congr {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (x : ↥(IndFixed.invariants ρ φ)) {u v : G} (h : φ u = φ v) :
+  (ρ u) ↑x = (ρ v) ↑x
+'CommutingLifts.LieVertices.IndFixed.fixed_congr' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.stable {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (g : G) (x : ↥(IndFixed.invariants ρ φ)) :
+  (ρ g) ↑x ∈ IndFixed.invariants ρ φ
+'CommutingLifts.LieVertices.IndFixed.stable' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.deflate {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (hφ : Function.Surjective ⇑φ) :
+  Representation R T ↥(IndFixed.invariants ρ φ)
+'CommutingLifts.LieVertices.IndFixed.deflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.deflate_move {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (hφ : Function.Surjective ⇑φ) (g : G)
+  (x : ↥(IndFixed.invariants ρ φ)) : ↑(((IndFixed.deflate ρ φ hφ) (φ g)) x) = (ρ g) ↑x
+'CommutingLifts.LieVertices.IndFixed.deflate_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.down {R G T M : Type} [CommRing R] [Group G] [Group T] [AddCommGroup M] [Module R M]
+  {V : Subgroup G} (σ : Representation R (↥V) M) (φ : G →* T) :
+  Representation R ↥(Subgroup.map φ V) ↥(IndFixed.invariants σ (φ.subgroupMap V))
+'CommutingLifts.LieVertices.IndFixed.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.down_move {R G T M : Type} [CommRing R] [Group G] [Group T] [AddCommGroup M]
+  [Module R M] {V : Subgroup G} (σ : Representation R (↥V) M) (φ : G →* T) (v : ↥V)
+  (x : ↥(IndFixed.invariants σ (φ.subgroupMap V))) : ↑(((IndFixed.down σ φ) ((φ.subgroupMap V) v)) x) = (σ v) ↑x
+'CommutingLifts.LieVertices.IndFixed.down_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.equal_values {R G T M : Type} [CommRing R] [Group G] [Group T] [AddCommGroup M]
+  [Module R M] {V : Subgroup G} (σ : Representation R (↥V) M) (φ : G →* T) (x : ↥(IndFixed.invariants (Norms.act σ) φ))
+  {u v : G} (h : φ u = φ v) : ↑↑x u = ↑↑x v
+'CommutingLifts.LieVertices.IndFixed.equal_values' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.fixed_value {R G T M : Type} [CommRing R] [Group G] [Group T] [AddCommGroup M]
+  [Module R M] {V : Subgroup G} (σ : Representation R (↥V) M) (φ : G →* T) (x : ↥(IndFixed.invariants (Norms.act σ) φ))
+  (g : G) : ↑↑x g ∈ IndFixed.invariants σ (φ.subgroupMap V)
+'CommutingLifts.LieVertices.IndFixed.fixed_value' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.read {R G T M : Type} [CommRing R] [Group G] [Group T] [AddCommGroup M] [Module R M]
+  {V : Subgroup G} (σ : Representation R (↥V) M) (φ : G →* T) (hφ : Function.Surjective ⇑φ)
+  (x : ↥(IndFixed.invariants (Norms.act σ) φ)) (t : T) : ↥(IndFixed.invariants σ (φ.subgroupMap V))
+'CommutingLifts.LieVertices.IndFixed.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.read_apply {R G T M : Type} [CommRing R] [Group G] [Group T] [AddCommGroup M]
+  [Module R M] {V : Subgroup G} (σ : Representation R (↥V) M) (φ : G →* T) (hφ : Function.Surjective ⇑φ)
+  (x : ↥(IndFixed.invariants (Norms.act σ) φ)) (g : G) : ↑(IndFixed.read σ φ hφ x (φ g)) = ↑↑x g
+'CommutingLifts.LieVertices.IndFixed.read_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.read_move {R G T M : Type} [CommRing R] [Group G] [Group T] [AddCommGroup M]
+  [Module R M] {V : Subgroup G} (σ : Representation R (↥V) M) (φ : G →* T) (hφ : Function.Surjective ⇑φ)
+  (x : ↥(IndFixed.invariants (Norms.act σ) φ)) (v : ↥(Subgroup.map φ V)) (t : T) :
+  IndFixed.read σ φ hφ x (↑v * t) = ((IndFixed.down σ φ) v) (IndFixed.read σ φ hφ x t)
+'CommutingLifts.LieVertices.IndFixed.read_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.pull {R G T M : Type} [CommRing R] [Group G] [Group T] [AddCommGroup M] [Module R M]
+  {V : Subgroup G} (σ : Representation R (↥V) M) (φ : G →* T) (x : ↥(Norms.induced (IndFixed.down σ φ))) :
+  ↥(IndFixed.invariants (Norms.act σ) φ)
+'CommutingLifts.LieVertices.IndFixed.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.induction {R G T M : Type} [CommRing R] [Group G] [Group T] [AddCommGroup M]
+  [Module R M] {V : Subgroup G} (σ : Representation R (↥V) M) (φ : G →* T) (hφ : Function.Surjective ⇑φ) :
+  ↥(IndFixed.invariants (Norms.act σ) φ) ≃ₗ[R] ↥(Norms.induced (IndFixed.down σ φ))
+'CommutingLifts.LieVertices.IndFixed.induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.induction_apply {R G T M : Type} [CommRing R] [Group G] [Group T] [AddCommGroup M]
+  [Module R M] {V : Subgroup G} (σ : Representation R (↥V) M) (φ : G →* T) (hφ : Function.Surjective ⇑φ)
+  (x : ↥(IndFixed.invariants (Norms.act σ) φ)) (g : G) : ↑(↑((IndFixed.induction σ φ hφ) x) (φ g)) = ↑↑x g
+'CommutingLifts.LieVertices.IndFixed.induction_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.induction_symm {R G T M : Type} [CommRing R] [Group G] [Group T] [AddCommGroup M]
+  [Module R M] {V : Subgroup G} (σ : Representation R (↥V) M) (φ : G →* T) (hφ : Function.Surjective ⇑φ)
+  (x : ↥(Norms.induced (IndFixed.down σ φ))) (g : G) : ↑↑((IndFixed.induction σ φ hφ).symm x) g = ↑(↑x (φ g))
+'CommutingLifts.LieVertices.IndFixed.induction_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.induction_move {R G T M : Type} [CommRing R] [Group G] [Group T] [AddCommGroup M]
+  [Module R M] {V : Subgroup G} (σ : Representation R (↥V) M) (φ : G →* T) (hφ : Function.Surjective ⇑φ) (t : T)
+  (x : ↥(IndFixed.invariants (Norms.act σ) φ)) :
+  (IndFixed.induction σ φ hφ) (((IndFixed.deflate (Norms.act σ) φ hφ) t) x) =
+    ((Norms.act (IndFixed.down σ φ)) t) ((IndFixed.induction σ φ hφ) x)
+'CommutingLifts.LieVertices.IndFixed.induction_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.induction_hom {R G T M : Type} [CommRing R] [Group G] [Group T] [AddCommGroup M]
+  [Module R M] {V : Subgroup G} (σ : Representation R (↥V) M) (φ : G →* T) (hφ : Function.Surjective ⇑φ) :
+  ↑(IndFixed.induction σ φ hφ) ∈ MapLift.hom (IndFixed.deflate (Norms.act σ) φ hφ) (Norms.act (IndFixed.down σ φ))
+'CommutingLifts.LieVertices.IndFixed.induction_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.coord {R G T A I : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] {ρ : Representation R G A} {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)]
+  {σ : (i : I) → Representation R G (M i)} (D : Higher.Components ρ σ) (φ : G →* T) (x : ↥(IndFixed.invariants ρ φ))
+  (i : I) : ↥(IndFixed.invariants (σ i) φ)
+'CommutingLifts.LieVertices.IndFixed.coord' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.join {R G T A I : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] {ρ : Representation R G A} {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)]
+  {σ : (i : I) → Representation R G (M i)} (D : Higher.Components ρ σ) (φ : G →* T)
+  (y : (i : I) → ↥(IndFixed.invariants (σ i) φ)) : ↥(IndFixed.invariants ρ φ)
+'CommutingLifts.LieVertices.IndFixed.join' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.fixedCoordinates {R G T A I : Type} [CommRing R] [Group G] [Group T]
+  [AddCommGroup A] [Module R A] {ρ : Representation R G A} {M : I → Type} [(i : I) → AddCommGroup (M i)]
+  [(i : I) → Module R (M i)] {σ : (i : I) → Representation R G (M i)} (D : Higher.Components ρ σ) (φ : G →* T) :
+  ↥(IndFixed.invariants ρ φ) ≃ₗ[R] (i : I) → ↥(IndFixed.invariants (σ i) φ)
+'CommutingLifts.LieVertices.IndFixed.fixedCoordinates' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.deflateComponents {R G T A I : Type} [CommRing R] [Group G] [Group T]
+  [AddCommGroup A] [Module R A] {ρ : Representation R G A} {M : I → Type} [(i : I) → AddCommGroup (M i)]
+  [(i : I) → Module R (M i)] {σ : (i : I) → Representation R G (M i)} (D : Higher.Components ρ σ) (φ : G →* T)
+  (hφ : Function.Surjective ⇑φ) : Higher.Components (IndFixed.deflate ρ φ hφ) fun i => IndFixed.deflate (σ i) φ hφ
+'CommutingLifts.LieVertices.IndFixed.deflateComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.components {R G T A I : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] {ρ : Representation R G A} {V : I → Subgroup G} {M : I → Type} [(i : I) → AddCommGroup (M i)]
+  [(i : I) → Module R (M i)] {σ : (i : I) → Representation R (↥(V i)) (M i)}
+  (D : Higher.Components ρ fun i => Norms.act (σ i)) (φ : G →* T) (hφ : Function.Surjective ⇑φ) :
+  Higher.Components (IndFixed.deflate ρ φ hφ) fun i => Norms.act (IndFixed.down (σ i) φ)
+'CommutingLifts.LieVertices.IndFixed.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.components_apply {R G T A I : Type} [CommRing R] [Group G] [Group T]
+  [AddCommGroup A] [Module R A] {ρ : Representation R G A} {V : I → Subgroup G} {M : I → Type}
+  [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {σ : (i : I) → Representation R (↥(V i)) (M i)}
+  (D : Higher.Components ρ fun i => Norms.act (σ i)) (φ : G →* T) (hφ : Function.Surjective ⇑φ)
+  (x : ↥(IndFixed.invariants ρ φ)) (i : I) (g : G) : ↑(↑((IndFixed.components D φ hφ).e x i) (φ g)) = ↑(D.e (↑x) i) g
+'CommutingLifts.LieVertices.IndFixed.components_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.components_inverse {R G T A I : Type} [CommRing R] [Group G] [Group T]
+  [AddCommGroup A] [Module R A] {ρ : Representation R G A} {V : I → Subgroup G} {M : I → Type}
+  [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {σ : (i : I) → Representation R (↥(V i)) (M i)}
+  (D : Higher.Components ρ fun i => Norms.act (σ i)) (φ : G →* T) (hφ : Function.Surjective ⇑φ)
+  (y : (i : I) → ↥(Norms.induced (IndFixed.down (σ i) φ))) (i : I) (g : G) :
+  ↑(D.e (↑((IndFixed.components D φ hφ).e.symm y)) i) g = ↑(↑(y i) (φ g))
+'CommutingLifts.LieVertices.IndFixed.components_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.project {R G A I : Type} [CommRing R] [Group G] {V : Subgroup G} [AddCommGroup A]
+  [Module R A] {σ : Representation R (↥V) A} {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)]
+  {τ : (i : I) → Representation R (↥V) (M i)} (D : Higher.Components σ τ) (x : ↥(Norms.induced σ)) (i : I) :
+  ↥(Norms.induced (τ i))
+'CommutingLifts.LieVertices.IndFixed.project' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.combine {R G A I : Type} [CommRing R] [Group G] {V : Subgroup G} [AddCommGroup A]
+  [Module R A] {σ : Representation R (↥V) A} {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)]
+  {τ : (i : I) → Representation R (↥V) (M i)} (D : Higher.Components σ τ) (x : (i : I) → ↥(Norms.induced (τ i))) :
+  ↥(Norms.induced σ)
+'CommutingLifts.LieVertices.IndFixed.combine' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.distribute {R G A I : Type} [CommRing R] [Group G] {V : Subgroup G} [AddCommGroup A]
+  [Module R A] {σ : Representation R (↥V) A} {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)]
+  {τ : (i : I) → Representation R (↥V) (M i)} (D : Higher.Components σ τ) :
+  Higher.Components (Norms.act σ) fun i => Norms.act (τ i)
+'CommutingLifts.LieVertices.IndFixed.distribute' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.distribute_apply {R G A I : Type} [CommRing R] [Group G] {V : Subgroup G}
+  [AddCommGroup A] [Module R A] {σ : Representation R (↥V) A} {M : I → Type} [(i : I) → AddCommGroup (M i)]
+  [(i : I) → Module R (M i)] {τ : (i : I) → Representation R (↥V) (M i)} (D : Higher.Components σ τ)
+  (x : ↥(Norms.induced σ)) (i : I) (g : G) : ↑((IndFixed.distribute D).e x i) g = D.e (↑x g) i
+'CommutingLifts.LieVertices.IndFixed.distribute_apply' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.flatten {R G A I : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  {ρ : Representation R G A} {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)]
+  {σ : (i : I) → Representation R G (M i)} (D : Higher.Components ρ σ) {J : I → Type} {N : (i : I) → J i → Type}
+  [(i : I) → (j : J i) → AddCommGroup (N i j)] [(i : I) → (j : J i) → Module R (N i j)]
+  {τ : (i : I) → (j : J i) → Representation R G (N i j)} (C : (i : I) → Higher.Components (σ i) (τ i)) :
+  Higher.Components ρ fun j => τ j.fst j.snd
+'CommutingLifts.LieVertices.IndFixed.flatten' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.flatten_apply {R G A I : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  {ρ : Representation R G A} {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)]
+  {σ : (i : I) → Representation R G (M i)} (D : Higher.Components ρ σ) {J : I → Type} {N : (i : I) → J i → Type}
+  [(i : I) → (j : J i) → AddCommGroup (N i j)] [(i : I) → (j : J i) → Module R (N i j)]
+  {τ : (i : I) → (j : J i) → Representation R G (N i j)} (C : (i : I) → Higher.Components (σ i) (τ i)) (x : A) (i : I)
+  (j : J i) : (IndFixed.flatten D C).e x ⟨i, j⟩ = (C i).e (D.e x i) j
+'CommutingLifts.LieVertices.IndFixed.flatten_apply' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.copies {R G T A I : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] {ρ : Representation R G A} {V : I → Subgroup G} {M : I → Type} [(i : I) → AddCommGroup (M i)]
+  [(i : I) → Module R (M i)] {σ : (i : I) → Representation R (↥(V i)) (M i)}
+  (D : Higher.Components ρ fun i => Norms.act (σ i)) (φ : G →* T) (hφ : Function.Surjective ⇑φ) {e : I → ℕ}
+  {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)]
+  {τ : (i : I) → Representation R (↥(Subgroup.map φ (V i))) (N i)}
+  (C : (i : I) → Higher.Components (IndFixed.down (σ i) φ) fun x => τ i) :
+  Higher.InducedCopies (IndFixed.deflate ρ φ hφ) τ e
+'CommutingLifts.LieVertices.IndFixed.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.copies_apply {R G T A I : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] {ρ : Representation R G A} {V : I → Subgroup G} {M : I → Type} [(i : I) → AddCommGroup (M i)]
+  [(i : I) → Module R (M i)] {σ : (i : I) → Representation R (↥(V i)) (M i)}
+  (D : Higher.Components ρ fun i => Norms.act (σ i)) (φ : G →* T) (hφ : Function.Surjective ⇑φ) {e : I → ℕ}
+  {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)]
+  {τ : (i : I) → Representation R (↥(Subgroup.map φ (V i))) (N i)}
+  (C : (i : I) → Higher.Components (IndFixed.down (σ i) φ) fun x => τ i) (x : ↥(IndFixed.invariants ρ φ)) (i : I)
+  (j : Fin (e i)) (g : G) :
+  ↑((IndFixed.copies D φ hφ C).e x ⟨i, j⟩) (φ g) = (C i).e (↑((IndFixed.components D φ hφ).e x i) (φ g)) j
+'CommutingLifts.LieVertices.IndFixed.copies_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.copies_read {R G T A I : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] {ρ : Representation R G A} {V : I → Subgroup G} {M : I → Type} [(i : I) → AddCommGroup (M i)]
+  [(i : I) → Module R (M i)] {σ : (i : I) → Representation R (↥(V i)) (M i)}
+  (D : Higher.Components ρ fun i => Norms.act (σ i)) (φ : G →* T) (hφ : Function.Surjective ⇑φ) {e : I → ℕ}
+  {N : I → Type} [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)]
+  {τ : (i : I) → Representation R (↥(Subgroup.map φ (V i))) (N i)}
+  (C : (i : I) → Higher.Components (IndFixed.down (σ i) φ) fun x => τ i) (x : ↥(IndFixed.invariants ρ φ)) (i : I)
+  (j : Fin (e i)) (g : G) : ↑((IndFixed.copies D φ hφ C).e x ⟨i, j⟩) (φ g) = (C i).e ⟨↑(D.e (↑x) i) g, ⋯⟩ j
+'CommutingLifts.LieVertices.IndFixed.copies_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.kernelRep {G T : Type} [Group G] [Group T] (φ : G →* T) (S : Subgroup G)
+  (hs : Function.Surjective ⇑(φ.comp S.subtype)) (q : G ⧸ S) : ↥φ.ker
+'CommutingLifts.LieVertices.IndFixed.kernelRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.kernelRep_mk {G T : Type} [Group G] [Group T] (φ : G →* T) (S : Subgroup G)
+  (hs : Function.Surjective ⇑(φ.comp S.subtype)) (q : G ⧸ S) : ↑↑(IndFixed.kernelRep φ S hs q) = q
+'CommutingLifts.LieVertices.IndFixed.kernelRep_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.kernelCosets {G T : Type} [Group G] [Group T] (φ : G →* T) (S : Subgroup G)
+  (hs : Function.Surjective ⇑(φ.comp S.subtype)) : ↥φ.ker ⧸ S.subgroupOf φ.ker ≃ G ⧸ S
+'CommutingLifts.LieVertices.IndFixed.kernelCosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.index_eq {G T : Type} [Group G] [Group T] (φ : G →* T) (S : Subgroup G)
+  (hs : Function.Surjective ⇑(φ.comp S.subtype)) : S.relIndex φ.ker = S.index
+'CommutingLifts.LieVertices.IndFixed.index_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.small {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) : Submodule R A
+'CommutingLifts.LieVertices.IndFixed.small' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.ins {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A] [Module R A]
+  (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) : ↥(IndFixed.invariants ρ φ) →ₗ[R] ↥(IndFixed.small ρ φ S)
+'CommutingLifts.LieVertices.IndFixed.ins' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.ins_apply {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (x : ↥(IndFixed.invariants ρ φ)) :
+  ↑((IndFixed.ins ρ φ S) x) = ↑x
+'CommutingLifts.LieVertices.IndFixed.ins_apply' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.ins_move {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (hφ : Function.Surjective ⇑φ) (S : Subgroup G)
+  (hs : Function.Surjective ⇑(φ.comp S.subtype)) (t : T) (x : ↥(IndFixed.invariants ρ φ)) :
+  (IndFixed.ins ρ φ S) (((IndFixed.deflate ρ φ hφ) t) x) =
+    ((IndFixed.deflate (Norms.sub ρ S) (φ.comp S.subtype) hs) t) ((IndFixed.ins ρ φ S) x)
+'CommutingLifts.LieVertices.IndFixed.ins_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.small_congr {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (x : ↥(IndFixed.small ρ φ S)) {u v : G}
+  (hq : ↑u = ↑v) (hp : φ u = φ v) : (ρ u) ↑x = (ρ v) ↑x
+'CommutingLifts.LieVertices.IndFixed.small_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.term {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A] [Module R A]
+  (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (hs : Function.Surjective ⇑(φ.comp S.subtype)) (q : G ⧸ S) :
+  ↥(IndFixed.small ρ φ S) →ₗ[R] A
+'CommutingLifts.LieVertices.IndFixed.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.term_mk {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (hs : Function.Surjective ⇑(φ.comp S.subtype))
+  (k : ↥φ.ker) (x : ↥(IndFixed.small ρ φ S)) : (IndFixed.term ρ φ S hs ↑↑k) x = (ρ ↑k) ↑x
+'CommutingLifts.LieVertices.IndFixed.term_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.term_move {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (hs : Function.Surjective ⇑(φ.comp S.subtype))
+  (g : G) (q : G ⧸ S) (x : ↥(IndFixed.small ρ φ S)) :
+  (IndFixed.term ρ φ S hs (g • q)) (((IndFixed.deflate (Norms.sub ρ S) (φ.comp S.subtype) hs) (φ g)) x) =
+    (ρ g) ((IndFixed.term ρ φ S hs q) x)
+'CommutingLifts.LieVertices.IndFixed.term_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.traceMap {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (hs : Function.Surjective ⇑(φ.comp S.subtype)) :
+  ↥(IndFixed.small ρ φ S) →ₗ[R] A
+'CommutingLifts.LieVertices.IndFixed.traceMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.traceMap_finite {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (hs : Function.Surjective ⇑(φ.comp S.subtype))
+  [Fintype (G ⧸ S)] : IndFixed.traceMap ρ φ S hs = ∑ q, IndFixed.term ρ φ S hs q
+'CommutingLifts.LieVertices.IndFixed.traceMap_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.traceMap_move {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (hs : Function.Surjective ⇑(φ.comp S.subtype))
+  (g : G) (x : ↥(IndFixed.small ρ φ S)) :
+  (IndFixed.traceMap ρ φ S hs) (((IndFixed.deflate (Norms.sub ρ S) (φ.comp S.subtype) hs) (φ g)) x) =
+    (ρ g) ((IndFixed.traceMap ρ φ S hs) x)
+'CommutingLifts.LieVertices.IndFixed.traceMap_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.traceMap_fixed {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (hs : Function.Surjective ⇑(φ.comp S.subtype))
+  (x : ↥(IndFixed.small ρ φ S)) : (IndFixed.traceMap ρ φ S hs) x ∈ IndFixed.invariants ρ φ
+'CommutingLifts.LieVertices.IndFixed.traceMap_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.transfer {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (hs : Function.Surjective ⇑(φ.comp S.subtype)) :
+  ↥(IndFixed.small ρ φ S) →ₗ[R] ↥(IndFixed.invariants ρ φ)
+'CommutingLifts.LieVertices.IndFixed.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.transfer_apply {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (hs : Function.Surjective ⇑(φ.comp S.subtype))
+  (x : ↥(IndFixed.small ρ φ S)) : ↑((IndFixed.transfer ρ φ S hs) x) = (IndFixed.traceMap ρ φ S hs) x
+'CommutingLifts.LieVertices.IndFixed.transfer_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.transfer_move {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (hφ : Function.Surjective ⇑φ) (S : Subgroup G)
+  (hs : Function.Surjective ⇑(φ.comp S.subtype)) (t : T) (x : ↥(IndFixed.small ρ φ S)) :
+  (IndFixed.transfer ρ φ S hs) (((IndFixed.deflate (Norms.sub ρ S) (φ.comp S.subtype) hs) t) x) =
+    ((IndFixed.deflate ρ φ hφ) t) ((IndFixed.transfer ρ φ S hs) x)
+'CommutingLifts.LieVertices.IndFixed.transfer_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.transfer_kernel {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (hs : Function.Surjective ⇑(φ.comp S.subtype))
+  [Fintype (↥φ.ker ⧸ S.subgroupOf φ.ker)] (x : ↥(IndFixed.small ρ φ S)) :
+  ↑((IndFixed.transfer ρ φ S hs) x) = ∑ q, (ρ ↑(rep q)) ↑x
+'CommutingLifts.LieVertices.IndFixed.transfer_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.scaled {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (hs : Function.Surjective ⇑(φ.comp S.subtype))
+  (x : ↥(IndFixed.invariants ρ φ)) : (IndFixed.transfer ρ φ S hs) ((IndFixed.ins ρ φ S) x) = ↑(S.relIndex φ.ker) • x
+'CommutingLifts.LieVertices.IndFixed.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.ret {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A] [Module R A]
+  (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (hs : Function.Surjective ⇑(φ.comp S.subtype))
+  (hu : IsUnit ↑(S.relIndex φ.ker)) : ↥(IndFixed.small ρ φ S) →ₗ[R] ↥(IndFixed.invariants ρ φ)
+'CommutingLifts.LieVertices.IndFixed.ret' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.ret_move {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (hφ : Function.Surjective ⇑φ) (S : Subgroup G)
+  (hs : Function.Surjective ⇑(φ.comp S.subtype)) (hu : IsUnit ↑(S.relIndex φ.ker)) (t : T)
+  (x : ↥(IndFixed.small ρ φ S)) :
+  (IndFixed.ret ρ φ S hs hu) (((IndFixed.deflate (Norms.sub ρ S) (φ.comp S.subtype) hs) t) x) =
+    ((IndFixed.deflate ρ φ hφ) t) ((IndFixed.ret ρ φ S hs hu) x)
+'CommutingLifts.LieVertices.IndFixed.ret_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.ret_ins {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (S : Subgroup G) (hs : Function.Surjective ⇑(φ.comp S.subtype))
+  (hu : IsUnit ↑(S.relIndex φ.ker)) (x : ↥(IndFixed.invariants ρ φ)) :
+  (IndFixed.ret ρ φ S hs hu) ((IndFixed.ins ρ φ S) x) = x
+'CommutingLifts.LieVertices.IndFixed.ret_ins' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.Retract {R T A B : Type} [CommRing R] [Group T] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] (τ : Representation R T A) (σ : Representation R T B) : Type
+'CommutingLifts.LieVertices.IndFixed.Retract' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.retract {R G T A : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] (ρ : Representation R G A) (φ : G →* T) (hφ : Function.Surjective ⇑φ) (S : Subgroup G)
+  (hs : Function.Surjective ⇑(φ.comp S.subtype)) (hu : IsUnit ↑(S.relIndex φ.ker)) :
+  IndFixed.Retract (IndFixed.deflate ρ φ hφ) (IndFixed.deflate (Norms.sub ρ S) (φ.comp S.subtype) hs)
+'CommutingLifts.LieVertices.IndFixed.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.sylow_surjective {p : ℕ} [Fact (Nat.Prime p)] {G T : Type} [Group G] [Finite G]
+  [Group T] (φ : G →* T) (hφ : Function.Surjective ⇑φ) (P : Sylow p G) (ht : IsPGroup p T) :
+  Function.Surjective ⇑(φ.comp (↑P).subtype)
+'CommutingLifts.LieVertices.IndFixed.sylow_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.sylow_unit {p : ℕ} [Fact (Nat.Prime p)] {G T : Type} [Group G] [Finite G] [Group T]
+  (φ : G →* T) (hφ : Function.Surjective ⇑φ) (P : Sylow p G) (ht : IsPGroup p T) : IsUnit ↑((↑P).relIndex φ.ker)
+'CommutingLifts.LieVertices.IndFixed.sylow_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.sylow {p : ℕ} [Fact (Nat.Prime p)] {G T : Type} [Group G] [Finite G] [Group T]
+  (φ : G →* T) (hφ : Function.Surjective ⇑φ) (P : Sylow p G) (ht : IsPGroup p T) {A : Type} [AddCommGroup A]
+  [Module (Smith.Zp p) A] (ρ : Representation (Smith.Zp p) G A) :
+  IndFixed.Retract (IndFixed.deflate ρ φ hφ) (IndFixed.deflate (Norms.sub ρ ↑P) (φ.comp (↑P).subtype) ⋯)
+'CommutingLifts.LieVertices.IndFixed.sylow' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.condense {R G A I : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  {ρ : Representation R G A} {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)]
+  {σ : (i : I) → Representation R G (M i)} (m e : I → ℕ) (D : Higher.Components ρ fun j => σ j.fst.fst) :
+  Higher.Components ρ fun j => σ j.fst
+'CommutingLifts.LieVertices.IndFixed.condense' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.condense_apply {R G A I : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  {ρ : Representation R G A} {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)]
+  {σ : (i : I) → Representation R G (M i)} (m e : I → ℕ) (D : Higher.Components ρ fun j => σ j.fst.fst) (x : A) (i : I)
+  (k : Fin (m i)) (l : Fin (e i)) : (IndFixed.condense m e D).e x ⟨i, finProdFinEquiv (k, l)⟩ = D.e x ⟨⟨i, k⟩, l⟩
+'CommutingLifts.LieVertices.IndFixed.condense_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.multiplyPositive {R G T A I : Type} [CommRing R] [Group G] [Group T]
+  [AddCommGroup A] [Module R A] {ρ : Representation R G A} {V : I → Subgroup G} {M : I → Type}
+  [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {σ : (i : I) → Representation R (↥(V i)) (M i)} {m : I → ℕ}
+  (D : Higher.InducedCopies ρ σ m) (φ : G →* T) (hφ : Function.Surjective ⇑φ) {e : I → ℕ} {N : I → Type}
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)]
+  {τ : (i : I) → Representation R (↥(Subgroup.map φ (V i))) (N i)}
+  (F : (i : I) → 0 < m i → Higher.Components (IndFixed.down (σ i) φ) fun x => τ i) :
+  Higher.InducedCopies (IndFixed.deflate ρ φ hφ) τ fun i => m i * e i
+'CommutingLifts.LieVertices.IndFixed.multiplyPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.multiply {R G T A I : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] {ρ : Representation R G A} {V : I → Subgroup G} {M : I → Type} [(i : I) → AddCommGroup (M i)]
+  [(i : I) → Module R (M i)] {σ : (i : I) → Representation R (↥(V i)) (M i)} {m : I → ℕ}
+  (D : Higher.InducedCopies ρ σ m) (φ : G →* T) (hφ : Function.Surjective ⇑φ) {e : I → ℕ} {N : I → Type}
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)]
+  {τ : (i : I) → Representation R (↥(Subgroup.map φ (V i))) (N i)}
+  (C : (i : I) → Higher.Components (IndFixed.down (σ i) φ) fun x => τ i) :
+  Higher.InducedCopies (IndFixed.deflate ρ φ hφ) τ fun i => m i * e i
+'CommutingLifts.LieVertices.IndFixed.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.multiply_read {R G T A I : Type} [CommRing R] [Group G] [Group T] [AddCommGroup A]
+  [Module R A] {ρ : Representation R G A} {V : I → Subgroup G} {M : I → Type} [(i : I) → AddCommGroup (M i)]
+  [(i : I) → Module R (M i)] {σ : (i : I) → Representation R (↥(V i)) (M i)} {m : I → ℕ}
+  (D : Higher.InducedCopies ρ σ m) (φ : G →* T) (hφ : Function.Surjective ⇑φ) {e : I → ℕ} {N : I → Type}
+  [(i : I) → AddCommGroup (N i)] [(i : I) → Module R (N i)]
+  {τ : (i : I) → Representation R (↥(Subgroup.map φ (V i))) (N i)}
+  (C : (i : I) → Higher.Components (IndFixed.down (σ i) φ) fun x => τ i) (x : ↥(IndFixed.invariants ρ φ)) (i : I)
+  (k : Fin (m i)) (l : Fin (e i)) (g : G) :
+  ↑((IndFixed.multiply D φ hφ C).e x ⟨i, finProdFinEquiv (k, l)⟩) (φ g) = (C i).e ⟨↑(D.e ↑x ⟨i, k⟩) g, ⋯⟩ l
+'CommutingLifts.LieVertices.IndFixed.multiply_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.Retract.select {R T I A B : Type} [CommRing R] [Group T] [AddCommGroup A]
+  [Module R A] [AddCommGroup B] [Module R B] [Fintype I] {ρ : Representation R T A} {σ : Representation R T B}
+  {M : I → Type} [(i : I) → AddCommGroup (M i)] [(i : I) → Module R (M i)] {V : I → Subgroup T}
+  {τ : (i : I) → Representation R (↥(V i)) (M i)} {m : I → ℕ} (U : IndFixed.Retract ρ σ)
+  (D : Higher.InducedCopies σ τ m) (h : ∀ (i : I), LocalSplit.Local (Norms.act (τ i))) :
+  ∃ J, Nonempty (Higher.Components ρ fun j => Norms.act (τ (↑j).fst))
+'CommutingLifts.LieVertices.IndFixed.Retract.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.sylow_select {p : ℕ} [Fact (Nat.Prime p)] {G T A I : Type} [Group G] [Finite G]
+  [Group T] [AddCommGroup A] [Module (Smith.Zp p) A] [Fintype I] (ρ : Representation (Smith.Zp p) G A) (φ : G →* T)
+  (hφ : Function.Surjective ⇑φ) (P : Sylow p G) (ht : IsPGroup p T) {V : I → Subgroup ↥↑P} {M N : I → Type}
+  [(i : I) → AddCommGroup (M i)] [(i : I) → Module (Smith.Zp p) (M i)] [(i : I) → AddCommGroup (N i)]
+  [(i : I) → Module (Smith.Zp p) (N i)] {σ : (i : I) → Representation (Smith.Zp p) (↥(V i)) (M i)}
+  {τ : (i : I) → Representation (Smith.Zp p) (↥(Subgroup.map (φ.comp (↑P).subtype) (V i))) (N i)} {e : I → ℕ}
+  (C : (i : I) → Higher.Components (IndFixed.down (σ i) (φ.comp (↑P).subtype)) fun x => τ i)
+  (h : ∀ (i : I), LocalSplit.Local (Norms.act (τ i)))
+  (D : Higher.Components (Norms.sub ρ ↑P) fun i => Norms.act (σ i)) :
+  ∃ J, Nonempty (Higher.Components (IndFixed.deflate ρ φ hφ) fun j => Norms.act (τ (↑j).fst))
+'CommutingLifts.LieVertices.IndFixed.sylow_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.sylow_multiply {p : ℕ} [Fact (Nat.Prime p)] {G T A I : Type} [Group G] [Finite G]
+  [Group T] [AddCommGroup A] [Module (Smith.Zp p) A] [Fintype I] (ρ : Representation (Smith.Zp p) G A) (φ : G →* T)
+  (hφ : Function.Surjective ⇑φ) (P : Sylow p G) (ht : IsPGroup p T) {V : I → Subgroup ↥↑P} {M N : I → Type}
+  [(i : I) → AddCommGroup (M i)] [(i : I) → Module (Smith.Zp p) (M i)] [(i : I) → AddCommGroup (N i)]
+  [(i : I) → Module (Smith.Zp p) (N i)] {σ : (i : I) → Representation (Smith.Zp p) (↥(V i)) (M i)}
+  {τ : (i : I) → Representation (Smith.Zp p) (↥(Subgroup.map (φ.comp (↑P).subtype) (V i))) (N i)} {e : I → ℕ}
+  (C : (i : I) → Higher.Components (IndFixed.down (σ i) (φ.comp (↑P).subtype)) fun x => τ i)
+  (h : ∀ (i : I), LocalSplit.Local (Norms.act (τ i))) {m : I → ℕ} (D : Higher.InducedCopies (Norms.sub ρ ↑P) σ m) :
+  ∃ J, Nonempty (Higher.Components (IndFixed.deflate ρ φ hφ) fun j => Norms.act (τ (↑j).fst))
+'CommutingLifts.LieVertices.IndFixed.sylow_multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.IndFixed.sylow_bounded {p : ℕ} [Fact (Nat.Prime p)] {G T A I : Type} [Group G] [Finite G]
+  [Group T] [AddCommGroup A] [Module (Smith.Zp p) A] [Fintype I] (ρ : Representation (Smith.Zp p) G A) (φ : G →* T)
+  (hφ : Function.Surjective ⇑φ) (P : Sylow p G) (ht : IsPGroup p T) {V : I → Subgroup ↥↑P} {M N : I → Type}
+  [(i : I) → AddCommGroup (M i)] [(i : I) → Module (Smith.Zp p) (M i)] [(i : I) → AddCommGroup (N i)]
+  [(i : I) → Module (Smith.Zp p) (N i)] {σ : (i : I) → Representation (Smith.Zp p) (↥(V i)) (M i)}
+  {τ : (i : I) → Representation (Smith.Zp p) (↥(Subgroup.map (φ.comp (↑P).subtype) (V i))) (N i)} {m e : I → ℕ}
+  (D : Higher.InducedCopies (Norms.sub ρ ↑P) σ m)
+  (C : (i : I) → 0 < m i → Higher.Components (IndFixed.down (σ i) (φ.comp (↑P).subtype)) fun x => τ i)
+  (h : ∀ (i : I), 0 < m i * e i → LocalSplit.Local (Norms.act (τ i))) :
+  ∃ n ≤ fun i => m i * e i, Nonempty (Higher.InducedCopies (IndFixed.deflate ρ φ hφ) τ n)
+'CommutingLifts.LieVertices.IndFixed.sylow_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]

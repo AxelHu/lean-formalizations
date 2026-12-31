@@ -1,0 +1,12 @@
+CommutingLifts.LieVertices.Columns.finite_orbit_span.{u_4, u_5} {p : ℕ} [Fact (Nat.Prime p)] {T : Type u_4}
+  [AddCommGroup T] [Module (ZMod p) T] {I : Type u_5} [Fintype I] (v : I → T) :
+  Finite ↥(Submodule.span (ZMod p) (Set.range v))
+'CommutingLifts.LieVertices.Columns.finite_orbit_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Columns.divides_card.{u_4} {p : ℕ} [Fact (Nat.Prime p)] {T : Type u_4} [AddCommGroup T]
+  [Module (ZMod p) T] (u : T) (h : u ≠ 0) : p ∣ Nat.card T
+'CommutingLifts.LieVertices.Columns.divides_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Columns.separate.{u_1, u_2, u_3} {G : Type u_1} {K : Type u_2} {V : Type u_3} [Group G]
+  [Field K] [AddCommGroup V] [Module K V] {p : ℕ} [Fact (Nat.Prime p)] [Fintype G] [CharP K p] (hp : IsPGroup p G)
+  (ρ : Representation K G V) (U : Submodule K V) (hU : ∀ (g : G), ∀ x ∈ U, (ρ g) x ∈ U) (hne : U ≠ ⊤) :
+  ∃ w, w ≠ 0 ∧ (∀ x ∈ U, w x = 0) ∧ ∀ (g : G) (x : V), w ((ρ g) x) = w x
+'CommutingLifts.LieVertices.Columns.separate' depends on axioms: [propext, Classical.choice, Quot.sound]

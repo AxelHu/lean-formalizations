@@ -1,0 +1,1241 @@
+CommutingLifts.LieVertices.Counting.supported_iff {G X : Type} [Group G] [MulAction G X] {Q : Subgroup G} {p : ℕ} :
+  Flags.Partition.Supported Q X p ↔ Marks.FreeElementary p X Q
+'CommutingLifts.LieVertices.Counting.supported_iff' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.supported_down {G X : Type} [Group G] [MulAction G X] {V Q : Subgroup G} {p : ℕ}
+  (h : Flags.Partition.Supported Q X p) (hv : V ≤ Q) : Flags.Partition.Supported V X p
+'CommutingLifts.LieVertices.Counting.supported_down' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.supported_bot (p : ℕ) (G X : Type) [Group G] [MulAction G X] :
+  Flags.Partition.Supported ⊥ X p
+'CommutingLifts.LieVertices.Counting.supported_bot' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.elementary {G X : Type} [Group G] [MulAction G X] {Q : Subgroup G} {p : ℕ}
+  (h : Flags.Partition.Supported Q X p) : Source.Elementary (↥Q) p
+'CommutingLifts.LieVertices.Counting.elementary' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.size_zero (p : ℕ) : Flags.Flat.size p 0 = 1
+'CommutingLifts.LieVertices.Counting.size_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.size_succ (p a : ℕ) :
+  Flags.Flat.size p (a + 1) = (p ^ (a + 1) - 1) * Flags.Flat.size p a
+'CommutingLifts.LieVertices.Counting.size_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.family (p : ℕ) (G X : Type) [Group G] [Fintype G] [MulAction G X] :
+  Finset (Subgroup G)
+'CommutingLifts.LieVertices.Counting.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_family {G X : Type} [Group G] [MulAction G X] {Q : Subgroup G} {p : ℕ}
+  [Fintype G] : Q ∈ Counting.family p G X ↔ Flags.Partition.Supported Q X p
+'CommutingLifts.LieVertices.Counting.mem_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.nextLevel {G : Type} [Group G] [Fintype G] (p : ℕ) (X : Type) [MulAction G X]
+  (V : Subgroup G) : Finset (Subgroup G)
+'CommutingLifts.LieVertices.Counting.nextLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_nextLevel {G X : Type} [Group G] [MulAction G X] {V Q : Subgroup G} {p : ℕ}
+  [Fintype G] : Q ∈ Counting.nextLevel p X V ↔ Flags.Partition.Supported Q X p ∧ V ≤ Q ∧ Nat.card ↥Q = p * Nat.card ↥V
+'CommutingLifts.LieVertices.Counting.mem_nextLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Triangular {G : Type} [Group G] [Fintype G] (p : ℕ) (X : Type) [MulAction G X]
+  (w : Subgroup G → ℕ) (y : ℕ → ℕ) : Prop
+'CommutingLifts.LieVertices.Counting.Triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.weighted_eq {G : Type} [Group G] [Fintype G] (p : ℕ) (X : Type) [MulAction G X]
+  (w : Subgroup G → ℕ) (V : Subgroup G) :
+  Marks.weighted p X w V =
+    ∑ Q ∈ Counting.family p G X with V ≤ Q,
+      w Q * Flags.Flat.size p (Flags.Flat.Shift.height p ↥Q - Flags.Flat.Shift.height p ↥V)
+'CommutingLifts.LieVertices.Counting.weighted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.card_height {G X : Type} [Group G] [MulAction G X] {Q : Subgroup G} {p : ℕ}
+  [Fintype G] [Fact (Nat.Prime p)] (h : Flags.Partition.Supported Q X p) :
+  Nat.card ↥Q = p ^ Flags.Flat.Shift.height p ↥Q
+'CommutingLifts.LieVertices.Counting.card_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.height_lt {G X : Type} [Group G] [MulAction G X] {V Q : Subgroup G} {p : ℕ}
+  [Fintype G] [Fact (Nat.Prime p)] (h : Flags.Partition.Supported Q X p) (hv : V < Q) :
+  Flags.Flat.Shift.height p ↥V < Flags.Flat.Shift.height p ↥Q
+'CommutingLifts.LieVertices.Counting.height_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.height_le {G X : Type} [Group G] [MulAction G X] {V Q : Subgroup G} {p : ℕ}
+  [Fintype G] [Fact (Nat.Prime p)] (h : Flags.Partition.Supported Q X p) (hv : V ≤ Q) :
+  Flags.Flat.Shift.height p ↥V ≤ Flags.Flat.Shift.height p ↥Q
+'CommutingLifts.LieVertices.Counting.height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.height_next {G X : Type} [Group G] [MulAction G X] {V Q : Subgroup G} {p : ℕ}
+  [Fintype G] [Fact (Nat.Prime p)] (h : Q ∈ Counting.nextLevel p X V) :
+  Flags.Flat.Shift.height p ↥Q = Flags.Flat.Shift.height p ↥V + 1
+'CommutingLifts.LieVertices.Counting.height_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.one_step {G X : Type} [Group G] [MulAction G X] {V : Subgroup G} {p : ℕ} [Fintype G]
+  [Fact (Nat.Prime p)] {w : Subgroup G → ℕ} {y : ℕ → ℕ} (h : Counting.Triangular p X w y)
+  (hv : Flags.Partition.Supported V X p) :
+  y (Flags.Flat.Shift.height p ↥V) =
+    w V + (p - 1) * (Counting.nextLevel p X V).card * y (Flags.Flat.Shift.height p ↥V + 1)
+'CommutingLifts.LieVertices.Counting.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Conjugate {G : Type} [Group G] (Q R : Subgroup G) : Prop
+'CommutingLifts.LieVertices.Counting.Conjugate' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.Conjugate.card {G : Type} [Group G] {Q R : Subgroup G}
+  (h : Counting.Conjugate Q R) : Nat.card ↥R = Nat.card ↥Q
+'CommutingLifts.LieVertices.Counting.Conjugate.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Conjugate.level {G : Type} [Group G] {Q R : Subgroup G} (h : Counting.Conjugate Q R)
+  (p : ℕ) : Flags.Flat.Shift.height p ↥R = Flags.Flat.Shift.height p ↥Q
+'CommutingLifts.LieVertices.Counting.Conjugate.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Conjugate.supported {G X : Type} [Group G] [MulAction G X] {Q R : Subgroup G}
+  {p : ℕ} (h : Counting.Conjugate Q R) (hQ : Flags.Partition.Supported Q X p) : Flags.Partition.Supported R X p
+'CommutingLifts.LieVertices.Counting.Conjugate.supported' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.coset_conjugate {G : Type} [Group G] {Q : Subgroup G} (q : G ⧸ Q) :
+  Counting.Conjugate Q (MulAction.stabilizer G q)
+'CommutingLifts.LieVertices.Counting.coset_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.fixed_iff {G : Type} [Group G] {V Q : Subgroup G} (q : G ⧸ Q) :
+  q ∈ MulAction.fixedPoints (↥V) (G ⧸ Q) ↔ V ≤ MulAction.stabilizer G q
+'CommutingLifts.LieVertices.Counting.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Conjugate.fixedEquiv {G : Type} [Group G] {Q R : Subgroup G}
+  (h : Counting.Conjugate Q R) : Nonempty (↑(MulAction.fixedPoints (↥R) (G ⧸ Q)) ≃ FixedCosets R)
+'CommutingLifts.LieVertices.Counting.Conjugate.fixedEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.stabilizer_fibre {G : Type} [Group G] [Fintype G] (Q R : Subgroup G) :
+  {q | MulAction.stabilizer G q = R}.card = if Counting.Conjugate Q R then Nat.card (Actual.Weyl R) else 0
+'CommutingLifts.LieVertices.Counting.stabilizer_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.sum_stabilizers {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ}
+  {Q : Subgroup G} (hQ : Flags.Partition.Supported Q X p) (f : Subgroup G → ℕ) :
+  ∑ q, f (MulAction.stabilizer G q) =
+    ∑ R ∈ Counting.family p G X, if Counting.Conjugate Q R then Nat.card (Actual.Weyl R) * f R else 0
+'CommutingLifts.LieVertices.Counting.sum_stabilizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.fixed_coset_count {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ}
+  {Q : Subgroup G} (hQ : Flags.Partition.Supported Q X p) (V : Subgroup G) :
+  Nat.card ↑(MulAction.fixedPoints (↥V) (G ⧸ Q)) =
+    ∑ R ∈ Counting.family p G X with V ≤ R, if Counting.Conjugate Q R then Nat.card (Actual.Weyl R) else 0
+'CommutingLifts.LieVertices.Counting.fixed_coset_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Copies {G : Type} [Group G] {ι : Type} [Fintype ι] (p : ℕ) (X : Type)
+  [MulAction G X] (Q : ι → Subgroup G) (y : ℕ → ℕ) : Prop
+'CommutingLifts.LieVertices.Counting.Copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.multiplicity {G : Type} [Group G] {ι : Type} [Fintype ι] (Q : ι → Subgroup G)
+  (R : Subgroup G) : ℕ
+'CommutingLifts.LieVertices.Counting.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.weight {G : Type} [Group G] {ι : Type} [Fintype ι] (Q : ι → Subgroup G)
+  (R : Subgroup G) : ℕ
+'CommutingLifts.LieVertices.Counting.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.sum_copies {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ} {ι : Type}
+  [Fintype ι] (Q : ι → Subgroup G) (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) (f : Subgroup G → ℕ) :
+  ∑ i, ∑ q, f (MulAction.stabilizer G q) = ∑ R ∈ Counting.family p G X, Counting.weight Q R * f R
+'CommutingLifts.LieVertices.Counting.sum_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Copies.triangular {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ}
+  {ι : Type} [Fintype ι] {Q : ι → Subgroup G} {y : ℕ → ℕ} (h : Counting.Copies p X Q y)
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) : Counting.Triangular p X (Counting.weight Q) y
+'CommutingLifts.LieVertices.Counting.Copies.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Copies.one_step {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ}
+  {ι : Type} [Fintype ι] {Q : ι → Subgroup G} {y : ℕ → ℕ} [Fact (Nat.Prime p)] (h : Counting.Copies p X Q y)
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) {V : Subgroup G} (hv : Flags.Partition.Supported V X p) :
+  y (Flags.Flat.Shift.height p ↥V) =
+    Nat.card (Actual.Weyl V) * Counting.multiplicity Q V +
+      (p - 1) * (Counting.nextLevel p X V).card * y (Flags.Flat.Shift.height p ↥V + 1)
+'CommutingLifts.LieVertices.Counting.Copies.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Copies.quotient {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ}
+  {ι : Type} [Fintype ι] {Q : ι → Subgroup G} {y : ℕ → ℕ} [Fact (Nat.Prime p)] (h : Counting.Copies p X Q y)
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) {V : Subgroup G} (hv : Flags.Partition.Supported V X p) :
+  Counting.multiplicity Q V =
+    (y (Flags.Flat.Shift.height p ↥V) -
+        (p - 1) * (Counting.nextLevel p X V).card * y (Flags.Flat.Shift.height p ↥V + 1)) /
+      Nat.card (Actual.Weyl V)
+'CommutingLifts.LieVertices.Counting.Copies.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.below {G : Type} [Group G] [Fintype G] (p : ℕ) (X : Type) [MulAction G X]
+  (V E : Subgroup G) : Finset (Subgroup G)
+'CommutingLifts.LieVertices.Counting.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.proper {G : Type} [Group G] [Fintype G] (p : ℕ) (X : Type) [MulAction G X]
+  (V E : Subgroup G) : Finset (Subgroup G)
+'CommutingLifts.LieVertices.Counting.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_below {G X : Type} [Group G] [Fintype G] [MulAction G X] {V Q E : Subgroup G}
+  {p : ℕ} (hE : Flags.Partition.Supported E X p) : Q ∈ Counting.below p X V E ↔ Marks.oneStep p V Q ∧ Q ≤ E
+'CommutingLifts.LieVertices.Counting.mem_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_proper {G X : Type} [Group G] [Fintype G] [MulAction G X] {V Q E : Subgroup G}
+  {p : ℕ} (hE : Flags.Partition.Supported E X p) : Q ∈ Counting.proper p X V E ↔ V ≤ Q ∧ Q < E
+'CommutingLifts.LieVertices.Counting.mem_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.below_card {G X : Type} [Group G] [Fintype G] [MulAction G X] {V E : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E X p) (hv : V ≤ E) :
+  (Counting.below p X V E).card * (p - 1) = p ^ (Flags.Flat.Shift.height p ↥E - Flags.Flat.Shift.height p ↥V) - 1
+'CommutingLifts.LieVertices.Counting.below_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.height_step {G X : Type} [Group G] [Fintype G] [MulAction G X] {V Q : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] (hQ : Flags.Partition.Supported Q X p) (h : V ≤ Q) :
+  Marks.oneStep p V Q ↔ Flags.Flat.Shift.height p ↥Q = Flags.Flat.Shift.height p ↥V + 1
+'CommutingLifts.LieVertices.Counting.height_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.exists_hyperplane {G X : Type} [Group G] [Fintype G] [MulAction G X]
+  {V E : Subgroup G} {p : ℕ} [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E X p) (hv : V < E) :
+  ∃ H, V ≤ H ∧ H < E ∧ Flags.Flat.Shift.height p ↥E = Flags.Flat.Shift.height p ↥H + 1
+'CommutingLifts.LieVertices.Counting.exists_hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.cut_step {G X : Type} [Group G] [Fintype G] [MulAction G X] {Q H E : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E X p) (hh : H ≤ E)
+  (he : Flags.Flat.Shift.height p ↥E = Flags.Flat.Shift.height p ↥H + 1) (hq : Q ≤ E) (hn : ¬Q ≤ H) :
+  Marks.oneStep p (H ⊓ Q) Q
+'CommutingLifts.LieVertices.Counting.cut_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.outside_count {G X : Type} [Group G] [Fintype G] [MulAction G X]
+  {R H E : Subgroup G} {p : ℕ} [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E X p) (hh : H ≤ E)
+  (he : Flags.Flat.Shift.height p ↥E = Flags.Flat.Shift.height p ↥H + 1) (hr : R ≤ H) :
+  (Counting.below p X R E \ Counting.below p X R H).card =
+    p ^ (Flags.Flat.Shift.height p ↥H - Flags.Flat.Shift.height p ↥R)
+'CommutingLifts.LieVertices.Counting.outside_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.interval {G : Type} [Group G] [Fintype G] (p : ℕ) (X : Type) [MulAction G X]
+  (V E : Subgroup G) : Finset (Subgroup G)
+'CommutingLifts.LieVertices.Counting.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.IntervalMarks {G : Type} [Group G] [Fintype G] (p : ℕ) (X : Type) [MulAction G X]
+  (E : Subgroup G) (w : Subgroup G → ℕ) (y : ℕ → ℕ) : Prop
+'CommutingLifts.LieVertices.Counting.IntervalMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.interval_step {G X : Type} [Group G] [Fintype G] [MulAction G X] {V E : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] {w : Subgroup G → ℕ} {y : ℕ → ℕ} (hE : Flags.Partition.Supported E X p)
+  (h : Counting.IntervalMarks p X E w y) (hv : V ≤ E) :
+  y (Flags.Flat.Shift.height p ↥V) =
+    w V + (p ^ (Flags.Flat.Shift.height p ↥E - Flags.Flat.Shift.height p ↥V) - 1) * y (Flags.Flat.Shift.height p ↥V + 1)
+'CommutingLifts.LieVertices.Counting.interval_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.relative_card {G X : Type} [Group G] [Fintype G] [MulAction G X] {V E : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E X p) (hv : V ≤ E) :
+  V.relIndex E = p ^ (Flags.Flat.Shift.height p ↥E - Flags.Flat.Shift.height p ↥V)
+'CommutingLifts.LieVertices.Counting.relative_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.affine_arithmetic {p : ℕ} [hp : Fact (Nat.Prime p)] {a u b m : ℕ} (hu : u < a)
+  (hb : b ≤ u) (h : Flags.Flat.size p (a - b) = p ^ (u - b) * m + (p ^ (u - b) - 1) * Flags.Flat.size p (a - (b + 1))) :
+  m = (p ^ (a - u) - 1) * Flags.Flat.size p (a - b - 1)
+'CommutingLifts.LieVertices.Counting.affine_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.affine_rule {G X : Type} [Group G] [Fintype G] [MulAction G X] {V E : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] {m : Subgroup G → ℕ} {a : ℕ} (hE : Flags.Partition.Supported E X p)
+  (ha : Flags.Flat.Shift.height p ↥E < a) (hv : V ≤ E)
+  (h : Counting.IntervalMarks p X E (fun Q => Q.relIndex E * m Q) fun b => Flags.Flat.size p (a - b)) :
+  m V = (p ^ (a - Flags.Flat.Shift.height p ↥E) - 1) * Flags.Flat.size p (a - Flags.Flat.Shift.height p ↥V - 1)
+'CommutingLifts.LieVertices.Counting.affine_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.outside {G : Type} [Group G] [Fintype G] (p : ℕ) (X : Type) [MulAction G X]
+  (V H E : Subgroup G) : Finset (Subgroup G)
+'CommutingLifts.LieVertices.Counting.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.cut_lt {G X : Type} [Group G] [Fintype G] [MulAction G X] {V Q H E : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E X p)
+  (he : Flags.Flat.Shift.height p ↥E = Flags.Flat.Shift.height p ↥H + 1) (hq : Q ∈ Counting.outside p X V H E) :
+  H ⊓ Q < H
+'CommutingLifts.LieVertices.Counting.cut_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.cut_maps {G X : Type} [Group G] [Fintype G] [MulAction G X] {V H E : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E X p) (hh : H < E) (hv : V ≤ H)
+  (he : Flags.Flat.Shift.height p ↥E = Flags.Flat.Shift.height p ↥H + 1) (Q : Subgroup G)
+  (hq : Q ∈ Counting.outside p X V H E) : H ⊓ Q ∈ Counting.proper p X V H
+'CommutingLifts.LieVertices.Counting.cut_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.cut_fibre {G X : Type} [Group G] [Fintype G] [MulAction G X] {V R H E : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E X p) (hh : H < E)
+  (he : Flags.Flat.Shift.height p ↥E = Flags.Flat.Shift.height p ↥H + 1) (hr : R ∈ Counting.proper p X V H) :
+  {Q ∈ Counting.outside p X V H E | H ⊓ Q = R} = Counting.below p X R E \ Counting.below p X R H
+'CommutingLifts.LieVertices.Counting.cut_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.sum_outside {G X : Type} [Group G] [Fintype G] [MulAction G X] {V H E : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E X p) (hh : H < E) (hv : V ≤ H)
+  (he : Flags.Flat.Shift.height p ↥E = Flags.Flat.Shift.height p ↥H + 1) (f : ℕ → ℤ) :
+  ∑ Q ∈ Counting.outside p X V H E, f (Flags.Flat.Shift.height p ↥E - Flags.Flat.Shift.height p ↥Q) =
+    ∑ R ∈ Counting.proper p X V H,
+      ↑p ^ (Flags.Flat.Shift.height p ↥H - Flags.Flat.Shift.height p ↥R) *
+        f (Flags.Flat.Shift.height p ↥H - Flags.Flat.Shift.height p ↥R)
+'CommutingLifts.LieVertices.Counting.sum_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.sum_cut {G X : Type} [Group G] [Fintype G] [MulAction G X] {V H E : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E X p) (hh : H < E) (hv : V ≤ H)
+  (he : Flags.Flat.Shift.height p ↥E = Flags.Flat.Shift.height p ↥H + 1) (f : ℕ → ℤ) :
+  ∑ Q ∈ Counting.proper p X V E, f (Flags.Flat.Shift.height p ↥E - Flags.Flat.Shift.height p ↥Q) =
+    f 1 +
+      ∑ R ∈ Counting.proper p X V H,
+        (f (Flags.Flat.Shift.height p ↥H - Flags.Flat.Shift.height p ↥R + 1) +
+          ↑p ^ (Flags.Flat.Shift.height p ↥H - Flags.Flat.Shift.height p ↥R) *
+            f (Flags.Flat.Shift.height p ↥H - Flags.Flat.Shift.height p ↥R))
+'CommutingLifts.LieVertices.Counting.sum_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.beta (p j : ℕ) : ℤ
+'CommutingLifts.LieVertices.Counting.beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.beta_one (p : ℕ) : Counting.beta p 1 = 1
+'CommutingLifts.LieVertices.Counting.beta_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.beta_step (p : ℕ) {j : ℕ} (hj : 0 < j) :
+  Counting.beta p (j + 1) + ↑p ^ j * Counting.beta p j = Counting.beta p j
+'CommutingLifts.LieVertices.Counting.beta_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.proper_self {G : Type} [Group G] [Fintype G] (p : ℕ) (X : Type) [MulAction G X]
+  (V : Subgroup G) : Counting.proper p X V V = ∅
+'CommutingLifts.LieVertices.Counting.proper_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mobius {G X : Type} [Group G] [Fintype G] [MulAction G X] {V E : Subgroup G} {p : ℕ}
+  [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E X p) (hv : V ≤ E) :
+  ∑ Q ∈ Counting.proper p X V E, Counting.beta p (Flags.Flat.Shift.height p ↥E - Flags.Flat.Shift.height p ↥Q) =
+    ↑(Flags.Flat.Shift.height p ↥E - Flags.Flat.Shift.height p ↥V)
+'CommutingLifts.LieVertices.Counting.mobius' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.hyperplanes {G : Type} [Group G] [Fintype G] (p : ℕ) (X : Type) [MulAction G X]
+  (V E : Subgroup G) : Finset (Subgroup G)
+'CommutingLifts.LieVertices.Counting.hyperplanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.hyperplane_step {G X : Type} [Group G] [Fintype G] [MulAction G X]
+  {V E : Subgroup G} {p : ℕ} [hp : Fact (Nat.Prime p)] {H : Subgroup G} (hE : Flags.Partition.Supported E X p)
+  (hh : H < E) (hv : V ≤ H) (he : Flags.Flat.Shift.height p ↥E = Flags.Flat.Shift.height p ↥H + 1) :
+  (Counting.hyperplanes p X V E).card = 1 + p * (Counting.hyperplanes p X V H).card
+'CommutingLifts.LieVertices.Counting.hyperplane_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.hyperplane_count {G X : Type} [Group G] [Fintype G] [MulAction G X]
+  {V E : Subgroup G} {p : ℕ} [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E X p) (hv : V ≤ E) :
+  (Counting.hyperplanes p X V E).card * (p - 1) = p ^ (Flags.Flat.Shift.height p ↥E - Flags.Flat.Shift.height p ↥V) - 1
+'CommutingLifts.LieVertices.Counting.hyperplane_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.toGroups (p : ℕ) [hp : Fact (Nat.Prime p)] {A : Type} [AddCommGroup A]
+  [Module (ZMod p) A] : Submodule (ZMod p) A ≃o Subgroup (Multiplicative A)
+'CommutingLifts.LieVertices.Counting.toGroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.regular_supported (p : ℕ) [hp : Fact (Nat.Prime p)] {A : Type} [AddCommGroup A]
+  [Module (ZMod p) A] (E : Submodule (ZMod p) A) :
+  Flags.Partition.Supported ((Counting.toGroups p) E) (Multiplicative A) p
+'CommutingLifts.LieVertices.Counting.regular_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.height_space (p : ℕ) [hp : Fact (Nat.Prime p)] {A : Type} [AddCommGroup A]
+  [Module (ZMod p) A] [Finite A] (E : Submodule (ZMod p) A) :
+  Flags.Flat.Shift.height p ↥((Counting.toGroups p) E) = Module.finrank (ZMod p) ↥E
+'CommutingLifts.LieVertices.Counting.height_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.subspaces (p : ℕ) [hp : Fact (Nat.Prime p)] {A : Type} [AddCommGroup A]
+  [Module (ZMod p) A] [Finite A] (V E : Submodule (ZMod p) A) : Finset (Submodule (ZMod p) A)
+'CommutingLifts.LieVertices.Counting.subspaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_subspaces (p : ℕ) [hp : Fact (Nat.Prime p)] {A : Type} [AddCommGroup A]
+  [Module (ZMod p) A] [Finite A] {V E Q : Submodule (ZMod p) A} : Q ∈ Counting.subspaces p V E ↔ V ≤ Q ∧ Q < E
+'CommutingLifts.LieVertices.Counting.mem_subspaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.subspace_mobius (p : ℕ) [hp : Fact (Nat.Prime p)] {A : Type} [AddCommGroup A]
+  [Module (ZMod p) A] [Finite A] {V E : Submodule (ZMod p) A} (hv : V ≤ E) :
+  ∑ Q ∈ Counting.subspaces p V E, Counting.beta p (Module.finrank (ZMod p) ↥E - Module.finrank (ZMod p) ↥Q) =
+    ↑(Module.finrank (ZMod p) ↥E - Module.finrank (ZMod p) ↥V)
+'CommutingLifts.LieVertices.Counting.subspace_mobius' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.stratum (p : ℕ) (G X : Type) [Group G] [Fintype G] [MulAction G X] (b : ℕ) :
+  Finset (Subgroup G)
+'CommutingLifts.LieVertices.Counting.stratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.upper (p : ℕ) (G X : Type) [Group G] [Fintype G] [MulAction G X] (b : ℕ) :
+  Finset (Subgroup G)
+'CommutingLifts.LieVertices.Counting.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_stratum {G X : Type} [Group G] [Fintype G] [MulAction G X] {Q : Subgroup G}
+  {p b : ℕ} : Q ∈ Counting.stratum p G X b ↔ Flags.Partition.Supported Q X p ∧ Flags.Flat.Shift.height p ↥Q = b
+'CommutingLifts.LieVertices.Counting.mem_stratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_upper {G X : Type} [Group G] [Fintype G] [MulAction G X] {Q : Subgroup G}
+  {p b : ℕ} : Q ∈ Counting.upper p G X b ↔ Flags.Partition.Supported Q X p ∧ b ≤ Flags.Flat.Shift.height p ↥Q
+'CommutingLifts.LieVertices.Counting.mem_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.height_bot (p : ℕ) (G : Type) [Group G] : Flags.Flat.Shift.height p ↥⊥ = 0
+'CommutingLifts.LieVertices.Counting.height_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_hyperplane {G X : Type} [Group G] [Fintype G] [MulAction G X] {Q V : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] (hQ : Flags.Partition.Supported Q X p) :
+  V ∈ Counting.hyperplanes p X ⊥ Q ↔ Marks.oneStep p V Q
+'CommutingLifts.LieVertices.Counting.mem_hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.incidence {G X : Type} [Group G] [Fintype G] [MulAction G X] {Q : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] (hQ : Flags.Partition.Supported Q X p) (y : ℕ → ℕ) (b : ℕ) :
+  (∑ V ∈ Counting.upper p G X b,
+      if Marks.oneStep p V Q then
+        (p - 1) * Flags.Flat.size p (Flags.Flat.Shift.height p ↥V) * y (Flags.Flat.Shift.height p ↥V + 1)
+      else 0) =
+    if b < Flags.Flat.Shift.height p ↥Q then
+      Flags.Flat.size p (Flags.Flat.Shift.height p ↥Q) * y (Flags.Flat.Shift.height p ↥Q)
+    else 0
+'CommutingLifts.LieVertices.Counting.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.expand_row {G X : Type} [Group G] [Fintype G] [MulAction G X] {V : Subgroup G}
+  {p : ℕ} [hp : Fact (Nat.Prime p)] {w : Subgroup G → ℕ} {y : ℕ → ℕ} (ht : Counting.Triangular p X w y)
+  (hV : Flags.Partition.Supported V X p) :
+  Flags.Flat.size p (Flags.Flat.Shift.height p ↥V) * y (Flags.Flat.Shift.height p ↥V) =
+    w V * Flags.Flat.size p (Flags.Flat.Shift.height p ↥V) +
+      ∑ Q ∈ Counting.family p G X,
+        if Marks.oneStep p V Q then
+          (p - 1) * Flags.Flat.size p (Flags.Flat.Shift.height p ↥V) * y (Flags.Flat.Shift.height p ↥V + 1)
+        else 0
+'CommutingLifts.LieVertices.Counting.expand_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.tail {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ}
+  [hp : Fact (Nat.Prime p)] {w : Subgroup G → ℕ} {y : ℕ → ℕ} (ht : Counting.Triangular p X w y) (b : ℕ) :
+  ∑ V ∈ Counting.upper p G X b, w V * Flags.Flat.size p (Flags.Flat.Shift.height p ↥V) =
+    (Counting.stratum p G X b).card * Flags.Flat.size p b * y b
+'CommutingLifts.LieVertices.Counting.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.tailDimension {G : Type} [Group G] {ι : Type} [Fintype ι] (p : ℕ)
+  (Q : ι → Subgroup G) (b : ℕ) : ℕ
+'CommutingLifts.LieVertices.Counting.tailDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.collected {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ} {ι : Type}
+  [Fintype ι] {Q : ι → Subgroup G} (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) (b : ℕ) :
+  Counting.tailDimension p Q b =
+    ∑ V ∈ Counting.upper p G X b, Counting.weight Q V * Flags.Flat.size p (Flags.Flat.Shift.height p ↥V)
+'CommutingLifts.LieVertices.Counting.collected' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Copies.tail {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ} {ι : Type}
+  [Fintype ι] {Q : ι → Subgroup G} {y : ℕ → ℕ} [Fact (Nat.Prime p)] (h : Counting.Copies p X Q y)
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) (b : ℕ) :
+  Counting.tailDimension p Q b = (Counting.stratum p G X b).card * Flags.Flat.size p b * y b
+'CommutingLifts.LieVertices.Counting.Copies.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.orbitFactor (p n b : ℕ) : ℕ
+'CommutingLifts.LieVertices.Counting.orbitFactor' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.localSize (p n b : ℕ) : ℕ
+'CommutingLifts.LieVertices.Counting.localSize' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.localSize_zero (p n : ℕ) : Counting.localSize p n 0 = (n - 1).factorial
+'CommutingLifts.LieVertices.Counting.localSize_zero' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.localSize_not_dvd {p n b : ℕ} (h : ¬p ^ b ∣ n) : Counting.localSize p n b = 0
+'CommutingLifts.LieVertices.Counting.localSize_not_dvd' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.total {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ} {ι : Type}
+  [Fintype ι] {Q : ι → Subgroup G} [Fact (Nat.Prime p)] {n : ℕ} (h : Counting.Copies p X Q (Counting.localSize p n))
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) : Counting.tailDimension p Q 0 = (n - 1).factorial
+'CommutingLifts.LieVertices.Counting.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.tail_not_dvd {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ} {ι : Type}
+  [Fintype ι] {Q : ι → Subgroup G} [Fact (Nat.Prime p)] {n b : ℕ} (h : Counting.Copies p X Q (Counting.localSize p n))
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) (hn : ¬p ^ b ∣ n) : Counting.tailDimension p Q b = 0
+'CommutingLifts.LieVertices.Counting.tail_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.frame_count (p : ℕ) [hp : Fact (Nat.Prime p)] {A : Type} [AddCommGroup A]
+  [Module (ZMod p) A] [Finite A] (k : ℕ) :
+  Nat.card { s // LinearIndependent (ZMod p) s } = ∏ i ∈ Finset.range k, (p ^ Module.finrank (ZMod p) A - p ^ i)
+'CommutingLifts.LieVertices.Counting.frame_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.framesEquiv (p : ℕ) [hp : Fact (Nat.Prime p)] {A : Type} [AddCommGroup A]
+  [Module (ZMod p) A] [Finite A] {b : ℕ} (h : Module.finrank (ZMod p) A = b) :
+  ((Fin b → ZMod p) ≃ₗ[ZMod p] A) ≃ { s // LinearIndependent (ZMod p) s }
+'CommutingLifts.LieVertices.Counting.framesEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.frame_product (p b : ℕ) :
+  ∏ i ∈ Finset.range b, (p ^ b - p ^ i) = Flags.Flat.size p b * p ^ b.choose 2
+'CommutingLifts.LieVertices.Counting.frame_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.frame_order (p : ℕ) [hp : Fact (Nat.Prime p)] {A : Type} [AddCommGroup A]
+  [Module (ZMod p) A] [Finite A] {b : ℕ} (h : Module.finrank (ZMod p) A = b) :
+  Nat.card ((Fin b → ZMod p) ≃ₗ[ZMod p] A) = Flags.Flat.size p b * p ^ b.choose 2
+'CommutingLifts.LieVertices.Counting.frame_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Coordinates (p b : ℕ) : Type
+'CommutingLifts.LieVertices.Counting.Coordinates' does not depend on any axioms
+CommutingLifts.LieVertices.Counting.coordinates_card (p b : ℕ) : Nat.card (Counting.Coordinates p b) = p ^ b
+'CommutingLifts.LieVertices.Counting.coordinates_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.coordinates_exponent (p b : ℕ) (u : Counting.Coordinates p b) : u ^ p = 1
+'CommutingLifts.LieVertices.Counting.coordinates_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.linearize (p : ℕ) {A B : Type} [AddCommGroup A] [AddCommGroup B] [Module (ZMod p) A]
+  [Module (ZMod p) B] : A ≃+ B ≃ A ≃ₗ[ZMod p] B
+'CommutingLifts.LieVertices.Counting.linearize' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.iso_count {G X : Type} [Group G] [Fintype G] [MulAction G X] {Q : Subgroup G}
+  {p b : ℕ} [hp : Fact (Nat.Prime p)] (hQ : Flags.Partition.Supported Q X p) (hb : Flags.Flat.Shift.height p ↥Q = b) :
+  Nat.card (Counting.Coordinates p b ≃* ↥Q) = Flags.Flat.size p b * p ^ b.choose 2
+'CommutingLifts.LieVertices.Counting.iso_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.iso_exists {G X : Type} [Group G] [Fintype G] [MulAction G X] {Q : Subgroup G}
+  {p b : ℕ} [hp : Fact (Nat.Prime p)] (hQ : Flags.Partition.Supported Q X p) (hb : Flags.Flat.Shift.height p ↥Q = b) :
+  Nonempty (Counting.Coordinates p b ≃* ↥Q)
+'CommutingLifts.LieVertices.Counting.iso_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.aut_count {G X : Type} [Group G] [Fintype G] [MulAction G X] {Q : Subgroup G}
+  {p b : ℕ} [hp : Fact (Nat.Prime p)] (hQ : Flags.Partition.Supported Q X p) (hb : Flags.Flat.Shift.height p ↥Q = b) :
+  Nat.card (MulAut ↥Q) = Flags.Flat.size p b * p ^ b.choose 2
+'CommutingLifts.LieVertices.Counting.aut_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Free {G : Type} [Group G] {p b : ℕ} (X : Type) [MulAction G X]
+  (f : Counting.Coordinates p b →* G) : Prop
+'CommutingLifts.LieVertices.Counting.Free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.FreeHom (p b : ℕ) (G X : Type) [Group G] [MulAction G X] : Type
+'CommutingLifts.LieVertices.Counting.FreeHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.actionCount (p b : ℕ) (G X : Type) [Group G] [MulAction G X] : ℕ
+'CommutingLifts.LieVertices.Counting.actionCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Free.injective {G X : Type} [Group G] [MulAction G X] {p b : ℕ} [Nonempty X]
+  {f : Counting.Coordinates p b →* G} (h : Counting.Free X f) : Function.Injective ⇑f
+'CommutingLifts.LieVertices.Counting.Free.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Free.supported {G X : Type} [Group G] [MulAction G X] {p b : ℕ}
+  {f : Counting.Coordinates p b →* G} (h : Counting.Free X f) : Flags.Partition.Supported f.range X p
+'CommutingLifts.LieVertices.Counting.Free.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Free.level {G X : Type} [Group G] [MulAction G X] {p b : ℕ} [Nonempty X]
+  [hp : Fact (Nat.Prime p)] {f : Counting.Coordinates p b →* G} (h : Counting.Free X f) :
+  Flags.Flat.Shift.height p ↥f.range = b
+'CommutingLifts.LieVertices.Counting.Free.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.fromIso {G X : Type} [Group G] [MulAction G X] {p b : ℕ} {R : Subgroup G}
+  (hR : Flags.Partition.Supported R X p) (e : Counting.Coordinates p b ≃* ↥R) : Counting.FreeHom p b G X
+'CommutingLifts.LieVertices.Counting.fromIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.fromIso_range {G X : Type} [Group G] [MulAction G X] {p b : ℕ} {R : Subgroup G}
+  (hR : Flags.Partition.Supported R X p) (e : Counting.Coordinates p b ≃* ↥R) : (↑(Counting.fromIso hR e)).range = R
+'CommutingLifts.LieVertices.Counting.fromIso_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.imageEquiv {G X : Type} [Group G] [MulAction G X] {p : ℕ} [Nonempty X]
+  {R : Subgroup G} (hR : Flags.Partition.Supported R X p) (b : ℕ) :
+  Counting.Coordinates p b ≃* ↥R ≃ { f // (↑f).range = R }
+'CommutingLifts.LieVertices.Counting.imageEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.free_count (p b : ℕ) [Fact (Nat.Prime p)] (G X : Type) [Group G] [Fintype G]
+  [MulAction G X] [Nonempty X] :
+  Counting.actionCount p b G X = (Counting.stratum p G X b).card * (Flags.Flat.size p b * p ^ b.choose 2)
+'CommutingLifts.LieVertices.Counting.free_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.action_tail {G X : Type} [Group G] [MulAction G X] {p : ℕ} [Fintype G] [Nonempty X]
+  [hp : Fact (Nat.Prime p)] {n : ℕ} {ι : Type} [Fintype ι] {Q : ι → Subgroup G}
+  (h : Counting.Copies p X Q (Counting.localSize p n)) (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) (b : ℕ) :
+  Counting.tailDimension p Q b = Counting.actionCount p b G X * Counting.orbitFactor p n b
+'CommutingLifts.LieVertices.Counting.action_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.move {G : Type} [Group G] (g : G) (Q : Subgroup G) : Subgroup G
+'CommutingLifts.LieVertices.Counting.move' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_move {G : Type} [Group G] {Q : Subgroup G} (g x : G) :
+  x ∈ Counting.move g Q ↔ g⁻¹ * x * g ∈ Q
+'CommutingLifts.LieVertices.Counting.mem_move' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.move_mul {G : Type} [Group G] (g a : G) (Q : Subgroup G) :
+  Counting.move (g * a) Q = Counting.move g (Counting.move a Q)
+'CommutingLifts.LieVertices.Counting.move_mul' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.move_one {G : Type} [Group G] (Q : Subgroup G) : Counting.move 1 Q = Q
+'CommutingLifts.LieVertices.Counting.move_one' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.move_conjugate {G : Type} [Group G] (g : G) (Q : Subgroup G) :
+  Counting.Conjugate Q (Counting.move g Q)
+'CommutingLifts.LieVertices.Counting.move_conjugate' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.move_le {G : Type} [Group G] {Q R : Subgroup G} (g : G) :
+  Counting.move g Q ≤ Counting.move g R ↔ Q ≤ R
+'CommutingLifts.LieVertices.Counting.move_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.move_normal {G : Type} [Group G] (g : G) (Q : Subgroup G) :
+  Counting.move g Q = Q ↔ g ∈ NormGroup Q
+'CommutingLifts.LieVertices.Counting.move_normal' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.transporter {G : Type} [Group G] [Fintype G] (Q R : Subgroup G) : Finset G
+'CommutingLifts.LieVertices.Counting.transporter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_transporter {G : Type} [Group G] {Q R : Subgroup G} [Fintype G] {g : G} :
+  g ∈ Counting.transporter Q R ↔ Counting.move g Q = R
+'CommutingLifts.LieVertices.Counting.mem_transporter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.transporter_card {G : Type} [Group G] {Q R : Subgroup G} [Fintype G]
+  (hc : Counting.Conjugate Q R) : (Counting.transporter Q R).card = Nat.card ↥(NormGroup Q)
+'CommutingLifts.LieVertices.Counting.transporter_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.liftSub {G : Type} [Group G] {T : Subgroup G} (V : Subgroup ↥T) : Subgroup G
+'CommutingLifts.LieVertices.Counting.liftSub' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.lift_le {G : Type} [Group G] {T : Subgroup G} (V : Subgroup ↥T) :
+  Counting.liftSub V ≤ T
+'CommutingLifts.LieVertices.Counting.lift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.lift_injective {G : Type} [Group G] {T : Subgroup G} :
+  Function.Injective Counting.liftSub
+'CommutingLifts.LieVertices.Counting.lift_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.lift_order {G : Type} [Group G] {T : Subgroup G} {U V : Subgroup ↥T} :
+  Counting.liftSub U ≤ Counting.liftSub V ↔ U ≤ V
+'CommutingLifts.LieVertices.Counting.lift_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.lift_restrict {G : Type} [Group G] {Q T : Subgroup G} (h : Q ≤ T) :
+  Counting.liftSub (Q.subgroupOf T) = Q
+'CommutingLifts.LieVertices.Counting.lift_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.lift_height {G : Type} [Group G] {T : Subgroup G} (p : ℕ) (V : Subgroup ↥T) :
+  Flags.Flat.Shift.height p ↥(Counting.liftSub V) = Flags.Flat.Shift.height p ↥V
+'CommutingLifts.LieVertices.Counting.lift_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.lift_supported {G X : Type} [Group G] [MulAction G X] {p : ℕ} {T : Subgroup G}
+  {V : Subgroup ↥T} : Flags.Partition.Supported (Counting.liftSub V) X p ↔ Flags.Partition.Supported V X p
+'CommutingLifts.LieVertices.Counting.lift_supported' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.letter_card (n : ℕ) : Nat.card (Dynkin.Letter n) = n
+'CommutingLifts.LieVertices.Counting.letter_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.letter_nonempty {n : ℕ} (hn : 1 ≤ n) : Nonempty (Dynkin.Letter n)
+'CommutingLifts.LieVertices.Counting.letter_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.symmetric_card (n : ℕ) : Nat.card (Dynkin.Sn n) = n.factorial
+'CommutingLifts.LieVertices.Counting.symmetric_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.centralOrder (p n b : ℕ) : ℕ
+'CommutingLifts.LieVertices.Counting.centralOrder' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.central_factor {p n b : ℕ} (hn : 1 ≤ n) (hd : p ^ b ∣ n) :
+  Counting.centralOrder p n b = n * Counting.orbitFactor p n b
+'CommutingLifts.LieVertices.Counting.central_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.normalizer_formula {p n b : ℕ} {E : Subgroup (Dynkin.Sn n)}
+  [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E (Dynkin.Letter n) p)
+  (hb : Flags.Flat.Shift.height p ↥E = b) :
+  Nat.card ↥(NormGroup E) = Flags.Flat.size p b * p ^ b.choose 2 * Counting.centralOrder p n b
+'CommutingLifts.LieVertices.Counting.normalizer_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.order_dvd {p n b : ℕ} {E : Subgroup (Dynkin.Sn n)} [hp : Fact (Nat.Prime p)]
+  (hE : Flags.Partition.Supported E (Dynkin.Letter n) p) (hb : Flags.Flat.Shift.height p ↥E = b) : p ^ b ∣ n
+'CommutingLifts.LieVertices.Counting.order_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.normalizer_mass {p n b : ℕ} {E : Subgroup (Dynkin.Sn n)} [hp : Fact (Nat.Prime p)]
+  (hn : 1 ≤ n) (hE : Flags.Partition.Supported E (Dynkin.Letter n) p) (hb : Flags.Flat.Shift.height p ↥E = b) :
+  Nat.card ↥(NormGroup E) = n * (Flags.Flat.size p b * Counting.localSize p n b)
+'CommutingLifts.LieVertices.Counting.normalizer_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.same_rank_conjugate {p n : ℕ} {E R : Subgroup (Dynkin.Sn n)}
+  [hp : Fact (Nat.Prime p)] (hE : Flags.Partition.Supported E (Dynkin.Letter n) p)
+  (hR : Flags.Partition.Supported R (Dynkin.Letter n) p)
+  (hb : Flags.Flat.Shift.height p ↥E = Flags.Flat.Shift.height p ↥R) : Counting.Conjugate E R
+'CommutingLifts.LieVertices.Counting.same_rank_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.transporter_mass {p n b : ℕ} {E R : Subgroup (Dynkin.Sn n)}
+  [hp : Fact (Nat.Prime p)] (hn : 1 ≤ n) (hE : Flags.Partition.Supported E (Dynkin.Letter n) p)
+  (hR : Flags.Partition.Supported R (Dynkin.Letter n) p) (he : Flags.Flat.Shift.height p ↥E = b)
+  (hr : Flags.Flat.Shift.height p ↥R = b) :
+  (Counting.transporter E R).card = n * (Flags.Flat.size p b * Counting.localSize p n b)
+'CommutingLifts.LieVertices.Counting.transporter_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.ambient_stratum {p n b : ℕ} {E : Subgroup (Dynkin.Sn n)} [hp : Fact (Nat.Prime p)]
+  (hE : Flags.Partition.Supported E (Dynkin.Letter n) p) (hb : Flags.Flat.Shift.height p ↥E = b) :
+  n.factorial = (Counting.stratum p (Dynkin.Sn n) (Dynkin.Letter n) b).card * Nat.card ↥(NormGroup E)
+'CommutingLifts.LieVertices.Counting.ambient_stratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.symmetric_free_count {p n b : ℕ} {E : Subgroup (Dynkin.Sn n)}
+  [hp : Fact (Nat.Prime p)] (hn : 1 ≤ n) (hE : Flags.Partition.Supported E (Dynkin.Letter n) p)
+  (hb : Flags.Flat.Shift.height p ↥E = b) :
+  Counting.actionCount p b (Dynkin.Sn n) (Dynkin.Letter n) * Counting.centralOrder p n b = n.factorial
+'CommutingLifts.LieVertices.Counting.symmetric_free_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.hit {G : Type} [Group G] [Fintype G] (T E : Subgroup G) : Finset G
+'CommutingLifts.LieVertices.Counting.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_hit {G : Type} [Group G] [Fintype G] {T E : Subgroup G} {g : G} :
+  g ∈ Counting.hit T E ↔ Counting.move g E ≤ T
+'CommutingLifts.LieVertices.Counting.mem_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.sum_images {G : Type} [Group G] {T : Subgroup G} (E : Subgroup G) (S : Finset G)
+  (C : Finset (Subgroup ↥T)) (hs : ∀ g ∈ S, ∃ R ∈ C, Counting.move g E = Counting.liftSub R) :
+  S.card = ∑ R ∈ C, {g ∈ S | Counting.move g E = Counting.liftSub R}.card
+'CommutingLifts.LieVertices.Counting.sum_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.probability {G : Type} (S : Finset G) : ℚ
+'CommutingLifts.LieVertices.Counting.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.probability_eq {n : ℕ} (hn : 1 ≤ n) {S : Finset (Dynkin.Sn n)} {d : ℕ}
+  (hs : S.card = n * d) : Counting.probability S = ↑d / ↑(n - 1).factorial
+'CommutingLifts.LieVertices.Counting.probability_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.hit_card {n p b : ℕ} {E : Subgroup (Dynkin.Sn n)} [hp : Fact (Nat.Prime p)]
+  (T : Subgroup (Dynkin.Sn n)) (hE : Flags.Partition.Supported E (Dynkin.Letter n) p)
+  (hb : Flags.Flat.Shift.height p ↥E = b) :
+  (Counting.hit T E).card = (Counting.stratum p (↥T) (Dynkin.Letter n) b).card * Nat.card ↥(NormGroup E)
+'CommutingLifts.LieVertices.Counting.hit_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.tail_hit {n p b : ℕ} {E T : Subgroup (Dynkin.Sn n)} [hp : Fact (Nat.Prime p)]
+  {ι : Type} [Fintype ι] {Q : ι → Subgroup ↥T} (hn : 1 ≤ n) (hE : Flags.Partition.Supported E (Dynkin.Letter n) p)
+  (hb : Flags.Flat.Shift.height p ↥E = b) (h : Counting.Copies p (Dynkin.Letter n) Q (Counting.localSize p n))
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) :
+  (Counting.hit T E).card = n * Counting.tailDimension p Q b
+'CommutingLifts.LieVertices.Counting.tail_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.tail_probability {n p b : ℕ} {E T : Subgroup (Dynkin.Sn n)}
+  [hp : Fact (Nat.Prime p)] {ι : Type} [Fintype ι] {Q : ι → Subgroup ↥T} (hn : 1 ≤ n)
+  (hE : Flags.Partition.Supported E (Dynkin.Letter n) p) (hb : Flags.Flat.Shift.height p ↥E = b)
+  (h : Counting.Copies p (Dynkin.Letter n) Q (Counting.localSize p n))
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) :
+  Counting.probability (Counting.hit T E) = ↑(Counting.tailDimension p Q b) / ↑(n - 1).factorial
+'CommutingLifts.LieVertices.Counting.tail_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.extend_equal {p : ℕ} [hp : Fact (Nat.Prime p)] {D : Type} [Group D] [Finite D]
+  (hD : Source.Elementary D p) {U V : Subgroup D} (hc : Nat.card ↥U = Nat.card ↥V) : ∃ e, ∀ x ∈ U, e x ∈ V
+'CommutingLifts.LieVertices.Counting.extend_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.normalizer_transitive {p : ℕ} [hp : Fact (Nat.Prime p)] {n : ℕ}
+  {D V W : Subgroup (Dynkin.Sn n)} (hD : Flags.Partition.Supported D (Dynkin.Letter n) p) (hv : V ≤ D) (hw : W ≤ D)
+  (he : Flags.Flat.Shift.height p ↥V = Flags.Flat.Shift.height p ↥W) :
+  ∃ g, Counting.move g D = D ∧ Counting.move g V = W
+'CommutingLifts.LieVertices.Counting.normalizer_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.pair {n : ℕ} (E D V U : Subgroup (Dynkin.Sn n)) : Finset (Dynkin.Sn n)
+'CommutingLifts.LieVertices.Counting.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_pair {n : ℕ} {E D V U : Subgroup (Dynkin.Sn n)} {g : Dynkin.Sn n} :
+  g ∈ Counting.pair E D V U ↔ Counting.move g D = U ∧ Counting.move g E = V
+'CommutingLifts.LieVertices.Counting.mem_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.pair_swap {n : ℕ} {E D V W U : Subgroup (Dynkin.Sn n)} {a : Dynkin.Sn n}
+  (hu : Counting.move a U = U) (hv : Counting.move a V = W) :
+  (Counting.pair E D V U).card = (Counting.pair E D W U).card
+'CommutingLifts.LieVertices.Counting.pair_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.pair_split {n p b : ℕ} {E D V U : Subgroup (Dynkin.Sn n)} [hp : Fact (Nat.Prime p)]
+  (hU : Flags.Partition.Supported U (Dynkin.Letter n) p) (he : E ≤ D) (hE : Flags.Flat.Shift.height p ↥E = b)
+  (hU' : Flags.Flat.Shift.height p ↥U = b + 1) (hv : V ≤ U) (hV : Flags.Flat.Shift.height p ↥V = b) :
+  (Counting.transporter D U).card = (Counting.hyperplanes p (Dynkin.Letter n) ⊥ U).card * (Counting.pair E D V U).card
+'CommutingLifts.LieVertices.Counting.pair_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.pair_mass {n p b : ℕ} {E D V U : Subgroup (Dynkin.Sn n)} [hp : Fact (Nat.Prime p)]
+  (hn : 1 ≤ n) (hD : Flags.Partition.Supported D (Dynkin.Letter n) p) (he : E ≤ D)
+  (hE : Flags.Flat.Shift.height p ↥E = b) (hd : Flags.Flat.Shift.height p ↥D = b + 1)
+  (hU : Flags.Partition.Supported U (Dynkin.Letter n) p) (hu : Flags.Flat.Shift.height p ↥U = b + 1) (hv : V ≤ U)
+  (hV : Flags.Flat.Shift.height p ↥V = b) :
+  (Counting.pair E D V U).card = n * (Flags.Flat.size p b * ((p - 1) * Counting.localSize p n (b + 1)))
+'CommutingLifts.LieVertices.Counting.pair_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.continues {n : ℕ} {T : Subgroup (Dynkin.Sn n)} (E D : Subgroup (Dynkin.Sn n))
+  (V : Subgroup ↥T) : Finset (Dynkin.Sn n)
+'CommutingLifts.LieVertices.Counting.continues' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.stops {n : ℕ} {T : Subgroup (Dynkin.Sn n)} (E D : Subgroup (Dynkin.Sn n))
+  (V : Subgroup ↥T) : Finset (Dynkin.Sn n)
+'CommutingLifts.LieVertices.Counting.stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_continues {n : ℕ} {E D T : Subgroup (Dynkin.Sn n)} {V : Subgroup ↥T}
+  {g : Dynkin.Sn n} : g ∈ Counting.continues E D V ↔ Counting.move g E = Counting.liftSub V ∧ Counting.move g D ≤ T
+'CommutingLifts.LieVertices.Counting.mem_continues' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_stops {n : ℕ} {E D T : Subgroup (Dynkin.Sn n)} {V : Subgroup ↥T}
+  {g : Dynkin.Sn n} : g ∈ Counting.stops E D V ↔ Counting.move g E = Counting.liftSub V ∧ ¬Counting.move g D ≤ T
+'CommutingLifts.LieVertices.Counting.mem_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.stop_partition {n : ℕ} {T : Subgroup (Dynkin.Sn n)} (E D : Subgroup (Dynkin.Sn n))
+  (V : Subgroup ↥T) :
+  (Counting.continues E D V).card + (Counting.stops E D V).card = (Counting.transporter E (Counting.liftSub V)).card
+'CommutingLifts.LieVertices.Counting.stop_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.continues_mass {n p b : ℕ} {E D T : Subgroup (Dynkin.Sn n)} {V : Subgroup ↥T}
+  [hp : Fact (Nat.Prime p)] (hn : 1 ≤ n) (hD : Flags.Partition.Supported D (Dynkin.Letter n) p) (he : E ≤ D)
+  (hE : Flags.Flat.Shift.height p ↥E = b) (hd : Flags.Flat.Shift.height p ↥D = b + 1)
+  (hV : Flags.Flat.Shift.height p ↥V = b) :
+  (Counting.continues E D V).card =
+    (Counting.nextLevel p (Dynkin.Letter n) V).card *
+      (n * (Flags.Flat.size p b * ((p - 1) * Counting.localSize p n (b + 1))))
+'CommutingLifts.LieVertices.Counting.continues_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.stop_mass {n p b : ℕ} {E D T : Subgroup (Dynkin.Sn n)} {V : Subgroup ↥T}
+  [hp : Fact (Nat.Prime p)] {w : Subgroup ↥T → ℕ} (hn : 1 ≤ n) (hD : Flags.Partition.Supported D (Dynkin.Letter n) p)
+  (he : E ≤ D) (hE : Flags.Flat.Shift.height p ↥E = b) (hd : Flags.Flat.Shift.height p ↥D = b + 1)
+  (hv : Flags.Partition.Supported V (Dynkin.Letter n) p) (hV : Flags.Flat.Shift.height p ↥V = b)
+  (h : Counting.Triangular p (Dynkin.Letter n) w (Counting.localSize p n)) :
+  (Counting.stops E D V).card = n * (w V * Flags.Flat.size p b)
+'CommutingLifts.LieVertices.Counting.stop_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.terminal_mass {n p b : ℕ} {E T : Subgroup (Dynkin.Sn n)} {V : Subgroup ↥T}
+  [hp : Fact (Nat.Prime p)] {w : Subgroup ↥T → ℕ} (hn : 1 ≤ n) (hE : Flags.Partition.Supported E (Dynkin.Letter n) p)
+  (hb : Flags.Flat.Shift.height p ↥E = b) (hd : ¬p ^ (b + 1) ∣ n) (hv : Flags.Partition.Supported V (Dynkin.Letter n) p)
+  (hV : Flags.Flat.Shift.height p ↥V = b) (h : Counting.Triangular p (Dynkin.Letter n) w (Counting.localSize p n)) :
+  (Counting.transporter E (Counting.liftSub V)).card = n * (w V * Flags.Flat.size p b)
+'CommutingLifts.LieVertices.Counting.terminal_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain (p n d : ℕ) : Type
+'CommutingLifts.LieVertices.Counting.Chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.last {p n d : ℕ} (C : Counting.Chain p n d) (T : Subgroup (Dynkin.Sn n))
+  (g : Dynkin.Sn n) : ℕ
+'CommutingLifts.LieVertices.Counting.Chain.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.observed {p n d : ℕ} (C : Counting.Chain p n d) (T : Subgroup (Dynkin.Sn n))
+  (g : Dynkin.Sn n) : Subgroup ↥T
+'CommutingLifts.LieVertices.Counting.Chain.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.last_le {p n d : ℕ} (C : Counting.Chain p n d) (T : Subgroup (Dynkin.Sn n))
+  (g : Dynkin.Sn n) : C.last T g ≤ d
+'CommutingLifts.LieVertices.Counting.Chain.last_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.last_hit {p n d : ℕ} (C : Counting.Chain p n d) (T : Subgroup (Dynkin.Sn n))
+  (g : Dynkin.Sn n) : Counting.move g (C.term (C.last T g)) ≤ T
+'CommutingLifts.LieVertices.Counting.Chain.last_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.last_iff {p n d : ℕ} (C : Counting.Chain p n d) (T : Subgroup (Dynkin.Sn n))
+  (g : Dynkin.Sn n) {b : ℕ} (hb : b ≤ d) :
+  C.last T g = b ↔ Counting.move g (C.term b) ≤ T ∧ (b < d → ¬Counting.move g (C.term (b + 1)) ≤ T)
+'CommutingLifts.LieVertices.Counting.Chain.last_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.lifted {p n d : ℕ} (C : Counting.Chain p n d) (T : Subgroup (Dynkin.Sn n))
+  (g : Dynkin.Sn n) : Counting.liftSub (C.observed T g) = Counting.move g (C.term (C.last T g))
+'CommutingLifts.LieVertices.Counting.Chain.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.admissible {p n d : ℕ} (C : Counting.Chain p n d) (T : Subgroup (Dynkin.Sn n))
+  (g : Dynkin.Sn n) : Flags.Partition.Supported (C.observed T g) (Dynkin.Letter n) p
+'CommutingLifts.LieVertices.Counting.Chain.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.observed_height {p n d : ℕ} (C : Counting.Chain p n d)
+  (T : Subgroup (Dynkin.Sn n)) (g : Dynkin.Sn n) : Flags.Flat.Shift.height p ↥(C.observed T g) = C.last T g
+'CommutingLifts.LieVertices.Counting.Chain.observed_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.observed_iff {p n d : ℕ} (C : Counting.Chain p n d)
+  (T : Subgroup (Dynkin.Sn n)) (g : Dynkin.Sn n) {V : Subgroup ↥T} {b : ℕ} (hb : b ≤ d)
+  (hV : Flags.Flat.Shift.height p ↥V = b) :
+  C.observed T g = V ↔ Counting.move g (C.term b) = Counting.liftSub V ∧ (b < d → ¬Counting.move g (C.term (b + 1)) ≤ T)
+'CommutingLifts.LieVertices.Counting.Chain.observed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.bound {p n d : ℕ} (C : Counting.Chain p n d) (T : Subgroup (Dynkin.Sn n))
+  [hp : Fact (Nat.Prime p)] {V : Subgroup ↥T} (hv : Flags.Partition.Supported V (Dynkin.Letter n) p) :
+  Flags.Flat.Shift.height p ↥V ≤ d
+'CommutingLifts.LieVertices.Counting.Chain.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.mass {p n d : ℕ} (C : Counting.Chain p n d) (T : Subgroup (Dynkin.Sn n))
+  [hp : Fact (Nat.Prime p)] (hn : 1 ≤ n) {V : Subgroup ↥T} (hv : Flags.Partition.Supported V (Dynkin.Letter n) p)
+  {w : Subgroup ↥T → ℕ} (h : Counting.Triangular p (Dynkin.Letter n) w (Counting.localSize p n)) :
+  {g | C.observed T g = V}.card = n * (w V * Flags.Flat.size p (Flags.Flat.Shift.height p ↥V))
+'CommutingLifts.LieVertices.Counting.Chain.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Conjugate.move_eq {G : Type} [Group G] {P R : Subgroup G}
+  (h : Counting.Conjugate P R) : ∃ g, Counting.move g P = R
+'CommutingLifts.LieVertices.Counting.Conjugate.move_eq' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Conjugate.symm {G : Type} [Group G] {P R : Subgroup G}
+  (h : Counting.Conjugate P R) : Counting.Conjugate R P
+'CommutingLifts.LieVertices.Counting.Conjugate.symm' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Conjugate.trans {G : Type} [Group G] {P R U : Subgroup G}
+  (h : Counting.Conjugate P R) (h' : Counting.Conjugate R U) : Counting.Conjugate P U
+'CommutingLifts.LieVertices.Counting.Conjugate.trans' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Conjugate.index {G : Type} [Group G] [Fintype G] {P R : Subgroup G}
+  (h : Counting.Conjugate P R) : R.index = P.index
+'CommutingLifts.LieVertices.Counting.Conjugate.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.eventDimension {G : Type} [Group G] {ι : Type} [Fintype ι] (p : ℕ)
+  (Q : ι → Subgroup G) (F : Subgroup G → Prop) : ℕ
+'CommutingLifts.LieVertices.Counting.eventDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Stable {G : Type} [Group G] (F : Subgroup G → Prop) : Prop
+'CommutingLifts.LieVertices.Counting.Stable' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.dimension_sum {G : Type} [Group G] [Fintype G] {ι : Type} [Fintype ι] {X : Type}
+  [MulAction G X] {p : ℕ} {Q : ι → Subgroup G} (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p)
+  {F : Subgroup G → Prop} (hF : Counting.Stable F) :
+  Counting.eventDimension p Q F =
+    ∑ V ∈ Counting.family p G X with F V, Counting.weight Q V * Flags.Flat.size p (Flags.Flat.Shift.height p ↥V)
+'CommutingLifts.LieVertices.Counting.dimension_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.class_dimension {G : Type} [Group G] [Fintype G] {ι : Type} [Fintype ι] (p : ℕ)
+  (Q : ι → Subgroup G) (R : Subgroup G) :
+  (Counting.eventDimension p Q fun V => Counting.Conjugate V R) =
+    Counting.multiplicity Q R * (R.index * Flags.Flat.size p (Flags.Flat.Shift.height p ↥R))
+'CommutingLifts.LieVertices.Counting.class_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.event_card {p n d : ℕ} [hp : Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  (C : Counting.Chain p n d) (hn : 1 ≤ n) {w : Subgroup ↥T → ℕ}
+  (h : Counting.Triangular p (Dynkin.Letter n) w (Counting.localSize p n)) (F : Subgroup ↥T → Prop) :
+  {g | F (C.observed T g)}.card =
+    n * ∑ V ∈ Counting.family p (↥T) (Dynkin.Letter n) with F V, w V * Flags.Flat.size p (Flags.Flat.Shift.height p ↥V)
+'CommutingLifts.LieVertices.Counting.Chain.event_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.law {ι : Type} [Fintype ι] {p n d : ℕ} [hp : Fact (Nat.Prime p)]
+  {T : Subgroup (Dynkin.Sn n)} (C : Counting.Chain p n d) {Q : ι → Subgroup ↥T} (hn : 1 ≤ n)
+  (h : Counting.Copies p (Dynkin.Letter n) Q (Counting.localSize p n))
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) {F : Subgroup ↥T → Prop}
+  (hF : Counting.Stable F) :
+  Counting.probability {g | F (C.observed T g)} = ↑(Counting.eventDimension p Q F) / ↑(n - 1).factorial
+'CommutingLifts.LieVertices.Counting.Chain.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Chain.class_law {ι : Type} [Fintype ι] {p n d : ℕ} [hp : Fact (Nat.Prime p)]
+  {T : Subgroup (Dynkin.Sn n)} (C : Counting.Chain p n d) {Q : ι → Subgroup ↥T} (hn : 1 ≤ n)
+  (h : Counting.Copies p (Dynkin.Letter n) Q (Counting.localSize p n))
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) (R : Subgroup ↥T) :
+  Counting.probability {g | Counting.Conjugate (C.observed T g) R} =
+    ↑(Counting.multiplicity Q R * (R.index * Flags.Flat.size p (Flags.Flat.Shift.height p ↥R))) / ↑(n - 1).factorial
+'CommutingLifts.LieVertices.Counting.Chain.class_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.translate {p b t : ℕ} (u : Counting.Coordinates p b) :
+  Equiv.Perm (Counting.Coordinates p b × Fin t)
+'CommutingLifts.LieVertices.Counting.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.regularBlocks {n p b t : ℕ}
+  (e : Counting.Coordinates p b × Fin t ≃ Dynkin.Letter n) : Counting.Coordinates p b →* Dynkin.Sn n
+'CommutingLifts.LieVertices.Counting.regularBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.regular_free {n p b t : ℕ}
+  (e : Counting.Coordinates p b × Fin t ≃ Dynkin.Letter n) : Counting.Free (Dynkin.Letter n) (Counting.regularBlocks e)
+'CommutingLifts.LieVertices.Counting.regular_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.stratum_exists {n p b : ℕ} [hp : Fact (Nat.Prime p)] (hn : 1 ≤ n) (hd : p ^ b ∣ n) :
+  ∃ E, Flags.Partition.Supported E (Dynkin.Letter n) p ∧ Flags.Flat.Shift.height p ↥E = b
+'CommutingLifts.LieVertices.Counting.stratum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.symmetric_actions {n p b : ℕ} [hp : Fact (Nat.Prime p)] (hn : 1 ≤ n)
+  (hd : p ^ b ∣ n) :
+  Counting.actionCount p b (Dynkin.Sn n) (Dynkin.Letter n) = n.factorial / Counting.centralOrder p n b
+'CommutingLifts.LieVertices.Counting.symmetric_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.partial_chain {n p b : ℕ} {E : Subgroup (Dynkin.Sn n)} [hp : Fact (Nat.Prime p)]
+  (hE : Flags.Partition.Supported E (Dynkin.Letter n) p) (he : Flags.Flat.Shift.height p ↥E = b) :
+  ∃ f,
+    f 0 = ⊥ ∧
+      f b = E ∧
+        (∀ (i j : ℕ), i ≤ j → j ≤ b → f i ≤ f j) ∧
+          (∀ i ≤ b, Flags.Partition.Supported (f i) (Dynkin.Letter n) p) ∧ ∀ i ≤ b, Flags.Flat.Shift.height p ↥(f i) = i
+'CommutingLifts.LieVertices.Counting.partial_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.chain_exists (p n : ℕ) [hp : Fact (Nat.Prime p)] (hn : 1 ≤ n) :
+  Nonempty (Counting.Chain p n (n.factorization p))
+'CommutingLifts.LieVertices.Counting.chain_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks (C G : Type) : Type
+'CommutingLifts.LieVertices.Counting.Blocks' does not depend on any axioms
+CommutingLifts.LieVertices.Counting.Blocks.coordinates (C G : Type) : Counting.Blocks C G ≃ C × (C → G)
+'CommutingLifts.LieVertices.Counting.Blocks.coordinates' does not depend on any axioms
+CommutingLifts.LieVertices.Counting.Blocks.instFintype {C G : Type} [Fintype C] [Fintype G] :
+  Fintype (Counting.Blocks C G)
+'CommutingLifts.LieVertices.Counting.Blocks.instFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.order (C G : Type) [Finite C] [Finite G] :
+  Nat.card (Counting.Blocks C G) = Nat.card C * Nat.card G ^ Nat.card C
+'CommutingLifts.LieVertices.Counting.Blocks.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.instGroup {C G : Type} [Group C] [Group G] : Group (Counting.Blocks C G)
+'CommutingLifts.LieVertices.Counting.Blocks.instGroup' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.shiftHom (C G : Type) [Group C] [Group G] : Counting.Blocks C G →* C
+'CommutingLifts.LieVertices.Counting.Blocks.shiftHom' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.instMulActionProd {C G X : Type} [Group C] [Group G] [MulAction G X] :
+  MulAction (Counting.Blocks C G) (C × X)
+'CommutingLifts.LieVertices.Counting.Blocks.instMulActionProd' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.act {C G X : Type} [Group C] [Group G] [MulAction G X]
+  (w : Counting.Blocks C G) (i : C) (x : X) : w • (i, x) = (w.shift * i, w.base i • x)
+'CommutingLifts.LieVertices.Counting.Blocks.act' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.instFaithfulSMulProdOfNonempty {C G X : Type} [Group C] [Group G]
+  [MulAction G X] [Nonempty X] [FaithfulSMul G X] : FaithfulSMul (Counting.Blocks C G) (C × X)
+'CommutingLifts.LieVertices.Counting.Blocks.instFaithfulSMulProdOfNonempty' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Maps (E G X : Type) [Group E] [Group G] [MulAction G X] : Type
+'CommutingLifts.LieVertices.Counting.Maps' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.maps_finite (E G X : Type) [Group E] [Group G] [MulAction G X] [Finite E]
+  [Finite G] : Finite (Counting.Maps E G X)
+'CommutingLifts.LieVertices.Counting.maps_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.project {E C G X : Type} [Group E] [Group C] [Group G] [MulAction G X]
+  (w : Counting.Maps E (Counting.Blocks C G) (C × X)) : E →* C
+'CommutingLifts.LieVertices.Counting.Blocks.project' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.Fibre {E C : Type} [Group E] [Group C] (G X : Type) [Group G] [MulAction G X]
+  (t : E →* C) : Type
+'CommutingLifts.LieVertices.Counting.Blocks.Fibre' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.coeff {E C G X : Type} [Group E] [Group C] [Group G] [MulAction G X]
+  {t : E →* C} (w : Counting.Blocks.Fibre G X t) (u : E) (i : C) : G
+'CommutingLifts.LieVertices.Counting.Blocks.coeff' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.shift_eq {E C G X : Type} [Group E] [Group C] [Group G] [MulAction G X]
+  {t : E →* C} (w : Counting.Blocks.Fibre G X t) (u : E) : (↑↑w u).shift = t u
+'CommutingLifts.LieVertices.Counting.Blocks.shift_eq' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.coeff_one {E C G X : Type} [Group E] [Group C] [Group G] [MulAction G X]
+  {t : E →* C} (w : Counting.Blocks.Fibre G X t) (i : C) : Counting.Blocks.coeff w 1 i = 1
+'CommutingLifts.LieVertices.Counting.Blocks.coeff_one' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.coeff_mul {E C G X : Type} [Group E] [Group C] [Group G] [MulAction G X]
+  {t : E →* C} (w : Counting.Blocks.Fibre G X t) (u v : E) (i : C) :
+  Counting.Blocks.coeff w (u * v) i = Counting.Blocks.coeff w u (t v * i) * Counting.Blocks.coeff w v i
+'CommutingLifts.LieVertices.Counting.Blocks.coeff_mul' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.coeff_free {E C G X : Type} [Group E] [Group C] [Group G] [MulAction G X]
+  {t : E →* C} (w : Counting.Blocks.Fibre G X t) (u : E) (hu : t u = 1) (i : C) (x : X)
+  (h : Counting.Blocks.coeff w u i • x = x) : u = 1
+'CommutingLifts.LieVertices.Counting.Blocks.coeff_free' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.fibre_ext {E C G X : Type} [Group E] [Group C] [Group G] [MulAction G X]
+  {t : E →* C} {w z : Counting.Blocks.Fibre G X t}
+  (h : ∀ (u : E) (i : C), Counting.Blocks.coeff w u i = Counting.Blocks.coeff z u i) : w = z
+'CommutingLifts.LieVertices.Counting.Blocks.fibre_ext' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.assemble {E C G X : Type} [Group E] [Group C] [Group G] [MulAction G X]
+  (t : E →* C) (a : E → C → G) (hm : ∀ (u v : E) (i : C), a (u * v) i = a u (t v * i) * a v i)
+  (hf : ∀ (u : E), t u = 1 → ∀ (i : C) (x : X), a u i • x = x → u = 1) : Counting.Blocks.Fibre G X t
+'CommutingLifts.LieVertices.Counting.Blocks.assemble' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.trivialEquiv (E C G X : Type) [Group E] [Group C] [Group G] [MulAction G X] :
+  (C → Counting.Maps E G X) ≃ Counting.Blocks.Fibre G X 1
+'CommutingLifts.LieVertices.Counting.Blocks.trivialEquiv' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.Section {E C : Type} [Group E] [Group C] (t : E →* C) : Type
+'CommutingLifts.LieVertices.Counting.Blocks.Section' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.Blocks.section_exists {E C : Type} [Group E] [Group C] {t : E →* C}
+  (ht : Function.Surjective ⇑t) : Nonempty (Counting.Blocks.Section t)
+'CommutingLifts.LieVertices.Counting.Blocks.section_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.Gauges (C G : Type) [Group C] : Type
+'CommutingLifts.LieVertices.Counting.Blocks.Gauges' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.Blocks.atBlock {C G : Type} [Group C] [Group G] (f : Counting.Blocks.Gauges C G)
+  (i : C) : G
+'CommutingLifts.LieVertices.Counting.Blocks.atBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.at_identity {C G : Type} [Group C] [Group G]
+  (f : Counting.Blocks.Gauges C G) : Counting.Blocks.atBlock f 1 = 1
+'CommutingLifts.LieVertices.Counting.Blocks.at_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.first {E C G X : Type} [Group E] [Group C] [Group G] [MulAction G X]
+  {t : E →* C} (w : Counting.Blocks.Fibre G X t) : Counting.Maps (↥t.ker) G X
+'CommutingLifts.LieVertices.Counting.Blocks.first' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.Section.residual {E C : Type} [Group E] [Group C] {t : E →* C}
+  (s : Counting.Blocks.Section t) (u : E) (i : C) : ↥t.ker
+'CommutingLifts.LieVertices.Counting.Blocks.Section.residual' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.Blocks.Section.residual_mul {E C : Type} [Group E] [Group C] {t : E →* C}
+  (s : Counting.Blocks.Section t) (u v : E) (i : C) : s.residual (u * v) i = s.residual u (t v * i) * s.residual v i
+'CommutingLifts.LieVertices.Counting.Blocks.Section.residual_mul' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.Blocks.Section.residual_first {E C : Type} [Group E] [Group C] {t : E →* C}
+  (s : Counting.Blocks.Section t) (u : ↥t.ker) : s.residual (↑u) 1 = u
+'CommutingLifts.LieVertices.Counting.Blocks.Section.residual_first' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.Blocks.Section.residual_lift {E C : Type} [Group E] [Group C] {t : E →* C}
+  (s : Counting.Blocks.Section t) (i : C) : s.residual (s.lift i) 1 = 1
+'CommutingLifts.LieVertices.Counting.Blocks.Section.residual_lift' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.Blocks.Section.residual_detects {E C : Type} [Group E] [Group C] {t : E →* C}
+  (s : Counting.Blocks.Section t) (u : E) (hu : t u = 1) (i : C) (h : s.residual u i = 1) : u = 1
+'CommutingLifts.LieVertices.Counting.Blocks.Section.residual_detects' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.Blocks.Section.labels {E C G X : Type} [Group E] [Group C] [Group G] [MulAction G X]
+  {t : E →* C} (s : Counting.Blocks.Section t) (w : Counting.Blocks.Fibre G X t) : Counting.Blocks.Gauges C G
+'CommutingLifts.LieVertices.Counting.Blocks.Section.labels' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.Section.read_label {E C G X : Type} [Group E] [Group C] [Group G]
+  [MulAction G X] {t : E →* C} (s : Counting.Blocks.Section t) (w : Counting.Blocks.Fibre G X t) (i : C) :
+  Counting.Blocks.atBlock (s.labels w) i = Counting.Blocks.coeff w (s.lift i) 1
+'CommutingLifts.LieVertices.Counting.Blocks.Section.read_label' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.Section.factor {E C G X : Type} [Group E] [Group C] [Group G] [MulAction G X]
+  {t : E →* C} (s : Counting.Blocks.Section t) (w : Counting.Blocks.Fibre G X t) (u : E) (i : C) :
+  Counting.Blocks.coeff w u i =
+    Counting.Blocks.atBlock (s.labels w) (t u * i) * ↑(Counting.Blocks.first w) (s.residual u i) *
+      (Counting.Blocks.atBlock (s.labels w) i)⁻¹
+'CommutingLifts.LieVertices.Counting.Blocks.Section.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.Section.build {E C G X : Type} [Group E] [Group C] [Group G] [MulAction G X]
+  {t : E →* C} (s : Counting.Blocks.Section t) (f : Counting.Blocks.Gauges C G) (a : Counting.Maps (↥t.ker) G X) :
+  Counting.Blocks.Fibre G X t
+'CommutingLifts.LieVertices.Counting.Blocks.Section.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.Section.coeff_build {E C G X : Type} [Group E] [Group C] [Group G]
+  [MulAction G X] {t : E →* C} (s : Counting.Blocks.Section t) (f : Counting.Blocks.Gauges C G)
+  (a : Counting.Maps (↥t.ker) G X) (u : E) (i : C) :
+  Counting.Blocks.coeff (s.build f a) u i =
+    Counting.Blocks.atBlock f (t u * i) * ↑a (s.residual u i) * (Counting.Blocks.atBlock f i)⁻¹
+'CommutingLifts.LieVertices.Counting.Blocks.Section.coeff_build' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.Section.first_build {E C G X : Type} [Group E] [Group C] [Group G]
+  [MulAction G X] {t : E →* C} (s : Counting.Blocks.Section t) (f : Counting.Blocks.Gauges C G)
+  (a : Counting.Maps (↥t.ker) G X) : Counting.Blocks.first (s.build f a) = a
+'CommutingLifts.LieVertices.Counting.Blocks.Section.first_build' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.Section.labels_build {E C G X : Type} [Group E] [Group C] [Group G]
+  [MulAction G X] {t : E →* C} (s : Counting.Blocks.Section t) (f : Counting.Blocks.Gauges C G)
+  (a : Counting.Maps (↥t.ker) G X) : s.labels (s.build f a) = f
+'CommutingLifts.LieVertices.Counting.Blocks.Section.labels_build' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.Section.classification {E C : Type} [Group E] [Group C] {t : E →* C}
+  (s : Counting.Blocks.Section t) (G X : Type) [Group G] [MulAction G X] :
+  Counting.Blocks.Fibre G X t ≃ Counting.Blocks.Gauges C G × Counting.Maps (↥t.ker) G X
+'CommutingLifts.LieVertices.Counting.Blocks.Section.classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.gauge_order (C G : Type) [Group C] [Finite C] [Finite G] :
+  Nat.card (Counting.Blocks.Gauges C G) = Nat.card G ^ (Nat.card C - 1)
+'CommutingLifts.LieVertices.Counting.Blocks.gauge_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Blocks.transitive_count {E C : Type} [Group E] [Group C] {t : E →* C} (G X : Type)
+  [Group G] [MulAction G X] [Finite G] [Finite C] [Finite E] (ht : Function.Surjective ⇑t) :
+  Nat.card (Counting.Blocks.Fibre G X t) = Nat.card G ^ (Nat.card C - 1) * Nat.card (Counting.Maps (↥t.ker) G X)
+'CommutingLifts.LieVertices.Counting.Blocks.transitive_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.reparametrize {D E G X : Type} [Group D] [Group E] [Group G] [MulAction G X]
+  (e : D ≃* E) : Counting.Maps E G X ≃ Counting.Maps D G X
+'CommutingLifts.LieVertices.Counting.reparametrize' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.Cycle (p : ℕ) : Type
+'CommutingLifts.LieVertices.Counting.Cycle' does not depend on any axioms
+CommutingLifts.LieVertices.Counting.cycle_card (p : ℕ) : Nat.card (Counting.Cycle p) = p
+'CommutingLifts.LieVertices.Counting.cycle_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.shift_count (p b : ℕ) [Fact (Nat.Prime p)] :
+  Nat.card (Counting.Coordinates p b →* Counting.Cycle p) = p ^ b
+'CommutingLifts.LieVertices.Counting.shift_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.shift_onto {p b : ℕ} [hp : Fact (Nat.Prime p)]
+  {t : Counting.Coordinates p b →* Counting.Cycle p} (ht : t ≠ 1) : Function.Surjective ⇑t
+'CommutingLifts.LieVertices.Counting.shift_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.shift_kernel {p b : ℕ} [hp : Fact (Nat.Prime p)]
+  {t : Counting.Coordinates p (b + 1) →* Counting.Cycle p} (ht : t ≠ 1) : Nonempty (Counting.Coordinates p b ≃* ↥t.ker)
+'CommutingLifts.LieVertices.Counting.shift_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.trivial_count (p b : ℕ) [Fact (Nat.Prime p)] (G X : Type) [Group G] [Fintype G]
+  [MulAction G X] : Nat.card (Counting.Blocks.Fibre G X 1) = Counting.actionCount p b G X ^ p
+'CommutingLifts.LieVertices.Counting.trivial_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.nontrivial_count {p b : ℕ} [hp : Fact (Nat.Prime p)] (G X : Type) [Group G]
+  [Fintype G] [MulAction G X] {t : Counting.Coordinates p (b + 1) →* Counting.Cycle p} (ht : t ≠ 1) :
+  Nat.card (Counting.Blocks.Fibre G X t) = Nat.card G ^ (p - 1) * Counting.actionCount p b G X
+'CommutingLifts.LieVertices.Counting.nontrivial_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.wreath (p b : ℕ) [Fact (Nat.Prime p)] (G X : Type) [Group G] [Fintype G]
+  [MulAction G X] :
+  Counting.actionCount p (b + 1) (Counting.Blocks (Counting.Cycle p) G) (Counting.Cycle p × X) =
+    Counting.actionCount p (b + 1) G X ^ p + (p ^ (b + 1) - 1) * Nat.card G ^ (p - 1) * Counting.actionCount p b G X
+'CommutingLifts.LieVertices.Counting.wreath' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.action_congr {G H X Y : Type} [Group G] [Group H] [MulAction G X] [MulAction H Y]
+  (p b : ℕ) (e : G ≃* H) (a : X ≃ Y) (he : ∀ (g : G) (x : X), e g • a x = a (g • x)) :
+  Counting.actionCount p b G X = Counting.actionCount p b H Y
+'CommutingLifts.LieVertices.Counting.action_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.sylow_congr {p n : ℕ} [hp : Fact (Nat.Prime p)] (P Q : Sylow p (Dynkin.Sn n))
+  (b : ℕ) : Counting.actionCount p b (↥↑P) (Dynkin.Letter n) = Counting.actionCount p b (↥↑Q) (Dynkin.Letter n)
+'CommutingLifts.LieVertices.Counting.sylow_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.sylow_size {p n : ℕ} [hp : Fact (Nat.Prime p)] (P : Sylow p (Dynkin.Sn n)) :
+  Nat.card ↥↑P = p ^ n.factorial.factorization p
+'CommutingLifts.LieVertices.Counting.sylow_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.sylow_transfer {G X : Type} [Group G] [MulAction G X] {p n : ℕ}
+  [hp : Fact (Nat.Prime p)] [Finite G] [Finite X] [FaithfulSMul G X] (hx : Nat.card X = n)
+  (hg : Nat.card G = p ^ n.factorial.factorization p) (P : Sylow p (Dynkin.Sn n)) (b : ℕ) :
+  Counting.actionCount p b G X = Counting.actionCount p b (↥↑P) (Dynkin.Letter n)
+'CommutingLifts.LieVertices.Counting.sylow_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.action_zero (p : ℕ) (G X : Type) [Group G] [MulAction G X] :
+  Counting.actionCount p 0 G X = 1
+'CommutingLifts.LieVertices.Counting.action_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.action_one {p : ℕ} [hp : Fact (Nat.Prime p)] (P : Sylow p (Dynkin.Sn (p ^ 0)))
+  {b : ℕ} (hb : 0 < b) : Counting.actionCount p b (↥↑P) (Dynkin.Letter (p ^ 0)) = 0
+'CommutingLifts.LieVertices.Counting.action_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.power_factorization (p i : ℕ) [hp : Fact (Nat.Prime p)] :
+  (p - 1) * (p ^ i).factorial.factorization p = p ^ i - 1
+'CommutingLifts.LieVertices.Counting.power_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.sylow_power_order {p i : ℕ} [hp : Fact (Nat.Prime p)]
+  (P : Sylow p (Dynkin.Sn (p ^ i))) : Nat.card ↥↑P = p ^ ((p ^ i - 1) / (p - 1))
+'CommutingLifts.LieVertices.Counting.sylow_power_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.successor_exponent (p i : ℕ) [hp : Fact (Nat.Prime p)] :
+  (p ^ (i + 1)).factorial.factorization p = 1 + (p ^ i).factorial.factorization p * p
+'CommutingLifts.LieVertices.Counting.successor_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.sylow_wreath {p i : ℕ} [hp : Fact (Nat.Prime p)] (P : Sylow p (Dynkin.Sn (p ^ i)))
+  (Q : Sylow p (Dynkin.Sn (p ^ (i + 1)))) (b : ℕ) :
+  Counting.actionCount p (b + 1) (↥↑Q) (Dynkin.Letter (p ^ (i + 1))) =
+    Counting.actionCount p (b + 1) (↥↑P) (Dynkin.Letter (p ^ i)) ^ p +
+      (p ^ (b + 1) - 1) * Nat.card ↥↑P ^ (p - 1) * Counting.actionCount p b (↥↑P) (Dynkin.Letter (p ^ i))
+'CommutingLifts.LieVertices.Counting.sylow_wreath' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.ProductAction.action {I : Type} (G X : I → Type) [(i : I) → Group (G i)]
+  [(i : I) → MulAction (G i) (X i)] : MulAction ((i : I) → G i) ((i : I) × X i)
+'CommutingLifts.LieVertices.Counting.ProductAction.action' depends on axioms: [Quot.sound]
+CommutingLifts.LieVertices.Counting.ProductAction.faithful {I : Type} {G X : I → Type} [(i : I) → Group (G i)]
+  [(i : I) → MulAction (G i) (X i)] [∀ (i : I), FaithfulSMul (G i) (X i)] : FaithfulSMul ((i : I) → G i) ((i : I) × X i)
+'CommutingLifts.LieVertices.Counting.ProductAction.faithful' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.ProductAction.split {I : Type} (E : Type) [Group E] (G X : I → Type)
+  [(i : I) → Group (G i)] [(i : I) → MulAction (G i) (X i)] :
+  Counting.Maps E ((i : I) → G i) ((i : I) × X i) ≃ ((i : I) → Counting.Maps E (G i) (X i))
+'CommutingLifts.LieVertices.Counting.ProductAction.split' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.ProductAction.sylow_product {I : Type} {G X : I → Type} [(i : I) → Group (G i)]
+  [(i : I) → MulAction (G i) (X i)] [Fintype I] [(i : I) → Fintype (G i)] [∀ (i : I), Finite (X i)]
+  [∀ (i : I), FaithfulSMul (G i) (X i)] {n p : ℕ} [hp : Fact (Nat.Prime p)] (hx : ∑ i, Nat.card (X i) = n)
+  (hg : ∏ i, Nat.card (G i) = p ^ n.factorial.factorization p) (P : Sylow p (Dynkin.Sn n)) (b : ℕ) :
+  Counting.actionCount p b (↥↑P) (Dynkin.Letter n) = ∏ i, Counting.actionCount p b (G i) (X i)
+'CommutingLifts.LieVertices.Counting.ProductAction.sylow_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Counting.orderAt (p i : ℕ) : ℕ
+'CommutingLifts.LieVertices.Counting.orderAt' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.primeCount (p : ℕ) : ℕ → ℕ → ℕ
+'CommutingLifts.LieVertices.Counting.primeCount' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.sylow_prime_count (p i b : ℕ) [hp : Fact (Nat.Prime p)]
+  (P : Sylow p (Dynkin.Sn (p ^ i))) : Counting.actionCount p b (↥↑P) (Dynkin.Letter (p ^ i)) = Counting.primeCount p i b
+'CommutingLifts.LieVertices.Counting.sylow_prime_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.prime_initializer (p i : ℕ) : Counting.primeCount p i 0 = 1
+'CommutingLifts.LieVertices.Counting.prime_initializer' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.digitCount (p n b : ℕ) : ℕ
+'CommutingLifts.LieVertices.Counting.digitCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Places (p n : ℕ) : Type
+'CommutingLifts.LieVertices.Counting.Places' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.places_card (p n : ℕ) : Nat.card (Counting.Places p n) = (p.digits n).sum
+'CommutingLifts.LieVertices.Counting.places_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.places_sum (p n : ℕ) : ∑ j, p ^ ↑j.fst = n
+'CommutingLifts.LieVertices.Counting.places_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.places_valuation (p n : ℕ) [hp : Fact (Nat.Prime p)] :
+  ∑ j, (p ^ ↑j.fst).factorial.factorization p = n.factorial.factorization p
+'CommutingLifts.LieVertices.Counting.places_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.digit_product (p n b : ℕ) [hp : Fact (Nat.Prime p)] (P : Sylow p (Dynkin.Sn n)) :
+  Counting.actionCount p b (↥↑P) (Dynkin.Letter n) = Counting.digitCount p n b
+'CommutingLifts.LieVertices.Counting.digit_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.prime_generator {G : Type} [Group G] [Fintype G] {p : ℕ} [hp : Fact (Nat.Prime p)]
+  {V : Subgroup G} (h : Nat.card ↥V = p) {g : G} (hg : g ∈ V) (hne : g ≠ 1) : Subgroup.zpowers g = V
+'CommutingLifts.LieVertices.Counting.prime_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.freeElements (p : ℕ) (G X : Type) [Group G] [Fintype G] [MulAction G X] : Finset G
+'CommutingLifts.LieVertices.Counting.freeElements' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.mem_freeElements {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ}
+  {g : G} : g ∈ Counting.freeElements p G X ↔ g ^ p = 1 ∧ ∀ (x : X), g • x ≠ x
+'CommutingLifts.LieVertices.Counting.mem_freeElements' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.generator_supported {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ}
+  [hp : Fact (Nat.Prime p)] [Nonempty X] {g : G} (hg : g ∈ Counting.freeElements p G X) :
+  Subgroup.zpowers g ∈ Counting.stratum p G X 1
+'CommutingLifts.LieVertices.Counting.generator_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.generators_fibre {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ}
+  [hp : Fact (Nat.Prime p)] {V : Subgroup G} (hV : V ∈ Counting.stratum p G X 1) :
+  {g ∈ Counting.freeElements p G X | Subgroup.zpowers g = V} = (Marks.elements V).erase 1
+'CommutingLifts.LieVertices.Counting.generators_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.rank_one_count {G X : Type} [Group G] [Fintype G] [MulAction G X] [Nonempty X]
+  (p : ℕ) [Fact (Nat.Prime p)] : Counting.actionCount p 1 G X = (Counting.freeElements p G X).card
+'CommutingLifts.LieVertices.Counting.rank_one_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.full_cycles {n p : ℕ} [hp : Fact (Nat.Prime p)] (hd : p ∣ n) (g : Dynkin.Sn n) :
+  Equiv.Perm.cycleType g = Multiset.replicate (n / p) p ↔ g ^ p = 1 ∧ ∀ (x : Dynkin.Letter n), g x ≠ x
+'CommutingLifts.LieVertices.Counting.full_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.cycle_count {n p : ℕ} [hp : Fact (Nat.Prime p)] (T : Subgroup (Dynkin.Sn n))
+  (hn : 1 ≤ n) (hd : p ∣ n) :
+  Counting.actionCount p 1 (↥T) (Dynkin.Letter n) = {g | Equiv.Perm.cycleType ↑g = Multiset.replicate (n / p) p}.card
+'CommutingLifts.LieVertices.Counting.cycle_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.cycle_tail {n p : ℕ} [hp : Fact (Nat.Prime p)] {ι : Type} [Fintype ι]
+  {T : Subgroup (Dynkin.Sn n)} {Q : ι → Subgroup ↥T} (hn : 1 ≤ n) (hd : p ∣ n)
+  (h : Counting.Copies p (Dynkin.Letter n) Q (Counting.localSize p n))
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) :
+  Counting.tailDimension p Q 1 =
+    p ^ (n / p - 1) * (n / p - 1).factorial * {g | Equiv.Perm.cycleType ↑g = Multiset.replicate (n / p) p}.card
+'CommutingLifts.LieVertices.Counting.cycle_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.supported_regular {G : Type} [Group G] {p : ℕ} (h : Source.Elementary G p) :
+  Flags.Partition.Supported ⊤ G p
+'CommutingLifts.LieVertices.Counting.supported_regular' depends on axioms: [propext]
+CommutingLifts.LieVertices.Counting.conjugate_eq {G X : Type} [Group G] [MulAction G X] {p : ℕ}
+  (ht : Flags.Partition.Supported ⊤ X p) {V U : Subgroup G} : Counting.Conjugate V U ↔ V = U
+'CommutingLifts.LieVertices.Counting.conjugate_eq' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.full_weyl {G X : Type} [Group G] [MulAction G X] {p : ℕ} [Fintype G]
+  (ht : Flags.Partition.Supported ⊤ X p) (V : Subgroup G) : Nat.card (Actual.Weyl V) = V.index
+'CommutingLifts.LieVertices.Counting.full_weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.top_level (p : ℕ) (G : Type) [Group G] :
+  Flags.Flat.Shift.height p ↥⊤ = Flags.Flat.Shift.height p G
+'CommutingLifts.LieVertices.Counting.top_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.affine_top {G X : Type} [Group G] [MulAction G X] {p : ℕ} [Fintype G]
+  [Fact (Nat.Prime p)] {a : ℕ} (ht : Flags.Partition.Supported ⊤ X p) (ha : Flags.Flat.Shift.height p G < a)
+  {m : Subgroup G → ℕ} (h : Counting.Triangular p X (fun V => V.index * m V) fun b => Flags.Flat.size p (a - b))
+  (V : Subgroup G) :
+  m V = (p ^ (a - Flags.Flat.Shift.height p G) - 1) * Flags.Flat.size p (a - Flags.Flat.Shift.height p ↥V - 1)
+'CommutingLifts.LieVertices.Counting.affine_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Copies.affine {G X : Type} [Group G] [MulAction G X] {p : ℕ} [Fintype G]
+  [Fact (Nat.Prime p)] {a : ℕ} {ι : Type} [Fintype ι] {Q : ι → Subgroup G} (ht : Flags.Partition.Supported ⊤ X p)
+  (ha : Flags.Flat.Shift.height p G < a) (h : Counting.Copies p X Q fun b => Flags.Flat.size p (a - b))
+  (V : Subgroup G) :
+  Counting.multiplicity Q V =
+    (p ^ (a - Flags.Flat.Shift.height p G) - 1) * Flags.Flat.size p (a - Flags.Flat.Shift.height p ↥V - 1)
+'CommutingLifts.LieVertices.Counting.Copies.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.affine_regular {G : Type} [Group G] {p : ℕ} [Fintype G] [Fact (Nat.Prime p)] {a : ℕ}
+  {ι : Type} [Fintype ι] {Q : ι → Subgroup G} (he : Source.Elementary G p) (ha : Flags.Flat.Shift.height p G < a)
+  (h : Counting.Copies p G Q fun b => Flags.Flat.size p (a - b)) (V : Subgroup G) :
+  Fintype.card { i // Q i = V } =
+    (p ^ (a - Flags.Flat.Shift.height p G) - 1) * Flags.Flat.size p (a - Flags.Flat.Shift.height p ↥V - 1)
+'CommutingLifts.LieVertices.Counting.affine_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.copiesAt {G : Type} [Group G] {ι : Type} [Fintype ι] (p : ℕ) (Q : ι → Subgroup G)
+  (b : ℕ) : ℕ
+'CommutingLifts.LieVertices.Counting.copiesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.unitDim (p t b : ℕ) : ℕ
+'CommutingLifts.LieVertices.Counting.unitDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.size_pos (p b : ℕ) [hp : Fact (Nat.Prime p)] : 0 < Flags.Flat.size p b
+'CommutingLifts.LieVertices.Counting.size_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.unit_eq {G X : Type} [Group G] [Fintype G] [MulAction G X] {p b : ℕ}
+  [hp : Fact (Nat.Prime p)] {V : Subgroup G} (hv : Flags.Partition.Supported V X p)
+  (he : Flags.Flat.Shift.height p ↥V = b) : Counting.unitDim p (Nat.card G) b = V.index * Flags.Flat.size p b
+'CommutingLifts.LieVertices.Counting.unit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.tail_difference {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ}
+  [hp : Fact (Nat.Prime p)] {ι : Type} [Fintype ι] {Q : ι → Subgroup G}
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) (b : ℕ) :
+  Counting.tailDimension p Q b =
+    Counting.copiesAt p Q b * Counting.unitDim p (Nat.card G) b + Counting.tailDimension p Q (b + 1)
+'CommutingLifts.LieVertices.Counting.tail_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.rank_multiplicity {G X : Type} [Group G] [Fintype G] [MulAction G X] {p : ℕ}
+  [hp : Fact (Nat.Prime p)] {ι : Type} [Fintype ι] {Q : ι → Subgroup G}
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) (b : ℕ) :
+  Counting.copiesAt p Q b =
+    (Counting.tailDimension p Q b - Counting.tailDimension p Q (b + 1)) / Counting.unitDim p (Nat.card G) b
+'CommutingLifts.LieVertices.Counting.rank_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.stratum_card (p b : ℕ) [hp : Fact (Nat.Prime p)] (G X : Type) [Group G] [Fintype G]
+  [MulAction G X] [Nonempty X] :
+  (Counting.stratum p G X b).card = Counting.actionCount p b G X / (Flags.Flat.size p b * p ^ b.choose 2)
+'CommutingLifts.LieVertices.Counting.stratum_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.row (p n t : ℕ) (A : ℕ → ℕ) (b : ℕ) : ℕ × ℕ × ℕ
+'CommutingLifts.LieVertices.Counting.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.primeRow (p i b : ℕ) : ℕ × ℕ × ℕ
+'CommutingLifts.LieVertices.Counting.primeRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.digitRow (p n b : ℕ) : ℕ × ℕ × ℕ
+'CommutingLifts.LieVertices.Counting.digitRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.row_formula {p n : ℕ} [hp : Fact (Nat.Prime p)] {ι : Type} [Fintype ι] {G X : Type}
+  [Group G] [Fintype G] [MulAction G X] [Nonempty X] {Q : ι → Subgroup G}
+  (h : Counting.Copies p X Q (Counting.localSize p n)) (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) (b : ℕ) :
+  ((Counting.stratum p G X b).card, Counting.copiesAt p Q b, Counting.unitDim p (Nat.card G) b) =
+    Counting.row p n (Nat.card G) (fun j => Counting.actionCount p j G X) b
+'CommutingLifts.LieVertices.Counting.row_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.prime_row {p i : ℕ} [hp : Fact (Nat.Prime p)] {ι : Type} [Fintype ι]
+  {P : Sylow p (Dynkin.Sn (p ^ i))} {Q : ι → Subgroup ↥↑P}
+  (h : Counting.Copies p (Dynkin.Letter (p ^ i)) Q (Counting.localSize p (p ^ i)))
+  (hs : ∀ (j : ι), Flags.Partition.Supported (Q j) (Dynkin.Letter (p ^ i)) p) (b : ℕ) :
+  ((Counting.stratum p (↥↑P) (Dynkin.Letter (p ^ i)) b).card, Counting.copiesAt p Q b,
+      Counting.unitDim p (Nat.card ↥↑P) b) =
+    Counting.primeRow p i b
+'CommutingLifts.LieVertices.Counting.prime_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.digit_row {p n : ℕ} [hp : Fact (Nat.Prime p)] {ι : Type} [Fintype ι]
+  {P : Sylow p (Dynkin.Sn n)} {Q : ι → Subgroup ↥↑P} (hn : 1 ≤ n)
+  (h : Counting.Copies p (Dynkin.Letter n) Q (Counting.localSize p n))
+  (hs : ∀ (j : ι), Flags.Partition.Supported (Q j) (Dynkin.Letter n) p) (b : ℕ) :
+  ((Counting.stratum p (↥↑P) (Dynkin.Letter n) b).card, Counting.copiesAt p Q b, Counting.unitDim p (Nat.card ↥↑P) b) =
+    Counting.digitRow p n b
+'CommutingLifts.LieVertices.Counting.digit_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.prime_tail {p i : ℕ} [hp : Fact (Nat.Prime p)] {ι : Type} [Fintype ι]
+  {P : Sylow p (Dynkin.Sn (p ^ i))} {Q : ι → Subgroup ↥↑P}
+  (h : Counting.Copies p (Dynkin.Letter (p ^ i)) Q (Counting.localSize p (p ^ i)))
+  (hs : ∀ (j : ι), Flags.Partition.Supported (Q j) (Dynkin.Letter (p ^ i)) p) (b : ℕ) :
+  Counting.tailDimension p Q b = Counting.primeCount p i b * Counting.orbitFactor p (p ^ i) b
+'CommutingLifts.LieVertices.Counting.prime_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.digit_tail {p n : ℕ} [hp : Fact (Nat.Prime p)] {ι : Type} [Fintype ι]
+  {P : Sylow p (Dynkin.Sn n)} {Q : ι → Subgroup ↥↑P} (hn : 1 ≤ n)
+  (h : Counting.Copies p (Dynkin.Letter n) Q (Counting.localSize p n))
+  (hs : ∀ (j : ι), Flags.Partition.Supported (Q j) (Dynkin.Letter n) p) (b : ℕ) :
+  Counting.tailDimension p Q b = Counting.digitCount p n b * Counting.orbitFactor p n b
+'CommutingLifts.LieVertices.Counting.digit_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.degree_eight :
+  Counting.primeRow 2 3 3 = (2, 1, 336) ∧
+    Counting.primeRow 2 3 2 = (18, 1, 96) ∧
+      Counting.primeRow 2 3 1 = (17, 6, 64) ∧
+        Counting.primeRow 2 3 0 = (1, 33, 128) ∧ Counting.primeCount 2 3 1 * Counting.orbitFactor 2 8 1 = 816
+'CommutingLifts.LieVertices.Counting.degree_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.degree_nine :
+  Counting.primeRow 3 2 2 = (3, 1, 144) ∧
+    Counting.primeRow 3 2 1 = (13, 6, 54) ∧
+      Counting.primeRow 3 2 0 = (1, 492, 81) ∧ Counting.primeCount 3 2 1 * Counting.orbitFactor 3 9 1 = 468
+'CommutingLifts.LieVertices.Counting.degree_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.degree_sixteen :
+  Counting.primeCount 2 4 1 = 417 ∧
+    Counting.primeRow 2 4 4 = (32, 1, 2048 * 315) ∧
+      Counting.primeRow 2 4 3 = (1248, 12, 4096 * 21) ∧
+        Counting.primeRow 2 4 2 = (3032, 216, 8192 * 3) ∧
+          Counting.primeRow 2 4 1 = (417, 15993, 16384) ∧
+            Counting.primeRow 2 4 0 = (1, 39898845, 32768) ∧
+              Counting.primeCount 2 4 1 * Counting.orbitFactor 2 16 1 = 269015040
+'CommutingLifts.LieVertices.Counting.degree_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.free_actions_absent {n p b : ℕ} [hp : Fact (Nat.Prime p)]
+  (T : Subgroup (Dynkin.Sn n)) (hn : 1 ≤ n) (hd : ¬p ^ b ∣ n) : Counting.actionCount p b (↥T) (Dynkin.Letter n) = 0
+'CommutingLifts.LieVertices.Counting.free_actions_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.hit_actions {n p b : ℕ} [hp : Fact (Nat.Prime p)] {E : Subgroup (Dynkin.Sn n)}
+  (T : Subgroup (Dynkin.Sn n)) (hn : 1 ≤ n) (hE : Flags.Partition.Supported E (Dynkin.Letter n) p)
+  (hb : Flags.Flat.Shift.height p ↥E = b) :
+  (Counting.hit T E).card = Counting.actionCount p b (↥T) (Dynkin.Letter n) * Counting.centralOrder p n b
+'CommutingLifts.LieVertices.Counting.hit_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.hit_ratio {n p b : ℕ} [hp : Fact (Nat.Prime p)] {E : Subgroup (Dynkin.Sn n)}
+  (T : Subgroup (Dynkin.Sn n)) (hn : 1 ≤ n) (hE : Flags.Partition.Supported E (Dynkin.Letter n) p)
+  (hb : Flags.Flat.Shift.height p ↥E = b) :
+  Counting.probability (Counting.hit T E) =
+    ↑(Counting.actionCount p b (↥T) (Dynkin.Letter n)) / ↑(Counting.actionCount p b (Dynkin.Sn n) (Dynkin.Letter n))
+'CommutingLifts.LieVertices.Counting.hit_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.tail_ratio {n p b : ℕ} [hp : Fact (Nat.Prime p)] {T : Subgroup (Dynkin.Sn n)}
+  {ι : Type} [Fintype ι] {Q : ι → Subgroup ↥T} (hn : 1 ≤ n)
+  (h : Counting.Copies p (Dynkin.Letter n) Q (Counting.localSize p n))
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) (Dynkin.Letter n) p) (hd : p ^ b ∣ n) :
+  ↑(Counting.tailDimension p Q b) / ↑(n - 1).factorial =
+    ↑(Counting.actionCount p b (↥T) (Dynkin.Letter n)) / ↑(Counting.actionCount p b (Dynkin.Sn n) (Dynkin.Letter n))
+'CommutingLifts.LieVertices.Counting.tail_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Labelled (p b n : ℕ) : Type
+'CommutingLifts.LieVertices.Counting.Labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.relabel {p b n : ℕ} (f : Counting.Labelled p b n) (g : Dynkin.Sn n) :
+  Counting.Labelled p b n
+'CommutingLifts.LieVertices.Counting.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.relabel_iff {p b n : ℕ} (f h : Counting.Labelled p b n) (g : Dynkin.Sn n) :
+  Counting.relabel f g = h ↔ ∀ (u : Counting.Coordinates p b), g * ↑f u = ↑h u * g
+'CommutingLifts.LieVertices.Counting.relabel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.relabel_mul {p b n : ℕ} (f : Counting.Labelled p b n) (g k : Dynkin.Sn n) :
+  Counting.relabel f (g * k) = Counting.relabel (Counting.relabel f k) g
+'CommutingLifts.LieVertices.Counting.relabel_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.free_conjugate {p b n : ℕ} (hn : 1 ≤ n) (f h : Counting.Labelled p b n) :
+  ∃ g, Counting.relabel f g = h
+'CommutingLifts.LieVertices.Counting.free_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.relabel_self {p b n : ℕ} (f : Counting.Labelled p b n) (g : Dynkin.Sn n) :
+  Counting.relabel f g = f ↔ g ∈ Subgroup.centralizer ↑(↑f).range
+'CommutingLifts.LieVertices.Counting.relabel_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.labelled_fibre {p b n : ℕ} (hn : 1 ≤ n) (f h : Counting.Labelled p b n) :
+  {g | Counting.relabel f g = h}.card = Nat.card ↥(Subgroup.centralizer ↑(↑f).range)
+'CommutingLifts.LieVertices.Counting.labelled_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.centralizer_order {p b n : ℕ} [Fact (Nat.Prime p)] (hn : 1 ≤ n)
+  (f : Counting.Labelled p b n) : Nat.card ↥(Subgroup.centralizer ↑(↑f).range) = Counting.centralOrder p n b
+'CommutingLifts.LieVertices.Counting.centralizer_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.labelled_order {p b n : ℕ} [Fact (Nat.Prime p)] (hn : 1 ≤ n)
+  (f h : Counting.Labelled p b n) : {g | Counting.relabel f g = h}.card = Counting.centralOrder p n b
+'CommutingLifts.LieVertices.Counting.labelled_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.weyl_index {G : Type} [Group G] (P : Subgroup G) :
+  Nat.card (Actual.Weyl P) = P.relIndex (NormGroup P)
+'CommutingLifts.LieVertices.Counting.weyl_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.weyl_mul_card {G : Type} [Group G] (P : Subgroup G) :
+  Nat.card (Actual.Weyl P) * Nat.card ↥P = Nat.card ↥(NormGroup P)
+'CommutingLifts.LieVertices.Counting.weyl_mul_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Conjugate.normalizer {G : Type} [Group G] {Q R : Subgroup G} [Fintype G]
+  (h : Counting.Conjugate Q R) : Nat.card ↥(NormGroup R) = Nat.card ↥(NormGroup Q)
+'CommutingLifts.LieVertices.Counting.Conjugate.normalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Conjugate.weyl {G : Type} [Group G] {Q R : Subgroup G} [Fintype G]
+  (h : Counting.Conjugate Q R) : Nat.card (Actual.Weyl R) = Nat.card (Actual.Weyl Q)
+'CommutingLifts.LieVertices.Counting.Conjugate.weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.conjugatesAbove {G : Type} [Group G] [Fintype G] (Q V : Subgroup G) :
+  Finset (Subgroup G)
+'CommutingLifts.LieVertices.Counting.conjugatesAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.fixed_coset_product {G X : Type} [Group G] [MulAction G X] {Q : Subgroup G} {p : ℕ}
+  [Fintype G] (hQ : Flags.Partition.Supported Q X p) (V : Subgroup G) :
+  Nat.card ↑(MulAction.fixedPoints (↥V) (G ⧸ Q)) = Nat.card (Actual.Weyl Q) * (Counting.conjugatesAbove Q V).card
+'CommutingLifts.LieVertices.Counting.fixed_coset_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Conjugate.fixed {G X : Type} [Group G] [MulAction G X] {Q R : Subgroup G} {p : ℕ}
+  [Fintype G] (h : Counting.Conjugate Q R) (hQ : Flags.Partition.Supported Q X p) (V : Subgroup G) :
+  Nat.card ↑(MulAction.fixedPoints (↥V) (G ⧸ R)) = Nat.card ↑(MulAction.fixedPoints (↥V) (G ⧸ Q))
+'CommutingLifts.LieVertices.Counting.Conjugate.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.next_iff {G X : Type} [Group G] [MulAction G X] {Q V : Subgroup G} {p : ℕ}
+  [Fintype G] [hp : Fact (Nat.Prime p)] :
+  Q ∈ Counting.nextLevel p X V ↔ Flags.Partition.Supported Q X p ∧ V < Q ∧ V.relIndex Q = p
+'CommutingLifts.LieVertices.Counting.next_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.conjugacy (G : Type) [Group G] : Setoid (Subgroup G)
+'CommutingLifts.LieVertices.Counting.conjugacy' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Counting.representative {G : Type} [Group G] (R : Subgroup G) : Subgroup G
+'CommutingLifts.LieVertices.Counting.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.representative_conj {G : Type} [Group G] (R : Subgroup G) :
+  Counting.Conjugate R (Counting.representative R)
+'CommutingLifts.LieVertices.Counting.representative_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Conjugate.representative_eq {G : Type} [Group G] {Q R : Subgroup G}
+  (h : Counting.Conjugate Q R) : Counting.representative Q = Counting.representative R
+'CommutingLifts.LieVertices.Counting.Conjugate.representative_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Counting.classes (p : ℕ) (G X : Type) [Group G] [Fintype G] [MulAction G X] :
+  Finset (Subgroup G)
+'CommutingLifts.LieVertices.Counting.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.class_supported {G X : Type} [Group G] [MulAction G X] {p : ℕ} [Fintype G]
+  {R : Subgroup G} (hR : R ∈ Counting.classes p G X) : Flags.Partition.Supported R X p
+'CommutingLifts.LieVertices.Counting.class_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.class_unique {G X : Type} [Group G] [MulAction G X] {p : ℕ} [Fintype G]
+  {Q : Subgroup G} (hQ : Flags.Partition.Supported Q X p) : ∃! R, R ∈ Counting.classes p G X ∧ Counting.Conjugate Q R
+'CommutingLifts.LieVertices.Counting.class_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.class_sum {G X : Type} [Group G] [MulAction G X] {p : ℕ} {ι : Type} [Fintype ι]
+  {Q : ι → Subgroup G} (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) (D : Finset (Subgroup G))
+  (hd : ∀ (R : Subgroup G), Flags.Partition.Supported R X p → ∃! U, U ∈ D ∧ Counting.Conjugate R U) (f : Subgroup G → ℕ)
+  (hf : ∀ (R U : Subgroup G), Flags.Partition.Supported R X p → Counting.Conjugate R U → f R = f U) :
+  ∑ i, f (Q i) = ∑ U ∈ D, Counting.multiplicity Q U * f U
+'CommutingLifts.LieVertices.Counting.class_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Copies.class_formula {G X : Type} [Group G] [MulAction G X] {p : ℕ} [Fintype G]
+  {ι : Type} [Fintype ι] {Q : ι → Subgroup G} {y : ℕ → ℕ} (h : Counting.Copies p X Q y)
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) {V : Subgroup G} (hv : Flags.Partition.Supported V X p) :
+  y (Flags.Flat.Shift.height p ↥V) =
+    ∑ R ∈ Counting.classes p G X,
+      Nat.card ↑(MulAction.fixedPoints (↥V) (G ⧸ R)) * Counting.multiplicity Q R *
+        Flags.Flat.size p (Flags.Flat.Shift.height p ↥R - Flags.Flat.Shift.height p ↥V)
+'CommutingLifts.LieVertices.Counting.Copies.class_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.fixed_of_small {G X : Type} [Group G] [MulAction G X] {p : ℕ} [Fintype G]
+  [Fact (Nat.Prime p)] {V R : Subgroup G} (hR : Flags.Partition.Supported R X p)
+  (hlt : Flags.Flat.Shift.height p ↥R < Flags.Flat.Shift.height p ↥V) :
+  Nat.card ↑(MulAction.fixedPoints (↥V) (G ⧸ R)) = 0
+'CommutingLifts.LieVertices.Counting.fixed_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Counting.Copies.class_tri {G X : Type} [Group G] [MulAction G X] {p : ℕ} [Fintype G]
+  {ι : Type} [Fintype ι] {Q : ι → Subgroup G} {y : ℕ → ℕ} [Fact (Nat.Prime p)] (h : Counting.Copies p X Q y)
+  (hs : ∀ (i : ι), Flags.Partition.Supported (Q i) X p) {V : Subgroup G} (hv : Flags.Partition.Supported V X p) :
+  y (Flags.Flat.Shift.height p ↥V) =
+    ∑ R ∈ Counting.classes p G X with Flags.Flat.Shift.height p ↥V ≤ Flags.Flat.Shift.height p ↥R,
+      Nat.card ↑(MulAction.fixedPoints (↥V) (G ⧸ R)) * Counting.multiplicity Q R *
+        Flags.Flat.size p (Flags.Flat.Shift.height p ↥R - Flags.Flat.Shift.height p ↥V)
+'CommutingLifts.LieVertices.Counting.Copies.class_tri' depends on axioms: [propext, Classical.choice, Quot.sound]

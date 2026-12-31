@@ -1,0 +1,49 @@
+CommutingLifts.LieVertices.Move.intertwine {K X Y : Type} [Field K] [Fintype X] [Fintype Y] {d : Matrix X X K}
+  {e : Matrix Y Y K} (s : X ≃ Y) (hs : ∀ (i j : X), e (s i) (s j) = d i j) (v : X → K) :
+  (FlagAction.lin e) ((Move.forward K s) v) = (Move.forward K s) ((FlagAction.lin d) v)
+'CommutingLifts.LieVertices.Move.intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Move.hom {K X Y : Type} [Field K] [Fintype X] [Fintype Y] {d : Matrix X X K}
+  {e : Matrix Y Y K} (s : X ≃ Y) (hs : ∀ (i j : X), e (s i) (s j) = d i j) :
+  Differential.Homology (FlagAction.lin d) ≃ₗ[K] Differential.Homology (FlagAction.lin e)
+'CommutingLifts.LieVertices.Move.hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Move.transport {K X Y : Type} [Field K] [Fintype X] [Fintype Y] {d : Matrix X X K}
+  {e : Matrix Y Y K} (s : X ≃ Y) (hs : ∀ (i j : X), e (s i) (s j) = d i j) (v : ↥(LinearMap.ker (FlagAction.lin d)))
+  (w : ↥(LinearMap.ker (FlagAction.lin e))) (h : ∀ (i : X), ↑w (s i) = ↑v i) :
+  (Move.hom s hs) ((Differential.boundaries (FlagAction.lin d)).mkQ v) =
+    (Differential.boundaries (FlagAction.lin e)).mkQ w
+'CommutingLifts.LieVertices.Move.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Move.square {K X Y : Type} [Field K] [Fintype X] [Fintype Y] {d : Matrix X X K}
+  {e : Matrix Y Y K} (s : X ≃ Y) (hs : ∀ (i j : X), e (s i) (s j) = d i j) {T U : Type} [Fintype T] [Fintype U]
+  {a : Matrix T T K} {b : Matrix U U K} (p : X ≃ T) (q : Y ≃ U) (t : T ≃ U) (hp : ∀ (i j : X), a (p i) (p j) = d i j)
+  (hq : ∀ (i j : Y), b (q i) (q j) = e i j) (ht : ∀ (i j : T), b (t i) (t j) = a i j) (h : ∀ (i : X), q (s i) = t (p i))
+  (v : Differential.Homology (FlagAction.lin d)) :
+  (Move.hom q hq) ((Move.hom s hs) v) = (Move.hom t ht) ((Move.hom p hp) v)
+'CommutingLifts.LieVertices.Move.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Move.rho_eq {K X : Type} [Field K] [Fintype X] {d : Matrix X X K} [DecidableEq X] {G : Type}
+  [Group G] (σ : G →* Equiv.Perm X) (hσ : ∀ (g : G) (i j : X), d ((σ g) i) ((σ g) j) = d i j) (sq : d * d = 0) (g : G)
+  (v : Differential.Homology (FlagAction.lin d)) : ((FlagAction.rho σ hσ sq) g) v = (Move.hom (σ g) ⋯) v
+'CommutingLifts.LieVertices.Move.rho_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Send.stitch_transport {K D E : Type} [Field K] [PartialOrder D] [PartialOrder E]
+  {l m r : D} {u w v : E} (f : D ↪o E) (fl : f l = u) (fm : f m = w) (fr : f r = v) (a : Flags.Chain l m → K)
+  (b : Flags.Chain m r → K) (a' : Flags.Chain u w → K) (b' : Flags.Chain w v → K)
+  (ha : ∀ (x : Flags.Chain l m), a' (Flags.Send.send f fl fm x) = a x)
+  (hb : ∀ (y : Flags.Chain m r), b' (Flags.Send.send f fm fr y) = b y) (z : Flags.Chain l r) :
+  Flags.Cut.stitch a' b' (Flags.Send.send f fl fr z) = Flags.Cut.stitch a b z
+'CommutingLifts.LieVertices.Flags.Send.stitch_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Send.pass_class {K D E : Type} [Field K] [PartialOrder D] [PartialOrder E] {l r : D}
+  {u v : E} (f : D ↪o E) (fl : f l = u) (fr : f r = v) (sur : ∀ (i : E), u ≤ i → i ≤ v → ∃ a, f a = i) [Fintype D]
+  [Fintype E] (x : ↥(Flags.Cut.Z K l r)) :
+  (Flags.Send.pass K f fl fr sur) ((Flags.Cut.q K) x) = (Flags.Cut.q K) ((Flags.Send.route K f fl fr sur) x)
+'CommutingLifts.LieVertices.Flags.Send.pass_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Send.route_at {K D E : Type} [Field K] [PartialOrder D] [PartialOrder E] {l r : D}
+  {u v : E} (f : D ↪o E) (fl : f l = u) (fr : f r = v) (sur : ∀ (i : E), u ≤ i → i ≤ v → ∃ a, f a = i) [Fintype D]
+  [Fintype E] (x : ↥(Flags.Cut.Z K l r)) (z : Flags.Chain l r) :
+  ↑((Flags.Send.route K f fl fr sur) x) (Flags.Send.send f fl fr z) = ↑x z
+'CommutingLifts.LieVertices.Flags.Send.route_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Send.pair_transport {K D E : Type} [Field K] [PartialOrder D] [PartialOrder E]
+  {l m r : D} {u w v : E} (f : D ↪o E) (fl : f l = u) (fm : f m = w) (fr : f r = v)
+  (sur : ∀ (i : E), u ≤ i → i ≤ v → ∃ a, f a = i) [Fintype D] [Fintype E] (sa : ∀ (i : E), u ≤ i → i ≤ w → ∃ a, f a = i)
+  (sb : ∀ (i : E), w ≤ i → i ≤ v → ∃ a, f a = i) (a : Flags.Cut.H K l m) (b : Flags.Cut.H K m r) :
+  (Flags.Send.pass K f fl fr sur) ((Flags.Cut.pair a) b) =
+    (Flags.Cut.pair ((Flags.Send.pass K f fl fm sa) a)) ((Flags.Send.pass K f fm fr sb) b)
+'CommutingLifts.LieVertices.Flags.Send.pair_transport' depends on axioms: [propext, Classical.choice, Quot.sound]

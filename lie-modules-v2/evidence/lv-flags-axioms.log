@@ -1,0 +1,43 @@
+CommutingLifts.LieVertices.Flags.Adds.only {D : Type} {s t : Finset D} {i : D} (h : Flags.Adds s t) (hi : i ∉ s)
+  (ht : i ∈ t) : Exists.choose h = i
+'CommutingLifts.LieVertices.Flags.Adds.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.position_before {D : Type} [PartialOrder D] {s : Finset D} {i j : D} (hi : i ∉ s)
+  (h : i < j) : Flags.position (insert i s) j = Flags.position s j + 1
+'CommutingLifts.LieVertices.Flags.position_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.incidence_at {D : Type} [PartialOrder D] {s t : Finset D} {i : D} (K : Type) [Field K]
+  (hi : i ∉ s) (ht : insert i s = t) : Flags.incidence K t s = (-1) ^ Flags.position s i
+'CommutingLifts.LieVertices.Flags.incidence_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.homogeneous {D : Type} [PartialOrder D] {l r : D} (K : Type) [Field K] :
+  Cancellation.Step (fun x => -Flags.rank x) (Flags.coboundary K l r)
+'CommutingLifts.LieVertices.Flags.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.two_paths {D : Type} [PartialOrder D] {l r : D} {x y z : Flags.Chain l r} {i j : D}
+  {t : Flags.Chain l r} (hi' : insert i ↑x = ↑y) (hj' : insert j ↑y = ↑z) (ht : insert j ↑x = ↑t) (v : Flags.Chain l r)
+  (hx : Flags.Adds ↑x ↑v) (hz : Flags.Adds ↑v ↑z) : v = y ∨ v = t
+'CommutingLifts.LieVertices.Flags.two_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.cancel_paths {D : Type} [PartialOrder D] {l r : D} (K : Type) [Field K]
+  {x y z : Flags.Chain l r} {i j : D} {t : Flags.Chain l r} (hi : i ∉ ↑x) (hi' : insert i ↑x = ↑y) (hj : j ∉ ↑y)
+  (hj' : insert j ↑y = ↑z) (ht : insert j ↑x = ↑t) (ht' : insert i ↑t = ↑z) :
+  Flags.incidence K ↑z ↑y * Flags.incidence K ↑y ↑x + Flags.incidence K ↑z ↑t * Flags.incidence K ↑t ↑x = 0
+'CommutingLifts.LieVertices.Flags.cancel_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.square {D : Type} [PartialOrder D] (K : Type) [Field K] [Fintype D] (l r : D) :
+  Flags.coboundary K l r * Flags.coboundary K l r = 0
+'CommutingLifts.LieVertices.Flags.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Rule.tri {D : Type} [PartialOrder D] {l r : D} (a : Flags.Rule l r)
+  (x y : { x // a.Upper x }) (he : Flags.Adds ↑↑y ↑(a.mate x)) : x = y ∨ a.key ↑y < a.key ↑x
+'CommutingLifts.LieVertices.Flags.Rule.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Rule.matching {D : Type} [PartialOrder D] {l r : D} (a : Flags.Rule l r) {n : ℤ}
+  (K : Type) [Field K] (h : a.Single n) : Morse.Matching (fun x => -Flags.rank x) (Flags.coboundary K l r) (-n)
+'CommutingLifts.LieVertices.Flags.Rule.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Rule.concentration {D : Type} [PartialOrder D] {l r : D} (a : Flags.Rule l r) {n : ℤ}
+  (h : a.Single n) (K : Type) [Field K] [Fintype D] :
+  Cancellation.Concentrated (fun x => -Flags.rank x) (Flags.coboundary K l r) (-n)
+'CommutingLifts.LieVertices.Flags.Rule.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Rule.coordinates {D : Type} [PartialOrder D] {l r : D} (a : Flags.Rule l r) {n : ℤ}
+  (K : Type) [Field K] [Fintype D] (h : a.Single n) :
+  Differential.Homology (FlagAction.lin (Flags.coboundary K l r)) ≃ₗ[K] a.cells → K
+'CommutingLifts.LieVertices.Flags.Rule.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Rule.at_cell {D : Type} [PartialOrder D] {l r : D} (a : Flags.Rule l r) {n : ℤ}
+  (h : a.Single n) (K : Type) [Field K] [Fintype D] (x : ↥(LinearMap.ker (FlagAction.lin (Flags.coboundary K l r))))
+  (hf : ∀ (i : { x // a.Upper x }), ↑x (a.mate i) = 0) (i : a.cells) :
+  (a.coordinates K h) ((Differential.boundaries (FlagAction.lin (Flags.coboundary K l r))).mkQ x) i = ↑x ↑i
+'CommutingLifts.LieVertices.Flags.Rule.at_cell' depends on axioms: [propext, Classical.choice, Quot.sound]

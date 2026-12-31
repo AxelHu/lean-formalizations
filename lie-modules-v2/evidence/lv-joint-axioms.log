@@ -1,0 +1,205 @@
+CommutingLifts.LieVertices.Joint.Data (G K X : Type) [Group G] [Field K] [Fintype X] [DecidableEq X] : Type
+'CommutingLifts.LieVertices.Joint.Data' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Data.h {G X K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  (a : Joint.Data G K X) : Representation K G (Differential.Homology (FlagAction.lin a.d))
+'CommutingLifts.LieVertices.Joint.Data.h' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Data.space {G X K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  (a : Joint.Data G K X) : Type
+'CommutingLifts.LieVertices.Joint.Data.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Arrow {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] (A : Joint.Data G K X) (B : Joint.Data G K Y) : Type
+'CommutingLifts.LieVertices.Joint.Arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Arrow.commute {X Y K : Type} [Field K] [Fintype X] [Fintype Y] {b : Matrix Y Y K}
+  {a : Matrix X X K} {f : Matrix Y X K} (h : b * f = f * a) (x : X → K) :
+  b.mulVecLin (f.mulVecLin x) = f.mulVecLin (a.mulVecLin x)
+'CommutingLifts.LieVertices.Joint.Arrow.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Arrow.chain {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} (t : Joint.Arrow A B) :
+  ChainPass.Chain (FlagAction.lin A.d) (FlagAction.lin B.d) t.f.mulVecLin
+'CommutingLifts.LieVertices.Joint.Arrow.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Arrow.slide {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} (t : Joint.Arrow A B) :
+  Differential.Homology (FlagAction.lin A.d) →ₗ[K] Differential.Homology (FlagAction.lin B.d)
+'CommutingLifts.LieVertices.Joint.Arrow.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Arrow.equivariant {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} (t : Joint.Arrow A B) (g : G)
+  (x : Differential.Homology (FlagAction.lin A.d)) : (B.h g) (t.slide x) = t.slide ((A.h g) x)
+'CommutingLifts.LieVertices.Joint.Arrow.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Arrow.hom {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} (t : Joint.Arrow A B) :
+  A.space →ₗ[MonoidAlgebra K G] B.space
+'CommutingLifts.LieVertices.Joint.Arrow.hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Arrow.hom_at {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} (t : Joint.Arrow A B)
+  (x : Differential.Homology (FlagAction.lin A.d)) :
+  t.hom (A.h.asModuleEquiv.symm x) = B.h.asModuleEquiv.symm (t.slide x)
+'CommutingLifts.LieVertices.Joint.Arrow.hom_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Section {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] (A : Joint.Data G K X) (B : Joint.Data G K Y) : Type
+'CommutingLifts.LieVertices.Joint.Section' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Section.retract {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} (s : Joint.Section A B) :
+  Actual.Retract (MonoidAlgebra K G) B.space A.space
+'CommutingLifts.LieVertices.Joint.Section.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.part_mul {G X Y Z K : Type} [Group G] [Field K] [Fintype Y] {P : Subgroup G}
+  [MulAction (↥P) X] [MulAction (↥P) Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) [MulAction (↥P) Z]
+  {x : Matrix Z Y K} {y : Matrix Y X K} (hx : LocalBasis.Term.Carries (↥P) x) (hy : LocalBasis.Term.Carries (↥P) y) :
+  LocalBasis.Term.part (↥P) (x * y) = LocalBasis.Term.part (↥P) x * LocalBasis.Term.part (↥P) y
+'CommutingLifts.LieVertices.Joint.part_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Data.below {G X K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  {A : Joint.Data G K X} {P : Subgroup G} [MulAction (↥P) X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : IsPGroup p ↥P) (a : LocalBasis.Based P A.ρ) : Joint.Data (Actual.Weyl P) K ↑(MulAction.fixedPoints (↥P) X)
+'CommutingLifts.LieVertices.Joint.Data.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Arrow.fixed_arrow {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} {P : Subgroup G} [MulAction (↥P) X]
+  [MulAction (↥P) Y] (a : LocalBasis.Based P A.ρ) (b : LocalBasis.Based P B.ρ) (t : Joint.Arrow A B) (g : ↥P) (i : Y)
+  (j : X) : t.f (g • i) (g • j) = t.f i j
+'CommutingLifts.LieVertices.Joint.Arrow.fixed_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Arrow.carries {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} {P : Subgroup G} [MulAction (↥P) X]
+  [MulAction (↥P) Y] (a : LocalBasis.Based P A.ρ) (b : LocalBasis.Based P B.ρ) (t : Joint.Arrow A B) :
+  LocalBasis.Term.Carries (↥P) t.f
+'CommutingLifts.LieVertices.Joint.Arrow.carries' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Arrow.below {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} {P : Subgroup G} [MulAction (↥P) X]
+  [MulAction (↥P) Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) (a : LocalBasis.Based P A.ρ)
+  (b : LocalBasis.Based P B.ρ) (t : Joint.Arrow A B) : Joint.Arrow (Joint.Data.below hp a) (Joint.Data.below hp b)
+'CommutingLifts.LieVertices.Joint.Arrow.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Section.below {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} {P : Subgroup G} [MulAction (↥P) X]
+  [MulAction (↥P) Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) (a : LocalBasis.Based P A.ρ)
+  (b : LocalBasis.Based P B.ρ) (s : Joint.Section A B) : Joint.Section (Joint.Data.below hp a) (Joint.Data.below hp b)
+'CommutingLifts.LieVertices.Joint.Section.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Data.readAt {G X K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  (A : Joint.Data G K X) : ↥(Differential.cycles A.d) →+* Module.End K A.space
+'CommutingLifts.LieVertices.Joint.Data.readAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Section.extend {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} (s : Joint.Section A B)
+  (x : ↥(Differential.cycles A.d)) : ↥(Differential.cycles B.d)
+'CommutingLifts.LieVertices.Joint.Section.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Section.read_extend {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} (s : Joint.Section A B)
+  (x : ↥(Differential.cycles A.d)) (v : B.space) : (B.readAt (s.extend x)) v = s.i.hom ((A.readAt x) (s.r.hom v))
+'CommutingLifts.LieVertices.Joint.Section.read_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Section.stable_first {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} (s : Joint.Section A B)
+  (x : ↥(Differential.cycles A.d)) {P : Subgroup G} [MulAction (↥P) X] [MulAction (↥P) Y] (a : LocalBasis.Based P A.ρ)
+  (b : LocalBasis.Based P B.ρ) (hx : ∀ (g : ↥P) (i j : X), ↑x (g • i) (g • j) = ↑x i j) (g : ↥P) (i : Y) (j : X) :
+  (s.i.f * ↑x) (g • i) (g • j) = (s.i.f * ↑x) i j
+'CommutingLifts.LieVertices.Joint.Section.stable_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Section.stable_extend {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} (s : Joint.Section A B)
+  (x : ↥(Differential.cycles A.d)) {P : Subgroup G} [MulAction (↥P) X] [MulAction (↥P) Y] (a : LocalBasis.Based P A.ρ)
+  (b : LocalBasis.Based P B.ρ) (hx : ∀ (g : ↥P) (i j : X), ↑x (g • i) (g • j) = ↑x i j) (g : ↥P) (i j : Y) :
+  ↑(s.extend x) (g • i) (g • j) = ↑(s.extend x) i j
+'CommutingLifts.LieVertices.Joint.Section.stable_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Section.cut_extend {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} (s : Joint.Section A B)
+  (x : ↥(Differential.cycles A.d)) {P : Subgroup G} [MulAction (↥P) X] [MulAction (↥P) Y] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] (hp : IsPGroup p ↥P) (a : LocalBasis.Based P A.ρ) (b : LocalBasis.Based P B.ρ)
+  (hx : ∀ (g : ↥P) (i j : X), ↑x (g • i) (g • j) = ↑x i j) (z : ↥(Differential.cycles (LocalBasis.cut P A.d)))
+  (hz : ↑z = LocalBasis.cut P ↑x) : ↑((Joint.Section.below hp a b s).extend z) = LocalBasis.cut P ↑(s.extend x)
+'CommutingLifts.LieVertices.Joint.Section.cut_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.At {G X K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] (P : Subgroup G)
+  [MulAction (↥P) X] (A : Joint.Data G K X) (m : Subgroup ↥P → ℤ) : Prop
+'CommutingLifts.LieVertices.Joint.At' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Coherent {G X K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  {A : Joint.Data G K X} {P : Subgroup G} [MulAction (↥P) X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [Fintype G]
+  (hp : IsPGroup p ↥P) (a : LocalBasis.Based P A.ρ) (c : Actual.Model K P A.space (Joint.Data.below hp a).space) : Prop
+'CommutingLifts.LieVertices.Joint.Coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.get {G X K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  {A : Joint.Data G K X} {P : Subgroup G} [MulAction (↥P) X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : IsPGroup p ↥P) (a : LocalBasis.Based P A.ρ) [Fintype G] {m : Subgroup ↥P → ℤ} (h : Joint.At P A m) :
+  ∃ c, Joint.Coherent hp a c
+'CommutingLifts.LieVertices.Joint.get' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.extend_projector {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} {U : Type} [AddCommGroup U]
+  [Module (MonoidAlgebra K G) U] (s : Joint.Section A B) (t : Actual.Retract (MonoidAlgebra K G) A.space U)
+  (x : ↥(Differential.cycles A.d)) (h : ↑t.projector = A.readAt x) :
+  ↑(s.retract.comp t).projector = B.readAt (s.extend x)
+'CommutingLifts.LieVertices.Joint.extend_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.move_projector {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} {P : Subgroup G} [MulAction (↥P) X]
+  [MulAction (↥P) Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) (a : LocalBasis.Based P A.ρ)
+  (b : LocalBasis.Based P B.ρ) [Fintype G] {m : Subgroup ↥P → ℤ}
+  {c : Actual.Model K P A.space (Joint.Data.below hp a).space}
+  {u : Actual.Model K P B.space (Joint.Data.below hp b).space} {U : Type} [AddCommGroup U]
+  [Module (MonoidAlgebra K G) U] (hh : Joint.At P A m) (hc : Joint.Coherent hp a c) (hu : Joint.Coherent hp b u)
+  (s : Joint.Section A B) (t : Actual.Retract (MonoidAlgebra K G) A.space U) :
+  u.onEnd ((localize P) (s.retract.comp t).projector) =
+    (Joint.Section.below hp a b s).retract.push (c.onEnd ((localize P) t.projector))
+'CommutingLifts.LieVertices.Joint.move_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.move_label {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} {P : Subgroup G} [MulAction (↥P) X] [MulAction (↥P) Y]
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) (a : LocalBasis.Based P A.ρ)
+  (b : LocalBasis.Based P B.ρ) [Fintype G] {m : Subgroup ↥P → ℤ}
+  {c : Actual.Model K P A.space (Joint.Data.below hp a).space}
+  {u : Actual.Model K P B.space (Joint.Data.below hp b).space} {U : Type} [AddCommGroup U]
+  [Module (MonoidAlgebra K G) U] (hh : Joint.At P A m) (hc : Joint.Coherent hp a c) (hu : Joint.Coherent hp b u)
+  (s : Joint.Section A B) (t : Actual.Retract (MonoidAlgebra K G) A.space U) :
+  Nonempty (↥(u.label (s.retract.comp t)) ≃ₗ[MonoidAlgebra K (Actual.Weyl P)] ↥(c.label t))
+'CommutingLifts.LieVertices.Joint.move_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.common {G X Y Z K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] [Fintype Z] [DecidableEq Z] {A : Joint.Data G K X} {B : Joint.Data G K Y} {C : Joint.Data G K Z}
+  {P : Subgroup G} [MulAction (↥P) X] [MulAction (↥P) Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P)
+  (a : LocalBasis.Based P A.ρ) (b : LocalBasis.Based P B.ρ) [Fintype G] {m : Subgroup ↥P → ℤ}
+  {c : Actual.Model K P A.space (Joint.Data.below hp a).space}
+  {u : Actual.Model K P B.space (Joint.Data.below hp b).space} {U : Type} [AddCommGroup U]
+  [Module (MonoidAlgebra K G) U] [MulAction (↥P) Z] (d : LocalBasis.Based P C.ρ) {V : Type} [AddCommGroup V]
+  [Module (MonoidAlgebra K G) V] [Module K U] [IsScalarTower K (MonoidAlgebra K G) U] [Module K V]
+  [IsScalarTower K (MonoidAlgebra K G) V] (hA : Joint.At P A m) (hB : Joint.At P B m) (hC : Joint.At P C m)
+  (hc : Joint.Coherent hp a c) (hu : Joint.Coherent hp b u) (s : Joint.Section A C) (t : Joint.Section B C)
+  (r : Actual.Retract (MonoidAlgebra K G) A.space U) (l : Actual.Retract (MonoidAlgebra K G) B.space V)
+  (hr : Actual.Indecomposable (MonoidAlgebra K G) U) (hl : Actual.Indecomposable (MonoidAlgebra K G) V)
+  (vr : Actual.Vertex K P U) (vl : Actual.Vertex K P V) :
+  Nonempty (↥(c.label r) ≃ₗ[MonoidAlgebra K (Actual.Weyl P)] ↥(u.label l)) ↔ Nonempty (U ≃ₗ[MonoidAlgebra K G] V)
+'CommutingLifts.LieVertices.Joint.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Data.sum {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] (A : Joint.Data G K X) (B : Joint.Data G K Y) : Joint.Data G K (X ⊕ Y)
+'CommutingLifts.LieVertices.Joint.Data.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Data.first {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] (A : Joint.Data G K X) (B : Joint.Data G K Y) : Joint.Section A (A.sum B)
+'CommutingLifts.LieVertices.Joint.Data.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Data.second {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] (A : Joint.Data G K X) (B : Joint.Data G K Y) : Joint.Section B (A.sum B)
+'CommutingLifts.LieVertices.Joint.Data.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.based_sum {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} {P : Subgroup G} [MulAction (↥P) X] [MulAction (↥P) Y]
+  (a : LocalBasis.Based P A.ρ) (b : LocalBasis.Based P B.ρ) : LocalBasis.Based P (A.sum B).ρ
+'CommutingLifts.LieVertices.Joint.based_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.at_sum {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} {P : Subgroup G} [MulAction (↥P) X] [MulAction (↥P) Y]
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) (a : LocalBasis.Based P A.ρ)
+  (b : LocalBasis.Based P B.ρ) {m : Subgroup ↥P → ℤ} (hA : Joint.At P A m) (hB : Joint.At P B m) :
+  Joint.At P (A.sum B) m
+'CommutingLifts.LieVertices.Joint.at_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Data.atH {G X K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  {P : Subgroup G} [MulAction (↥P) X] (A : Joint.Data G K X) (Q : Subgroup ↥P) : Type
+'CommutingLifts.LieVertices.Joint.Data.atH' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.Agree {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] (P : Subgroup G) [MulAction (↥P) X] [MulAction (↥P) Y] (A : Joint.Data G K X) (B : Joint.Data G K Y)
+  (m n : Subgroup ↥P → ℤ) : Prop
+'CommutingLifts.LieVertices.Joint.Agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.anywhere {X K : Type} [Field K] [Fintype X] [DecidableEq X] {w : X → ℤ}
+  (d : Matrix X X K) (hz : ¬Nontrivial (Differential.Homology (FlagAction.lin d))) (i : ℤ) :
+  Cancellation.Concentrated w d i
+'CommutingLifts.LieVertices.Joint.anywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.synchronize {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X]
+  [Fintype Y] [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} {P : Subgroup G} [MulAction (↥P) X]
+  [MulAction (↥P) Y] {m n : Subgroup ↥P → ℤ} (hA : Joint.At P A m) (hB : Joint.At P B n)
+  (both : Joint.Agree P A B m n) : ∃ l, Joint.At P A l ∧ Joint.At P B l
+'CommutingLifts.LieVertices.Joint.synchronize' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Joint.mixed {G X Y K : Type} [Group G] [Field K] [Fintype X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] {A : Joint.Data G K X} {B : Joint.Data G K Y} {P : Subgroup G} [MulAction (↥P) X] [MulAction (↥P) Y]
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p ↥P) (a : LocalBasis.Based P A.ρ)
+  (b : LocalBasis.Based P B.ρ) [Fintype G] {m : Subgroup ↥P → ℤ}
+  {c : Actual.Model K P A.space (Joint.Data.below hp a).space}
+  {u : Actual.Model K P B.space (Joint.Data.below hp b).space} {U : Type} [AddCommGroup U]
+  [Module (MonoidAlgebra K G) U] {V : Type} [AddCommGroup V] [Module (MonoidAlgebra K G) V] [Module K U]
+  [IsScalarTower K (MonoidAlgebra K G) U] [Module K V] [IsScalarTower K (MonoidAlgebra K G) V] {n : Subgroup ↥P → ℤ}
+  (hA : Joint.At P A m) (hB : Joint.At P B n) (both : Joint.Agree P A B m n) (hc : Joint.Coherent hp a c)
+  (hu : Joint.Coherent hp b u) (r : Actual.Retract (MonoidAlgebra K G) A.space U)
+  (l : Actual.Retract (MonoidAlgebra K G) B.space V) (hr : Actual.Indecomposable (MonoidAlgebra K G) U)
+  (hl : Actual.Indecomposable (MonoidAlgebra K G) V) (vr : Actual.Vertex K P U) (vl : Actual.Vertex K P V) :
+  Nonempty (↥(c.label r) ≃ₗ[MonoidAlgebra K (Actual.Weyl P)] ↥(u.label l)) ↔ Nonempty (U ≃ₗ[MonoidAlgebra K G] V)
+'CommutingLifts.LieVertices.Joint.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,89 @@
+CommutingLifts.LieVertices.Bundle.back_mem {G : Type} [Group G] {P V : Subgroup G}
+  (i : ↑(MulAction.fixedPoints (↥V) (G ⧸ P))) (h : ↥P) : (Bundle.back i) h ∈ V ↔ h ∈ Bundle.seen i
+'CommutingLifts.LieVertices.Bundle.back_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.intoWeyl_injective {G : Type} [Group G] {P V : Subgroup G}
+  (i : ↑(MulAction.fixedPoints (↥V) (G ⧸ P))) : Function.Injective ⇑(Bundle.intoWeyl i)
+'CommutingLifts.LieVertices.Bundle.intoWeyl_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.back_label {G X : Type} [Group G] {P V : Subgroup G}
+  (i : ↑(MulAction.fixedPoints (↥V) (G ⧸ P))) [MulAction (↥P) X] (g : Actual.Weyl (Bundle.seen i))
+  (x : ↑(MulAction.fixedPoints (↥(Bundle.seen i)) X)) :
+  ((FlagAction.weylHom V (Bundle.Cell P X)) ((Bundle.intoWeyl i) g)) (Bundle.embed i x) =
+    Bundle.embed i (((FlagAction.weylHom (Bundle.seen i) X) g) x)
+'CommutingLifts.LieVertices.Bundle.back_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.restrict_norm {K A B U W : Type} [Group A] [Group B] [Fintype A] [Fintype B] [Field K]
+  [AddCommGroup U] [Module K U] [AddCommGroup W] [Module K W] (u : Representation K A U) (w : Representation K B W)
+  (j : B →* A) (hj : Function.Injective ⇑j) (f : U →ₗ[K] W) (hf : ∀ (h : B) (v : U), f ((u (j h)) v) = (w h) (f v))
+  (hz : ∑ g, w g = 0) (v : U) : f ((∑ g, u g) v) = 0
+'CommutingLifts.LieVertices.Bundle.restrict_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.Blocks.natural {I Z K : Type} {Y : I → Type} [Field K] [Fintype I] [Fintype Z]
+  [(i : I) → Fintype (Y i)] {D : Matrix Z Z K} {d : (i : I) → Matrix (Y i) (Y i) K} [DecidableEq Z]
+  [(i : I) → DecidableEq (Y i)] (a : Bundle.Blocks D d) (r : Differential.Retraction (FlagAction.lin D))
+  (s : (i : I) → Differential.Retraction (FlagAction.lin (d i))) {A B : Type} [Group A] [Group B] (i : I)
+  (π : A →* Equiv.Perm Z) (σ : B →* Equiv.Perm (Y i)) (h : ∀ (g : A) (x y : Z), D ((π g) x) ((π g) y) = D x y)
+  (t : ∀ (g : B) (x y : Y i), d i ((σ g) x) ((σ g) y) = d i x y) (sq : D * D = 0) (sq' : d i * d i = 0) (g : A) (b : B)
+  (conj : ∀ (x : Y i), (π g) (a.e ⟨i, x⟩) = a.e ⟨i, (σ b) x⟩) (v : Differential.Homology (FlagAction.lin D)) :
+  (a.project r s) (((FlagAction.rho π h sq) g) v) i = ((FlagAction.rho σ t sq') b) ((a.project r s) v i)
+'CommutingLifts.LieVertices.Bundle.Blocks.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.local_decompose {G X K : Type} [Group G] {P V : Subgroup G} [Field K] [Fintype G]
+  [Fintype X] [MulAction (↥P) X] (a : Box.System (↥P) K X) [DecidableEq X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (gv : IsPGroup p ↥V) :
+  ∃ e,
+    ∀ (i : ↑(MulAction.fixedPoints (↥V) (G ⧸ P))) (g : Actual.Weyl (Bundle.seen i))
+      (y : Differential.Homology (FlagAction.lin (FlagAction.restriction V (Bundle.induced a).d))),
+      e (((FlagAction.inner gv ⋯ ⋯) ((Bundle.intoWeyl i) g)) y) i = ((FlagAction.inner ⋯ ⋯ ⋯) g) (e y i)
+'CommutingLifts.LieVertices.Bundle.local_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.local_dimension {G X K : Type} [Group G] {P V : Subgroup G} [Field K] [Fintype G]
+  [Fintype X] [MulAction (↥P) X] (a : Box.System (↥P) K X) [DecidableEq X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (gv : IsPGroup p ↥V) (m : ℕ)
+  (h : ∀ (i : ↑(MulAction.fixedPoints (↥V) (G ⧸ P))), Module.finrank K (Bundle.fibre a i) = m) :
+  Module.finrank K (Bundle.localH a V) = Nat.card ↑(MulAction.fixedPoints (↥V) (G ⧸ P)) * m
+'CommutingLifts.LieVertices.Bundle.local_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.local_vanish {G X K : Type} [Group G] {P V : Subgroup G} [Field K] [Fintype G]
+  [Fintype X] [MulAction (↥P) X] (a : Box.System (↥P) K X) [DecidableEq X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (gv : IsPGroup p ↥V) [Fintype (Actual.Weyl V)]
+  (h :
+    ∀ (i : ↑(MulAction.fixedPoints (↥V) (G ⧸ P))) [inst : Fintype (Actual.Weyl (Bundle.seen i))],
+      ∑ g, (FlagAction.inner ⋯ ⋯ ⋯) g = 0) :
+  ∑ g, (FlagAction.inner gv ⋯ ⋯) g = 0
+'CommutingLifts.LieVertices.Bundle.local_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Cap.single_at {G K M Y : Type} [Group G] [Fintype G] [Field K] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup Y] [Module K Y] {P : Subgroup G}
+  [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y]
+  [FiniteDimensional K M] [FiniteDimensional K Y] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (grp : IsPGroup p G)
+  (c : Actual.Model K P M Y) (h : Module.finrank K Y = Nat.card (Actual.Weyl P))
+  (only : ∀ (e : ↥(invariantRing G (Module.End K M))), Primitive e → AtVertex P e) :
+  Actual.Indecomposable (MonoidAlgebra K G) M ∧ Actual.Vertex K P M
+'CommutingLifts.LieVertices.Cap.single_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.vertices {G X K : Type} [Group G] {P : Subgroup G} [Field K] [Fintype G] [Fintype X]
+  [MulAction (↥P) X] (a : Box.System (↥P) K X) [DecidableEq X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (grp : IsPGroup p G) (localAt : ∀ (V : Subgroup G), ∃ n, (Bundle.induced a).At V n)
+  (hz : ∀ (V : Subgroup ↥P) [inst : Fintype (Actual.Weyl V)], V ≠ ⊤ → ∑ g, (FlagAction.inner ⋯ ⋯ ⋯) g = 0)
+  [StablePowers (Module.End K (Bundle.induced a).space)]
+  (e : ↥(invariantRing G (Module.End K (Bundle.induced a).space))) (he : Primitive e) : AtVertex P e
+'CommutingLifts.LieVertices.Bundle.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Bundle.single {G X K : Type} [Group G] {P : Subgroup G} [Field K] [Fintype G] [Fintype X]
+  [MulAction (↥P) X] (a : Box.System (↥P) K X) [DecidableEq X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (grp : IsPGroup p G) (localAt : ∀ (V : Subgroup G), ∃ n, (Bundle.induced a).At V n)
+  (hz : ∀ (V : Subgroup ↥P) [inst : Fintype (Actual.Weyl V)], V ≠ ⊤ → ∑ g, (FlagAction.inner ⋯ ⋯ ⋯) g = 0)
+  (rank : Module.finrank K (Bundle.localH a P) = Nat.card (Actual.Weyl P)) :
+  Actual.Indecomposable (MonoidAlgebra K G) (Bundle.induced a).space ∧ Actual.Vertex K P (Bundle.induced a).space
+'CommutingLifts.LieVertices.Bundle.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.all_degrees {G U : Type} [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup U] [Finite U] (s : Flags.Flat.Shift (↥P) U) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) U] (K : Type)
+  [Field K] [CharP K p] (reg : Function.Bijective s.move) (grp : IsPGroup p G) (V : Subgroup G) :
+  (s.upToGroup K).At V (↑(Flags.Flat.Shift.height p ↥P) - ↑(Flags.Flat.Shift.height p ↥V) + 1)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.induced_dimension {G U : Type} [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup U] [Finite U] (s : Flags.Flat.Shift (↥P) U) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) U] (K : Type)
+  [Field K] [CharP K p] (reg : Function.Bijective s.move) (grp : IsPGroup p G) (V : Subgroup G) :
+  Module.finrank K (Bundle.localH (s.basis K) V) =
+    Nat.card ↑(MulAction.fixedPoints (↥V) (G ⧸ P)) *
+      Flags.Flat.size p (Flags.Flat.Shift.height p ↥P - Flags.Flat.Shift.height p ↥V)
+'CommutingLifts.LieVertices.Flags.Flat.Shift.induced_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Flat.Shift.induced_single {G U : Type} [Group G] [Fintype G] {P : Subgroup G}
+  [AddCommGroup U] [Finite U] (s : Flags.Flat.Shift (↥P) U) {p : ℕ} [Fact (Nat.Prime p)] [Module (ZMod p) U] (K : Type)
+  [Field K] [CharP K p] (reg : Function.Bijective s.move) (grp : IsPGroup p G) :
+  Actual.Indecomposable (MonoidAlgebra K G) (s.upToGroup K).space ∧ Actual.Vertex K P (s.upToGroup K).space
+'CommutingLifts.LieVertices.Flags.Flat.Shift.induced_single' depends on axioms: [propext, Classical.choice, Quot.sound]

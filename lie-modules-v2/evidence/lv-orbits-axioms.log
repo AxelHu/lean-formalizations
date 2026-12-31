@@ -1,0 +1,31 @@
+CommutingLifts.LieVertices.Packet.choice {I K : Type} [Field K] [Fintype I] (T : Module.End K (I → K)) :
+  ∃ c, Function.Injective ⇑(Packet.switch T c)
+'CommutingLifts.LieVertices.Packet.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packet.kernel_fixed {G V K : Type} [Group G] [Field K] [Fintype G] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP K p] [AddCommGroup V] [Module K V] (hp : IsPGroup p G) (ρ : Representation K G V)
+  (T : Module.End K V) (hT : ∀ (g : G) (x : V), T ((ρ g) x) = (ρ g) (T x)) (x : V) (hx : x ≠ 0) (hz : T x = 0) :
+  ∃ y, y ≠ 0 ∧ T y = 0 ∧ ∀ (g : G), (ρ g) y = y
+'CommutingLifts.LieVertices.Packet.kernel_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packet.detects {G V K : Type} [Group G] [Field K] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP K p] [AddCommGroup V] [Module K V] (hp : IsPGroup p G) (ρ : Representation K G V) (T : Module.End K V)
+  (hT : ∀ (g : G) (x : V), T ((ρ g) x) = (ρ g) (T x)) (test : ∀ (x : V), T x = 0 → (∀ (g : G), (ρ g) x = x) → x = 0) :
+  Function.Injective ⇑T
+'CommutingLifts.LieVertices.Packet.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packet.orbit_choice {G X K : Type} [Group G] [Field K] [MulAction G X] [Fintype G]
+  [Fintype X] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (hp : IsPGroup p G) (T : Module.End K (X → K))
+  (h : ∀ (g : G) (x : X → K), T (((Packet.travel K G X) g) x) = ((Packet.travel K G X) g) (T x)) :
+  ∃ c, (∀ (g : G) (i : X), c (g • i) = c i) ∧ Function.Bijective ⇑(Packet.switch T c)
+'CommutingLifts.LieVertices.Packet.orbit_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packet.columns {G X V K : Type} [Group G] [Field K] [MulAction G X] [Fintype G] [Fintype X]
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [AddCommGroup V] [Module K V] (hp : IsPGroup p G) (q : (X → K) →ₗ[K] V)
+  (s : V →ₗ[K] X → K) (split : ∀ (v : V), q (s v) = v)
+  (h : ∀ (g : G) (x : X → K), s (q (((Packet.travel K G X) g) x)) = ((Packet.travel K G X) g) (s (q x))) :
+  ∃ c, (∀ (g : G) (i : X), c (g • i) = c i) ∧ ∃ b, ∀ (i : { i // c i = true }), b i = q (Pi.single (↑i) 1)
+'CommutingLifts.LieVertices.Packet.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Packet.permuted {G X V K : Type} [Group G] [Field K] [MulAction G X] [Fintype G] [Fintype X]
+  {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] [AddCommGroup V] [Module K V] (hp : IsPGroup p G) (q : (X → K) →ₗ[K] V)
+  (s : V →ₗ[K] X → K) (split : ∀ (v : V), q (s v) = v) (ρ : G → V → V)
+  (hq : ∀ (g : G) (x : X → K), q (((Packet.travel K G X) g) x) = ρ g (q x))
+  (hs : ∀ (g : G) (v : V), s (ρ g v) = ((Packet.travel K G X) g) (s v)) :
+  ∃ I x b, ∀ (g : G) (i : I), ∃ j, ρ g (b i) = b j
+'CommutingLifts.LieVertices.Packet.permuted' depends on axioms: [propext, Classical.choice, Quot.sound]

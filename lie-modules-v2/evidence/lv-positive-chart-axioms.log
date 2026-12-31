@@ -1,0 +1,146 @@
+CommutingLifts.LieVertices.Spread.atPoint {R G A B : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] (ρ : Higher.Rep R G A) (σ : Higher.Rep R G B) (D : Submonoid R) (p m : ℕ) : Prop
+'CommutingLifts.LieVertices.Spread.atPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.atAll {R G A B : Type} [CommRing R] [Group G] [Fintype G] [AddCommGroup A]
+  [Module R A] [AddCommGroup B] [Module R B] (ρ : Higher.Rep R G A) (σ : Higher.Rep R G B) (m : ℕ) : Prop
+'CommutingLifts.LieVertices.Spread.atAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.cohomology {R G A B : Type} [CommRing R] [Group G] [AddCommGroup A] [Module R A]
+  [AddCommGroup B] [Module R B] (ρ : Higher.Rep R G A) (σ : Higher.Rep R G B) (n : ℕ) : Type
+'CommutingLifts.LieVertices.Spread.cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.atPoint_of {p m : ℕ} [Fact (Nat.Prime p)] {T : Type} [Group T] [Fintype T]
+  {R A M X S V : Type} [CommRing R] [IsDedekindDomain R] [CharZero R] [AddCommGroup A] [Module R A] [AddCommGroup M]
+  [Module R M] [CommRing S] [Algebra R S] [AddCommGroup V] [Module R V] [Module S V] [IsScalarTower R S V] [Fintype X]
+  [MulAction T X] (ρ : Higher.Rep R T A) {τ : Higher.Rep R T M} (b : Higher.Monomial τ X)
+  (hc : ∀ (g : T) (x : X), b.c g x ^ m = 1) (σ : Higher.Rep S T V) (Q : Ideal R) [Q.IsPrime]
+  [IsLocalization.AtPrime S Q] (hq : ↑p ∈ Q) (f : A →ₗ[R] V) [IsLocalizedModule Q.primeCompl f]
+  (hm : ∀ (g : T) (x : A), f ((ρ g) x) = (σ g) (f x))
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* T),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i)) :
+  Spread.atPoint ρ τ Q.primeCompl p m
+'CommutingLifts.LieVertices.Spread.atPoint_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.positive {m : ℕ} {T : Type} [Group T] [Fintype T] {R A M X : Type} [CommRing R]
+  [AddCommGroup A] [Module R A] [AddCommGroup M] [Module R M] [Fintype X] [MulAction T X] (ρ : Higher.Rep R T A)
+  {τ : Higher.Rep R T M} [Module.Finite ℤ R] [Module.Finite R A] (h : Spread.atAll ρ τ m) (s : ℕ)
+  (b : Higher.Monomial τ X) :
+  Finite (Spread.cohomology ρ τ (s + 1)) ∧ Squarefree (AddMonoid.exponent (Spread.cohomology ρ τ (s + 1)))
+'CommutingLifts.LieVertices.Spread.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.chart_over {n p m : ℕ} [Fact (Nat.Prime p)] {T : Type} [Group T] [Fintype T]
+  {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {R M X : Type} [CommRing R]
+  [IsDedekindDomain R] [CharZero R] [AddCommGroup M] [Module R M] [Fintype X] [MulAction T X] {τ : Higher.Rep R T M}
+  (b : Higher.Monomial τ X) (hc : ∀ (g : T) (x : X), b.c g x ^ m = 1) (hn : 1 ≤ n) (S : Type) [CommRing S] [IsDomain S]
+  [CharZero S] [Algebra R S] [IsLocalRing S] (Q : Ideal R) [Q.IsPrime] [IsLocalization.AtPrime S Q] (hq : ↑p ∈ Q) :
+  Spread.atPoint (Deflation.quotientLie R φ hφ) τ Q.primeCompl p m
+'CommutingLifts.LieVertices.Spread.chart_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.charts {n m : ℕ} {T : Type} [Group T] [Fintype T] {H : Subgroup (Dynkin.Sn n)}
+  (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {R M X : Type} [CommRing R] [IsDedekindDomain R] [CharZero R]
+  [AddCommGroup M] [Module R M] [Fintype X] [MulAction T X] {τ : Higher.Rep R T M} (b : Higher.Monomial τ X)
+  (hc : ∀ (g : T) (x : X), b.c g x ^ m = 1) (hn : 1 ≤ n) : Spread.atAll (Deflation.quotientLie R φ hφ) τ m
+'CommutingLifts.LieVertices.Spread.charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.tensor_positive {n m : ℕ} {T : Type} [Group T] [Fintype T]
+  {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {R M X : Type} [CommRing R]
+  [IsDedekindDomain R] [CharZero R] [AddCommGroup M] [Module R M] [Fintype X] [MulAction T X] {τ : Higher.Rep R T M}
+  (b : Higher.Monomial τ X) (hc : ∀ (g : T) (x : X), b.c g x ^ m = 1) (hn : 1 ≤ n) [Module.Finite ℤ R] (s : ℕ) :
+  Finite (Spread.cohomology (Deflation.quotientLie R φ hφ) τ (s + 1)) ∧
+    Squarefree (AddMonoid.exponent (Spread.cohomology (Deflation.quotientLie R φ hφ) τ (s + 1)))
+'CommutingLifts.LieVertices.Spread.tensor_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.Divisors (S : Type) [CommRing S] (p m : ℕ) (W : Type) [AddCommGroup W] [Module S W] :
+  Prop
+'CommutingLifts.LieVertices.Spread.Divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.divisors {T : Type} [Group T] {R A M : Type} [CommRing R] [AddCommGroup A]
+  [Module R A] [AddCommGroup M] [Module R M] (ρ : Higher.Rep R T A) {τ : Higher.Rep R T M} (S : Type) [CommRing S]
+  [Algebra R S] (p m s : ℕ) : Prop
+'CommutingLifts.LieVertices.Spread.divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.divisors_of {p m : ℕ} [Fact (Nat.Prime p)] {T : Type} [Group T] [Fintype T]
+  {R A M X S V : Type} [CommRing R] [IsDedekindDomain R] [CharZero R] [AddCommGroup A] [Module R A] [AddCommGroup M]
+  [Module R M] [CommRing S] [Algebra R S] [AddCommGroup V] [Module R V] [Module S V] [IsScalarTower R S V] [Fintype X]
+  [MulAction T X] (ρ : Higher.Rep R T A) {τ : Higher.Rep R T M} (b : Higher.Monomial τ X)
+  (hc : ∀ (g : T) (x : X), b.c g x ^ m = 1) (σ : Higher.Rep S T V) (Q : Ideal R) [Q.IsPrime]
+  [IsLocalization.AtPrime S Q] (hq : ↑p ∈ Q) (f : A →ₗ[R] V) [IsLocalizedModule Q.primeCompl f]
+  (hm : ∀ (g : T) (x : A), f ((ρ g) x) = (σ g) (f x))
+  (h :
+    ∀ {J : Type} [inst : Group J] [Fintype J] (i : J →* T),
+      Function.Injective ⇑i → IsPGroup p J → Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp σ i))
+  (s : ℕ) : Spread.divisors ρ S p m s
+'CommutingLifts.LieVertices.Spread.divisors_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.tensor_divisors {n p m : ℕ} [Fact (Nat.Prime p)] {T : Type} [Group T] [Fintype T]
+  {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {R M X : Type} [CommRing R]
+  [IsDedekindDomain R] [CharZero R] [AddCommGroup M] [Module R M] [Fintype X] [MulAction T X] {τ : Higher.Rep R T M}
+  (b : Higher.Monomial τ X) (hc : ∀ (g : T) (x : X), b.c g x ^ m = 1) (hn : 1 ≤ n) (S : Type) [CommRing S] [IsDomain S]
+  [CharZero S] [Algebra R S] [IsLocalRing S] (Q : Ideal R) [Q.IsPrime] [IsLocalization.AtPrime S Q] (hq : ↑p ∈ Q)
+  (s : ℕ) : Spread.divisors (Deflation.quotientLie R φ hφ) S p m s
+'CommutingLifts.LieVertices.Spread.tensor_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.at_prime {n p m : ℕ} [Fact (Nat.Prime p)] {T : Type} [Group T] [Fintype T]
+  {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {R M X : Type} [CommRing R]
+  [IsDedekindDomain R] [CharZero R] [AddCommGroup M] [Module R M] [Fintype X] [MulAction T X] {τ : Higher.Rep R T M}
+  (b : Higher.Monomial τ X) (hc : ∀ (g : T) (x : X), b.c g x ^ m = 1) (hn : 1 ≤ n) (Q : Ideal R) [Q.IsPrime]
+  (hq : ↑p ∈ Q) (s : ℕ) : Spread.divisors (Deflation.quotientLie R φ hφ) (Localization.AtPrime Q) p m s
+'CommutingLifts.LieVertices.Spread.at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.integers {n m : ℕ} {H : Subgroup (Dynkin.Sn n)} (N : Subgroup ↥H) [N.Normal]
+  {K M X : Type} [Field K] [NumberField K] [AddCommGroup M] [Module (NumberField.RingOfIntegers K) M] [Fintype X]
+  [MulAction (↥H ⧸ N) X] {τ : Higher.Rep (NumberField.RingOfIntegers K) (↥H ⧸ N) M} (b : Higher.Monomial τ X)
+  (hc : ∀ (g : ↥H ⧸ N) (x : X), b.c g x ^ m = 1) (hn : 1 ≤ n) (s : ℕ) :
+  Finite (Spread.cohomology (Deflation.quotientLie (NumberField.RingOfIntegers K) (QuotientGroup.mk' N) ⋯) τ (s + 1)) ∧
+    Squarefree
+      (AddMonoid.exponent
+        (Spread.cohomology (Deflation.quotientLie (NumberField.RingOfIntegers K) (QuotientGroup.mk' N) ⋯) τ (s + 1)))
+'CommutingLifts.LieVertices.Spread.integers' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.integer_divisors {n p m : ℕ} [Fact (Nat.Prime p)] {H : Subgroup (Dynkin.Sn n)}
+  (N : Subgroup ↥H) [N.Normal] {K M X : Type} [Field K] [NumberField K] [AddCommGroup M]
+  [Module (NumberField.RingOfIntegers K) M] [Fintype X] [MulAction (↥H ⧸ N) X]
+  {τ : Higher.Rep (NumberField.RingOfIntegers K) (↥H ⧸ N) M} (b : Higher.Monomial τ X)
+  (hc : ∀ (g : ↥H ⧸ N) (x : X), b.c g x ^ m = 1) (hn : 1 ≤ n) (Q : Ideal (NumberField.RingOfIntegers K)) [Q.IsPrime]
+  (hq : ↑p ∈ Q) (s : ℕ) :
+  Spread.divisors (Deflation.quotientLie (NumberField.RingOfIntegers K) (QuotientGroup.mk' N) ⋯)
+    (Localization.AtPrime Q) p m s
+'CommutingLifts.LieVertices.Spread.integer_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AdjustLines.toRep {X : Type} (G : Type) [Group G] [MulAction G X] (x : X) : G
+'CommutingLifts.LieVertices.AdjustLines.toRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AdjustLines.step {G X : Type} [Group G] [MulAction G X] (x : X) :
+  AdjustLines.toRep G x • x = Smith.representative G x
+'CommutingLifts.LieVertices.AdjustLines.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AdjustLines.loop {G X : Type} [Group G] [MulAction G X] (g : G) (x : X) :
+  ↥(MulAction.stabilizer G (Smith.representative G x))
+'CommutingLifts.LieVertices.AdjustLines.loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AdjustLines.unit {R G M X : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [MulAction G X] {τ : Higher.Rep R G M} (b : Higher.Monomial τ X) (x : X) : Rˣ
+'CommutingLifts.LieVertices.AdjustLines.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AdjustLines.coefficient {R G M X : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [MulAction G X] {τ : Higher.Rep R G M} (b : Higher.Monomial τ X) (g : G) (x : X) :
+  AdjustLines.unit b x * b.c g x =
+    (b.character (Smith.representative G x)) (AdjustLines.loop g x) * AdjustLines.unit b (g • x)
+'CommutingLifts.LieVertices.AdjustLines.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AdjustLines.normalized {R G M X : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [MulAction G X] {τ : Higher.Rep R G M} (b : Higher.Monomial τ X) : Higher.Monomial τ X
+'CommutingLifts.LieVertices.AdjustLines.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AdjustLines.exponent {R G M X : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [MulAction G X] {τ : Higher.Rep R G M} (b : Higher.Monomial τ X) {m : ℕ}
+  (hm : ∀ (x : X) (z : ↥(MulAction.stabilizer G x)), (b.character x) z ^ m = 1) (g : G) (x : X) :
+  (AdjustLines.normalized b).c g x ^ m = 1
+'CommutingLifts.LieVertices.AdjustLines.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AdjustLines.finite_exponent {R G M X : Type} [CommRing R] [Group G] [AddCommGroup M]
+  [Module R M] [MulAction G X] {τ : Higher.Rep R G M} (b : Higher.Monomial τ X) [Fintype G] (g : G) (x : X) :
+  (AdjustLines.normalized b).c g x ^ Fintype.card G = 1
+'CommutingLifts.LieVertices.AdjustLines.finite_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AdjustLines.unchanged {R G M X : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [MulAction G X] {τ : Higher.Rep R G M} (b u : Higher.Monomial τ X) (y : X)
+  (hy : ∀ (x : X), ∃ c, u.basis x = ↑c • b.basis x) : u.character y = b.character y
+'CommutingLifts.LieVertices.AdjustLines.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.AdjustLines.characters {R G M X : Type} [CommRing R] [Group G] [AddCommGroup M] [Module R M]
+  [MulAction G X] {τ : Higher.Rep R G M} (b : Higher.Monomial τ X) (x : X) :
+  (AdjustLines.normalized b).character x = b.character x
+'CommutingLifts.LieVertices.AdjustLines.characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.all_units {n : ℕ} {T : Type} [Group T] [Fintype T] {H : Subgroup (Dynkin.Sn n)}
+  (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {R M X : Type} [CommRing R] [IsDedekindDomain R] [CharZero R]
+  [AddCommGroup M] [Module R M] [Fintype X] [MulAction T X] {τ : Higher.Rep R T M} (b : Higher.Monomial τ X)
+  (hn : 1 ≤ n) [Module.Finite ℤ R] (s : ℕ) :
+  Finite (Spread.cohomology (Deflation.quotientLie R φ hφ) τ (s + 1)) ∧
+    Squarefree (AddMonoid.exponent (Spread.cohomology (Deflation.quotientLie R φ hφ) τ (s + 1)))
+'CommutingLifts.LieVertices.Spread.all_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.character_divisors {n p m : ℕ} [Fact (Nat.Prime p)] {T : Type} [Group T] [Fintype T]
+  {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {R M X : Type} [CommRing R]
+  [IsDedekindDomain R] [CharZero R] [AddCommGroup M] [Module R M] [Fintype X] [MulAction T X] {τ : Higher.Rep R T M}
+  (b : Higher.Monomial τ X) (hn : 1 ≤ n) (hm : ∀ (x : X) (z : ↥(MulAction.stabilizer T x)), (b.character x) z ^ m = 1)
+  (Q : Ideal R) [Q.IsPrime] (hq : ↑p ∈ Q) (s : ℕ) :
+  Spread.divisors (Deflation.quotientLie R φ hφ) (Localization.AtPrime Q) p m s
+'CommutingLifts.LieVertices.Spread.character_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,43 @@
+CommutingLifts.LieVertices.Marks.FreeElementary.down {G X : Type} [Group G] [MulAction G X] {V Q : Subgroup G} {p : ℕ}
+  (h : Marks.FreeElementary p X Q) (hv : V ≤ Q) : Marks.FreeElementary p X V
+'CommutingLifts.LieVertices.Marks.FreeElementary.down' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Marks.FreeElementary.size {G X : Type} [Group G] [Fintype G] [MulAction G X] {Q : Subgroup G}
+  {p : ℕ} [Fact (Nat.Prime p)] (h : Marks.FreeElementary p X Q) : Nat.card ↥Q = p ^ Marks.rk p Q
+'CommutingLifts.LieVertices.Marks.FreeElementary.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.FreeElementary.rank_lt {G X : Type} [Group G] [Fintype G] [MulAction G X]
+  {V Q : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] (h : Marks.FreeElementary p X Q) (hv : V < Q) :
+  Marks.rk p V < Marks.rk p Q
+'CommutingLifts.LieVertices.Marks.FreeElementary.rank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.FreeElementary.span_size {G X : Type} [Group G] [MulAction G X] {V Q : Subgroup G}
+  {p : ℕ} [Fact (Nat.Prime p)] (h : Marks.FreeElementary p X Q) (hv : V ≤ Q) {x : G} (hx : x ∈ Q) (hn : x ∉ V) :
+  Nat.card ↥(V ⊔ Subgroup.zpowers x) = p * Nat.card ↥V
+'CommutingLifts.LieVertices.Marks.FreeElementary.span_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.FreeElementary.next_rank {G X : Type} [Group G] [Fintype G] [MulAction G X]
+  {V Q : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] (h : Marks.FreeElementary p X Q) (hv : Marks.oneStep p V Q) :
+  Marks.rk p Q = Marks.rk p V + 1
+'CommutingLifts.LieVertices.Marks.FreeElementary.next_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.size_diff {G : Type} [Group G] [Fintype G] {V Q : Subgroup G} (h : V ≤ Q) :
+  (Marks.elements Q \ Marks.elements V).card = Nat.card ↥Q - Nat.card ↥V
+'CommutingLifts.LieVertices.Marks.size_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.FreeElementary.one_step_count {G X : Type} [Group G] [Fintype G] [MulAction G X]
+  {V Q : Subgroup G} {p : ℕ} [Fact (Nat.Prime p)] (h : Marks.FreeElementary p X Q) (hv : V ≤ Q)
+  (C : Finset (Subgroup G)) (hc : ∀ (U : Subgroup G), U ∈ C ↔ Marks.oneStep p V U ∧ U ≤ Q) :
+  C.card * (p - 1) = p ^ (Marks.rk p Q - Marks.rk p V) - 1
+'CommutingLifts.LieVertices.Marks.FreeElementary.one_step_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Marks.size_prod (p c : ℕ) : Marks.affineSize p c = ∏ i ∈ Finset.range c, (p ^ (i + 1) - 1)
+'CommutingLifts.LieVertices.Marks.size_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.cancel {G X : Type} [Group G] [Fintype G] [MulAction G X] {Q : Subgroup G} {p : ℕ}
+  [Fact (Nat.Prime p)] (h : Marks.FreeElementary p X Q) (V : Subgroup G) :
+  Marks.coefficient p V Q = (if V = Q then 1 else 0) + (∑ U ∈ Marks.overgroups p X V, Marks.coefficient p U Q) * (p - 1)
+'CommutingLifts.LieVertices.Marks.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.step_inverse {G X : Type} [Group G] [Fintype G] [MulAction G X] {V : Subgroup G}
+  {p : ℕ} [Fact (Nat.Prime p)] (hv : Marks.FreeElementary p X V) (w : Subgroup G → ℕ) :
+  Marks.weighted p X w V = w V + (p - 1) * ∑ U ∈ Marks.overgroups p X V, Marks.weighted p X w U
+'CommutingLifts.LieVertices.Marks.step_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Marks.uniform_step {G X : Type} [Group G] [Fintype G] [MulAction G X] {V : Subgroup G}
+  {p : ℕ} [Fact (Nat.Prime p)] (hv : Marks.FreeElementary p X V) (w : Subgroup G → ℕ) (y : ℕ → ℕ)
+  (hy : ∀ (Q : Subgroup G), Marks.FreeElementary p X Q → Marks.weighted p X w Q = y (Marks.rk p Q)) :
+  y (Marks.rk p V) = w V + (p - 1) * (Marks.overgroups p X V).card * y (Marks.rk p V + 1)
+'CommutingLifts.LieVertices.Marks.uniform_step' depends on axioms: [propext, Classical.choice, Quot.sound]

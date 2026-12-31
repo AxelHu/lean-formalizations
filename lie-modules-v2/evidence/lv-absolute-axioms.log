@@ -1,0 +1,199 @@
+CommutingLifts.LieVertices.FlagAction.Tracks {G X K : Type} [Group G] [MulAction G X] [Fintype X] [DecidableEq X]
+  [Field K] {d : Matrix X X K} {P : Subgroup G} [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : IsPGroup p ↥P) (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) (sq : d * d = 0) {A Y : Type}
+  [AddCommGroup A] [Module K A] [Module (MonoidAlgebra K G) A] [IsScalarTower K (MonoidAlgebra K G) A] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y]
+  (b : Differential.Homology (FlagAction.lin d) ≃ₗ[K] A)
+  (u : Differential.Homology (FlagAction.lin (FlagAction.restriction P d)) ≃ₗ[K] Y) (c : Actual.Model K P A Y) : Prop
+'CommutingLifts.LieVertices.FlagAction.Tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.tracked {G X K : Type} [Group G] [MulAction G X] [Fintype X] [DecidableEq X]
+  [Field K] {d : Matrix X X K} {P : Subgroup G} [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : IsPGroup p ↥P) (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) (sq : d * d = 0) {A Y : Type}
+  [AddCommGroup A] [Module K A] [Module (MonoidAlgebra K G) A] [IsScalarTower K (MonoidAlgebra K G) A] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y]
+  (b : Differential.Homology (FlagAction.lin d) ≃ₗ[K] A)
+  (u : Differential.Homology (FlagAction.lin (FlagAction.restriction P d)) ≃ₗ[K] Y)
+  (he :
+    ∀ (g : G),
+      ∃ r, r ≠ 0 ∧ (FlagAction.read sq b) (FlagAction.cyclePerm (MulAction.toPerm g) ⋯) = r • (Actual.act K G A) g)
+  (hu :
+    ∀ (g : ↥(NormGroup P)),
+      ∃ r,
+        r ≠ 0 ∧
+          (FlagAction.read ⋯ u) (FlagAction.cyclePerm (FlagAction.localPerm X g) ⋯) =
+            r • (Actual.act K (Actual.Weyl P) Y) ((Actual.toWeyl P) g))
+  {w : X → ℤ} (hw : ∀ (g : ↥P) (i : X), w (g • i) = w i) (step : Cancellation.Step w d)
+  (loc : ∀ Q ≤ P, ∃ n, Cancellation.Concentrated (fun i => w ↑i) (FlagAction.restriction Q d) n) :
+  ∃ c, FlagAction.Tracks hp hd sq b u c
+'CommutingLifts.LieVertices.FlagAction.tracked' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.homothety (K : Type) [Field K] (G M : Type) [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] (r : K) : ↥(invariantRing G (Module.End K M))
+'CommutingLifts.LieVertices.Actual.homothety' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.homothety_val (K : Type) [Field K] (G M : Type) [Group G] [AddCommGroup M]
+  [Module K M] [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] (r : K) :
+  ↑(Actual.homothety K G M r) = r • 1
+'CommutingLifts.LieVertices.Actual.homothety_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.constantMap {X K : Type} [Fintype X] [DecidableEq X] [Field K] (d : Matrix X X K)
+  (r : K) : ↥(Differential.cycles d)
+'CommutingLifts.LieVertices.FlagAction.constantMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.read_constant {X K : Type} [Fintype X] [DecidableEq X] [Field K]
+  {d : Matrix X X K} (sq : d * d = 0) {A : Type} [AddCommGroup A] [Module K A]
+  (b : Differential.Homology (FlagAction.lin d) ≃ₗ[K] A) (r : K) :
+  (FlagAction.read sq b) (FlagAction.constantMap d r) = r • 1
+'CommutingLifts.LieVertices.FlagAction.read_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.Tracks.scalar {G X K : Type} [Group G] [MulAction G X] [Fintype X] [DecidableEq X]
+  [Field K] {d : Matrix X X K} {P : Subgroup G} [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : IsPGroup p ↥P) (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) (sq : d * d = 0) {A Y : Type}
+  [AddCommGroup A] [Module K A] [Module (MonoidAlgebra K G) A] [IsScalarTower K (MonoidAlgebra K G) A] [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y]
+  (b : Differential.Homology (FlagAction.lin d) ≃ₗ[K] A)
+  (u : Differential.Homology (FlagAction.lin (FlagAction.restriction P d)) ≃ₗ[K] Y) {c : Actual.Model K P A Y}
+  (h : FlagAction.Tracks hp hd sq b u c) (r : K) :
+  c.realize ((localize P) (Actual.homothety K G A r)) = Actual.homothety K (Actual.Weyl P) Y r
+'CommutingLifts.LieVertices.FlagAction.Tracks.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.homology_tracked {G X K : Type} [Group G] [MulAction G X] [Fintype X]
+  [DecidableEq X] [Field K] {d : Matrix X X K} {P : Subgroup G} [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : IsPGroup p ↥P) (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) (sq : d * d = 0) {w : X → ℤ}
+  (hw : ∀ (g : ↥P) (i : X), w (g • i) = w i) (step : Cancellation.Step w d)
+  (loc : ∀ Q ≤ P, ∃ n, Cancellation.Concentrated (fun i => w ↑i) (FlagAction.restriction Q d) n) :
+  ∃ c,
+    FlagAction.Tracks hp hd sq (FlagAction.outer hd sq).asModuleEquiv.symm
+      (FlagAction.inner hp hd sq).asModuleEquiv.symm c
+'CommutingLifts.LieVertices.FlagAction.homology_tracked' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Symmetry.chain_tracked {D G : Type} [Lattice D] [BoundedOrder D] [Fintype D] [Group G]
+  [Flags.Symmetry G D] (K : Type) [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] {P : Subgroup G}
+  (hp : IsPGroup p ↥P) [Fintype G] (all : ∀ Q ≤ P, Flags.Symmetry.Admits ↥(Flags.Symmetry.stable Q D)) :
+  ∃ c,
+    FlagAction.Tracks hp ⋯ ⋯ (Flags.Symmetry.chains K D G).asModuleEquiv.symm
+      (Flags.Symmetry.fixedChains K hp D).asModuleEquiv.symm c
+'CommutingLifts.LieVertices.Flags.Symmetry.chain_tracked' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.lie_tracked (K : Type) [Field K] {n p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  {P : Subgroup (Dynkin.Sn n)} (grp : IsPGroup p ↥P) [Nonempty (Dynkin.Letter n)] (hn : 1 ≤ n) :
+  ∃ c,
+    FlagAction.Tracks grp ⋯ ⋯ (Flags.Partition.Path.dynkin K hn) (Flags.Partition.localRep K grp).asModuleEquiv.symm c
+'CommutingLifts.LieVertices.Flags.Partition.lie_tracked' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.Scalar (K G U : Type) [Field K] [Group G] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] : Prop
+'CommutingLifts.LieVertices.Residual.Scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.on_head {K G U : Type} [Field K] [Group G] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] {D : Type} [AddCommGroup D] [Module K D]
+  [Module (MonoidAlgebra K G) D] [IsScalarTower K (MonoidAlgebra K G) D] [IsSimpleModule (MonoidAlgebra K G) D]
+  {π : U →ₗ[MonoidAlgebra K G] D} (h : Actual.Head.Cover π)
+  (hs : ∀ (f : Module.End (MonoidAlgebra K G) D), ∃ a, ∀ (x : D), f x = a • x) : Residual.Scalar K G U
+'CommutingLifts.LieVertices.Residual.on_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.symmetric {K : Type} [Field K] {t : ℕ} {T : Type} [AddCommGroup T] [Module K T]
+  [Module (Dynkin.GroupRing K t) T] [IsScalarTower K (Dynkin.GroupRing K t) T] [Module.Finite K T] (p : ℕ)
+  [Fact (Nat.Prime p)] [CharP K p] (hi : Actual.Indecomposable (Dynkin.GroupRing K t) T)
+  (hp : Module.Projective (Dynkin.GroupRing K t) T) : Residual.Scalar K (Dynkin.Sn t) T
+'CommutingLifts.LieVertices.Residual.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.inside {R S M U N V : Type} [Ring R] [Ring S] [AddCommGroup M] [Module R M]
+  [AddCommGroup U] [Module R U] [AddCommGroup N] [Module S N] [AddCommGroup V] [Module S V] (s : Actual.Retract R M U)
+  (t : Actual.Retract S N V) (φ : Module.End R M →+* Module.End S N) (he : φ s.proj = t.proj) (x : Module.End R U) :
+  Inside t.proj (φ (s.push x))
+'CommutingLifts.LieVertices.Residual.inside' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Residual.cut {R S M U N V : Type} [Ring R] [Ring S] [AddCommGroup M] [Module R M]
+  [AddCommGroup U] [Module R U] [AddCommGroup N] [Module S N] [AddCommGroup V] [Module S V] (s : Actual.Retract R M U)
+  (t : Actual.Retract S N V) (φ : Module.End R M →+* Module.End S N) (he : φ s.proj = t.proj) :
+  Module.End R U →+* Module.End S V
+'CommutingLifts.LieVertices.Residual.cut' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Residual.push_scalar {R M U : Type} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup U]
+  [Module R U] (s : Actual.Retract R M U) {K : Type} [Field K] [Algebra K R] [Module K M] [Module K U]
+  [IsScalarTower K R M] [IsScalarTower K R U] (a : K) : s.push (a • 1) = a • 1 * s.proj
+'CommutingLifts.LieVertices.Residual.push_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.cut_scalar {R S M U N V : Type} [Ring R] [Ring S] [AddCommGroup M] [Module R M]
+  [AddCommGroup U] [Module R U] [AddCommGroup N] [Module S N] [AddCommGroup V] [Module S V] (s : Actual.Retract R M U)
+  (t : Actual.Retract S N V) (φ : Module.End R M →+* Module.End S N) (he : φ s.proj = t.proj) {K : Type} [Field K]
+  [Algebra K R] [Algebra K S] [Module K M] [Module K U] [Module K N] [Module K V] [IsScalarTower K R M]
+  [IsScalarTower K R U] [IsScalarTower K S N] [IsScalarTower K S V] (hφ : ∀ (a : K), φ (a • 1) = a • 1) (a : K) :
+  (Residual.cut s t φ he) (a • 1) = a • 1
+'CommutingLifts.LieVertices.Residual.cut_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.via {K G U : Type} [Field K] [Group G] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] {H N : Type} [Group H] [AddCommGroup N]
+  [Module K N] [Module (MonoidAlgebra K H) N] [IsScalarTower K (MonoidAlgebra K H) N]
+  (φ : Module.End (MonoidAlgebra K G) U →+* Module.End (MonoidAlgebra K H) N) (hφ : ∀ (a : K), φ (a • 1) = a • 1)
+  (hs : Residual.Scalar K H N) : Residual.Scalar K G U
+'CommutingLifts.LieVertices.Residual.via' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.lift {K G M : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {H N : Type} [Group H] [AddCommGroup N]
+  [Module K N] [Module (MonoidAlgebra K H) N] [IsScalarTower K (MonoidAlgebra K H) N]
+  (Φ : ↥(invariantRing G (Module.End K M)) →+* ↥(invariantRing H (Module.End K N))) :
+  Module.End (MonoidAlgebra K G) M →+* Module.End (MonoidAlgebra K H) N
+'CommutingLifts.LieVertices.Residual.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.corner {K G M U : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] {H N : Type} [Group H] [AddCommGroup N]
+  [Module K N] [Module (MonoidAlgebra K H) N] [IsScalarTower K (MonoidAlgebra K H) N]
+  (s : Actual.Retract (MonoidAlgebra K G) M U)
+  (Φ : ↥(invariantRing G (Module.End K M)) →+* ↥(invariantRing H (Module.End K N)))
+  (hs : Residual.Scalar K H ↥(LinearMap.range ((Residual.lift Φ) s.proj)))
+  (hφ : ∀ (a : K), Φ (Actual.homothety K G M a) = Actual.homothety K H N a) : Residual.Scalar K G U
+'CommutingLifts.LieVertices.Residual.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.reduce_scalar {K G M : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] {t : ℕ} [Fintype G]
+  (D : Regular.Slice K G (Dynkin.Sn t) M ↥(Dynkin.lie K t)) (r : K) :
+  D.reduce (Actual.homothety K G M r) = Actual.homothety K (Dynkin.Sn t) (↥(Dynkin.lie K t)) r
+'CommutingLifts.LieVertices.Residual.reduce_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.from_slice {K G M U : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] {t p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  [Fintype G] {D : Regular.Slice K G (Dynkin.Sn t) M ↥(Dynkin.lie K t)} (a : Regular.Good p D)
+  [StablePowers (Module.End K M)] (s : Actual.Retract (MonoidAlgebra K G) M U)
+  (hi : Actual.Indecomposable (MonoidAlgebra K G) U) (hp : Module.Projective (MonoidAlgebra K G) U) :
+  Residual.Scalar K G U
+'CommutingLifts.LieVertices.Residual.from_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.from_model {K G M U : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [AddCommGroup U] [Module K U]
+  [Module (MonoidAlgebra K G) U] [IsScalarTower K (MonoidAlgebra K G) U] [Fintype G] {P : Subgroup G}
+  [Fintype (Actual.Weyl P)] {Y : Type} [AddCommGroup Y] [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y]
+  [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y] [StablePowers (Module.End K M)] [StablePowers (Module.End K Y)]
+  {p t : ℕ} [Fact (Nat.Prime p)] [CharP K p] (s : Actual.Retract (MonoidAlgebra K G) M U)
+  (hi : Actual.Indecomposable (MonoidAlgebra K G) U) (hv : Actual.Vertex K P U) (c : Actual.Model K P M Y)
+  (hc : ∀ (r : K), c.realize ((localize P) (Actual.homothety K G M r)) = Actual.homothety K (Actual.Weyl P) Y r)
+  {D : Regular.Slice K (Actual.Weyl P) (Dynkin.Sn t) Y ↥(Dynkin.lie K t)} (a : Regular.Good p D) : Residual.Scalar K G U
+'CommutingLifts.LieVertices.Residual.from_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.from_lie {K : Type} [Field K] {n : ℕ} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  {U : Type} [AddCommGroup U] [Module K U] [Module (Dynkin.GroupRing K n) U] [IsScalarTower K (Dynkin.GroupRing K n) U]
+  (hn : 1 ≤ n) (r : Actual.Retract (Dynkin.GroupRing K n) (↥(Dynkin.lie K n)) U)
+  (hi : Actual.Indecomposable (Dynkin.GroupRing K n) U) : Residual.Scalar K (Dynkin.Sn n) U
+'CommutingLifts.LieVertices.Residual.from_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.finite {K : Type} [Field K] {n : ℕ} {V : Type} [AddCommGroup V] [Module K V]
+  (ρ : Representation K (Dynkin.Sn n) V) (r : Actual.Retract (Dynkin.GroupRing K n) (↥(Dynkin.lie K n)) ρ.asModule) :
+  Module.Finite K V
+'CommutingLifts.LieVertices.Residual.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.absolute {K : Type} [Field K] {n : ℕ} (p : ℕ) [Fact (Nat.Prime p)] [CharP K p]
+  {V : Type} [AddCommGroup V] [Module K V] (L : Type) [Field L] [Algebra K L] (ρ : Representation K (Dynkin.Sn n) V)
+  (hn : 1 ≤ n) (r : Actual.Retract (Dynkin.GroupRing K n) (↥(Dynkin.lie K n)) ρ.asModule)
+  (hi : Actual.Indecomposable (Dynkin.GroupRing K n) ρ.asModule) :
+  Actual.Indecomposable (MonoidAlgebra L (Dynkin.Sn n)) (CycleCount.baseRep L ρ).asModule
+'CommutingLifts.LieVertices.Residual.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.scalar_nilpotent {K : Type} [Field K] {n : ℕ} (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP K p] {V : Type} [AddCommGroup V] [Module K V] (L : Type) [Field L] [Algebra K L]
+  (ρ : Representation K (Dynkin.Sn n) V) (hn : 1 ≤ n)
+  (r : Actual.Retract (Dynkin.GroupRing K n) (↥(Dynkin.lie K n)) ρ.asModule)
+  (hi : Actual.Indecomposable (Dynkin.GroupRing K n) ρ.asModule) (f : Module.End L (TensorProduct K L V))
+  (hf : f ∈ MapLift.hom (CycleCount.baseRep L ρ) (CycleCount.baseRep L ρ)) : ∃ a, IsNilpotent (f - a • 1)
+'CommutingLifts.LieVertices.Residual.scalar_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.projective_absolute {K : Type} [Field K] {n : ℕ} (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP K p] {V : Type} [AddCommGroup V] [Module K V] (L : Type) [Field L] [Algebra K L]
+  (ρ : Representation K (Dynkin.Sn n) V) (hi : Actual.Indecomposable (Dynkin.GroupRing K n) ρ.asModule)
+  [Module.Finite K V] (hp : Module.Projective (Dynkin.GroupRing K n) ρ.asModule) :
+  Actual.Indecomposable (MonoidAlgebra L (Dynkin.Sn n)) (CycleCount.baseRep L ρ).asModule
+'CommutingLifts.LieVertices.Residual.projective_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.line {K G : Type} [Field K] [Group G] {P : Subgroup G} {Y : Type} [AddCommGroup Y]
+  [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y] [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y]
+  [FiniteDimensional K Y] (hy : Module.finrank K Y = 1) : Residual.Scalar K (Actual.Weyl P) Y
+'CommutingLifts.LieVertices.Residual.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Residual.from_line {K G M : Type} [Field K] [Group G] [AddCommGroup M] [Module K M]
+  [Module (MonoidAlgebra K G) M] [IsScalarTower K (MonoidAlgebra K G) M] [Fintype G] {P : Subgroup G} {Y : Type}
+  [AddCommGroup Y] [Module K Y] [Module (MonoidAlgebra K (Actual.Weyl P)) Y]
+  [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y] [FiniteDimensional K Y] (c : Actual.Model K P M Y)
+  (hc : ∀ (r : K), c.realize ((localize P) (Actual.homothety K G M r)) = Actual.homothety K (Actual.Weyl P) Y r)
+  (hy : Module.finrank K Y = 1) : Residual.Scalar K G M
+'CommutingLifts.LieVertices.Residual.from_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.scalar {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (K : Type) [Field K] [CharP K p] : Residual.Scalar K G (h.affine K)
+'CommutingLifts.LieVertices.Source.Elementary.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.absolute {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (K : Type) [Field K] [CharP K p] (L : Type) [Field L] [Algebra K L] :
+  Actual.Indecomposable (MonoidAlgebra L G) (CycleCount.baseRep L (h.rep K)).asModule
+'CommutingLifts.LieVertices.Source.Elementary.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]

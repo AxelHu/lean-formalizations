@@ -1,0 +1,257 @@
+CommutingLifts.LieVertices.Spread.span_basis {R A B : Type} [CommRing R] [AddCommGroup A] [AddCommGroup B] [Module R B]
+  {ι : Type} {f : A →ₗ[ℤ] B} (b : Module.Basis ι ℤ A) (h : ⊤ ≤ Submodule.span R (Set.range ⇑f)) :
+  ⊤ ≤ Submodule.span R (Set.range (⇑f ∘ ⇑b))
+'CommutingLifts.LieVertices.Spread.span_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.base_rank {R A B : Type} [CommRing R] [AddCommGroup A] [AddCommGroup B] [Module R B]
+  {f : A →ₗ[ℤ] B} [Nontrivial R] [Module.Free ℤ A] [Module.Finite ℤ A] (h : ⊤ ≤ Submodule.span R (Set.range ⇑f))
+  (hr : Module.finrank ℤ A = Module.finrank R B) : IsBaseChange R f
+'CommutingLifts.LieVertices.Spread.base_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.independent {R A B : Type} [CommRing R] [AddCommGroup A] [AddCommGroup B] [Module R B]
+  {ι : Type} {f : A →ₗ[ℤ] B} (h : IsBaseChange R f) (b : Module.Basis ι ℤ A) : LinearIndependent R (⇑f ∘ ⇑b)
+'CommutingLifts.LieVertices.Spread.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.restriction_independent {R A B : Type} [CommRing R] [AddCommGroup A] [AddCommGroup B]
+  [Module R B] {ι : Type} {f : A →ₗ[ℤ] B} [Fintype ι] {N : Submodule ℤ A} {C : Type} [AddCommGroup C] [Module R C]
+  {r : ℕ} (s : Module.Basis.SmithNormalForm N ι r) {g : ↥N →ₗ[ℤ] C} (j : C →ₗ[R] B) (hj : ∀ (x : ↥N), j (g x) = f ↑x)
+  (h : IsBaseChange R f) (hn : Smith.Saturated N) : LinearIndependent R (⇑g ∘ ⇑s.bN)
+'CommutingLifts.LieVertices.Spread.restriction_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.restriction_base {R A B : Type} [CommRing R] [AddCommGroup A] [AddCommGroup B]
+  [Module R B] {ι : Type} {f : A →ₗ[ℤ] B} [Fintype ι] {N : Submodule ℤ A} {C : Type} [AddCommGroup C] [Module R C]
+  {r : ℕ} (s : Module.Basis.SmithNormalForm N ι r) {g : ↥N →ₗ[ℤ] C} (j : C →ₗ[R] B) (hj : ∀ (x : ↥N), j (g x) = f ↑x)
+  (h : IsBaseChange R f) (hn : Smith.Saturated N) (hc : ⊤ ≤ Submodule.span R (Set.range ⇑g)) : IsBaseChange R g
+'CommutingLifts.LieVertices.Spread.restriction_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.group (R : Type) [CommRing R] (G : Type) [Group G] : Smith.A ℤ G →+* Smith.A R G
+'CommutingLifts.LieVertices.Spread.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.coeff (R : Type) [CommRing R] (G : Type) [Group G] : Smith.A ℤ G →ₗ[ℤ] Smith.A R G
+'CommutingLifts.LieVertices.Spread.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.of_group (R : Type) [CommRing R] {G : Type} [Group G] (g : G) :
+  (Spread.group R G) ((MonoidAlgebra.of ℤ G) g) = (MonoidAlgebra.of R G) g
+'CommutingLifts.LieVertices.Spread.of_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.group_base (R : Type) [CommRing R] (G : Type) [Group G] :
+  IsBaseChange R (Spread.coeff R G)
+'CommutingLifts.LieVertices.Spread.group_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.group_spans (R : Type) [CommRing R] (G : Type) [Group G] :
+  ⊤ ≤ Submodule.span R (Set.range ⇑(Spread.coeff R G))
+'CommutingLifts.LieVertices.Spread.group_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.product (R : Type) [CommRing R] (n m : ℕ) :
+  (Spread.group R (Dynkin.Sn n)) (Smith.initialProduct ℤ n m) = Smith.initialProduct R n m
+'CommutingLifts.LieVertices.Spread.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.omega (R : Type) [CommRing R] (n : ℕ) :
+  (Spread.group R (Dynkin.Sn n)) (Smith.element ℤ n) = Smith.element R n
+'CommutingLifts.LieVertices.Spread.omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.coeff_right (R : Type) [CommRing R] (n : ℕ) (x : Smith.A ℤ (Dynkin.Sn n)) :
+  (Smith.right (Smith.element R n)) ((Spread.coeff R (Dynkin.Sn n)) x) =
+    (Spread.coeff R (Dynkin.Sn n)) ((Smith.right (Smith.element ℤ n)) x)
+'CommutingLifts.LieVertices.Spread.coeff_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.toLie (R : Type) [CommRing R] (n : ℕ) :
+  ↥(Smith.integralLie n) →ₗ[ℤ] ↥(Smith.ideal (Smith.element R n))
+'CommutingLifts.LieVertices.Spread.toLie' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.toLie_move (R : Type) [CommRing R] {n : ℕ} (g : Dynkin.Sn n)
+  (x : ↥(Smith.integralLie n)) :
+  (Spread.toLie R n) (((Smith.lieRep ℤ n) g) x) = ((Smith.lieRep R n) g) ((Spread.toLie R n) x)
+'CommutingLifts.LieVertices.Spread.toLie_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.lie_spans (R : Type) [CommRing R] (n : ℕ) :
+  ⊤ ≤ Submodule.span R (Set.range ⇑(Spread.toLie R n))
+'CommutingLifts.LieVertices.Spread.lie_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.lie_base (R : Type) [CommRing R] {n : ℕ} (hn : 1 ≤ n) :
+  IsBaseChange R (Spread.toLie R n)
+'CommutingLifts.LieVertices.Spread.lie_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.affine_base {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (R : Type) [CommRing R] [Nontrivial R] : IsBaseChange R (h.reduceMap R)
+'CommutingLifts.LieVertices.Source.Elementary.affine_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.extend {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (R : Type) [CommRing R] [Algebra (Smith.Zp p) R] :
+  h.lattice (Smith.Zp p) →ₗ[Smith.Zp p] h.lattice R
+'CommutingLifts.LieVertices.Source.Elementary.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.extend_base {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (R : Type) [CommRing R] [Nontrivial R] [Algebra (Smith.Zp p) R] :
+  IsBaseChange R (h.extend R)
+'CommutingLifts.LieVertices.Source.Elementary.extend_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Source.Elementary.extend_move {G : Type} [Group G] [Fintype G] {p : ℕ} [Fact (Nat.Prime p)]
+  (h : Source.Elementary G p) (R : Type) [CommRing R] [Algebra (Smith.Zp p) R] (g : G) (x : h.lattice (Smith.Zp p)) :
+  (h.extend R) (((h.translation (Smith.Zp p)) g) x) = ((h.translation R) g) ((h.extend R) x)
+'CommutingLifts.LieVertices.Source.Elementary.extend_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.model {n : ℕ} (R : Type) [CommRing R] (H : Subgroup (Dynkin.Sn n)) :
+  Representation R ↥H ↥(Smith.ideal (Smith.element R n))
+'CommutingLifts.LieVertices.Spread.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.fixedSpace {n : ℕ} {T : Type} [Group T] {H : Subgroup (Dynkin.Sn n)} (R : Type)
+  [CommRing R] (φ : ↥H →* T) : Submodule R ↥(Smith.ideal (Smith.element R n))
+'CommutingLifts.LieVertices.Spread.fixedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.imageSpace {n : ℕ} {T : Type} [Group T] {H : Subgroup (Dynkin.Sn n)} (R : Type)
+  [CommRing R] (φ : ↥H →* T) : Submodule R ↥(Smith.ideal (Smith.element R n))
+'CommutingLifts.LieVertices.Spread.imageSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.imageRep {n : ℕ} {T : Type} [Group T] {H : Subgroup (Dynkin.Sn n)} (R : Type)
+  [CommRing R] (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) :
+  Representation R T ↥(NormChange.normSpace (Spread.model R H) φ)
+'CommutingLifts.LieVertices.Spread.imageRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.kernel_cover {n : ℕ} {T : Type} [Group T] {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T)
+  (hn : 1 ≤ n) : Spread.fixedSpace ℤ φ ≤ Spread.imageSpace ℤ φ
+'CommutingLifts.LieVertices.Spread.kernel_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.model_move {n : ℕ} (R : Type) [CommRing R] (H : Subgroup (Dynkin.Sn n)) (g : ↥H)
+  (x : ↥(Smith.integralLie n)) :
+  (Spread.toLie R n) (((Spread.model ℤ H) g) x) = ((Spread.model R H) g) ((Spread.toLie R n) x)
+'CommutingLifts.LieVertices.Spread.model_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.model_local {n p : ℕ} [Fact (Nat.Prime p)] (H : Subgroup (Dynkin.Sn n)) (g : ↥H)
+  (x : ↥(Smith.integralLie n)) :
+  (Smith.localLie p n) (((Spread.model ℤ H) g) x) = ((Spread.model (Smith.Zp p) H) g) ((Smith.localLie p n) x)
+'CommutingLifts.LieVertices.Spread.model_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.integral_base {n : ℕ} {T : Type} [Group T] {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T)
+  (R : Type) [CommRing R] (hn : 1 ≤ n) : IsBaseChange R (NormChange.normMap φ (Spread.toLie R n) ⋯ ⋯)
+'CommutingLifts.LieVertices.Spread.integral_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.carry {J I : Type} [Group J] [Fintype J] [Fintype I] {p : ℕ} [Fact (Nat.Prime p)]
+  {Q : I → Subgroup J} (h : ∀ (i : I), Source.Elementary (↥(Q i)) p) {m : I → ℕ} {A B R : Type} [CommRing R]
+  [Nontrivial R] [Algebra (Smith.Zp p) R] [AddCommGroup A] [Module (Smith.Zp p) A] [AddCommGroup B] [Module R B]
+  [Module (Smith.Zp p) B] [IsScalarTower (Smith.Zp p) R B] {ρ : Higher.Rep (Smith.Zp p) J A} {σ : Higher.Rep R J B}
+  {a : A →ₗ[Smith.Zp p] B} (ha : IsBaseChange R a) (hm : ∀ (t : J) (x : A), a ((ρ t) x) = (σ t) (a x))
+  (D : LieLattice.copies h (Smith.Zp p) ρ m) : LieLattice.copies h R σ m
+'CommutingLifts.LieVertices.Spread.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.transport {J : Type} [Group J] [Fintype J] {p : ℕ} [Fact (Nat.Prime p)] {A B R : Type}
+  [CommRing R] [Nontrivial R] [Algebra (Smith.Zp p) R] [AddCommGroup A] [Module (Smith.Zp p) A] [AddCommGroup B]
+  [Module R B] [Module (Smith.Zp p) B] [IsScalarTower (Smith.Zp p) R B] {ρ : Higher.Rep (Smith.Zp p) J A}
+  {σ : Higher.Rep R J B} {a : A →ₗ[Smith.Zp p] B} (ha : IsBaseChange R a)
+  (hm : ∀ (t : J) (x : A), a ((ρ t) x) = (σ t) (a x)) (d : Deflation.SupportedCopies p ρ) :
+  Deflation.SupportedCopies p σ
+'CommutingLifts.LieVertices.Spread.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.norm_transport (p : ℕ) [Fact (Nat.Prime p)] {G T J A L B S : Type} [Group G] [Group T]
+  [Group J] [Fintype G] [Fintype J] [AddCommGroup A] [Module.Free ℤ A] [Module.Finite ℤ A] [AddCommGroup L]
+  [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Nontrivial S] [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B]
+  [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L}
+  {ρS : Representation S G B} (φ : G →* T) (hφ : Function.Surjective ⇑φ) (i : J →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x))
+  (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) (hc : IsBaseChange S c)
+  (d : Deflation.SupportedCopies p (MonoidHom.comp (IndFixed.deflate ρl φ hφ) i)) :
+  Deflation.SupportedCopies p (MonoidHom.comp (NormChange.normDeflate ρS φ hφ) i)
+'CommutingLifts.LieVertices.Spread.norm_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.fixed_transport (p : ℕ) [Fact (Nat.Prime p)] {G T J A L B S : Type} [Group G]
+  [Group T] [Group J] [Fintype G] [Fintype J] [AddCommGroup A] [Module.Free ℤ A] [Module.Finite ℤ A] [AddCommGroup L]
+  [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Nontrivial S] [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B]
+  [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L}
+  {ρS : Representation S G B} (φ : G →* T) (hφ : Function.Surjective ⇑φ) (i : J →* T) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x))
+  (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) (hc : IsBaseChange S c)
+  (d : Deflation.SupportedCopies p (MonoidHom.comp (IndFixed.deflate ρl φ hφ) i))
+  (hr : IsRegular ↑(Fintype.card ↥φ.ker)) : Deflation.SupportedCopies p (MonoidHom.comp (IndFixed.deflate ρS φ hφ) i)
+'CommutingLifts.LieVertices.Spread.fixed_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.image_section {n p : ℕ} [Fact (Nat.Prime p)] {T : Type} [Group T]
+  {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {J : Type} [Group J] [Fintype J] (i : J →* T)
+  (hi : Function.Injective ⇑i) (R : Type) [CommRing R] [Nontrivial R] [Algebra (Smith.Zp p) R] (hn : 1 ≤ n)
+  (hj : IsPGroup p J) : Deflation.SupportedCopies p (MonoidHom.comp (Spread.imageRep R φ hφ) i)
+'CommutingLifts.LieVertices.Spread.image_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.fixed_section {n p : ℕ} [Fact (Nat.Prime p)] {T : Type} [Group T]
+  {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {J : Type} [Group J] [Fintype J] (i : J →* T)
+  (hi : Function.Injective ⇑i) (R : Type) [CommRing R] [Nontrivial R] [Algebra (Smith.Zp p) R] (hn : 1 ≤ n)
+  (hj : IsPGroup p J) (hr : IsRegular ↑(Fintype.card ↥φ.ker)) :
+  Deflation.SupportedCopies p (MonoidHom.comp (Deflation.quotientLie R φ hφ) i)
+'CommutingLifts.LieVertices.Spread.fixed_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.atPrime {p : ℕ} [Fact (Nat.Prime p)] (R : Type) [CommRing R] [IsLocalRing R]
+  (hp : ¬IsUnit ↑p) : Algebra (Smith.Zp p) R
+'CommutingLifts.LieVertices.Spread.atPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.overField (K : Type) [Field K] (p : ℕ) [Fact (Nat.Prime p)] [CharP K p] :
+  Algebra (Smith.Zp p) K
+'CommutingLifts.LieVertices.Spread.overField' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.norm_count (p : ℕ) [Fact (Nat.Prime p)] {G T A L B S : Type} [Group G] [Group T]
+  [Fintype G] [Fintype T] [AddCommGroup A] [Module.Free ℤ A] [Module.Finite ℤ A] [AddCommGroup L]
+  [Module (Smith.Zp p) L] [AddCommGroup B] [CommRing S] [Nontrivial S] [Algebra (Smith.Zp p) S] [Module (Smith.Zp p) B]
+  [Module S B] [IsScalarTower (Smith.Zp p) S B] {ρ : Representation ℤ G A} {ρl : Representation (Smith.Zp p) G L}
+  {ρS : Representation S G B} (φ : G →* T) (hφ : Function.Surjective ⇑φ) (a : A →ₗ[ℤ] L)
+  [IsLocalizedModule (Smith.primeIdeal p).primeCompl a] (c : A →ₗ[ℤ] B)
+  (ha : ∀ (g : G) (x : A), a ((ρ g) x) = (ρl g) (a x)) (hm : ∀ (g : G) (x : A), c ((ρ g) x) = (ρS g) (c x))
+  (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ) (hc : IsBaseChange S c) {I : Type} [Fintype I]
+  {Q : I → Subgroup T} (e : ∀ (i : I), Source.Elementary (↥(Q i)) p) {m : I → ℕ}
+  (D : LieLattice.copies e (Smith.Zp p) (IndFixed.deflate ρl φ hφ) m) :
+  Nonempty (LieLattice.copies e S (NormChange.normDeflate ρS φ hφ) m)
+'CommutingLifts.LieVertices.Spread.norm_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.fixedIntegral {n : ℕ} {T : Type} [Group T] {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T)
+  (R : Type) [CommRing R] : ↥(Spread.fixedSpace ℤ φ) →ₗ[ℤ] ↥(Spread.fixedSpace R φ)
+'CommutingLifts.LieVertices.Spread.fixedIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.fixedIntegral_move {n : ℕ} {T : Type} [Group T] {H : Subgroup (Dynkin.Sn n)}
+  (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) (R : Type) [CommRing R] (t : T) (x : ↥(Spread.fixedSpace ℤ φ)) :
+  (Spread.fixedIntegral φ R) (((Deflation.quotientLie ℤ φ hφ) t) x) =
+    ((Deflation.quotientLie R φ hφ) t) ((Spread.fixedIntegral φ R) x)
+'CommutingLifts.LieVertices.Spread.fixedIntegral_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.fixedIntegral_base {n : ℕ} {T : Type} [Group T] {H : Subgroup (Dynkin.Sn n)}
+  (φ : ↥H →* T) (R : Type) [CommRing R] [IsDomain R] [CharZero R] (hn : 1 ≤ n) :
+  IsBaseChange R (Spread.fixedIntegral φ R)
+'CommutingLifts.LieVertices.Spread.fixedIntegral_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.through_base {Z U V W R S : Type} [CommRing R] [CommRing S] [Algebra R S] [CommRing Z]
+  [Algebra Z R] [Algebra Z S] [IsScalarTower Z R S] [AddCommGroup U] [AddCommGroup V] [Module R V] [AddCommGroup W]
+  [Module R W] [Module S W] [IsScalarTower R S W] [Module Z U] [Module Z V] [Module Z W] [IsScalarTower Z R V]
+  [IsScalarTower Z R W] [IsScalarTower Z S W] {a : U →ₗ[Z] V} (ha : IsBaseChange R a) (c : U →ₗ[Z] W)
+  (hc : IsBaseChange S c) : IsBaseChange S (ha.lift c)
+'CommutingLifts.LieVertices.Spread.through_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.through_move {Z G U V W R S : Type} [Group G] [CommRing R] [CommRing S] [Algebra R S]
+  [CommRing Z] [Algebra Z R] [AddCommGroup U] [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W] [Module S W]
+  [IsScalarTower R S W] [Module Z U] [Module Z V] [Module Z W] [IsScalarTower Z R V] [IsScalarTower Z R W]
+  {ρ : Representation Z G U} {σ : Representation R G V} {τ : Representation S G W} {a : U →ₗ[Z] V}
+  (ha : IsBaseChange R a) (c : U →ₗ[Z] W) (ma : ∀ (g : G) (x : U), a ((ρ g) x) = (σ g) (a x))
+  (mc : ∀ (g : G) (x : U), c ((ρ g) x) = (τ g) (c x)) (g : G) (x : V) : (ha.lift c) ((σ g) x) = (τ g) ((ha.lift c) x)
+'CommutingLifts.LieVertices.Spread.through_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.through_exists {Z G U V W R S : Type} [Group G] [CommRing R] [CommRing S]
+  [Algebra R S] [CommRing Z] [Algebra Z R] [Algebra Z S] [IsScalarTower Z R S] [AddCommGroup U] [AddCommGroup V]
+  [Module R V] [AddCommGroup W] [Module R W] [Module S W] [IsScalarTower R S W] [Module Z U] [Module Z V] [Module Z W]
+  [IsScalarTower Z R V] [IsScalarTower Z R W] [IsScalarTower Z S W] {ρ : Representation Z G U}
+  {σ : Representation R G V} {τ : Representation S G W} {a : U →ₗ[Z] V} (ha : IsBaseChange R a) (c : U →ₗ[Z] W)
+  (hc : IsBaseChange S c) (ma : ∀ (g : G) (x : U), a ((ρ g) x) = (σ g) (a x))
+  (mc : ∀ (g : G) (x : U), c ((ρ g) x) = (τ g) (c x)) :
+  ∃ f, IsBaseChange S f ∧ (∀ (g : G) (x : V), f ((σ g) x) = (τ g) (f x)) ∧ ∀ (x : U), f (a x) = c x
+'CommutingLifts.LieVertices.Spread.through_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.compare_deflation {G T U V W R S : Type} [Group G] [Group T] [Fintype G] [CommRing R]
+  [CommRing S] [Algebra R S] [AddCommGroup U] [Module.Free ℤ U] [Module.Finite ℤ U] [AddCommGroup V] [Module R V]
+  [AddCommGroup W] [Module R W] [Module S W] [IsScalarTower R S W] {ρ : Representation ℤ G U} {σ : Representation R G V}
+  {τ : Representation S G W} (φ : G →* T) (hφ : Function.Surjective ⇑φ) (a : U →ₗ[ℤ] V) (ha : IsBaseChange R a)
+  (c : U →ₗ[ℤ] W) (hc : IsBaseChange S c) (ma : ∀ (g : G) (x : U), a ((ρ g) x) = (σ g) (a x))
+  (mc : ∀ (g : G) (x : U), c ((ρ g) x) = (τ g) (c x)) (h : IndFixed.invariants ρ φ ≤ NormChange.normSpace ρ φ)
+  (hr : IsRegular ↑(Fintype.card ↥φ.ker)) (hs : IsRegular ↑(Fintype.card ↥φ.ker)) :
+  ∃ f,
+    IsBaseChange S f ∧
+      (∀ (g : T) (x : ↥(IndFixed.invariants σ φ)),
+          f (((IndFixed.deflate σ φ hφ) g) x) = ((IndFixed.deflate τ φ hφ) g) (f x)) ∧
+        ∀ (x : ↥(IndFixed.invariants ρ φ)), f ((NormChange.fixedMap φ a ma) x) = (NormChange.fixedMap φ c mc) x
+'CommutingLifts.LieVertices.Spread.compare_deflation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.between {n : ℕ} {T : Type} [Group T] {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T)
+  (hφ : Function.Surjective ⇑φ) (R S : Type) [CommRing R] [IsDomain R] [CharZero R] [CommRing S] [IsDomain S]
+  [CharZero S] [Algebra R S] (hn : 1 ≤ n) :
+  ∃ f,
+    IsBaseChange S f ∧
+      (∀ (g : T) (x : ↥(IndFixed.invariants (Norms.sub (Smith.lieRep R n) H) φ)),
+          f (((Deflation.quotientLie R φ hφ) g) x) = ((Deflation.quotientLie S φ hφ) g) (f x)) ∧
+        ∀ (x : ↥(Spread.fixedSpace ℤ φ)), f ((Spread.fixedIntegral φ R) x) = (Spread.fixedIntegral φ S) x
+'CommutingLifts.LieVertices.Spread.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.between_localized {n : ℕ} {T : Type} [Group T] {H : Subgroup (Dynkin.Sn n)}
+  (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) (R S : Type) [CommRing R] [IsDomain R] [CharZero R] [CommRing S]
+  [IsDomain S] [CharZero S] [Algebra R S] (D : Submonoid R) [IsLocalization D S] (hn : 1 ≤ n) :
+  ∃ f,
+    IsLocalizedModule D f ∧
+      (∀ (g : T) (x : ↥(IndFixed.invariants (Norms.sub (Smith.lieRep R n) H) φ)),
+          f (((Deflation.quotientLie R φ hφ) g) x) = ((Deflation.quotientLie S φ hφ) g) (f x)) ∧
+        ∀ (x : ↥(Spread.fixedSpace ℤ φ)), f ((Spread.fixedIntegral φ R) x) = (Spread.fixedIntegral φ S) x
+'CommutingLifts.LieVertices.Spread.between_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.modular_count {n p : ℕ} [Fact (Nat.Prime p)] {T : Type} [Group T]
+  {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) [Fintype T] (K : Type) [Field K] [CharP K p]
+  (hn : 1 ≤ n) (hg : IsPGroup p ↥H) :
+  ∃ I x V,
+    ∃ (h : ∀ (i : I), Flags.Partition.Supported (V i) (Dynkin.Letter n) p),
+      Counting.Copies p (Dynkin.Letter n) V (Counting.localSize p n) ∧
+        Nonempty (LieLattice.copies ⋯ K (Spread.imageRep K φ hφ) fun i => Deflation.occurrences p φ (V i))
+'CommutingLifts.LieVertices.Spread.modular_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.modular {n p : ℕ} [Fact (Nat.Prime p)] {T : Type} [Group T]
+  {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {J : Type} [Group J] [Fintype J] (i : J →* T)
+  (hi : Function.Injective ⇑i) (K : Type) [Field K] [CharP K p] (hn : 1 ≤ n) (hj : IsPGroup p J) :
+  Deflation.SupportedCopies p (MonoidHom.comp (Spread.imageRep K φ hφ) i)
+'CommutingLifts.LieVertices.Spread.modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.local_section {n p : ℕ} [Fact (Nat.Prime p)] {T : Type} [Group T]
+  {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {J : Type} [Group J] [Fintype J] (i : J →* T)
+  (hi : Function.Injective ⇑i) (S : Type) [CommRing S] [IsDomain S] [IsLocalRing S] [CharZero S] (hp : ¬IsUnit ↑p)
+  (hn : 1 ≤ n) (hj : IsPGroup p J) : Deflation.SupportedCopies p (MonoidHom.comp (Deflation.quotientLie S φ hφ) i)
+'CommutingLifts.LieVertices.Spread.local_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.for_chart {n p : ℕ} [Fact (Nat.Prime p)] {T : Type} [Group T]
+  {H : Subgroup (Dynkin.Sn n)} (φ : ↥H →* T) (hφ : Function.Surjective ⇑φ) {J : Type} [Group J] [Fintype J] (i : J →* T)
+  (hi : Function.Injective ⇑i) (S : Type) [CommRing S] [IsDomain S] [IsLocalRing S] [CharZero S] (hp : ¬IsUnit ↑p)
+  (hn : 1 ≤ n) (hj : IsPGroup p J) :
+  Higher.ByRestriction (Higher.PrimeLine.B p) (MonoidHom.comp (Deflation.quotientLie S φ hφ) i)
+'CommutingLifts.LieVertices.Spread.for_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Spread.quotient {n p : ℕ} [Fact (Nat.Prime p)] {H : Subgroup (Dynkin.Sn n)} (K : Type)
+  [Field K] [CharP K p] (N : Subgroup ↥H) [N.Normal] (V : Subgroup (↥H ⧸ N)) (hn : 1 ≤ n) (hv : IsPGroup p ↥V) :
+  Deflation.SupportedCopies p (MonoidHom.comp (Spread.imageRep K (QuotientGroup.mk' N) ⋯) V.subtype)
+'CommutingLifts.LieVertices.Spread.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]

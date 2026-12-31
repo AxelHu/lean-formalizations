@@ -1,0 +1,24 @@
+# What changed in version 2
+
+**Lie modules, affine flags and the Dynkin operator**  
+Sponsored by Axel Hu. Research, writing and Lean formalization by OpenAI Codex.
+
+This revision starts from [version 1](https://hexagonmath.org/2612.12099v1). The [proof guide](PROOF-GUIDE.md) gives a comparison by statement, including the places where the formal proof takes another route. Section 15 of the paper gives a short account for readers who do not use Lean.
+
+## Statements and hypotheses
+
+The classification, Green correspondents, source, restriction formula, Smith factors and cohomology conclusions of version 1 stand. The 32 numbered results in §§1–13 retain their numbering. In Theorem 12.1 the symbol for a primitive root of unity is distinguished from the earlier prefix permutation. Theorem 13.2 names the local coefficient ring and specifies when the second type of factor is absent. These clarifications leave the numerical formulas unchanged. Equation (12.2) of version 1 becomes (12.3).
+
+* **§2, Theorem 2.3 and Corollary 2.4.** For a fixed-point-free involution on any positive number of pairs in characteristic two, reflected words identify the quotient of the fixed vectors by the transfers. They also give the normalizer-equivariant algebra isomorphism used in (2.3). A nonzero proper projective submodule in the smaller degree suffices to split the complement of any projective summand in the doubled degree. This proves splitting at sixteen independently of the general classification.
+* **§§3–5.** The local comparison now includes the degree filtration and trace adjoint argument. The discarded flags in the complement calculation have an integral equivariant contraction even when some complements are comparable. The direct sum of interval products still uses the antichain hypothesis. A determinant argument identifies the global partition module.
+* **§§6–10.** There are parallel proofs using fixed vectors and a single Boolean complex for the Green correspondence. The smaller label in Theorem 6.1 must be a nonzero indecomposable projective summand. The second proof of Lemma 7.1 reads the image of the restriction map one summand at a time. The guide distinguishes the source module from its Dade class, and the norm image from all modular invariants.
+* **§11, Lemma 11.5 and Proposition 11.6.** Two corrections of a lifted homotopy give an idempotent supported in one degree. Concentration of the reduced complexes suffices for the lifting statement. The alternative count in (11.1) explains why the prescribed equivariant map lifts. We also give a trace calculation for the norm.
+* **§12, Proposition 12.3.** A weighted descent identity gives explicit maps between the Dynkin image and the primitive eigenspace. A separate transfer formula applies to the dual operator for a saturated principal left ideal and a module projective over the base.
+* **§13, Corollary 13.4.** The additive exponent result extends to monomial actions with arbitrary unit coefficients over rings of integers of number fields. This does not extend the hypotheses of the Smith orbit rule. A second argument for the Young subgroup formula eliminates one letter at a time.
+* **§14, Propositions 14.1 and 14.2.** The three full tables now include the zero ranks. A triangular test identifies simple modules and separates seven pairs tied in both dimension and Dynkin rank. In degrees 16, 25 and 27 the respective numbers of nonprojective copies and isomorphism classes are (16, 5), (4, 4) and (106, 14). For the faithful cyclic character in degree six the 240 by 240 **row** matrix is specified. Its complete Smith diagonal has 38 ones, four twos, two sixes and 196 zeros. The text counts conjugators. The formal proof counts returns on normalized words and transports the diagonal back to this matrix.
+
+## Evidence
+
+The [original companion](https://github.com/AxelHu/lean-formalizations/tree/303c91fe3f6fb2375368de77a08d3046c250bd10/lie-modules) checked selected steps and used a comparison hypothesis for the argument at sixteen. The expanded Lean 4.37.1 companion supplies this comparison and the general local calculation, the classification on actual summands, the lattice and cohomology results described in the guide, and the numerical identifications above. It includes a reader for 100 principal declarations and a full index of the 7,698 named axiom queries across 1,580 proof modules. These counts include definitions and intermediate steps.
+
+Direct polytabloid elimination, the 178 triangular rank tests, the coset matrix calculation, the enumeration of Sylow examples and the batches of 615 subgroup-character and 135 cohomology tests are reproducible calculations. The general theorems use none of these outputs as assumptions. The formal proofs of individual examples have their own inputs and scope, recorded in the guide.

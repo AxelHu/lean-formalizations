@@ -1,0 +1,32 @@
+CommutingLifts.LieVertices.FlagAction.morphism {X K : Type} [Fintype X] [DecidableEq X] [Field K] {d : Matrix X X K}
+  {H : Type} [Group H] (σ : H →* Equiv.Perm X) (hσ : ∀ (g : H) (i j : X), d ((σ g) i) ((σ g) j) = d i j) :
+  H →* ↥(Differential.cycles d)
+'CommutingLifts.LieVertices.FlagAction.morphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.read_conjugate {X K : Type} [Fintype X] [DecidableEq X] [Field K]
+  {d : Matrix X X K} (sq : d * d = 0) {A : Type} [AddCommGroup A] [Module K A]
+  (b : Differential.Homology (FlagAction.lin d) ≃ₗ[K] A) (x : ↥(Differential.cycles d)) :
+  (FlagAction.read sq b) x =
+    b.conjRingEquiv ((FlagAction.read sq (LinearEquiv.refl K (Differential.Homology (FlagAction.lin d)))) x)
+'CommutingLifts.LieVertices.FlagAction.read_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.rho_read {X K : Type} [Fintype X] [DecidableEq X] [Field K] {d : Matrix X X K}
+  {H : Type} [Group H] (σ : H →* Equiv.Perm X) (hσ : ∀ (g : H) (i j : X), d ((σ g) i) ((σ g) j) = d i j)
+  (sq : d * d = 0) (g : H) :
+  (FlagAction.read sq (FlagAction.rho σ hσ sq).asModuleEquiv.symm) (FlagAction.cyclePerm (σ g) ⋯) =
+    (Actual.act K H (FlagAction.rho σ hσ sq).asModule) g
+'CommutingLifts.LieVertices.FlagAction.rho_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.weylHom {G : Type} [Group G] (P : Subgroup G) (X : Type) [MulAction G X] :
+  Actual.Weyl P →* Equiv.Perm ↑(MulAction.fixedPoints (↥P) X)
+'CommutingLifts.LieVertices.FlagAction.weylHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.weyl_entries {G X K : Type} [Group G] [MulAction G X] {d : Matrix X X K}
+  {P : Subgroup G} (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) (g : Actual.Weyl P)
+  (i j : ↑(MulAction.fixedPoints (↥P) X)) :
+  FlagAction.restriction P d (((FlagAction.weylHom P X) g) i) (((FlagAction.weylHom P X) g) j) =
+    FlagAction.restriction P d i j
+'CommutingLifts.LieVertices.FlagAction.weyl_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.FlagAction.homology_model {G X K : Type} [Group G] [MulAction G X] [Fintype X]
+  [DecidableEq X] [Field K] {d : Matrix X X K} {P : Subgroup G} [Fintype G] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p]
+  (hp : IsPGroup p ↥P) (hd : ∀ (g : G) (i j : X), d (g • i) (g • j) = d i j) (sq : d * d = 0) {w : X → ℤ}
+  (hw : ∀ (g : ↥P) (i : X), w (g • i) = w i) (step : Cancellation.Step w d)
+  (loc : ∀ Q ≤ P, ∃ n, Cancellation.Concentrated (fun i => w ↑i) (FlagAction.restriction Q d) n) :
+  Nonempty (Actual.Model K P (FlagAction.outer hd sq).asModule (FlagAction.inner hp hd sq).asModule)
+'CommutingLifts.LieVertices.FlagAction.homology_model' depends on axioms: [propext, Classical.choice, Quot.sound]

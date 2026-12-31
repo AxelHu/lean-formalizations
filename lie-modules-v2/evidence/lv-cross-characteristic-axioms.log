@@ -1,0 +1,106 @@
+CommutingLifts.LieVertices.OrbitRank.matrixBasis {K : Type} [Field K] {I : Type} [Fintype I] [DecidableEq I] :
+  Module.Basis (I × I) K (Matrix I I K)
+'CommutingLifts.LieVertices.OrbitRank.matrixBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.matrix_basis {K : Type} [Field K] {I : Type} [Fintype I] [DecidableEq I]
+  (i j : I) : OrbitRank.matrixBasis (i, j) = Matrix.single i j 1
+'CommutingLifts.LieVertices.OrbitRank.matrix_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.matrix_repr {K : Type} [Field K] {I : Type} [Fintype I] [DecidableEq I]
+  (f : Matrix I I K) (i j : I) : (OrbitRank.matrixBasis.repr f) (i, j) = f i j
+'CommutingLifts.LieVertices.OrbitRank.matrix_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.trace_sandwich {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] (f : Module.End K V →ₗ[K] Module.End K V) (a c : Module.End K V)
+  (h : ∀ (u : Module.End K V), f u = a * u * c) :
+  (LinearMap.trace K (Module.End K V)) f = (LinearMap.trace K V) a * (LinearMap.trace K V) c
+'CommutingLifts.LieVertices.OrbitRank.trace_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.stable {G K V : Type} [Group G] [Field K] [AddCommGroup V] [Module K V]
+  (ρ : Representation K G V) (f : Module.End K V) :
+  f ∈ Norms.fixed (ρ.linHom ρ) ↔ ∀ (g : G) (x : V), f ((ρ g) x) = (ρ g) (f x)
+'CommutingLifts.LieVertices.OrbitRank.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.rational {G V : Type} [Group G] [AddCommGroup V] [Fintype G] [Module ℚ V]
+  (ρ : Representation ℚ G V) [FiniteDimensional ℚ V] :
+  ∑ g, (LinearMap.trace ℚ V) (ρ g) * (LinearMap.trace ℚ V) (ρ g⁻¹) =
+    ↑(Nat.card G) * ↑(Module.finrank ℚ ↥(Norms.fixed (ρ.linHom ρ)))
+'CommutingLifts.LieVertices.OrbitRank.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.equiv {G K V : Type} [Group G] [Field K] [AddCommGroup V] [Module K V]
+  (ρ : Representation K G V) : Nonempty (↥(Norms.fixed (ρ.linHom ρ)) ≃ ↥(invariantRing G (Module.End K ρ.asModule)))
+'CommutingLifts.LieVertices.OrbitRank.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.prime {G V : Type} [Group G] [AddCommGroup V] [Fintype G] {p : ℕ}
+  [hp : Fact (Nat.Prime p)] [Module (ZMod p) V] (gp : IsPGroup p G) (ρ : Representation (ZMod p) G V)
+  [FiniteDimensional (ZMod p) V] (he : FlagAction.EndoPermutation (ZMod p) ⊤ ρ.asModule) {d : G → ℕ}
+  (h : ∀ (g : G), Nat.card (Brauer (Subgroup.zpowers g) (Module.End (ZMod p) ρ.asModule)) = p ^ d g) :
+  ∑ g, d g = Module.finrank (ZMod p) ↥(Norms.fixed (ρ.linHom ρ)) * Nat.card G
+'CommutingLifts.LieVertices.OrbitRank.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.rank_on {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] (S : Submodule K V) (f : Module.End K V) :
+  Module.finrank K ↥(Submodule.map f S) + Module.finrank K ↥(S ⊓ LinearMap.ker f) = Module.finrank K ↥S
+'CommutingLifts.LieVertices.OrbitRank.rank_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.hom_dim {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] (d : Module.End K V) (sq : d * d = 0) :
+  Module.finrank K (Differential.Homology d) + 2 * Module.finrank K ↥(LinearMap.range d) = Module.finrank K V
+'CommutingLifts.LieVertices.OrbitRank.hom_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.rank_parity {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] (d e : Module.End K V) (sq : d * d = 0) (proj : ∀ (v : V), e (e v) = e v)
+  (flip : ∀ (v : V), e (d v) + d (e v) = d v) (acyclic : ∀ (v : V), d v = 0 → e v = v → v ∈ LinearMap.range d) :
+  Module.finrank K ↥(LinearMap.range d) = Module.finrank K ↥(LinearMap.range e)
+'CommutingLifts.LieVertices.OrbitRank.rank_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.opp {X : Type} (w : X → ℤ) (n : ℤ) (i : X) : Prop
+'CommutingLifts.LieVertices.OrbitRank.opp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.select (K : Type) {X : Type} [Field K] (w : X → ℤ) (n : ℤ) : Module.End K (X → K)
+'CommutingLifts.LieVertices.OrbitRank.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.select_proj (K : Type) {X : Type} [Field K] (w : X → ℤ) (n : ℤ) (v : X → K) :
+  (OrbitRank.select K w n) ((OrbitRank.select K w n) v) = (OrbitRank.select K w n) v
+'CommutingLifts.LieVertices.OrbitRank.select_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.select_rank (K : Type) {X : Type} [Field K] [Fintype X] (w : X → ℤ) (n : ℤ) :
+  Module.finrank K ↥(LinearMap.range (OrbitRank.select K w n)) = Fintype.card { i // OrbitRank.opp w n i }
+'CommutingLifts.LieVertices.OrbitRank.select_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.signs (n m : ℤ) (hne : (-1) ^ m ≠ (-1) ^ n) : (-1) ^ m = -(-1) ^ n
+'CommutingLifts.LieVertices.OrbitRank.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.opp_flip {X : Type} {w : X → ℤ} (n : ℤ) {i j : X} (e : w i + 1 = w j) :
+  OrbitRank.opp w n j ↔ ¬OrbitRank.opp w n i
+'CommutingLifts.LieVertices.OrbitRank.opp_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.select_flip {K X : Type} [Field K] [Fintype X] [DecidableEq X] {w : X → ℤ}
+  {d : Matrix X X K} (hd : Cancellation.Step w d) (n : ℤ) (v : X → K) :
+  (OrbitRank.select K w n) ((FlagAction.lin d) v) + (FlagAction.lin d) ((OrbitRank.select K w n) v) =
+    (FlagAction.lin d) v
+'CommutingLifts.LieVertices.OrbitRank.select_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.select_acyclic {K X : Type} [Field K] [Fintype X] [DecidableEq X] {w : X → ℤ}
+  {n : ℤ} {d : Matrix X X K} (hd : Cancellation.Step w d) (sq : d * d = 0) (c : Cancellation.Concentrated w d n)
+  (v : X → K) (cy : (FlagAction.lin d) v = 0) (pr : (OrbitRank.select K w n) v = v) :
+  v ∈ LinearMap.range (FlagAction.lin d)
+'CommutingLifts.LieVertices.OrbitRank.select_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.count {K X : Type} [Field K] [Fintype X] [DecidableEq X] {w : X → ℤ} {n : ℤ}
+  {d : Matrix X X K} (hd : Cancellation.Step w d) (hs : d * d = 0) (c : Cancellation.Concentrated w d n) :
+  ∑ i, (-1) ^ w i = (-1) ^ n * ↑(Module.finrank K (Differential.Homology (FlagAction.lin d)))
+'CommutingLifts.LieVertices.OrbitRank.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.alt {G X : Type} [Group G] [MulAction G X] [Fintype X] (w : X → ℤ)
+  (P : Subgroup G) : ℚ
+'CommutingLifts.LieVertices.OrbitRank.alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.sign_square (n : ℤ) : ((-1) ^ n) ^ 2 = 1
+'CommutingLifts.LieVertices.OrbitRank.sign_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.modular {G X : Type} [Group G] [MulAction G X] [Fintype X] [DecidableEq X] {p : ℕ}
+  [Fact (Nat.Prime p)] {s : Subgroup G → ℤ} {a : Dade.Space G (ZMod p)} {c : Box.System G (ZMod p) X} [Fintype G]
+  (gp : IsPGroup p G) (ha : a.Models c) (hc : ∀ (V : Subgroup G), c.At V (s V)) :
+  ∑ g, OrbitRank.alt c.w (Subgroup.zpowers g) ^ 2 =
+    ↑(Nat.card G) * ↑(Module.finrank (ZMod p) ↥(Norms.fixed (a.ρ.linHom a.ρ)))
+'CommutingLifts.LieVertices.OrbitRank.modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.same_degree {G X : Type} [Group G] [MulAction G X] [Fintype X] [DecidableEq X]
+  {W : Type} [AddCommGroup W] [Module ℚ W] (ρ : Representation ℚ G W) (b : Box.System G ℚ X) (e : W ≃ₗ[ℚ] b.H)
+  (he : ∀ (g : G) (v : W), (b.rep g) (e v) = e ((ρ g) v)) {n : ℤ} (hn : Cancellation.Concentrated b.w b.d n) (g : G) :
+  (-1) ^ n * (LinearMap.trace ℚ W) (ρ g) = OrbitRank.alt b.w (Subgroup.zpowers g)
+'CommutingLifts.LieVertices.OrbitRank.same_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.balance {G X : Type} [Group G] [MulAction G X] [Fintype X] [DecidableEq X] {p : ℕ}
+  [Fact (Nat.Prime p)] {s : Subgroup G → ℤ} {a : Dade.Space G (ZMod p)} {c : Box.System G (ZMod p) X} {W : Type}
+  [AddCommGroup W] [Module ℚ W] (ρ : Representation ℚ G W) [Fintype G] (gp : IsPGroup p G) [FiniteDimensional ℚ W]
+  (ha : a.Models c) (hc : ∀ (V : Subgroup G), c.At V (s V))
+  (tr :
+    ∀ (g : G),
+      (LinearMap.trace ℚ W) (ρ g) * (LinearMap.trace ℚ W) (ρ g⁻¹) = OrbitRank.alt c.w (Subgroup.zpowers g) ^ 2) :
+  Module.finrank (ZMod p) ↥(Norms.fixed (a.ρ.linHom a.ρ)) = Module.finrank ℚ ↥(Norms.fixed (ρ.linHom ρ))
+'CommutingLifts.LieVertices.OrbitRank.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.OrbitRank.same_cells {G X : Type} [Group G] [MulAction G X] [Fintype X] [DecidableEq X]
+  {p : ℕ} [Fact (Nat.Prime p)] {s : Subgroup G → ℤ} {a : Dade.Space G (ZMod p)} {c : Box.System G (ZMod p) X} {W : Type}
+  [AddCommGroup W] [Module ℚ W] (ρ : Representation ℚ G W) [Fintype G] (gp : IsPGroup p G) (ha : a.Models c)
+  (hc : ∀ (V : Subgroup G), c.At V (s V)) (b : Box.System G ℚ X) (hw : c.w = b.w) (e : W ≃ₗ[ℚ] b.H)
+  (he : ∀ (g : G) (v : W), (b.rep g) (e v) = e ((ρ g) v)) {n : ℤ} (hn : Cancellation.Concentrated b.w b.d n) :
+  Module.finrank (ZMod p) ↥(Norms.fixed (a.ρ.linHom a.ρ)) = Module.finrank ℚ ↥(Norms.fixed (ρ.linHom ρ))
+'CommutingLifts.LieVertices.OrbitRank.same_cells' depends on axioms: [propext, Classical.choice, Quot.sound]

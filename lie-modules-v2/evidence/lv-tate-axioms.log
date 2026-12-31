@@ -1,0 +1,71 @@
+CommutingLifts.LieVertices.TwoTrace.Pair.sum {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  {z : G} (h : TwoTrace.Pair P z) {X : Type} [MulAction G X] (f : X → A) (hf : Family (↥P) f)
+  (h0 : ∀ i ∈ MulAction.fixedPoints (↥P) X, f i = 0) (s : Finset X) (hs : ∀ i ∈ s, z • i ∈ s) :
+  ∃ y, y + z • y = ∑ i ∈ s, f i
+'CommutingLifts.LieVertices.TwoTrace.Pair.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.TwoTrace.Pair.small {G A : Type} [Group G] [Ring A] [MulSemiringAction G A] {P : Subgroup G}
+  {z : G} [Fintype G] (h : TwoTrace.Pair P z) (x : A) : CommutingLifts.LieVertices.Small P x ↔ ∃ y, y + z • y = x
+'CommutingLifts.LieVertices.TwoTrace.Pair.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Involution.fixed_iff {G K V : Type} [Group G] [Field K] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] {z : G} [CharP K 2] (x : V) :
+  x ∈ LinearMap.ker (Actual.Involution.delta K V z) ↔ ((Actual.act K G V) z) x = x
+'CommutingLifts.LieVertices.Actual.Involution.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Involution.eq_cycles {G K V : Type} [Group G] [Field K] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] {P : Subgroup G} {z : G}
+  (h : TwoTrace.Pair P z) : invariantRing (↥P) (Module.End K V) = Differential.cycles (Actual.Involution.delta K V z)
+'CommutingLifts.LieVertices.Actual.Involution.eq_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Involution.square {G K V : Type} [Group G] [Field K] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] {P : Subgroup G} {z : G} [CharP K 2]
+  (h : TwoTrace.Pair P z) : Actual.Involution.delta K V z * Actual.Involution.delta K V z = 0
+'CommutingLifts.LieVertices.Actual.Involution.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Involution.small_iff_null {G K V : Type} [Group G] [Field K] [AddCommGroup V]
+  [Module K V] [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] {P : Subgroup G} {z : G}
+  [CharP K 2] [Fintype G] (h : TwoTrace.Pair P z) (a : ↥(invariantRing (↥P) (Module.End K V))) :
+  a ∈ properTraces P (Module.End K V) ↔
+    (RingEquiv.subringCongr ⋯) a ∈ Differential.nulls (Actual.Involution.delta K V z)
+'CommutingLifts.LieVertices.Actual.Involution.small_iff_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Involution.central {G : Type} [Group G] {P : Subgroup G} {z : G}
+  (h : TwoTrace.Pair P z) (g : ↥(NormGroup P)) : ↑g * z = z * ↑g
+'CommutingLifts.LieVertices.Actual.Involution.central' depends on axioms: [propext, Quot.sound]
+CommutingLifts.LieVertices.Actual.Involution.kernel {G K V : Type} [Group G] [Field K] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] {P : Subgroup G} {z : G} [CharP K 2]
+  (h : TwoTrace.Pair P z) [Fintype G] : properTraces P (Module.End K V) = (Actual.Involution.liftCycles h).ker
+'CommutingLifts.LieVertices.Actual.Involution.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Involution.compare {G K V : Type} [Group G] [Field K] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] {P : Subgroup G} {z : G} [CharP K 2]
+  [Fintype G] (h : TwoTrace.Pair P z) : Brauer P (Module.End K V) ≃+* Module.End K (Actual.Involution.Tate K V z)
+'CommutingLifts.LieVertices.Actual.Involution.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Involution.compare_on {G K V : Type} [Group G] [Field K] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] {P : Subgroup G} {z : G} [CharP K 2]
+  (h : TwoTrace.Pair P z) [Fintype G] (f : ↥(invariantRing (↥P) (Module.End K V)))
+  (x : ↥(LinearMap.ker (Actual.Involution.delta K V z))) :
+  ((Actual.Involution.compare h) ((br P) f)) ((Differential.boundaries (Actual.Involution.delta K V z)).mkQ x) =
+    (Differential.boundaries (Actual.Involution.delta K V z)).mkQ ⟨↑f ↑x, ⋯⟩
+'CommutingLifts.LieVertices.Actual.Involution.compare_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Involution.transport {G K V : Type} [Group G] [Field K] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] {P : Subgroup G} {z : G} {Y : Type}
+  [AddCommGroup Y] [Module K Y] (q : ↥(LinearMap.ker (Actual.Involution.delta K V z)) →ₗ[K] Y) [CharP K 2] [Fintype G]
+  (h : TwoTrace.Pair P z) (hk : Differential.boundaries (Actual.Involution.delta K V z) = q.ker)
+  (hs : Function.Surjective ⇑q) : Brauer P (Module.End K V) ≃+* Module.End K Y
+'CommutingLifts.LieVertices.Actual.Involution.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Involution.transport_on {G K V : Type} [Group G] [Field K] [AddCommGroup V]
+  [Module K V] [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] {P : Subgroup G} {z : G}
+  {Y : Type} [AddCommGroup Y] [Module K Y] (q : ↥(LinearMap.ker (Actual.Involution.delta K V z)) →ₗ[K] Y) [CharP K 2]
+  [Fintype G] (h : TwoTrace.Pair P z) (hk : Differential.boundaries (Actual.Involution.delta K V z) = q.ker)
+  (hs : Function.Surjective ⇑q) (f : ↥(invariantRing (↥P) (Module.End K V)))
+  (x : ↥(LinearMap.ker (Actual.Involution.delta K V z))) :
+  ((Actual.Involution.transport q h hk hs) ((br P) f)) (q x) = q ⟨↑f ↑x, ⋯⟩
+'CommutingLifts.LieVertices.Actual.Involution.transport_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Actual.Involution.natural {G K V : Type} [Group G] [Field K] [AddCommGroup V] [Module K V]
+  [Module (MonoidAlgebra K G) V] [IsScalarTower K (MonoidAlgebra K G) V] {P : Subgroup G} {z : G} {Y : Type}
+  [AddCommGroup Y] [Module K Y] (q : ↥(LinearMap.ker (Actual.Involution.delta K V z)) →ₗ[K] Y) [CharP K 2] [Fintype G]
+  (h : TwoTrace.Pair P z) (hk : Differential.boundaries (Actual.Involution.delta K V z) = q.ker)
+  (hs : Function.Surjective ⇑q) [Module (MonoidAlgebra K (Actual.Weyl P)) Y]
+  [IsScalarTower K (MonoidAlgebra K (Actual.Weyl P)) Y]
+  (he :
+    ∀ (g : ↥(NormGroup P)) (x : ↥(LinearMap.ker (Actual.Involution.delta K V z))),
+      q ⟨((Actual.act K G V) ↑g) ↑x, ⋯⟩ = ((Actual.act K (Actual.Weyl P) Y) ((Actual.toWeyl P) g)) (q x))
+  (g : ↥(NormGroup P)) (u : Brauer P (Module.End K V)) :
+  (Actual.Involution.transport q h hk hs) ((normalAct g) u) =
+    (Actual.toWeyl P) g • (Actual.Involution.transport q h hk hs) u
+'CommutingLifts.LieVertices.Actual.Involution.natural' depends on axioms: [propext, Classical.choice, Quot.sound]

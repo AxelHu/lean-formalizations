@@ -1,0 +1,47 @@
+CommutingLifts.LieVertices.Flags.traverse {D K Y T : Type} [PartialOrder D] [Fintype D] [Field K] [Fintype Y]
+  [dy : DecidableEq Y] [Group T] {l r : D} {d : Matrix Y Y K} (σ : T →* Equiv.Perm Y)
+  (hs : ∀ (g : T) (i j : Y), d ((σ g) i) ((σ g) j) = d i j) (sq : d * d = 0) (s : Flags.Chain l r ≃ Y)
+  (he : ∀ (i j : Flags.Chain l r), d (s i) (s j) = Flags.coboundary K l r i j) (g : T) (u : D ≃o D) (ul : u l = l)
+  (ur : u r = r) (h : ∀ (i : Flags.Chain l r), (σ g) (s i) = s (Flags.Send.send u.toOrderEmbedding ul ur i))
+  (v : Flags.Cut.H K l r) :
+  ((FlagAction.rho σ hs sq) g) ((Move.hom s he) v) = (Move.hom s he) ((Flags.Send.byIso K u ul ur) v)
+'CommutingLifts.LieVertices.Flags.traverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.commutes {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  (g : ↥(NormGroup P)) (x : Flags.Full (Flags.Partition.Inv P X)) :
+  ((FlagAction.weylHom P (Flags.Full (Setoid X))) ((Actual.toWeyl P) g)) ((Flags.Symmetry.fixed P (Setoid X)) x) =
+    (Flags.Symmetry.fixed P (Setoid X)) ((Flags.Partition.Normal.mapFull X g) x)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.fixedMap {G : Type} [Group G] (K : Type) [Field K] (P : Subgroup G)
+  (X : Type) [MulAction G X] [Fintype X] : Flags.Partition.StableCoh K P X ≃ₗ[K] Flags.Partition.Normal.localSpace K P X
+'CommutingLifts.LieVertices.Flags.Partition.Normal.fixedMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.moved {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  [Fintype X] (K : Type) [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (grp : IsPGroup p ↥P) (g : ↥(NormGroup P))
+  (v : Flags.Partition.StableCoh K P X) :
+  ((Flags.Partition.Normal.rhoLocal K grp X) ((Actual.toWeyl P) g)) ((Flags.Partition.Normal.fixedMap K P X) v) =
+    (Flags.Partition.Normal.fixedMap K P X) ((Flags.Send.byIso K (Flags.Partition.Normal.stable X g) ⋯ ⋯) v)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.brick_natural {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  [Fintype X] [Fintype G] (K : Type) [Field K] {p : ℕ} (g : ↥(NormGroup P)) (a : X)
+  (s : Flags.Partition.Supported P X p) (y : Flags.Partition.Sections P X) (x : Flags.Partition.OrbitCoh K P X)
+  (v : Flags.Partition.Building K ↥P) :
+  (Flags.Send.byIso K (Flags.Partition.Normal.stable X g) ⋯ ⋯) (Flags.Partition.Normal.brick K a s y x v) =
+    Flags.Partition.Normal.brick K a s (((Flags.Partition.Normal.permute P X) g) y)
+      (((Flags.Partition.Normal.lowerAction K P X) ((Flags.Partition.Normal.slots P X) g)) x)
+      (((Flags.Partition.Normal.upperAction K ↥P) (P.normalizerMonoidHom g)) v)
+'CommutingLifts.LieVertices.Flags.Partition.Normal.brick_natural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CommutingLifts.LieVertices.Flags.Partition.Normal.factorization {G X : Type} [Group G] [MulAction G X] {P : Subgroup G}
+  [Fintype X] [Fintype G] (K : Type) [Field K] {p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (grp : IsPGroup p ↥P) (a : X)
+  (s : Flags.Partition.Supported P X p) :
+  ∃ e,
+    ∀ (g : ↥(NormGroup P)) (y : Flags.Partition.Sections P X) (x : Flags.Partition.OrbitCoh K P X)
+      (v : Flags.Partition.Building K ↥P),
+      ((Flags.Partition.Normal.rhoLocal K grp X) ((Actual.toWeyl P) g)) (e (Pi.single y (x ⊗ₜ[K] v))) =
+        e
+          (Pi.single (((Flags.Partition.Normal.permute P X) g) y)
+            (((Flags.Partition.Normal.lowerAction K P X) ((Flags.Partition.Normal.slots P X) g)) x ⊗ₜ[K]
+              ((Flags.Partition.Normal.upperAction K ↥P) (P.normalizerMonoidHom g)) v))
+'CommutingLifts.LieVertices.Flags.Partition.Normal.factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
