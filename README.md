@@ -28,6 +28,7 @@ These are partial formalizations. The linked guides identify the hypotheses,
 scope and verification commands for each paper.
 
 - [Exact products, dimension and recovery for real flags and self-affine measures](exact-products/) · [Theorem guide](exact-products/Concordance.md)
+- [Points, flags and analytic observations](points-flags-observations/)
 - [Self-affine projections and their fibres](self-affine-projections/)
 - [A countable rank formula for smooth images and sharp exceptional sets for Assouad projections](strict-projections/)
 - [Common inputs and exact dimension for stationary similarity systems](common-inputs/)
