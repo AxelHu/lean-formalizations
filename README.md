@@ -30,6 +30,7 @@ scope and verification commands for each paper.
 - [Exact products, dimension and recovery for real flags and self-affine measures](exact-products/) · [Theorem guide](exact-products/Concordance.md)
 - [Points, flags and analytic observations](points-flags-observations/)
 - [Self-affine projections and their fibres](self-affine-projections/)
+- [Critical densities and the information in a self-affine point](critical-densities/)
 - [A countable rank formula for smooth images and sharp exceptional sets for Assouad projections](strict-projections/)
 - [Common inputs and exact dimension for stationary similarity systems](common-inputs/)
 - [Arithmetic products and the critical measure of planar projections](four-corner-projections/)
