@@ -1,0 +1,516 @@
+@[reducible] def MahlerCurves.Word : ℕ → Type :=
+fun n => Fin n → Fin 3
+def MahlerCurves.code : {n : ℕ} → Word n → Plane n :=
+fun {n} w => pair (WithLp.toLp 2 fun i => if w i = 1 then 1 else 0) (WithLp.toLp 2 fun i => if w i = 2 then 1 else 0)
+def MahlerCurves.readAt : {n : ℕ} → ℝ → ℝ → Word n → ℝ :=
+fun {n} a t w => Polynomial.eval a ((Acol n) (code w)) + Polynomial.eval a ((Bcol n) (code w)) * t
+def MahlerCurves.graph : Polynomial ℝ → Polynomial ℝ → Region :=
+fun F G =>
+  {z |
+    z.1 ∈ Set.Ioo 0 1 ∧
+      ∃ P Q, F * Q = G * P ∧ Polynomial.eval z.1 Q ≠ 0 ∧ Polynomial.eval z.1 P + Polynomial.eval z.1 Q * z.2 = 0}
+def MahlerCurves.Admissible : Region → Prop :=
+fun s =>
+  (∃ a ∈ Set.Ioo 0 1, s = {z | z.1 = a}) ∨
+    ∃ n u v, (Bcol n) (code u - code v) ≠ 0 ∧ s = graph ((Acol n) (code u - code v)) ((Bcol n) (code u - code v))
+def MahlerCurves.reading : {n : ℕ} → (s : Region) → Word n → ↑s → ℝ :=
+fun {n} s w z => readAt (↑z).1 (↑z).2 w
+def MahlerCurves.primitive : ℝ → Polynomial ℤ :=
+fun a => (IsLocalization.integerNormalization (nonZeroDivisors ℤ) (minpoly ℚ a)).primPart
+def MahlerCurves.measure : Polynomial ℤ → ℝ :=
+fun p => (Polynomial.map (algebraMap ℝ ℂ) (realPoly p)).mahlerMeasure
+def MahlerCurves.BoundedMahler : ℝ → ℝ → Prop :=
+fun a b => IsAlgebraic ℚ a ∧ MahlerCurves.measure (primitive a) ≤ b
+structure MahlerCurves.Law.{u_1} {Ω : Type u_1} [Fintype Ω] (p : Ω → ℝ) : Prop
+number of parameters: 3
+fields:
+  MahlerCurves.Law.nn : ∀ (i : Ω), 0 ≤ p i
+  MahlerCurves.Law.total : ∑ i, p i = 1
+constructor:
+  MahlerCurves.Law.mk.{u_1} {Ω : Type u_1} [Fintype Ω] {p : Ω → ℝ} (nn : ∀ (i : Ω), 0 ≤ p i) (total : ∑ i, p i = 1) :
+    Law p
+def MahlerCurves.entropy.{u_1, u_2} : {Ω : Type u_1} → {α : Type u_2} → [Fintype Ω] → (Ω → ℝ) → (Ω → α) → ℝ :=
+fun {Ω} {α} [Fintype Ω] p Y => ∑ i, p i * -Real.log (mass p Y (Y i))
+def MahlerCurves.H : (Fin 3 → ℝ) → Region → ℕ → ℝ :=
+fun p s n => entropy (iid p n) (reading s)
+def MahlerCurves.rate : (Fin 3 → ℝ) → Region → ℝ :=
+fun p s => sInf ((fun n => H p s n / ↑n) '' Set.Ici 1)
+def MahlerCurves.gap.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [Fintype Ω] → {n : ℕ} → (Ω → Word n) → (Ω → α) → (Ω → ℝ) → ℝ → ℝ → Region → ℝ :=
+fun {Ω} {α} [Fintype Ω] {n} w D p a t s => entropy p (join (reading s ∘ w) D) - entropy p (join (readAt a t ∘ w) D)
+def MahlerCurves.cost : ℝ → ℝ :=
+fun b => -2 * Real.log (base b)
+def MahlerCurves.errorTerm : ℝ → ℝ :=
+fun a => if IsAlgebraic ℚ a then cost (MahlerCurves.measure (primitive a)) else 0
+structure MahlerCurves.StableAt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (b : ℝ) (L : Submodule ℤ E) : Prop
+number of parameters: 6
+fields:
+  MahlerCurves.StableAt.discrete : DiscreteTopology ↥L
+  MahlerCurves.StableAt.bound : ∀ T ≤ L, b ^ rk T ≤ disc T
+constructor:
+  MahlerCurves.StableAt.mk.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {b : ℝ} {L : Submodule ℤ E} (discrete : DiscreteTopology ↥L) (bound : ∀ T ≤ L, b ^ rk T ≤ disc T) : StableAt b L
+@[reducible] def MahlerCurves.rk.{u_1} : {E : Type u_1} → [inst : NormedAddCommGroup E] → Submodule ℤ E → ℕ :=
+fun {E} [NormedAddCommGroup E] L => Module.finrank ℤ ↥L
+def MahlerCurves.disc.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℝ E] → [FiniteDimensional ℝ E] → Submodule ℤ E → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] L =>
+  if _h : DiscreteTopology ↥L then sqVol (rows (Module.finBasis ℤ ↥L)) else 0
+def MahlerCurves.LatticeInput : Prop :=
+∀ (n : ℕ) (b : ℝ),
+  0 < b →
+    ∀ (L : Submodule ℤ (Plane n)),
+      StableAt b L → ∀ (F : Finset (Plane n)), (∀ v ∈ F, v ∈ L) → ∑ v ∈ F, Real.exp (-‖v‖ ^ 2 / 4) ≤ (base b ^ rk L)⁻¹
+def MahlerCurves.Laplace.{u_1, u_3} : {Ω : Type u_1} →
+  [Fintype Ω] →
+    {E : Type u_3} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (Ω → ℝ) → (Ω → E) → E → Prop :=
+fun {Ω} [Fintype Ω] {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] q Y z =>
+  ∀ (v : E), ∑ i, q i * Real.exp (inner ℝ (z - Y i) v) ≤ Real.exp (‖v‖ ^ 2 / 4)
+structure MahlerCurves.Lift (a t : ℝ) (s : Region) : Prop
+number of parameters: 3
+fields:
+  MahlerCurves.Lift.allowed : Admissible s
+  MahlerCurves.Lift.through : (a, t) ∈ s
+  MahlerCurves.Lift.refine : ∀ {n : ℕ} {p : Polynomial ℤ} {b : ℝ} {L : Submodule ℤ (Plane n)},
+      Common a p →
+        0 < b →
+          b < MahlerCurves.measure p →
+            Optimal (kernel n a t) b L →
+              ∀ (u v : Word n), (out L) (code u) = (out L) (code v) → reading s u = reading s v
+constructor:
+  MahlerCurves.Lift.mk {a t : ℝ} {s : Region} (allowed : Admissible s) (through : (a, t) ∈ s)
+    (refine :
+      ∀ {n : ℕ} {p : Polynomial ℤ} {b : ℝ} {L : Submodule ℤ (Plane n)},
+        Common a p →
+          0 < b →
+            b < MahlerCurves.measure p →
+              Optimal (kernel n a t) b L →
+                ∀ (u v : Word n), (out L) (code u) = (out L) (code v) → reading s u = reading s v) :
+    Lift a t s
+MahlerCurves.orthogonal_pivot.{u_1} {r : ℕ} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (v : Fin r → E) (i : Fin r) :
+  inner ℝ (InnerProductSpace.gramSchmidt ℝ v i) (v i) = ‖InnerProductSpace.gramSchmidt ℝ v i‖ ^ 2
+MahlerCurves.pivot_error_span.{u_1} {r : ℕ} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  (v : Fin r → E) (i : Fin r) : InnerProductSpace.gramSchmidt ℝ v i - v i ∈ Submodule.span ℝ (v '' Set.Iio i)
+MahlerCurves.gram_det.{u_1} {r : ℕ} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v : Fin r → E) :
+  (Matrix.of fun i j => inner ℝ (v i) (v j)).det = ∏ i, ‖InnerProductSpace.gramSchmidt ℝ v i‖ ^ 2
+MahlerCurves.sqVol_eq.{u_1, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_3}
+  [Fintype ι] [DecidableEq ι] (v : ι → E) : sqVol v = (Matrix.gram ℝ v).det
+MahlerCurves.sqVol_nonneg.{u_1, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_3}
+  [Fintype ι] (v : ι → E) : 0 ≤ sqVol v
+MahlerCurves.sqVol_pos.{u_1, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_3}
+  [Fintype ι] {v : ι → E} (h : LinearIndependent ℝ v) : 0 < sqVol v
+MahlerCurves.sqVol_reindex.{u_1, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_3}
+  {κ : Type u_4} [Fintype ι] [Fintype κ] (v : ι → E) (e : κ ≃ ι) : sqVol (v ∘ ⇑e) = sqVol v
+MahlerCurves.sqVol_fin.{u_1} {r : ℕ} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v : Fin r → E) :
+  sqVol v = ∏ i, ‖InnerProductSpace.gramSchmidt ℝ v i‖ ^ 2
+MahlerCurves.pivot_min.{u_1} {r : ℕ} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v : Fin r → E)
+  (i : Fin r) (y : E) (hy : y - v i ∈ Submodule.span ℝ (v '' Set.Iio i)) :
+  ‖InnerProductSpace.gramSchmidt ℝ v i‖ ^ 2 ≤ ‖y‖ ^ 2
+MahlerCurves.sqVol_contract.{u_1, u_2, u_3} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] {ι : Type u_3} [Fintype ι] (v : ι → E) (f : E →ₗ[ℝ] F)
+  (hf : ∀ (x : E), ‖f x‖ ≤ ‖x‖) : sqVol (⇑f ∘ v) ≤ sqVol v
+MahlerCurves.sqVol_change.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_2}
+  [Fintype ι] [DecidableEq ι] (v w : ι → E) (A : Matrix ι ι ℝ) (h : ∀ (i : ι), v i = ∑ j, A i j • w j) :
+  sqVol v = A.det ^ 2 * sqVol w
+MahlerCurves.integral_change.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_2}
+  [Fintype ι] {v w : ι → E} (hs : ∀ (i : ι), v i ∈ Submodule.span ℤ (Set.range w)) (hv : 0 < sqVol v) :
+  sqVol w ≤ sqVol v
+MahlerCurves.sqVol_orthogonal.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type u_2} {κ : Type u_3} [Fintype ι] [Fintype κ] (v : ι → E) (w z : κ → E)
+  (hsub : ∀ (j : κ), w j - z j ∈ Submodule.span ℝ (Set.range v)) (horth : ∀ (i : ι) (j : κ), inner ℝ (v i) (z j) = 0) :
+  sqVol (Sum.elim v w) = sqVol v * sqVol z
+MahlerCurves.sqVol_one.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x : E) :
+  (sqVol fun x_1 => x) = ‖x‖ ^ 2
+MahlerCurves.discrete_down.{u_1} {E : Type u_1} [NormedAddCommGroup E] {L K : Submodule ℤ E} (h : L ≤ K)
+  [DiscreteTopology ↥K] : DiscreteTopology ↥L
+MahlerCurves.hull_rank.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (L : Submodule ℤ E) [DiscreteTopology ↥L] : Module.finrank ℝ ↥(hull L) = rk L
+MahlerCurves.rank_le.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (L : Submodule ℤ E) [DiscreteTopology ↥L] : rk L ≤ Module.finrank ℝ E
+MahlerCurves.rows_mem.{u_1, u_3} {E : Type u_1} [NormedAddCommGroup E] {ι : Type u_3} {L : Submodule ℤ E}
+  (b : Module.Basis ι ℤ ↥L) (i : ι) : rows b i ∈ L
+MahlerCurves.rows_span.{u_1, u_3} {E : Type u_1} [NormedAddCommGroup E] {ι : Type u_3} {L : Submodule ℤ E}
+  (b : Module.Basis ι ℤ ↥L) : Submodule.span ℤ (Set.range (rows b)) = L
+MahlerCurves.real_rows_span.{u_1, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_3}
+  {L : Submodule ℤ E} (b : Module.Basis ι ℤ ↥L) : Submodule.span ℝ (Set.range (rows b)) = hull L
+MahlerCurves.rows_independent.{u_1, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {ι : Type u_3} [Fintype ι] {L : Submodule ℤ E} [DiscreteTopology ↥L]
+  (b : Module.Basis ι ℤ ↥L) : LinearIndependent ℝ (rows b)
+MahlerCurves.basis_vol.{u_1, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {ι : Type u_3} {κ : Type u_4} [Fintype ι] [Fintype κ] {L : Submodule ℤ E}
+  [DiscreteTopology ↥L] (b : Module.Basis ι ℤ ↥L) (c : Module.Basis κ ℤ ↥L) : sqVol (rows b) = sqVol (rows c)
+MahlerCurves.disc_eq.{u_1, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {ι : Type u_3} [Fintype ι] {L : Submodule ℤ E} [DiscreteTopology ↥L] (b : Module.Basis ι ℤ ↥L) :
+  disc L = sqVol (rows b)
+MahlerCurves.disc_pos.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (L : Submodule ℤ E) [DiscreteTopology ↥L] : 0 < disc L
+MahlerCurves.disc_frame.{u_1, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {ι : Type u_3} [Fintype ι] {L : Submodule ℤ E} (v : ι → E) [DiscreteTopology ↥L]
+  (hs : Submodule.span ℤ (Set.range v) = L) (hi : LinearIndependent ℝ v) : disc L = sqVol v ∧ rk L = Fintype.card ι
+MahlerCurves.IntPairing.down.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {L K : Submodule ℤ E}
+  (h : IntPairing K) (i : L ≤ K) : IntPairing L
+MahlerCurves.pos_int_one {x : ℝ} (hx : 0 < x) (hz : ∃ i, x = ↑i) : 1 ≤ x
+MahlerCurves.discrete_of_norm.{u_1} {E : Type u_1} [NormedAddCommGroup E] {K : Submodule ℤ E} {d : ℝ} (hd : 0 < d)
+  (h : ∀ x ∈ K, x ≠ 0 → d ≤ ‖x‖ ^ 2) : DiscreteTopology ↥K
+MahlerCurves.IntPairing.discrete.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {K : Submodule ℤ E}
+  (h : IntPairing K) : DiscreteTopology ↥K
+MahlerCurves.IntPairing.integer.{u_1, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {K : Submodule ℤ E} {ι : Type u_3} [Fintype ι] (h : IntPairing K) (v : ι → E) (hv : ∀ (i : ι), v i ∈ K) :
+  ∃ z, sqVol v = ↑z
+MahlerCurves.IntPairing.disc_nat.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {K : Submodule ℤ E} (h : IntPairing K) : ∃ z, disc K = ↑z
+MahlerCurves.IntPairing.one_le.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {K : Submodule ℤ E} (h : IntPairing K) : 1 ≤ disc K
+MahlerCurves.disc_bot.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
+  disc ⊥ = 1
+MahlerCurves.independent_of_sqVol.{u_1, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {ι : Type u_3} [Fintype ι] {v : ι → E} (hv : 0 < sqVol v) : LinearIndependent ℝ v
+MahlerCurves.out_zero.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (L : Submodule ℤ E) (x : E) : (out L) x = 0 ↔ x ∈ hull L
+MahlerCurves.out_bound.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (L : Submodule ℤ E) (x : E) : ‖(out L) x‖ ≤ ‖x‖
+MahlerCurves.out_sub.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (L : Submodule ℤ E) (x : E) : x - (out L) x ∈ hull L
+MahlerCurves.out_orth.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (L : Submodule ℤ E) {x : E} (h : x ∈ hull L) (y : E) : inner ℝ x ((out L) y) = 0
+MahlerCurves.out_self.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {L : Submodule ℤ E} {x : E} (h : x ∈ (hull L)ᗮ) : (out L) x = x
+MahlerCurves.out_killed.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ E] {L : Submodule ℤ E} (f : E →ₗ[ℝ] F)
+  (hf : ∀ x ∈ L, f x = 0) (y : E) : f ((out L) y) = f y
+MahlerCurves.out_mem.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {L : Submodule ℤ E} (x : E) (h : x ∈ L) : (out L) x = 0
+MahlerCurves.extend_disc.{u_1, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {ι : Type u_3} {κ : Type u_4} [Fintype ι] [Fintype κ] {L : Submodule ℤ E}
+  [DiscreteTopology ↥L] (b : Module.Basis ι ℤ ↥L) (y : κ → E) :
+  sqVol (Sum.elim (rows b) y) = disc L * sqVol (⇑(out L) ∘ y)
+MahlerCurves.low_mem.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] (f : E →ₗ[ℝ] F) (L : Submodule ℤ E) (x : E) :
+  x ∈ low f L ↔ x ∈ L ∧ f x = 0
+MahlerCurves.high_mem.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] (f : E →ₗ[ℝ] F) (L : Submodule ℤ E) (y : F) :
+  y ∈ high f L ↔ ∃ x ∈ L, f x = y
+MahlerCurves.low_le.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] (f : E →ₗ[ℝ] F) (L : Submodule ℤ E) : low f L ≤ L
+MahlerCurves.basis_split.{u_1, u_2, u_3, u_4} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ E] {ι : Type u_3}
+  {κ : Type u_4} [Fintype ι] [Fintype κ] (f : E →ₗ[ℝ] F) (L : Submodule ℤ E) [DiscreteTopology ↥L]
+  (b : Module.Basis ι ℤ ↥(low f L)) (c : Module.Basis κ ℤ ↥(high f L)) :
+  ∃ y,
+    (∀ (i : κ), y i ∈ L) ∧
+      ⇑f ∘ y = rows c ∧ disc L = disc (low f L) * sqVol (⇑(out (low f L)) ∘ y) ∧ rk L = rk (low f L) + Fintype.card κ
+MahlerCurves.disc_contract.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (f : E →ₗ[ℝ] F)
+  (L : Submodule ℤ E) [DiscreteTopology ↥L] [DiscreteTopology ↥(high f L)] (hc : ∀ (x : E), ‖f x‖ ≤ ‖x‖) :
+  disc (low f L) * disc (high f L) ≤ disc L ∧ rk L = rk (low f L) + rk (high f L)
+MahlerCurves.IntPairing.by_rank.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {K : Submodule ℤ E} (h : IntPairing K) (n : ℕ) :
+  ∃ L ≤ K, ∀ T ≤ K, rk T = n → disc L ≤ disc T ∧ rk L = n
+MahlerCurves.IntPairing.optimum.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {K : Submodule ℤ E} {b : ℝ} (h : IntPairing K) (hb : 0 < b) : ∃ V, Optimal K b V
+MahlerCurves.Optimal.upper.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {K V : Submodule ℤ E} {b : ℝ} (h : Optimal K b V) : disc V ≤ b ^ rk V
+MahlerCurves.Optimal.residual.{u_1, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {K V : Submodule ℤ E} {b : ℝ} {ι : Type u_3} [Fintype ι] (h : Optimal K b V)
+  (hi : IntPairing K) (hb : 0 < b) (w : ι → E) (hw : ∀ (i : ι), w i ∈ K) (hl : LinearIndependent ℝ (⇑(out V) ∘ w)) :
+  b ^ Fintype.card ι ≤ sqVol (⇑(out V) ∘ w)
+MahlerCurves.Optimal.stable.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {K V : Submodule ℤ E} {b : ℝ} (h : Optimal K b V) (hi : IntPairing K) (hb : 0 < b) : StableAt b (high (out V) K)
+MahlerCurves.Optimal.inside.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {K V : Submodule ℤ E} {b : ℝ} (h : Optimal K b V) (hb : 0 < b) {L : Submodule ℤ E} (hl : L ≤ V) {r : ℕ}
+  (hr : rk V = rk L + r) : disc V ≤ disc L * b ^ r
+MahlerCurves.Optimal.transport.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] {K V : Submodule ℤ E}
+  {K' V' : Submodule ℤ F} {b c : ℝ} (h : Optimal K b V) (hi : IntPairing K) (h' : Optimal K' c V') (hi' : IntPairing K')
+  (hb : 0 < b) (hbc : b < c) (f : E →ₗ[ℝ] F) (hf : ∀ (x : E), ‖f x‖ ≤ ‖x‖) (hm : ∀ x ∈ V, f x ∈ K') (x : E) :
+  x ∈ V → f x ∈ hull V'
+MahlerCurves.integral_form.{u_1} (ι : Type u_1) [Fintype ι] : IntPairing (integral ι)
+MahlerCurves.pair_int {n : ℕ} (x : Plane n) :
+  x ∈ integral (Fin n ⊕ Fin n) ↔ (fstC n) x ∈ integral (Fin n) ∧ (sndC n) x ∈ integral (Fin n)
+MahlerCurves.pair_square {n : ℕ} (x : Plane n) : ‖x‖ ^ 2 = ‖(fstC n) x‖ ^ 2 + ‖(sndC n) x‖ ^ 2
+MahlerCurves.fst_norm {n : ℕ} (x : Plane n) : ‖(fstC n) x‖ ≤ ‖x‖
+MahlerCurves.snd_norm {n : ℕ} (x : Plane n) : ‖(sndC n) x‖ ≤ ‖x‖
+MahlerCurves.column_rank {n : ℕ} (L : Submodule ℤ (Column n)) [DiscreteTopology ↥L] : rk L ≤ n
+MahlerCurves.plane_rank {n : ℕ} (L : Submodule ℤ (Plane n)) [DiscreteTopology ↥L] : rk L ≤ n + n
+MahlerCurves.col_formula {n : ℕ} (x : Column n) : (col n) x = ∑ i, (Polynomial.monomial ↑i) (x.ofLp i)
+MahlerCurves.col_high {n : ℕ} (x : Column n) {i : ℕ} (h : n ≤ i) : ((col n) x).coeff i = 0
+MahlerCurves.col_degree {n : ℕ} (x : Column n) : ((col n) x).degree < ↑n
+MahlerCurves.col_injective (n : ℕ) : Function.Injective ⇑(col n)
+MahlerCurves.col_integer {n : ℕ} {x : Column n} (hx : x ∈ integral (Fin n)) :
+  ∃ f, Polynomial.map (Int.castRingHom ℝ) f = (col n) x
+MahlerCurves.AB_zero {n : ℕ} {x : Plane n} (ha : (Acol n) x = 0) (hb : (Bcol n) x = 0) : x = 0
+MahlerCurves.kernel_mem {n : ℕ} {x y : ℝ} {v : Plane n} :
+  v ∈ kernel n x y ↔
+    v ∈ integral (Fin n ⊕ Fin n) ∧ Polynomial.eval x ((Acol n) v) + Polynomial.eval x ((Bcol n) v) * y = 0
+MahlerCurves.kernel_integral (n : ℕ) (x y : ℝ) : IntPairing (kernel n x y)
+MahlerCurves.mahler_sq_le_coeff (p : Polynomial ℂ) : p.mahlerMeasure ^ 2 ≤ ∑ i ∈ p.support, ‖p.coeff i‖ ^ 2
+MahlerCurves.mahler_sq_le_range (p : Polynomial ℂ) {n : ℕ} (hn : p.natDegree < n) :
+  p.mahlerMeasure ^ 2 ≤ ∑ i ∈ Finset.range n, ‖p.coeff i‖ ^ 2
+MahlerCurves.monic_multiple_lower (p q : Polynomial ℂ) (hq : q.Monic) {n : ℕ} (hn : (p * q).natDegree < n) :
+  p.mahlerMeasure ^ 2 ≤ ∑ i ∈ Finset.range n, ‖(p * q).coeff i‖ ^ 2
+MahlerCurves.realPoly_mul (f g : Polynomial ℤ) : realPoly (f * g) = realPoly f * realPoly g
+MahlerCurves.real_leading (p : Polynomial ℤ) : (realPoly p).leadingCoeff = ↑p.leadingCoeff
+MahlerCurves.measure_one {p : Polynomial ℤ} (hp : p ≠ 0) : 1 ≤ MahlerCurves.measure p
+MahlerCurves.col_energy {n : ℕ} (x : Column n) :
+  (Polynomial.map (algebraMap ℝ ℂ) ((col n) x)).mahlerMeasure ^ 2 ≤ ‖x‖ ^ 2
+MahlerCurves.Common.factor {n : ℕ} {p : Polynomial ℤ} {a : ℝ} (hp : Common a p) {x : Column n}
+  (hx : x ∈ integral (Fin n)) (he : Polynomial.eval a ((col n) x) = 0) : ∃ t, (col n) x = realPoly p * realPoly t
+MahlerCurves.Common.residual {n : ℕ} {p : Polynomial ℤ} {a : ℝ} (hp : Common a p) {x z : Column n}
+  (hx : x ∈ integral (Fin n)) (he : Polynomial.eval a ((col n) x) = 0) (hz : realPoly p ∣ (col n) z)
+  (hd : ((col n) z).degree < ((col n) x).degree) : MahlerCurves.measure p ^ 2 ≤ ‖x - z‖ ^ 2
+MahlerCurves.Common.span_dvd {n : ℕ} {p : Polynomial ℤ} {a : ℝ} (hp : Common a p) {L : Submodule ℤ (Column n)}
+  (h : ∀ x ∈ L, x ∈ integral (Fin n) ∧ Polynomial.eval a ((col n) x) = 0) (z : Column n) :
+  z ∈ hull L → realPoly p ∣ (col n) z
+MahlerCurves.entry_apply {n : ℕ} (i : Fin n) (x : Column n) : (entry i) x = x.ofLp i
+MahlerCurves.top_index {n : ℕ} {L : Submodule ℤ (Column n)} (h : L ≠ ⊥) : ∃ i, TopIndex L i
+MahlerCurves.TopIndex.lower {n : ℕ} {L : Submodule ℤ (Column n)} {i : Fin n} (h : TopIndex L i) (z : Column n) :
+  z ∈ hull (low (entry i) L) → ((col n) z).degree < ↑↑i
+MahlerCurves.entry_discrete {n : ℕ} {L : Submodule ℤ (Column n)} (i : Fin n) (hL : L ≤ integral (Fin n)) :
+  DiscreteTopology ↥(high (entry i) L)
+MahlerCurves.TopIndex.rank {n : ℕ} {L : Submodule ℤ (Column n)} {i : Fin n} (h : TopIndex L i)
+  (hL : L ≤ integral (Fin n)) : rk (high (entry i) L) = 1
+MahlerCurves.TopIndex.step {n : ℕ} {L : Submodule ℤ (Column n)} {i : Fin n} (h : TopIndex L i)
+  (hL : L ≤ integral (Fin n)) :
+  ∃ x ∈ L,
+    x.ofLp i ≠ 0 ∧ disc L = disc (low (entry i) L) * ‖(out (low (entry i) L)) x‖ ^ 2 ∧ rk L = rk (low (entry i) L) + 1
+MahlerCurves.Common.column {n : ℕ} {a : ℝ} {p : Polynomial ℤ} (hp : Common a p) (L : Submodule ℤ (Column n))
+  (h : ∀ x ∈ L, x ∈ integral (Fin n) ∧ Polynomial.eval a ((col n) x) = 0) : (MahlerCurves.measure p ^ 2) ^ rk L ≤ disc L
+MahlerCurves.Common.first_axis {n : ℕ} {a t : ℝ} {p : Polynomial ℤ} (hp : Common a p) {L : Submodule ℤ (Plane n)}
+  (hL : L ≤ kernel n a t) (hs : ∀ v ∈ L, (sndC n) v = 0) : (MahlerCurves.measure p ^ 2) ^ rk L ≤ disc L
+MahlerCurves.Common.pair_split {n : ℕ} {a t : ℝ} {p : Polynomial ℤ} (hp : Common a p) {L : Submodule ℤ (Plane n)}
+  (hL : L ≤ kernel n a t) :
+  ∃ d e,
+    d + e = rk L ∧
+      e ≤ n ∧
+        (MahlerCurves.measure p ^ 2) ^ d ≤ disc L ∧
+          ((∀ x ∈ L, Polynomial.eval a ((Bcol n) x) = 0) → (MahlerCurves.measure p ^ 2) ^ rk L ≤ disc L)
+MahlerCurves.translate_high {n j : ℕ} (x : Column n) {k : ℕ} (h : n + j ≤ k) :
+  (Polynomial.X ^ j * (col n) x).coeff k = 0
+MahlerCurves.translate_eq {n N j : ℕ} (x : Column n) (h : n + j ≤ N) :
+  (col N) (translateCol N j x) = Polynomial.X ^ j * (col n) x
+MahlerCurves.translate_integral {n : ℕ} {x : Column n} (h : x ∈ integral (Fin n)) (N j : ℕ) :
+  translateCol N j x ∈ integral (Fin N)
+MahlerCurves.translate_norm {n N j : ℕ} (x : Column n) (h : n + j ≤ N) : ‖translateCol N j x‖ ^ 2 = ‖x‖ ^ 2
+MahlerCurves.shift_first {n N j : ℕ} (v : Plane n) (h : n + j ≤ N) :
+  (Acol N) ((shift n N j) v) = Polynomial.X ^ j * (Acol n) v
+MahlerCurves.shift_second {n N j : ℕ} (v : Plane n) (h : n + j ≤ N) :
+  (Bcol N) ((shift n N j) v) = Polynomial.X ^ j * (Bcol n) v
+MahlerCurves.shift_norm {n N j : ℕ} (h : n + j ≤ N) (v : Plane n) : ‖(shift n N j) v‖ ≤ ‖v‖
+MahlerCurves.shift_mem {n N j : ℕ} {x y : ℝ} {v : Plane n} (hv : v ∈ kernel n x y) (h : n + j ≤ N) :
+  (shift n N j) v ∈ kernel N x y
+MahlerCurves.coeffRow_zero {k : ℕ} {c : Fin k → ℝ} (h : coeffRow c = 0) (i : Fin k) : c i = 0
+MahlerCurves.col_times {k : ℕ} (c : Fin k → ℝ) (p : Polynomial ℝ) : ∑ i, c i • (Polynomial.X ^ ↑i * p) = coeffRow c * p
+MahlerCurves.first_times {n k N : ℕ} (v : Plane n) (c : Fin k → ℝ) (h : n + k ≤ N) :
+  (Acol N) (translateSum N v c) = coeffRow c * (Acol n) v
+MahlerCurves.second_times {n k N : ℕ} (v : Plane n) (c : Fin k → ℝ) (h : n + k ≤ N) :
+  (Bcol N) (translateSum N v c) = coeffRow c * (Bcol n) v
+MahlerCurves.independent_translates {m n k N : ℕ} {u : Plane n} {v : Plane m} (hd : minor u v ≠ 0) (hn : n + k ≤ N)
+  (hm : m + k ≤ N) : LinearIndependent ℝ (Sum.elim (fun i => (shift n N ↑i) u) fun i => (shift m N ↑i) v)
+MahlerCurves.translate_rank {m n k N : ℕ} {u : Plane n} {v : Plane m} (hd : minor u v ≠ 0) (hn : n + k ≤ N)
+  (hm : m + k ≤ N) (L : Submodule ℤ (Plane N)) [DiscreteTopology ↥L] (hu : ∀ (j : Fin k), (shift n N ↑j) u ∈ hull L)
+  (hv : ∀ (j : Fin k), (shift m N ↑j) v ∈ hull L) : k + k ≤ rk L
+MahlerCurves.rank_impossible {M c : ℝ} (hM : 1 ≤ M) (hc : 0 < c) (hcm : c < M) (l : ℕ)
+  (h : ∀ (j : ℕ), ∃ d r, j ≤ d ∧ j ≤ r ∧ r ≤ 2 * (j + l) ∧ (M ^ 2) ^ d ≤ c ^ r) : False
+MahlerCurves.Common.rigid {m n : ℕ} {a t : ℝ} {p : Polynomial ℤ} {u : Plane n} {v : Plane m} (hp : Common a p)
+  (hu : Retained (MahlerCurves.measure p) a t u) (hv : Retained (MahlerCurves.measure p) a t v) : minor u v = 0
+MahlerCurves.Common.regular_row {n : ℕ} {a t : ℝ} {p : Polynomial ℤ} {u : Plane n} (hp : Common a p)
+  (hu : Retained (MahlerCurves.measure p) a t u) (hn : u ≠ 0) :
+  ∃ w, Retained (MahlerCurves.measure p) a t w ∧ Polynomial.eval a ((Bcol n) w) ≠ 0
+MahlerCurves.code_integral {n : ℕ} (w : Word n) : code w ∈ integral (Fin n ⊕ Fin n)
+MahlerCurves.code_injective {n : ℕ} : Function.Injective code
+MahlerCurves.readAt_eq {n : ℕ} {a t : ℝ} {u v : Word n} : readAt a t u = readAt a t v ↔ code u - code v ∈ kernel n a t
+MahlerCurves.readAt_sum {n : ℕ} (a t : ℝ) (w : Word n) :
+  readAt a t w = ∑ i, a ^ ↑i * ((if w i = 1 then 1 else 0) + if w i = 2 then t else 0)
+MahlerCurves.read_of_reading {n : ℕ} {a t : ℝ} {s : Region} (h : (a, t) ∈ s) {u v : Word n}
+  (he : reading s u = reading s v) : readAt a t u = readAt a t v
+MahlerCurves.cross {F G P Q A B : Polynomial ℝ} (hg : G ≠ 0) (hp : F * Q = G * P) (ha : A * G = B * F) : A * Q = B * P
+MahlerCurves.vanishes {a t : ℝ} {F G A B : Polynomial ℝ} (hg : G ≠ 0) (ha : A * G = B * F) (hz : (a, t) ∈ graph F G) :
+  Polynomial.eval a A + Polynomial.eval a B * t = 0
+MahlerCurves.graph_eq {n : ℕ} {u v : Word n} {F G : Polynomial ℝ} (hg : G ≠ 0)
+  (ha : (Acol n) (code u - code v) * G = (Bcol n) (code u - code v) * F) : reading (graph F G) u = reading (graph F G) v
+MahlerCurves.minor_closed {m n : ℕ} {L : Submodule ℤ (Plane n)} (w : Plane m) (h : ∀ u ∈ L, minor u w = 0) {v : Plane n}
+  (hv : v ∈ hull L) : minor v w = 0
+MahlerCurves.denominator {m n : ℕ} {r : Plane n} {w : Plane m} (hr : r ≠ 0) (hw : (Bcol m) w ≠ 0) (hc : minor r w = 0) :
+  (Bcol n) r ≠ 0
+MahlerCurves.Retained.weaken {n : ℕ} {a t M N : ℝ} {u : Plane n} (hu : Retained M a t u) (hm : M ≤ N) : Retained N a t u
+MahlerCurves.mixed_minor {m n : ℕ} {a t : ℝ} {p q : Polynomial ℤ} (hp : Common a p) (hq : Common a q) {u : Plane n}
+  {v : Plane m} (hu : Retained (MahlerCurves.measure p) a t u) (hv : Retained (MahlerCurves.measure q) a t v) :
+  minor u v = 0
+MahlerCurves.select_regular {m : ℕ} {a t : ℝ} {p : Polynomial ℤ} (ha : a ∈ Set.Ioo 0 1) (hp : Common a p) (w : Plane m)
+  (hw : Retained (MahlerCurves.measure p) a t w) (hd : Polynomial.eval a ((Bcol m) w) ≠ 0) : ∃ s, Lift a t s
+MahlerCurves.select {a : ℝ} (ha : a ∈ Set.Ioo 0 1) (t : ℝ) : ∃ s, Lift a t s
+MahlerCurves.group_sum.{u_1, u_2} {Ω : Type u_1} {α : Type u_2} (s : Finset Ω) (Y : Ω → α) (f : Ω → ℝ) :
+  ∑ y ∈ Finset.image Y s, ∑ i ∈ cell s Y y, f i = ∑ i ∈ s, f i
+MahlerCurves.Law.le_mass.{u_1, u_2} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {p : Ω → ℝ} (hp : Law p) (Y : Ω → α)
+  (i : Ω) : p i ≤ mass p Y (Y i)
+MahlerCurves.Law.mass_le.{u_1, u_2} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {p : Ω → ℝ} (hp : Law p) (Y : Ω → α)
+  (y : α) : mass p Y y ≤ 1
+MahlerCurves.Law.entropy_nonneg.{u_1, u_2} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {p : Ω → ℝ} (hp : Law p)
+  (Y : Ω → α) : 0 ≤ entropy p Y
+MahlerCurves.Law.entropy_mono.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype Ω] {p : Ω → ℝ}
+  (hp : Law p) {Y : Ω → α} {Z : Ω → β} (h : ∀ (i j : Ω), Z i = Z j → Y i = Y j) : entropy p Y ≤ entropy p Z
+MahlerCurves.log_cost {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (h : 0 < x → 0 < y) : x * (Real.log y - Real.log x) ≤ y - x
+MahlerCurves.Law.change.{u_1} {Ω : Type u_1} [Fintype Ω] {p q : Ω → ℝ} (hp : Law p) (hq : Law q)
+  (hac : ∀ (i : Ω), 0 < p i → 0 < q i) (f : Ω → ℝ) (hf : ∀ (i : Ω), 0 < f i) {b : ℝ}
+  (hb : ∑ i, q i * f i ≤ Real.exp b) : ∑ i, p i * Real.log (f i) ≤ KL p q + b
+MahlerCurves.weight_pos.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype Ω] {g : β → ℝ} (C : Ω → α)
+  (Y : Ω → β) (hg : ∀ (y : β), 0 < g y) {c : α} (hc : c ∈ Finset.image C Finset.univ) : 0 < weight C Y g c
+MahlerCurves.price_pos.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype Ω] {g : β → ℝ} (C : Ω → α)
+  (Y : Ω → β) (hg : ∀ (y : β), 0 < g y) (i : Ω) : 0 < price C Y g i
+MahlerCurves.mass_join.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype Ω] (p : Ω → ℝ) (C : Ω → α)
+  (Y : Ω → β) (c : α) (y : β) : mass p (join C Y) (c, y) = ∑ i ∈ cell (cell Finset.univ C c) Y y, p i
+MahlerCurves.Law.per_cell.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype Ω] {p : Ω → ℝ}
+  {g : β → ℝ} (hp : Law p) (C : Ω → α) (Y : Ω → β) (hg : ∀ (y : β), 0 < g y) (c : α)
+  (hc : c ∈ Finset.image C Finset.univ) :
+  ∑ i ∈ cell Finset.univ C c,
+      p i * (Real.log (mass p C (C i)) - Real.log (mass p (join C Y) (join C Y i)) - Real.log (price C Y g i)) ≤
+    0
+MahlerCurves.Law.decoder.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype Ω] {p : Ω → ℝ}
+  {g : β → ℝ} (hp : Law p) (C : Ω → α) (Y : Ω → β) (hg : ∀ (y : β), 0 < g y) :
+  entropy p (join C Y) - entropy p C ≤ ∑ i, p i * Real.log (price C Y g i)
+MahlerCurves.tilt_pos.{u_3} {E : Type u_3} [NormedAddCommGroup E] (z y : E) : 0 < tilt z y
+MahlerCurves.tilt_ratio.{u_3} {E : Type u_3} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z y v : E) :
+  tilt z (y + v) / tilt z y = Real.exp (inner ℝ (z - y) v) * Real.exp (-‖v‖ ^ 2 / 2)
+MahlerCurves.disp_mem.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {E : Type u_3} [NormedAddCommGroup E]
+  {C : Ω → α} {Y : Ω → E} {i j : Ω} (h : C j = C i) : Y j - Y i ∈ disps C Y
+MahlerCurves.in_disps.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {E : Type u_3} [NormedAddCommGroup E]
+  {C : Ω → α} {Y : Ω → E} {v : E} (h : v ∈ disps C Y) : ∃ i j, C i = C j ∧ Y i - Y j = v
+MahlerCurves.price_le.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {E : Type u_3} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (C : Ω → α) (Y : Ω → E) (z : E) (i : Ω) :
+  price C Y (tilt z) i ≤ ∑ v ∈ disps C Y, Real.exp (inner ℝ (z - Y i) v) * Real.exp (-‖v‖ ^ 2 / 2)
+MahlerCurves.Laplace.disp_bound.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {E : Type u_3}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] {q : Ω → ℝ} {Y : Ω → E} {z : E} (h : Laplace q Y z) (C : Ω → α)
+  (hq : Law q) : ∑ i, q i * price C Y (tilt z) i ≤ ∑ v ∈ disps C Y, Real.exp (-‖v‖ ^ 2 / 4)
+MahlerCurves.Laplace.comparison.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {E : Type u_3}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] {p q : Ω → ℝ} {Y : Ω → E} {z : E} (h : Laplace q Y z) (C : Ω → α)
+  (hp : Law p) (hq : Law q) (hac : ∀ (i : Ω), 0 < p i → 0 < q i) {b : ℝ}
+  (hb : ∑ v ∈ disps C Y, Real.exp (-‖v‖ ^ 2 / 4) ≤ Real.exp b) : entropy p (join C Y) - entropy p C ≤ KL p q + b
+MahlerCurves.mg_diff.{u_1} {Ω : Type u_1} [Fintype Ω] (p x : Ω → ℝ) (t : ℝ) :
+  HasDerivAt (mg p x) (mg (fun i => p i * x i) x t) t
+MahlerCurves.quadratic_upper {B A D : ℝ → ℝ} {c : ℝ} (hp : ∀ (t : ℝ), 0 < B t) (hb : B 0 = 1)
+  (h₁ : ∀ (t : ℝ), HasDerivAt B (A t) t) (h₂ : ∀ (t : ℝ), HasDerivAt A (D t) t) (h : ∀ (t : ℝ), D t ≤ c * B t) :
+  Real.log (B 1) ≤ A 0 + c / 2
+MahlerCurves.Law.hoeffding.{u_1} {Ω : Type u_1} [Fintype Ω] {p : Ω → ℝ} (hp : Law p) (x : Ω → ℝ) {c : ℝ}
+  (h : ∀ (i : Ω), x i ^ 2 ≤ c) : ∑ i, p i * Real.exp (∑ j, p j * x j - x i) ≤ Real.exp (c / 2)
+MahlerCurves.row_bound {p : Fin 3 → ℝ} (hp : Law p) (a b : ℝ) :
+  ∑ j, p j * Real.exp (centre p a b j) ≤ Real.exp ((a ^ 2 + b ^ 2) / 4)
+MahlerCurves.prod_law {n : ℕ} {p : Fin n → Fin 3 → ℝ} (hp : ∀ (i : Fin n), Law (p i)) : Law (prodLaw p)
+MahlerCurves.centre_formula {n : ℕ} (p : Fin n → Fin 3 → ℝ) (w : Word n) (v : Plane n) :
+  inner ℝ (meanCode p - code w) v = ∑ i, centre (p i) (v.ofLp (Sum.inl i)) (v.ofLp (Sum.inr i)) (w i)
+MahlerCurves.laplace_words {n : ℕ} {p : Fin n → Fin 3 → ℝ} (hp : ∀ (i : Fin n), Law (p i)) :
+  Laplace (prodLaw p) code (meanCode p)
+MahlerCurves.out_pair.{u_3} {E : Type u_3} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (L : Submodule ℤ E) (x y : E) : inner ℝ ((out L) x) y = inner ℝ x ((out L) y)
+MahlerCurves.Laplace.project.{u_1, u_3} {Ω : Type u_1} [Fintype Ω] {E : Type u_3} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {q : Ω → ℝ} {Y : Ω → E} {z : E} [FiniteDimensional ℝ E] (h : Laplace q Y z)
+  (L : Submodule ℤ E) : Laplace q (fun i => (out L) (Y i)) ((out L) z)
+MahlerCurves.disps_sub.{u_1, u_2} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {a t : ℝ} {n : ℕ} (w : Ω → Word n)
+  (D : Ω → α) (V : Submodule ℤ (Plane n)) (v : Plane n) :
+  (v ∈ disps (join (readAt a t ∘ w) D) fun i => (out V) (code (w i))) → v ∈ high (out V) (kernel n a t)
+MahlerCurves.Lift.gap_nn.{u_1, u_2} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {p : Ω → ℝ} {a t : ℝ} {n : ℕ} {s : Region}
+  (h : Lift a t s) (hp : Law p) (w : Ω → Word n) (D : Ω → α) : 0 ≤ gap w D p a t s
+MahlerCurves.Lift.finite.{u_1, u_2} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {p q : Ω → ℝ} {a t : ℝ} {n : ℕ}
+  {s : Region} {P : Polynomial ℤ} {b r : ℝ} (h : Lift a t s) (hP : Common a P) (hb : 0 < b)
+  (ht : b < MahlerCurves.measure P) (w : Ω → Word n) (D : Ω → α) (hp : Law p) (hq : Law q)
+  (hac : ∀ (i : Ω), 0 < p i → 0 < q i) {m : Plane n} (hm : Laplace q (code ∘ w) m)
+  (hs :
+    ∀ (L : Submodule ℤ (Plane n)),
+      StableAt b L → ∀ (F : Finset (Plane n)), (∀ v ∈ F, v ∈ L) → ∑ v ∈ F, Real.exp (-‖v‖ ^ 2 / 4) ≤ Real.exp r) :
+  gap w D p a t s ≤ KL p q + r
+MahlerCurves.eval_integer (p : Polynomial ℤ) (a : ℝ) :
+  Polynomial.eval a (realPoly p) = (Polynomial.aeval a) (Polynomial.map (algebraMap ℤ ℚ) p)
+MahlerCurves.dvd_integer {p q : Polynomial ℤ} (hp : p.IsPrimitive)
+  (h : Polynomial.map (algebraMap ℤ ℚ) p ∣ Polynomial.map (algebraMap ℤ ℚ) q) : p ∣ q
+MahlerCurves.primitive_spec {a : ℝ} (ha : IsAlgebraic ℚ a) :
+  Common a (primitive a) ∧ Polynomial.eval a (realPoly (primitive a)) = 0
+MahlerCurves.common_transcendental {a : ℝ} (ha : ¬IsAlgebraic ℚ a) (P : Polynomial ℤ) (hP : P ≠ 0) : Common a P
+MahlerCurves.exists_larger {a b : ℝ} (h : ¬BoundedMahler a b) : ∃ P, Common a P ∧ b < MahlerCurves.measure P
+MahlerCurves.mass_sum.{u_1, u_2} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] (p : Ω → ℝ) (X : Ω → α) (x : α) :
+  mass p X x = ∑ i, if X i = x then p i else 0
+MahlerCurves.entropy_pull.{u_1, u_2, u_5} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {Ω' : Type u_5} [Fintype Ω']
+  (p : Ω' → ℝ) (X : Ω' → α) (e : Ω ≃ Ω') : entropy (p ∘ ⇑e) (X ∘ ⇑e) = entropy p X
+MahlerCurves.mass_both.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} {γ : Type u_4} [Fintype Ω]
+  [Fintype β] (p : Ω → ℝ) (q : β → ℝ) (X : Ω → α) (Y : β → γ) (x : α) (y : γ) :
+  mass (fun z => p z.1 * q z.2) (both X Y) (x, y) = mass p X x * mass q Y y
+MahlerCurves.both_law.{u_1, u_3} {Ω : Type u_1} {β : Type u_3} [Fintype Ω] [Fintype β] {p : Ω → ℝ} {q : β → ℝ}
+  (hp : Law p) (hq : Law q) : Law fun z => p z.1 * q z.2
+MahlerCurves.entropy_both.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} {γ : Type u_4} [Fintype Ω]
+  [Fintype β] {p : Ω → ℝ} {q : β → ℝ} (hp : Law p) (hq : Law q) (X : Ω → α) (Y : β → γ) :
+  entropy (fun z => p z.1 * q z.2) (both X Y) = entropy p X + entropy q Y
+MahlerCurves.iid_law {p : Fin 3 → ℝ} (hp : Law p) (n : ℕ) : Law (iid p n)
+MahlerCurves.append_read {m n : ℕ} (a t : ℝ) (u : Word m) (v : Word n) :
+  readAt a t (Fin.append u v) = readAt a t u + a ^ m * readAt a t v
+MahlerCurves.append_obs {m n : ℕ} (s : Region) (x y : Word m × Word n)
+  (he : both (reading s) (reading s) x = both (reading s) (reading s) y) :
+  reading s (Fin.append x.1 x.2) = reading s (Fin.append y.1 y.2)
+MahlerCurves.append_iid {m n : ℕ} (p : Fin 3 → ℝ) :
+  iid p (m + n) ∘ ⇑(Fin.appendEquiv m n) = fun x => iid p m x.1 * iid p n x.2
+MahlerCurves.rate_subadditive {p : Fin 3 → ℝ} (hp : Law p) (s : Region) : Subadditive (H p s)
+MahlerCurves.rate_tendsto {p : Fin 3 → ℝ} (hp : Law p) (s : Region) :
+  Filter.Tendsto (fun n => H p s n / ↑n) Filter.atTop (nhds (rate p s))
+MahlerCurves.point_H (p : Fin 3 → ℝ) (a t : ℝ) (n : ℕ) : H p {(a, t)} n = entropy (iid p n) (readAt a t)
+MahlerCurves.base_pos {b : ℝ} (h : 0 < b) : 0 < base b
+MahlerCurves.cost_continuous {b : ℝ} (h : 0 < b) : ContinuousAt cost b
+MahlerCurves.cost_limit : Filter.Tendsto cost Filter.atTop (nhds 0)
+MahlerCurves.LatticeInput.ceiling {n : ℕ} {b : ℝ} (hi : LatticeInput) (hb : 0 < b) (L : Submodule ℤ (Plane n))
+  (hL : StableAt b L) (F : Finset (Plane n)) (hF : ∀ v ∈ F, v ∈ L) :
+  ∑ v ∈ F, Real.exp (-‖v‖ ^ 2 / 4) ≤ Real.exp (↑n * cost b)
+MahlerCurves.end_bound {n : ℕ} {a r k : ℝ}
+  (h : ∀ (P : Polynomial ℤ), Common a P → ∀ (b : ℝ), 0 < b → b < MahlerCurves.measure P → r ≤ k + ↑n * cost b) :
+  r ≤ k + ↑n * errorTerm a
+MahlerCurves.Lift.comparison.{u_1, u_2} {n : ℕ} {a t : ℝ} {s : Region} {Ω : Type u_1} {α : Type u_2} [Fintype Ω]
+  {p q : Ω → ℝ} (h : Lift a t s) (hi : LatticeInput) (w : Ω → Word n) (D : Ω → α) (hp : Law p) (hq : Law q)
+  (hac : ∀ (i : Ω), 0 < p i → 0 < q i) {m : Plane n} (hm : Laplace q (code ∘ w) m) :
+  0 ≤ gap w D p a t s ∧ gap w D p a t s ≤ KL p q + ↑n * errorTerm a
+MahlerCurves.Lift.records.{u_1, u_2} {n : ℕ} {a t : ℝ} {s : Region} {Ω : Type u_1} {α : Type u_2} [Fintype Ω]
+  {p : Ω → ℝ} (h : Lift a t s) (hi : LatticeInput) (w : Ω → Word n) (D : Ω → α) (hp : Law p) {r : Fin n → Fin 3 → ℝ}
+  (hr : ∀ (i : Fin n), Law (r i)) (hw : ∀ (u : Word n), mass p w u = prodLaw r u) :
+  0 ≤ gap w D p a t s ∧ gap w D p a t s ≤ ↑n * errorTerm a
+MahlerCurves.join_const.{u_1, u_2} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] (p : Ω → ℝ) (X : Ω → α) :
+  entropy p (join X fun x => ()) = entropy p X
+MahlerCurves.mass_id.{u_1} {Ω : Type u_1} [Fintype Ω] (p : Ω → ℝ) (i : Ω) : mass p id i = p i
+MahlerCurves.Lift.product {n : ℕ} {a t : ℝ} {s : Region} (h : Lift a t s) (hi : LatticeInput) {r : Fin n → Fin 3 → ℝ}
+  (hr : ∀ (i : Fin n), Law (r i)) :
+  0 ≤ entropy (prodLaw r) (reading s) - entropy (prodLaw r) (readAt a t) ∧
+    entropy (prodLaw r) (reading s) - entropy (prodLaw r) (readAt a t) ≤ ↑n * errorTerm a
+MahlerCurves.Lift.word_bound {a t : ℝ} {p : Fin 3 → ℝ} {s : Region} (h : Lift a t s) (hi : LatticeInput) (hp : Law p)
+  (n : ℕ) : 0 ≤ H p s n - H p {(a, t)} n ∧ H p s n - H p {(a, t)} n ≤ ↑n * errorTerm a
+MahlerCurves.Lift.rate_bound {a t : ℝ} {p : Fin 3 → ℝ} {s : Region} (h : Lift a t s) (hi : LatticeInput) (hp : Law p) :
+  0 ≤ rate p s - rate p {(a, t)} ∧ rate p s - rate p {(a, t)} ≤ errorTerm a
+MahlerCurves.single_curve {a : ℝ} (hi : LatticeInput) (ha : a ∈ Set.Ioo 0 1) (t : ℝ) :
+  ∃ s,
+    Admissible s ∧
+      (a, t) ∈ s ∧
+        ∀ (p : Fin 3 → ℝ),
+          Law p →
+            (∀ (n : ℕ), 0 ≤ H p s n - H p {(a, t)} n ∧ H p s n - H p {(a, t)} n ≤ ↑n * errorTerm a) ∧
+              0 ≤ rate p s - rate p {(a, t)} ∧ rate p s - rate p {(a, t)} ≤ errorTerm a
+MahlerCurves.small_cost {ε : ℝ} (he : 0 < ε) : ∃ m, 1 ≤ m ∧ m⁻¹ < ε / 2 ∧ ∀ b ≥ m, cost b < ε / 2
+MahlerCurves.general_threshold (hi : LatticeInput) {ε : ℝ} (he : 0 < ε) :
+  ∃ m,
+    1 ≤ m ∧
+      ∀ (a t cap : ℝ) (p : Fin 3 → ℝ),
+        a ∈ Set.Ioo 0 1 →
+          Law p →
+            rate p {(a, t)} ≤ cap - ε →
+              (∀ (s : Region), Admissible s → (a, t) ∈ s → cap - 1 / m ≤ rate p s) → BoundedMahler a m
+MahlerCurves.uniform_law : Law uniform
+MahlerCurves.question_1_5 (hi : LatticeInput) (ε : ℝ) (he : 0 < ε) :
+  ∃ m,
+    1 ≤ m ∧
+      ∀ (a t : ℝ),
+        a ∈ Set.Ioo 0 1 →
+          rate uniform {(a, t)} ≤ capacity a - ε →
+            (∀ (s : Region), Admissible s → (a, t) ∈ s → capacity a - 1 / m ≤ rate uniform s) →
+              IsAlgebraic ℚ a ∧ MahlerCurves.measure (primitive a) ≤ m
+MahlerCurves.initial_collapse {n : ℕ} {a t b : ℝ} {V : Submodule ℤ (Plane n)} (hV : Optimal (kernel n a t) b V)
+  (hb : 0 < b) (x : Plane n) (hx : x ∈ kernel n a t) (hc : ‖x‖ ^ 2 < b) : (out V) x = 0
+MahlerCurves.code_diameter {n : ℕ} (u v : Word n) : ‖code u - code v‖ ^ 2 ≤ 2 * ↑n
+MahlerCurves.Lift.initial {n : ℕ} {a t : ℝ} {s : Region} (h : Lift a t s) (he : ¬BoundedMahler a (2 * ↑n))
+  (u v : Word n) : reading s u = reading s v ↔ readAt a t u = readAt a t v
+MahlerCurves.Lift.initial_entropy {n : ℕ} {a t : ℝ} {s : Region} (h : Lift a t s) (he : ¬BoundedMahler a (2 * ↑n))
+  (q : Word n → ℝ) : entropy q (reading s) = entropy q (readAt a t)
+MahlerCurves.exact_transcendental {a : ℝ} (ha : a ∈ Set.Ioo 0 1) (ht : ¬IsAlgebraic ℚ a) (t : ℝ) :
+  ∃ s, Admissible s ∧ (a, t) ∈ s ∧ ∀ (n : ℕ) (u v : Word n), reading s u = reading s v ↔ readAt a t u = readAt a t v

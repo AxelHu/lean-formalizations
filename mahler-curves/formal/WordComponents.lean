@@ -1,0 +1,2 @@
+import WordComponents.Counterexample
+import WordComponents.Dichotomy

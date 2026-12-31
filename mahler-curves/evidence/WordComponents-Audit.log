@@ -1,0 +1,41 @@
+compiler auxiliary: WordComponents.test._unsafe_rec
+module: WordComponents.Certificate constants: 40 proof constants: 13
+module: WordComponents.Filter constants: 17 proof constants: 13
+module: WordComponents.PairWords constants: 25 proof constants: 14
+module: WordComponents.Evaluation constants: 9 proof constants: 8
+module: WordComponents.Rationals constants: 12 proof constants: 12
+module: WordComponents.Forced constants: 8 proof constants: 8
+module: WordComponents.ExtraLine constants: 4 proof constants: 4
+module: WordComponents.Substitutions constants: 17 proof constants: 10
+module: WordComponents.Refinement constants: 5 proof constants: 5
+module: WordComponents.Fair constants: 15 proof constants: 13
+module: WordComponents.PairRates constants: 12 proof constants: 7
+module: WordComponents.Merge constants: 10 proof constants: 9
+compiler auxiliary: WordComponents.reveal._unsafe_rec
+compiler auxiliary: WordComponents.mlen._unsafe_rec
+module: WordComponents.Mask constants: 29 proof constants: 18
+module: WordComponents.Separation constants: 5 proof constants: 4
+module: WordComponents.BlockGap constants: 11 proof constants: 10
+module: WordComponents.Jump constants: 5 proof constants: 5
+module: WordComponents.Window constants: 17 proof constants: 12
+module: WordComponents.Counterexample constants: 4 proof constants: 4
+module: WordComponents.Square constants: 7 proof constants: 5
+module: WordComponents.Equations constants: 32 proof constants: 11
+module: WordComponents.SquareLift constants: 13 proof constants: 7
+module: WordComponents.SquareLaplace constants: 11 proof constants: 7
+module: WordComponents.SquareGap constants: 5 proof constants: 5
+module: WordComponents.Combine constants: 7 proof constants: 5
+module: WordComponents.Two constants: 14 proof constants: 11
+module: WordComponents.Dichotomy constants: 3 proof constants: 3
+module: WordComponents constants: 0 proof constants: 0
+AXIOM_AUDIT_PASS 27 modules / 337 declarations / 223 proof constants, [propext, Quot.sound, Classical.choice]
+'WordComponents.certificate' does not depend on any axioms
+'WordComponents.forced_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordComponents.extra_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordComponents.whole_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordComponents.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordComponents.not_whole_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordComponents.two_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordComponents.SquareLift.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordComponents.two_with_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordComponents.two_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]

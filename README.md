@@ -27,6 +27,7 @@ The proof guide distinguishes the formalized statements from the paper arguments
 These are partial formalizations. The linked guides identify the hypotheses,
 scope and verification commands for each paper.
 
+- [Entropy on curves and Mahler measure](mahler-curves/) · [Three maps](mahler-curves/formal/MahlerCurves/Question.lean) · [Four maps](mahler-curves/formal/WordComponents/Counterexample.lean)
 - [Exact products, dimension and recovery for real flags and self-affine measures](exact-products/) · [Theorem guide](exact-products/Concordance.md)
 - [Points, flags and analytic observations](points-flags-observations/)
 - [Self-affine projections and their fibres](self-affine-projections/)

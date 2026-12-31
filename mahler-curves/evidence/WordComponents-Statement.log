@@ -1,0 +1,344 @@
+def WordComponents.readAt : {n : ℕ} → ℝ → ℝ → WordComponents.PairWord n → ℝ :=
+fun {n} a t w =>
+  WordComponents.val (WordComponents.bitsPoly w.1) a + t * WordComponents.val (WordComponents.bitsPoly w.2) a
+def WordComponents.observe : {n : ℕ} → (Z : WordComponents.Region) → WordComponents.PairWord n → ↑Z → ℝ :=
+fun {n} Z w z => WordComponents.readAt (↑z).1 (↑z).2 w
+def WordComponents.Whole : WordComponents.Region → Prop :=
+fun Z => ∃ n u v, u ≠ v ∧ Z = WordComponents.fullSet u v
+def WordComponents.Two : WordComponents.Region → Prop :=
+fun R => ∃ U V, WordComponents.Whole U ∧ WordComponents.Whole V ∧ R = U ∩ V
+def WordComponents.H : WordComponents.Region → ℕ → ℝ :=
+fun Z n => WordComponents.info (WordComponents.observe Z)
+def WordComponents.rate : WordComponents.Region → ℝ :=
+fun Z => sInf ((fun n => WordComponents.H Z n / ↑n) '' Set.Ici 1)
+def WordComponents.cap : ℝ → ℝ :=
+fun x => min (Real.log 4) (Real.log (1 / x))
+def WordComponents.Failure : ℝ → Prop :=
+fun x =>
+  x ∈ Set.Ioo (1 / 4) (1 / 2) ∧
+    x ∈ Set.Ioo WordComponents.eps (1 - WordComponents.eps) ∧
+      WordComponents.val WordComponents.Q x ∈ Set.Ioo 0 1 ∧
+        WordComponents.rate {(x, WordComponents.val WordComponents.Q x)} ≤ WordComponents.cap x - WordComponents.eps ∧
+          ∀ (Z : WordComponents.Region),
+            WordComponents.Whole Z →
+              (x, WordComponents.val WordComponents.Q x) ∈ Z →
+                WordComponents.cap x + WordComponents.eps ≤ WordComponents.rate Z
+WordComponents.certificate : WordComponents.test 20 (WordComponents.push WordComponents.zero 1) 5 4 = true
+WordComponents.test_descend {n : ℕ} {s : WordComponents.Tail} {u v j : ℤ} (h : WordComponents.test (n + 1) s u v = true)
+  (hd : -1 ≤ j ∧ j ≤ 1) (ha : -1 ≤ s.a + j ∧ s.a + j ≤ 1) :
+  WordComponents.test n (WordComponents.push s j) (5 * (u + v * j)) (4 * v) = true
+WordComponents.carry_zero : WordComponents.carry WordComponents.zero = 0
+WordComponents.carry_step (s : WordComponents.Tail) (j : ℤ) (p : Polynomial ℤ) :
+  WordComponents.Q * (Polynomial.X * p + Polynomial.C j) + WordComponents.carry s =
+    Polynomial.X * (WordComponents.Q * p + WordComponents.carry (WordComponents.push s j)) + Polynomial.C (s.a + j)
+WordComponents.Small.drop {p : Polynomial ℤ} (h : WordComponents.Small p) : WordComponents.Small p.divX
+WordComponents.Small.strip {p : Polynomial ℤ} {c : ℤ} (h : WordComponents.Small (Polynomial.X * p + Polynomial.C c)) :
+  WordComponents.Small p
+WordComponents.advance {p : Polynomial ℤ} {s : WordComponents.Tail}
+  (h : WordComponents.Small (WordComponents.Q * p + WordComponents.carry s)) :
+  (-1 ≤ s.a + p.coeff 0 ∧ s.a + p.coeff 0 ≤ 1) ∧
+    WordComponents.Small (WordComponents.Q * p.divX + WordComponents.carry (WordComponents.push s (p.coeff 0)))
+WordComponents.val_step (p : Polynomial ℤ) (x : ℝ) :
+  WordComponents.val p x = x * WordComponents.val p.divX x + ↑(p.coeff 0)
+WordComponents.val_bound {p : Polynomial ℤ} (hp : WordComponents.Small p) : WordComponents.val p (4 / 5) ≤ 5
+WordComponents.test_sound {p : Polynomial ℤ} {n : ℕ} {s : WordComponents.Tail} {u v : ℤ}
+  (h : WordComponents.test n s u v = true) (hv : 0 < v) (hp : WordComponents.Small p)
+  (hq : WordComponents.Small (WordComponents.Q * p + WordComponents.carry s)) :
+  ↑u + ↑v * WordComponents.val p (4 / 5) < 0
+WordComponents.forced_sign {p : Polynomial ℤ} (h : p.coeff 0 = 1) (hp : WordComponents.Small p)
+  (hq : WordComponents.Small (WordComponents.Q * p)) : WordComponents.val p (4 / 5) < 0
+WordComponents.small_neg {p : Polynomial ℤ} (hp : WordComponents.Small p) : WordComponents.Small (-p)
+WordComponents.positive_start {p : Polynomial ℤ} (h : p.coeff 0 = 1) (hp : WordComponents.Small p)
+  (hq : WordComponents.Small (WordComponents.Q * p)) : ∃ x ∈ Set.Ioo 0 (4 / 5), WordComponents.val p x = 0
+WordComponents.forced_root {p : Polynomial ℤ} (hn : p ≠ 0) (hp : WordComponents.Small p)
+  (hq : WordComponents.Small (WordComponents.Q * p)) : ∃ x ∈ Set.Ioo 0 (4 / 5), WordComponents.val p x = 0
+WordComponents.bit_coeff {n : ℕ} (w : WordComponents.Bits n) (i : Fin n) :
+  (WordComponents.bitsPoly w).coeff ↑i = WordComponents.bit (w i)
+WordComponents.bit_high {n : ℕ} (w : WordComponents.Bits n) {i : ℕ} (h : n ≤ i) :
+  (WordComponents.bitsPoly w).coeff i = 0
+WordComponents.bits_injective {n : ℕ} : Function.Injective WordComponents.bitsPoly
+WordComponents.small_bits {n : ℕ} (u v : WordComponents.Bits n) :
+  WordComponents.Small (WordComponents.bitsPoly u - WordComponents.bitsPoly v)
+WordComponents.point_Q {n : ℕ} (x : ℝ) (w : WordComponents.PairWord n) :
+  WordComponents.readAt x (WordComponents.val WordComponents.Q x) w = WordComponents.val (WordComponents.onQ w) x
+WordComponents.append_poly {m n : ℕ} (u : WordComponents.Bits m) (v : WordComponents.Bits n) :
+  WordComponents.bitsPoly (Fin.append u v) = WordComponents.bitsPoly u + Polynomial.X ^ m * WordComponents.bitsPoly v
+WordComponents.cat_read {m n : ℕ} (x y : ℝ) (u : WordComponents.PairWord m) (v : WordComponents.PairWord n) :
+  WordComponents.readAt x y (WordComponents.cat u v) = WordComponents.readAt x y u + x ^ m * WordComponents.readAt x y v
+WordComponents.cat_Q {m n : ℕ} (u : WordComponents.PairWord m) (v : WordComponents.PairWord n) :
+  WordComponents.onQ (WordComponents.cat u v) = WordComponents.onQ u + Polynomial.X ^ m * WordComponents.onQ v
+WordComponents.large_den {p : Polynomial ℤ} {r : ℚ} (h : WordComponents.val p ↑r = 0) (hn : p ≠ 0) :
+  r.den ≤ p.leadingCoeff.natAbs
+WordComponents.faithful_rat (r : ℚ) (h : 10 < r.den) : WordComponents.Faithful ↑r
+WordComponents.faithful_trans {x : ℝ} (hx : ¬IsAlgebraic ℚ x) : WordComponents.Faithful x
+WordComponents.Small.shift {p : Polynomial ℤ} (hp : WordComponents.Small p) (k : ℕ) :
+  WordComponents.Small (Polynomial.X ^ k * p)
+WordComponents.height {p r : Polynomial ℤ} (hp : WordComponents.Small p) (hr : WordComponents.Small r) (i : ℕ) :
+  -10 ≤ (p + WordComponents.Q * r).coeff i ∧ (p + WordComponents.Q * r).coeff i ≤ 10
+WordComponents.faithful_iff {n : ℕ} {x : ℝ} {u v : WordComponents.PairWord n} (hx : WordComponents.Faithful x) :
+  WordComponents.readAt x (WordComponents.val WordComponents.Q x) u =
+      WordComponents.readAt x (WordComponents.val WordComponents.Q x) v ↔
+    WordComponents.onQ u = WordComponents.onQ v
+WordComponents.first_pair :
+  WordComponents.bitsPoly WordComponents.U0.1 - WordComponents.bitsPoly WordComponents.V0.1 =
+      -(WordComponents.Q * WordComponents.T0) ∧
+    WordComponents.bitsPoly WordComponents.U0.2 - WordComponents.bitsPoly WordComponents.V0.2 = WordComponents.T0
+WordComponents.second_pair :
+  WordComponents.bitsPoly WordComponents.U1.1 - WordComponents.bitsPoly WordComponents.V1.1 =
+      -(WordComponents.Q * WordComponents.T1) ∧
+    WordComponents.bitsPoly WordComponents.U1.2 - WordComponents.bitsPoly WordComponents.V1.2 = WordComponents.T1
+WordComponents.pair_graph {p : Polynomial ℤ} {u v : WordComponents.PairWord 25}
+  (h :
+    WordComponents.bitsPoly u.1 - WordComponents.bitsPoly v.1 = -(WordComponents.Q * p) ∧
+      WordComponents.bitsPoly u.2 - WordComponents.bitsPoly v.2 = p) :
+  WordComponents.onQ u = WordComponents.onQ v
+WordComponents.alternatives {x : ℝ} (hx : 0 < x) :
+  ∃ u v,
+    WordComponents.onQ u = WordComponents.onQ v ∧
+      WordComponents.val (WordComponents.bitsPoly u.2) x ≠ WordComponents.val (WordComponents.bitsPoly v.2) x
+WordComponents.row_identity {n : ℕ} (u v : WordComponents.PairWord n)
+  (he : WordComponents.onQ u = WordComponents.onQ v) :
+  WordComponents.bitsPoly u.1 - WordComponents.bitsPoly v.1 =
+    -(WordComponents.Q * (WordComponents.bitsPoly u.2 - WordComponents.bitsPoly v.2))
+WordComponents.extra_line {x : ℝ} {Z : WordComponents.Region} (hx : WordComponents.Faithful x)
+  (hz : WordComponents.Whole Z) (he : (x, WordComponents.val WordComponents.Q x) ∈ Z) :
+  ∃ a ∈ Set.Ioo 0 (4 / 5), ∀ (y : ℝ), (a, y) ∈ Z
+WordComponents.observe_refines_Q {n : ℕ} {x : ℝ} {Z : WordComponents.Region} (hx : WordComponents.Faithful x)
+  (he : (x, WordComponents.val WordComponents.Q x) ∈ Z) (u v : WordComponents.PairWord n)
+  (h : WordComponents.observe Z u = WordComponents.observe Z v) : WordComponents.onQ u = WordComponents.onQ v
+WordComponents.observe_vertical {n : ℕ} {Z : WordComponents.Region} {a : ℝ} (hZ : ∀ (y : ℝ), (a, y) ∈ Z)
+  (u v : WordComponents.PairWord n) (h : WordComponents.observe Z u = WordComponents.observe Z v) :
+  WordComponents.val (WordComponents.bitsPoly u.2) a = WordComponents.val (WordComponents.bitsPoly v.2) a
+WordComponents.on_fibre.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype Ω] (p : Ω → ℝ) (X : Ω → α)
+  (Y : Ω → β) (h : ∀ (i j : Ω), Y i = Y j → X i = X j) (x : α) :
+  ∑ y ∈ Finset.image Y (MahlerCurves.cell Finset.univ X x), MahlerCurves.mass p Y y = MahlerCurves.mass p X x
+WordComponents.monotone_reveal.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} {γ : Type u_4}
+  [Fintype Ω] {p : Ω → ℝ} (hp : MahlerCurves.Law p) (hfull : ∀ (i : Ω), 0 < p i) (X : Ω → α) (R : Ω → β) (Z : Ω → γ)
+  (hr : ∀ (i j : Ω), R i = R j → X i = X j) (hz : ∀ (i j : Ω), Z i = Z j → X i = X j) :
+  MahlerCurves.entropy p (MahlerCurves.join R Z) - MahlerCurves.entropy p R ≤
+    MahlerCurves.entropy p Z - MahlerCurves.entropy p X
+WordComponents.fair_pos.{u_1} {Ω : Type u_1} [Fintype Ω] (i : Ω) : 0 < WordComponents.fair i
+WordComponents.fair_law.{u_1} {Ω : Type u_1} [Fintype Ω] [Nonempty Ω] : MahlerCurves.Law WordComponents.fair
+WordComponents.info_nonneg.{u_1, u_2} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] [Nonempty Ω] (X : Ω → α) :
+  0 ≤ WordComponents.info X
+WordComponents.info_mono.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype Ω] [Nonempty Ω]
+  {X : Ω → α} {Y : Ω → β} (h : ∀ (i j : Ω), Y i = Y j → X i = X j) : WordComponents.info X ≤ WordComponents.info Y
+WordComponents.info_equal.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype Ω] [Nonempty Ω]
+  {X : Ω → α} {Y : Ω → β} (h : ∀ (i j : Ω), X i = X j ↔ Y i = Y j) : WordComponents.info X = WordComponents.info Y
+WordComponents.info_pull.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype Ω] [Fintype β]
+  (e : Ω ≃ β) (X : β → α) : WordComponents.info (X ∘ ⇑e) = WordComponents.info X
+WordComponents.info_both.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} {γ : Type u_4} [Fintype Ω]
+  [Fintype β] [Nonempty Ω] [Nonempty β] (X : Ω → α) (Y : β → γ) :
+  WordComponents.info (MahlerCurves.both X Y) = WordComponents.info X + WordComponents.info Y
+WordComponents.fair_single.{u_1} {Ω : Type u_1} [Fintype Ω] (i : Ω) :
+  MahlerCurves.mass WordComponents.fair id i = WordComponents.fair i
+WordComponents.full_info.{u_5} (S : Type u_5) [Fintype S] [Nonempty S] :
+  WordComponents.info id = Real.log ↑(Fintype.card S)
+WordComponents.info_sub.{u_1, u_2, u_3} {Ω : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype Ω] [Nonempty Ω]
+  (X : Ω → α) (Y : Ω → β) : WordComponents.info (MahlerCurves.join X Y) ≤ WordComponents.info X + WordComponents.info Y
+WordComponents.merge_cases.{u_1} {Ω : Type u_1} {u v x y : Ω}
+  (h : WordComponents.merge u v x = WordComponents.merge u v y) : x = y ∨ x = u ∧ y = v ∨ x = v ∧ y = u
+WordComponents.merge_mass.{u_1} {Ω : Type u_1} [Fintype Ω] {u v : Ω} (hne : u ≠ v) :
+  MahlerCurves.mass WordComponents.fair (WordComponents.merge u v) u = 2 * WordComponents.fair u
+WordComponents.merge_loss.{u_1} {Ω : Type u_1} [Fintype Ω] [Nonempty Ω] {u v : Ω} (hne : u ≠ v) :
+  2 * WordComponents.fair u * Real.log 2 ≤ WordComponents.info id - WordComponents.info (WordComponents.merge u v)
+WordComponents.cat_map {m n : ℕ} (a : WordComponents.PairWord m × WordComponents.PairWord n) :
+  (WordComponents.catEquiv m n) a = WordComponents.cat a.1 a.2
+WordComponents.rate_sub (Z : WordComponents.Region) : Subadditive (WordComponents.H Z)
+WordComponents.g_sub : Subadditive WordComponents.G
+WordComponents.rate_limit (Z : WordComponents.Region) :
+  Filter.Tendsto (fun n => WordComponents.H Z n / ↑n) Filter.atTop (nhds (WordComponents.rate Z))
+WordComponents.g_limit : Filter.Tendsto (fun n => WordComponents.G n / ↑n) Filter.atTop (nhds WordComponents.g)
+WordComponents.point_rate {x : ℝ} (hx : WordComponents.Faithful x) :
+  WordComponents.rate {(x, WordComponents.val WordComponents.Q x)} = WordComponents.g
+WordComponents.bit_card (n : ℕ) : Fintype.card (WordComponents.Bits n) = 2 ^ n
+WordComponents.pair_card (n : ℕ) : Fintype.card (WordComponents.PairWord n) = 4 ^ n
+WordComponents.pair_info (n : ℕ) : WordComponents.info id = ↑n * Real.log 4
+WordComponents.mlen_eq (k : ℕ) : WordComponents.mlen k = k * 25
+WordComponents.reveal_cat (u v : WordComponents.Block) (k : ℕ) (a : WordComponents.Block)
+  (b : WordComponents.PairWord (WordComponents.mlen k)) :
+  WordComponents.reveal u v (k + 1) (WordComponents.cat a b) =
+    WordComponents.merge u v a :: WordComponents.reveal u v k b
+WordComponents.reveal_info (u v : WordComponents.Block) (k : ℕ) :
+  WordComponents.info (WordComponents.reveal u v k) ≤ ↑k * WordComponents.info (WordComponents.merge u v)
+WordComponents.zero_unique (i j : WordComponents.PairWord (WordComponents.mlen 0)) : i = j
+WordComponents.reveal_graph {u v : WordComponents.Block} (hu : WordComponents.onQ u = WordComponents.onQ v) (k : ℕ)
+  (i j : WordComponents.PairWord (WordComponents.mlen k))
+  (h : WordComponents.reveal u v k i = WordComponents.reveal u v k j) : WordComponents.onQ i = WordComponents.onQ j
+WordComponents.second_cat {m n : ℕ} (x : ℝ) (u : WordComponents.PairWord m) (v : WordComponents.PairWord n) :
+  WordComponents.second x (WordComponents.cat u v) = WordComponents.second x u + x ^ m * WordComponents.second x v
+WordComponents.two_place {s t b D : ℝ} (hs : s = 0 ∨ |s| = D) (hD : 0 < D) (hb : 0 < b) (hl : 2 * b < 1)
+  (ht : |t| ≤ 2 * D) : |s + b * t| ≤ 2 * D ∧ (s + b * t = 0 → s = 0 ∧ t = 0)
+WordComponents.separate {x : ℝ} {u v : WordComponents.Block} (hx : x ∈ Set.Ioo 0 (4 / 5))
+  (hd : WordComponents.second x u ≠ WordComponents.second x v) (k : ℕ)
+  (i j : WordComponents.PairWord (WordComponents.mlen k))
+  (h : WordComponents.reveal u v k i = WordComponents.reveal u v k j) :
+  |WordComponents.second x i - WordComponents.second x j| ≤
+      2 * |WordComponents.second x u - WordComponents.second x v| ∧
+    (WordComponents.second x i = WordComponents.second x j → i = j)
+WordComponents.eta_pos : 0 < WordComponents.eta
+WordComponents.eta_lt : WordComponents.eta < 1 / 4
+WordComponents.masked_bits {u v : WordComponents.Block} (hne : u ≠ v) (k : ℕ) :
+  ↑(WordComponents.mlen k) * WordComponents.eta ≤
+    WordComponents.info id - WordComponents.info (WordComponents.reveal u v k)
+WordComponents.finite_upper (k : ℕ) :
+  WordComponents.G (WordComponents.mlen k) + ↑(WordComponents.mlen k) * WordComponents.eta ≤
+    ↑(WordComponents.mlen k) * Real.log 4
+WordComponents.finite_lower {x : ℝ} {Z : WordComponents.Region} (hx : WordComponents.Faithful x)
+  (hz : WordComponents.Whole Z) (he : (x, WordComponents.val WordComponents.Q x) ∈ Z) (k : ℕ) :
+  WordComponents.G (WordComponents.mlen k) + ↑(WordComponents.mlen k) * WordComponents.eta ≤
+    WordComponents.H Z (WordComponents.mlen k)
+WordComponents.bit_floor (n : ℕ) : ↑n * Real.log 2 ≤ WordComponents.G n
+WordComponents.mlen_top : Filter.Tendsto WordComponents.mlen Filter.atTop Filter.atTop
+WordComponents.g_ceiling : WordComponents.g + WordComponents.eta ≤ Real.log 4
+WordComponents.g_floor : Real.log 2 ≤ WordComponents.g
+WordComponents.whole_gap {x : ℝ} {Z : WordComponents.Region} (hx : WordComponents.Faithful x)
+  (hz : WordComponents.Whole Z) (he : (x, WordComponents.val WordComponents.Q x) ∈ Z) :
+  WordComponents.g + WordComponents.eta ≤ WordComponents.rate Z
+WordComponents.margin : 0 < WordComponents.eps ∧ WordComponents.eps < 1 / 4
+WordComponents.window :
+  1 / 4 < WordComponents.left ∧ WordComponents.left < WordComponents.right ∧ WordComponents.right < 1 / 2
+WordComponents.position {x : ℝ} (hx : x ∈ Set.Ioo WordComponents.left WordComponents.right) :
+  x ∈ Set.Ioo (1 / 4) (1 / 2) ∧
+    x ∈ Set.Ioo WordComponents.eps (1 - WordComponents.eps) ∧
+      WordComponents.g + WordComponents.eps ≤ WordComponents.cap x ∧
+        WordComponents.cap x + WordComponents.eps ≤ WordComponents.g + WordComponents.eta
+WordComponents.graph_range {x : ℝ} (hx : x ∈ Set.Ioo WordComponents.left WordComponents.right) :
+  0 < WordComponents.val WordComponents.Q x ∧ WordComponents.val WordComponents.Q x < 1
+WordComponents.failure_in_window {x : ℝ} (hx : x ∈ Set.Ioo WordComponents.left WordComponents.right)
+  (ht : WordComponents.Faithful x) : WordComponents.Failure x
+WordComponents.denominator_separation {r s : ℚ} (h : ↑r < ↑s) : 1 ≤ (↑s - ↑r) * (↑r.den * ↑s.den)
+WordComponents.dense_rational {l r : ℝ} (h : l < r) (m : ℕ) : ∃ s, ↑s ∈ Set.Ioo l r ∧ m < s.den
+WordComponents.den_le_measure (r : ℚ) (ha : IsAlgebraic ℚ ↑r) :
+  ↑r.den ≤ MahlerCurves.measure (MahlerCurves.primitive ↑r)
+WordComponents.rational_algebraic (r : ℚ) : IsAlgebraic ℚ ↑r
+WordComponents.dense_failures {l r : ℝ} (h : l < r) (hl : WordComponents.left ≤ l) (hr : r ≤ WordComponents.right)
+  (B : ℝ) :
+  ∃ q, ↑q ∈ Set.Ioo l r ∧ 10 < q.den ∧ B < MahlerCurves.measure (MahlerCurves.primitive ↑q) ∧ WordComponents.Failure ↑q
+WordComponents.counterexample :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (B : ℝ),
+        ∃ q,
+          ∃ t ∈ Set.Ioo 0 1,
+            ↑q ∈ Set.Ioo (1 / 4) (1 / 2) ∧
+              ↑q ∈ Set.Ioo ε (1 - ε) ∧
+                B < MahlerCurves.measure (MahlerCurves.primitive ↑q) ∧
+                  WordComponents.rate {(↑q, t)} ≤ WordComponents.cap ↑q - ε ∧
+                    ∀ (Z : WordComponents.Region),
+                      WordComponents.Whole Z → (↑q, t) ∈ Z → WordComponents.cap ↑q + ε ≤ WordComponents.rate Z
+WordComponents.not_whole_dichotomy :
+  ¬∀ (ε : ℝ),
+      0 < ε →
+        ∃ δ B,
+          0 < δ ∧
+            ∀ (x t : ℝ),
+              x ∈ Set.Ioo ε (1 - ε) →
+                WordComponents.rate {(x, t)} ≤ WordComponents.cap x - ε →
+                  MahlerCurves.BoundedMahler x B ∨
+                    ∃ Z, WordComponents.Whole Z ∧ (x, t) ∈ Z ∧ WordComponents.rate Z ≤ WordComponents.cap x - δ
+WordComponents.Eqn.affine (e : WordComponents.Eqn) (x y : ℝ) :
+  e.atPoint x y = Polynomial.eval x e.A + y * Polynomial.eval x e.B
+WordComponents.Eqn.nonzero (e : WordComponents.Eqn) (h : e.u ≠ e.v) : e.A ≠ 0 ∨ e.B ≠ 0
+WordComponents.Eqn.finite_exceptional (e : WordComponents.Eqn) (h : e.u ≠ e.v) :
+  {x | ∀ (y : ℝ), e.atPoint x y = 0}.Finite
+WordComponents.cross_on_set {Z : WordComponents.Region} (hZ : WordComponents.Broad Z) {e f : WordComponents.Eqn}
+  (he : e.onSet Z) (hf : f.onSet Z) : e.A * f.B = f.A * e.B
+WordComponents.at_other {Z : WordComponents.Region} (hZ : WordComponents.Broad Z) {e f : WordComponents.Eqn}
+  (he : e.onSet Z) (hf : f.onSet Z) {x y y' : ℝ} (hn : e.atPoint x y' ≠ 0) (hz : e.atPoint x y = 0) : f.atPoint x y = 0
+WordComponents.Eqn.splice_value (e f : WordComponents.Eqn) (k : ℕ) (x y : ℝ) :
+  (e.splice f k).atPoint x y = e.atPoint x y + x ^ e.n * (x ^ k * f.atPoint x y)
+WordComponents.Eqn.splice_on {Z : WordComponents.Region} {e f : WordComponents.Eqn} (he : e.onSet Z) (hf : f.onSet Z)
+  (k : ℕ) : (e.splice f k).onSet Z
+WordComponents.Eqn.splice_avoid (e f : WordComponents.Eqn) {x y : ℝ} (hx : x ∈ Set.Ioo 0 1) (he : e.atPoint x y ≠ 0) :
+  ∀ᶠ (k : ℕ) in Filter.atTop, (e.splice f k).atPoint x y ≠ 0
+WordComponents.avoid_finite {Z : WordComponents.Region} (T : WordComponents.Region) (ht : Set.Finite T)
+  (hd : WordComponents.Domain T) (hw : ∀ z ∈ T, ∃ f, f.onSet Z ∧ f.atPoint z.1 z.2 ≠ 0) :
+  ∃ e, e.onSet Z ∧ ∀ z ∈ T, e.atPoint z.1 z.2 ≠ 0
+WordComponents.second_equation (e : WordComponents.Eqn) (hn : e.u ≠ e.v) (Z : WordComponents.Region) :
+  ∃ f, f.onSet Z ∧ ∀ x ∈ WordComponents.badBase e Z, ∃ y, f.atPoint x y ≠ 0
+WordComponents.Eqn.solve (e : WordComponents.Eqn) (z : ℝ × ℝ) : z ∈ e.sol ↔ z.1 ∈ Set.Ioo 0 1 ∧ e.atPoint z.1 z.2 = 0
+WordComponents.Eqn.contains {Z : WordComponents.Region} (e : WordComponents.Eqn) (hd : WordComponents.Domain Z)
+  (he : e.onSet Z) : Z ⊆ e.sol
+WordComponents.Eqn.two (e f : WordComponents.Eqn) (hn : e.u ≠ e.v) : WordComponents.Two (e.sol ∩ f.sol)
+WordComponents.two_equations {Z : WordComponents.Region} (hZ : WordComponents.Broad Z) (hd : WordComponents.Domain Z)
+  (e : WordComponents.Eqn) (hn : e.u ≠ e.v) (he : e.onSet Z) :
+  ∃ R, WordComponents.Two R ∧ Z ⊆ R ∧ ∀ (a : WordComponents.Eqn), a.onSet Z → a.onSet R
+WordComponents.onSet_iff {Z : WordComponents.Region} {n : ℕ} (u v : WordComponents.PairWord n) :
+  { n := n, u := u, v := v }.onSet Z ↔ WordComponents.observe Z u = WordComponents.observe Z v
+WordComponents.two_partitions {Z : WordComponents.Region} {n : ℕ} (hZ : WordComponents.Broad Z)
+  (hd : WordComponents.Domain Z) {u v : WordComponents.PairWord n} (hn : u ≠ v)
+  (he : WordComponents.observe Z u = WordComponents.observe Z v) :
+  ∃ R,
+    WordComponents.Two R ∧
+      Z ⊆ R ∧
+        (∀ (m : ℕ) (a b : WordComponents.PairWord m),
+            WordComponents.observe R a = WordComponents.observe R b ↔
+              WordComponents.observe Z a = WordComponents.observe Z b) ∧
+          WordComponents.H R = WordComponents.H Z ∧ WordComponents.rate R = WordComponents.rate Z
+WordComponents.square_integral {n : ℕ} (w : WordComponents.PairWord n) :
+  WordComponents.square w ∈ MahlerCurves.integral (Fin n ⊕ Fin n)
+WordComponents.square_eval {n : ℕ} (a t : ℝ) (w : WordComponents.PairWord n) :
+  WordComponents.readAt a t w =
+    Polynomial.eval a ((MahlerCurves.Acol n) (WordComponents.square w)) +
+      Polynomial.eval a ((MahlerCurves.Bcol n) (WordComponents.square w)) * t
+WordComponents.square_rel {n : ℕ} {a t : ℝ} {u v : WordComponents.PairWord n} :
+  WordComponents.readAt a t u = WordComponents.readAt a t v ↔
+    WordComponents.square u - WordComponents.square v ∈ MahlerCurves.kernel n a t
+WordComponents.square_diff {n : ℕ} (a t : ℝ) (u v : WordComponents.PairWord n) :
+  WordComponents.readAt a t u - WordComponents.readAt a t v =
+    Polynomial.eval a ((MahlerCurves.Acol n) (WordComponents.square u - WordComponents.square v)) +
+      Polynomial.eval a ((MahlerCurves.Bcol n) (WordComponents.square u - WordComponents.square v)) * t
+WordComponents.binary_bound (a : ℝ) :
+  ∑ j, WordComponents.fair j * Real.exp (WordComponents.bias a j) ≤ Real.exp (a ^ 2 / 8)
+WordComponents.split_entry {n : ℕ} (u : WordComponents.AllBits n) (i : Fin n ⊕ Fin n) :
+  (WordComponents.square ((WordComponents.bitPair n) u)).ofLp i = ↑(WordComponents.bit (u i))
+WordComponents.square_inner {n : ℕ} (v : MahlerCurves.Plane n) (u : WordComponents.AllBits n) :
+  inner ℝ (WordComponents.mid n - WordComponents.square ((WordComponents.bitPair n) u)) v =
+    ∑ i, WordComponents.bias (v.ofLp i) (u i)
+WordComponents.square_mgf {n : ℕ} (v : MahlerCurves.Plane n) :
+  ∑ w, WordComponents.fair w * Real.exp (inner ℝ (WordComponents.mid n - WordComponents.square w) v) ≤
+    Real.exp (‖v‖ ^ 2 / 8)
+WordComponents.square_laplace (n : ℕ) :
+  MahlerCurves.Laplace WordComponents.fair WordComponents.square (WordComponents.mid n)
+WordComponents.broad_graph (F G : Polynomial ℝ) (hn : G ≠ 0) : WordComponents.Broad (MahlerCurves.graph F G)
+WordComponents.regular_square {n : ℕ} {a t : ℝ} {p : Polynomial ℤ} (ha : a ∈ Set.Ioo 0 1) (hp : MahlerCurves.Common a p)
+  (w : MahlerCurves.Plane n) (hw : MahlerCurves.Retained (MahlerCurves.measure p) a t w)
+  (hd : Polynomial.eval a ((MahlerCurves.Bcol n) w) ≠ 0) :
+  WordComponents.SquareLift a t (MahlerCurves.graph ((MahlerCurves.Acol n) w) ((MahlerCurves.Bcol n) w))
+WordComponents.select_square {a : ℝ} (ha : a ∈ Set.Ioo 0 1) (t : ℝ) : ∃ Z, WordComponents.SquareLift a t Z
+WordComponents.square_disps {n : ℕ} {a t : ℝ} (V : Submodule ℤ (MahlerCurves.Plane n)) (v : MahlerCurves.Plane n) :
+  (v ∈ MahlerCurves.disps (WordComponents.observe {(a, t)}) fun w => (MahlerCurves.out V) (WordComponents.square w)) →
+    v ∈ MahlerCurves.high (MahlerCurves.out V) (MahlerCurves.kernel n a t)
+WordComponents.SquareLift.upper {n : ℕ} {a t : ℝ} {Z : WordComponents.Region} (h : WordComponents.SquareLift a t Z)
+  (hi : MahlerCurves.LatticeInput) {q : WordComponents.PairWord n → ℝ} (hq : MahlerCurves.Law q) :
+  MahlerCurves.entropy q (WordComponents.observe Z) - MahlerCurves.entropy q (WordComponents.observe {(a, t)}) ≤
+    MahlerCurves.KL q WordComponents.fair + ↑n * MahlerCurves.errorTerm a
+WordComponents.SquareLift.finite {a t : ℝ} {Z : WordComponents.Region} (h : WordComponents.SquareLift a t Z)
+  (hi : MahlerCurves.LatticeInput) (n : ℕ) :
+  0 ≤ WordComponents.H Z n - WordComponents.H {(a, t)} n ∧
+    WordComponents.H Z n - WordComponents.H {(a, t)} n ≤ ↑n * MahlerCurves.errorTerm a
+WordComponents.SquareLift.rate_bound {a t : ℝ} {Z : WordComponents.Region} (h : WordComponents.SquareLift a t Z)
+  (hi : MahlerCurves.LatticeInput) :
+  0 ≤ WordComponents.rate Z - WordComponents.rate {(a, t)} ∧
+    WordComponents.rate Z - WordComponents.rate {(a, t)} ≤ MahlerCurves.errorTerm a
+WordComponents.relation_below {Z : WordComponents.Region} (h : WordComponents.rate Z < Real.log 4) :
+  ∃ n u v, u ≠ v ∧ WordComponents.observe Z u = WordComponents.observe Z v
+WordComponents.two_with_error {a t : ℝ} (hi : MahlerCurves.LatticeInput) (ha : a ∈ Set.Ioo 0 1)
+  (h : WordComponents.rate {(a, t)} + MahlerCurves.errorTerm a < Real.log 4) :
+  ∃ R,
+    WordComponents.Two R ∧
+      (a, t) ∈ R ∧
+        (∀ (n : ℕ),
+            0 ≤ WordComponents.H R n - WordComponents.H {(a, t)} n ∧
+              WordComponents.H R n - WordComponents.H {(a, t)} n ≤ ↑n * MahlerCurves.errorTerm a) ∧
+          0 ≤ WordComponents.rate R - WordComponents.rate {(a, t)} ∧
+            WordComponents.rate R - WordComponents.rate {(a, t)} ≤ MahlerCurves.errorTerm a
+WordComponents.two_dichotomy (hi : MahlerCurves.LatticeInput) (ε : ℝ) (he : 0 < ε) :
+  ∃ B,
+    1 ≤ B ∧
+      ∀ (a t : ℝ),
+        a ∈ Set.Ioo 0 1 →
+          WordComponents.rate {(a, t)} ≤ WordComponents.cap a - ε →
+            MahlerCurves.BoundedMahler a B ∨
+              ∃ R, WordComponents.Two R ∧ (a, t) ∈ R ∧ WordComponents.rate R < WordComponents.cap a - ε / 2
