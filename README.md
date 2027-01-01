@@ -28,6 +28,7 @@ These are partial formalizations. The linked guides identify the hypotheses,
 scope and verification commands for each paper.
 
 - [Prefix tensors and dimensions of sub-self-similar sets](prefix-dimensions/) · [Statements](prefix-dimensions/Lean/RowStatement.lean) · [Finite checks](prefix-dimensions/checks/prefix-dimensions.py)
+- [Hausdorff dimensions of Cartesian powers](power-dimensions/) · [Theorems and scope](power-dimensions/formal/) · [Rational certificates](power-dimensions/profiles.py)
 - [Entropy on curves and Mahler measure](mahler-curves/) · [Three maps](mahler-curves/formal/MahlerCurves/Question.lean) · [Four maps](mahler-curves/formal/WordComponents/Counterexample.lean)
 - [Exact products, dimension and recovery for real flags and self-affine measures](exact-products/) · [Theorem guide](exact-products/Concordance.md)
 - [Points, flags and analytic observations](points-flags-observations/)
