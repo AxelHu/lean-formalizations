@@ -11,6 +11,10 @@ The **proof** connects the same claims to the development in that directory.
 
 ## Standalone projects
 
+- [Whitney jets without a Schauder basis](jet-bases/) · [Statements](jet-bases/JBObstruction.lean) · Lean 4.29.0
+- [Rigidity of Cantor differences under separate changes of coordinates](difference-rigidity/) · [Statements](difference-rigidity/Lean/DifferenceRigidityStatement.lean) · Lean 4.37.1
+- [Finite distance tests for smooth Whitney extension](finite-whitney/) · [Statements](finite-whitney/Routes.lean) · Lean 4.29.0
+
 [Pairwise filtrations and Schur-positive cumulants from collisions of eigenvalues](llt-reconstruction/)
 comes with a [theorem guide](llt-reconstruction/CollisionsCoverage.md) and
 a [self-contained project archive](llt-reconstruction/paper-proof.zip?raw=true).
