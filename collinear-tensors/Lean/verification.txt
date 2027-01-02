@@ -1,0 +1,308 @@
+Kernel replay list. Each group exited 0. Dependencies are imported, not cold-rebuilt.
+Legacy evidence from the frozen verification.txt, before this round.
+exit 0, audit1
+replaying TriplePrice.Tensor
+replaying TriplePrice.Slices
+replaying TriplePrice.Pivots
+exit 0, audit4
+replaying TriplePrice.FourCertificate
+replaying TriplePrice.MinorBound
+replaying TriplePrice.LeadingFour
+replaying TriplePrice.Pencils
+replaying TriplePrice.NormalizeFour
+replaying TriplePrice.FourthRoot
+exit 0, kernelMore
+replaying TriplePrice.LiftElimination
+replaying TriplePrice.BinaryMix
+replaying TriplePrice.GeometricSquare
+replaying TriplePrice.JointGrid
+replaying TriplePrice.Branching
+exit 0, kernelOther
+replaying TriplePrice.Window
+replaying TriplePrice.Crossing
+replaying TriplePrice.Reduction
+replaying TriplePrice.Triangular
+replaying TriplePrice.DiagonalCells
+replaying TriplePrice.Coupling
+replaying TriplePrice.TailOrder
+replaying TriplePrice.PivotRank
+exit 0, kernelProfiles
+replaying TriplePrice.Interleave
+replaying TriplePrice.Gram
+replaying TriplePrice.CornerSums
+replaying TriplePrice.Corner
+replaying TriplePrice.Pinning
+replaying TriplePrice.WordBound
+exit 0, kernelRows
+replaying TriplePrice.WeightedSlice
+replaying TriplePrice.RowRelations
+replaying TriplePrice.RightMove
+replaying TriplePrice.Bier
+replaying TriplePrice.RecordRows
+replaying TriplePrice.Record
+exit 0, kernelBier
+replaying TriplePrice.DiagonalSlice
+replaying TriplePrice.TriangularRows
+replaying TriplePrice.SliceBasis
+replaying TriplePrice.BallotCount
+
+Incremental replay groups. KernRows supersedes two files of KernGrid.
+
+exit 0, KernMinors @ a96c10c98d75cf788061a3094bc511e8fff67318
+replaying TriplePrice.JointMinors
+replaying TriplePrice.ResidueOpen
+replaying TriplePrice.CommutingLift
+replaying TriplePrice.MinorContent
+
+exit 0, KernPath @ 59a11805c0891f209bb8625dda316a868a164e3f
+replaying TriplePrice.JointThreshold
+replaying TriplePrice.MinorEnergy
+replaying TriplePrice.PathWitness
+replaying TriplePrice.PathBlocks
+
+exit 0, KernEnergy @ 27acc3c18e09d2a7267206913832f9d1b01a4a28
+replaying TriplePrice.JointAttainment
+replaying TriplePrice.DiagonalCore
+replaying TriplePrice.SplitPivot
+replaying TriplePrice.ExponentialTests
+replaying TriplePrice.FiniteHinges
+replaying TriplePrice.SmithEnergy
+
+exit 0, KernField @ c7717d17efb4af15257f8aae9bbad8db5f437fac
+replaying TriplePrice.FieldWitness
+replaying TriplePrice.ClearChain
+replaying TriplePrice.FractionEnergy
+
+exit 0, KernAnchor @ 093bf97ceec85a234f924cd4f0e50c8a113d1e57
+replaying TriplePrice.AnchorWindow
+replaying TriplePrice.AnchorColumns
+replaying TriplePrice.AnchorMotion
+replaying TriplePrice.InitialWindow
+replaying TriplePrice.MarkedExchange
+replaying TriplePrice.ColumnExchange
+
+exit 0, KernMetric @ 962fc26d062ec6a5281f3a26610c5db154837f02
+replaying TriplePrice.PairedAnchors
+replaying TriplePrice.AnchorStability
+replaying TriplePrice.PinnedSegment
+
+exit 0, KernGauss @ eae5b702df7246776c2dc734fb00f3c4968f2a3d
+replaying TriplePrice.GaussRestriction
+replaying TriplePrice.CoefficientHeight
+replaying TriplePrice.WeightedRows
+
+exit 0, KernReturn @ 32a935393dc9ab2562d5f49d6d3ee9fddef340f2
+replaying TriplePrice.GroundReturn
+replaying TriplePrice.PinnedBounds
+replaying TriplePrice.HeightSums
+replaying TriplePrice.ChartTransfer
+replaying TriplePrice.FilteredMinors
+replaying TriplePrice.SharpPinning
+
+exit 0, KernFlags @ 3e9be47e8b5f4ebfd6bb3536687a643523f4d5f7
+replaying TriplePrice.SlopeLabels
+replaying TriplePrice.SlopeSides
+replaying TriplePrice.SlopeMaximum
+replaying TriplePrice.CommonFlags
+replaying TriplePrice.FlagPeeling
+
+exit 0, KernAdelic @ 01e664f2a702cff2a6a03d8d62bb2a03a9367560
+replaying TriplePrice.FlagSums
+replaying TriplePrice.AdelicMap
+replaying TriplePrice.UnitCorner
+replaying TriplePrice.GradeVolumes
+replaying TriplePrice.ImageSteps
+replaying TriplePrice.ImageVolume
+
+exit 0, KernPhysical @ aff21e4c2475a9799fdedeb02cbcc5c404ef7086
+replaying TriplePrice.PhysicalMap
+replaying TriplePrice.MatrixPrefix
+replaying TriplePrice.SortedDiagonal
+replaying TriplePrice.StrictSplitting
+
+exit 0, KernEnvelope @ 424f925596f40039aad08b28a4a2f1497057abb0
+replaying TriplePrice.RoofIdentity
+replaying TriplePrice.BlockContent
+replaying TriplePrice.ApproximateMeans
+replaying TriplePrice.DegreeBlocks
+replaying TriplePrice.ContentRoof
+replaying TriplePrice.TiltEnvelope
+replaying TriplePrice.MeanTransfer
+replaying TriplePrice.SeparateScales
+replaying TriplePrice.BlockEnvelope
+
+exit 0, KernPrescribed @ a36fab8a098807cec3f51a70c733c776eb79cd0a
+replaying TriplePrice.Prescribed
+replaying TriplePrice.BlockTilts
+replaying TriplePrice.BlockWords
+
+exit 0, KernLink @ 5450de3e54bd6e234856df9ea440cb35990536f2
+replaying TriplePrice.FromFlags
+replaying TriplePrice.EnlargePlaces
+replaying TriplePrice.BlockFromFlags
+replaying TriplePrice.IndependentCuts
+replaying TriplePrice.PhysicalEntropy
+replaying TriplePrice.DiagramTest
+replaying TriplePrice.BondRecord
+replaying TriplePrice.DecreasingPairing
+replaying TriplePrice.DegreeArrows
+
+exit 0, KernOpposite @ e0a8d01d803d298da79772549ca17a70a26bc713
+replaying TriplePrice.ChargeMargin
+replaying TriplePrice.CrossedRatios
+replaying TriplePrice.ActiveBounds
+replaying TriplePrice.ActiveNumbers
+replaying TriplePrice.NewtonGain
+replaying TriplePrice.CyclicNewton
+replaying TriplePrice.OppositeFactors
+replaying TriplePrice.RealFiltration
+
+exit 0, KernCharacter @ 3c27ecc0d5630ba80f292229a1e29b1582b6a3b2
+replaying TriplePrice.DigitShift
+replaying TriplePrice.DigitInterpolation
+replaying TriplePrice.NewtonDifference
+replaying TriplePrice.PowerRow
+replaying TriplePrice.NewtonRow
+replaying TriplePrice.LinearCharacter
+replaying TriplePrice.CharacterLevels
+replaying TriplePrice.DigitBinomial
+
+exit 0, KernTails @ bb1bc40845eb20b67bc11485babe82f7448ddc23
+replaying TriplePrice.LowRow
+replaying TriplePrice.CappedLayers
+replaying TriplePrice.FixedCorrection
+replaying TriplePrice.TailChange
+replaying TriplePrice.HighRow
+replaying TriplePrice.BatchCollapse
+replaying TriplePrice.NewtonBatches
+
+exit 0, KernGrid @ 6bdc91d104913e1ab1cfeed150f12222bc5f28cd
+replaying TriplePrice.ChannelMoments
+replaying TriplePrice.GridTransfer
+replaying TriplePrice.GridEvaluation
+replaying TriplePrice.GridAlgebra
+replaying TriplePrice.GridTerms
+replaying TriplePrice.OneWay
+replaying TriplePrice.TriangularCoupling
+replaying TriplePrice.FixedHigh
+replaying TriplePrice.BinaryRatios
+
+exit 0, KernRows @ 039928f72f2de5c531d91e37e25e88ae676926fa
+replaying TriplePrice.OddChannel
+replaying TriplePrice.OddRow
+replaying TriplePrice.OddVector
+replaying TriplePrice.OddTop
+replaying TriplePrice.BinaryRow
+replaying TriplePrice.BinaryVector
+replaying TriplePrice.BinaryHigh
+replaying TriplePrice.RowProducts
+replaying TriplePrice.OneWay
+replaying TriplePrice.TriangularCoupling
+
+exit 0, KernPivot @ 075949d3b648f76b785bc86b5b8fcf86ad057996
+replaying TriplePrice.PhaseInitial
+replaying TriplePrice.DigitSeries
+replaying TriplePrice.NilpotentPivot
+replaying TriplePrice.NilpotentExp
+
+exit 0, KernScalar @ 5b113c182b32266002801d9d5462c3434f0ae1df
+replaying TriplePrice.ShortWitness
+replaying TriplePrice.BandTable
+replaying TriplePrice.OptimalBands
+replaying TriplePrice.ClippedValue
+replaying TriplePrice.DigitTangent
+replaying TriplePrice.SharedRate
+replaying TriplePrice.BandLevel
+replaying TriplePrice.DigitBands
+replaying TriplePrice.CopiedGap
+replaying TriplePrice.DigitGap
+
+exit 0, KernHalf @ 706fa34898af3ba0c893bc9b3529d98df70a21b8
+replaying TriplePrice.BinaryPlateau
+replaying TriplePrice.HalfAllocation
+
+exit 0, KernOrbit @ 82e47786f8407bf45509de3baff5615d80649a6a
+replaying TriplePrice.OrbitFrame
+replaying TriplePrice.OrbitCut
+replaying TriplePrice.IntegralOrbit
+replaying TriplePrice.GenericWords
+
+exit 0, KernWitness @ c2bf1155e7c1d2841f13c4cfbc1f2c8ac58c2d95
+replaying TriplePrice.SaturatedCopies
+replaying TriplePrice.SharedCopies
+replaying TriplePrice.CopySplitting
+replaying TriplePrice.CopyActions
+replaying TriplePrice.DeterminantDescent
+replaying TriplePrice.UnitReference
+
+exit 0, KernOrbitTable @ 7955b2232f3e4e64f1b85dc25948c3f77453e6aa
+replaying TriplePrice.GaussCopies
+replaying TriplePrice.FiniteReturn
+
+exit 0, KernRoots @ 09f16ec6c3017276f18f7644ad284072feef6104
+replaying TriplePrice.FullRootFactor
+replaying TriplePrice.RootNormalizer
+replaying TriplePrice.CyclotomicLayers
+replaying TriplePrice.RootSeparation
+replaying TriplePrice.RootDistance
+
+exit 0, KernPhysicalRoots @ 00563342b1a11b550a74d344c7416f227e912531
+replaying TriplePrice.CompatibleCharges
+replaying TriplePrice.RootScalars
+replaying TriplePrice.RootCharges
+replaying TriplePrice.RootBlocks
+
+exit 0, KernRealRows @ 7edc3a195241a6251d7d18adaad42c0e5ba58aed
+replaying TriplePrice.BinaryPrimeChannel
+replaying TriplePrice.ReadBinary
+replaying TriplePrice.OddPrimeChannel
+
+exit 0, KernTranslations @ 4c434625b512be08ab43175f9fbb23645432b63b
+replaying TriplePrice.NewtonEvaluation
+replaying TriplePrice.MomentProducts
+replaying TriplePrice.MomentStep
+replaying TriplePrice.CyclicMoments
+replaying TriplePrice.ExponentRead
+
+exit 0, KernRealMatrix @ d590a204d7ed58ba1c64bcbaae28980c6766467c
+replaying TriplePrice.OddPrimeMatrix
+replaying TriplePrice.RightMoments
+replaying TriplePrice.PairMoments
+replaying TriplePrice.RightInputs
+replaying TriplePrice.RightFactors
+replaying TriplePrice.ChargedEvaluation
+
+exit 0, KernChannelAction @ 3a5588d16b2fa78f0bce6041b855a23068bb5c22
+replaying TriplePrice.ReducedAction
+replaying TriplePrice.ChannelAction
+replaying TriplePrice.MomentDiagonal
+
+Isolated path checks. Only the named modules were rebuilt and replayed.
+The other project outputs were copied. Neither test rebuilt the dependency tree.
+Stage 895f5c5 with 177 modules. The five sources remain identical in the final package.
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+External packages only, with existing module outputs copied to isolated build/
+Recompile FieldWitness
+Recompile GaussCopies
+Recompile FromFlags
+Recompile OddChannel
+Recompile BinaryPlateau
+Recompiled five terminal modules and root. Axiom list agrees byte for byte.
+replaying TriplePrice.BinaryPlateau
+replaying TriplePrice.OddChannel
+replaying TriplePrice.FromFlags
+replaying TriplePrice.GaussCopies
+replaying TriplePrice.FieldWitness
+OK
+Final stage 4e058d474b80166c811c390d84243f92fd1a98a0 with 203 modules.
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Recompile from the Windows Lean package, no parent project in the search path
+Recompile OddPrimeMatrix
+Recompile BinaryPrimeChannel
+Recompile ReducedAction
+All theorem and module data agree byte for byte
+OK 203 proof modules, 2275 constants, 1582 theorem constants
+replaying TriplePrice.ReducedAction
+replaying TriplePrice.BinaryPrimeChannel
+replaying TriplePrice.OddPrimeMatrix
+OK

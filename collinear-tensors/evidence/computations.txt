@@ -1,0 +1,179 @@
+Python 3.12.3, NumPy 1.26.4, one process and one BLAS thread. All exit codes 0.
+
+python3 -B check_cyclic.py
+p=2 e=2 r=1 checked=32 boundary=4 max-jump=1
+p=2 e=3 r=1 checked=128 boundary=12 max-jump=1
+p=2 e=3 r=2 checked=256 boundary=16 max-jump=1
+p=2 e=4 r=1 checked=512 boundary=36 max-jump=1
+p=2 e=4 r=2 checked=1024 boundary=48 max-jump=1
+p=2 e=4 r=3 checked=2048 boundary=64 max-jump=1
+p=2 e=5 r=1 checked=2048 boundary=108 max-jump=1
+p=2 e=5 r=2 checked=4096 boundary=144 max-jump=1
+p=2 e=5 r=3 checked=8192 boundary=192 max-jump=1
+p=2 e=5 r=4 checked=16384 boundary=256 max-jump=1
+p=3 e=2 r=1 checked=243 boundary=39 max-jump=2
+p=3 e=3 r=1 checked=2187 boundary=234 max-jump=2
+p=3 e=3 r=2 checked=6561 boundary=351 max-jump=2
+p=5 e=2 r=1 checked=3125 boundary=670 max-jump=4
+p=7 e=2 r=1 checked=16807 boundary=3990 max-jump=6
+Profiles strictly ordered, first change at p^(e-r), n <= 256.
+TOTAL 63643 coefficients, 6164 nonzero boundary terms.
+
+python3 -B check_digits.py
+cyclotomic 2 1 (8, 4, 0)
+cyclotomic 2 2 (96, 40, 4)
+cyclotomic 2 3 (640, 204, 24)
+cyclotomic 2 4 (3584, 864, 108)
+cyclotomic 2 5 (18432, 3348, 432)
+cyclotomic 3 1 (27, 9, 0)
+cyclotomic 3 2 (729, 207, 45)
+cyclotomic 3 3 (10935, 2160, 540)
+cyclotomic 5 1 (125, 25, 0)
+cyclotomic 5 2 (9375, 1825, 700)
+cyclotomic 7 1 (343, 49, 0)
+cyclotomic 7 2 (50421, 8085, 3969)
+tested, nonzero, off-diagonal [94715, 16820, 5822]
+two-digit 2 subsets 4 minors 7
+two-digit 3 subsets 8 minors 27
+two-digit 5 subsets 32 minors 227
+two-digit 7 subsets 128 minors 1411
+two-digit 11 subsets 2048 minors 38915
+two-digit 13 subsets 8192 minors 188419
+marker rank 2 255 of 256 columns
+marker rank 3 256 of 256 columns
+marker rank 5 256 of 256 columns
+marker rank 7 256 of 256 columns
+marker rank 11 256 of 256 columns
+
+python3 -B check_ternary.py
+p=3 e=5 n=243 pi denominator=162 v(p)=1 precision=15
+30 generators, all 243 target characters and every t, d', u'
+m=2, y<=1/3 mixed inequalities 261
+  x=1/2 y=0  min gap=1/9 at K10[0,0]
+  x=1 y=0  min gap=1/9 at K10[0,0]
+  x=1 y=1/3  min gap=1/18 at K10[1,0]
+  x=1/2 y=1/3  min gap=1/18 at K10[1,0]
+m=2, y>=1/3, x+y<=1 mixed inequalities 261
+  x=1/2 y=1/3  min gap=1/18 at K10[1,0]
+  x=2/3 y=1/3  min gap=1/18 at K10[1,0]
+  x=1/2 y=1/2  min gap=1/36 at K10[1,0]
+m=1, y<=1/3, x+2y<=3 mixed inequalities 261
+  x=1 y=0  min gap=1/9 at K10[0,0]
+  x=3 y=0  min gap=0 at H1[0,0]
+  x=7/3 y=1/3  min gap=0 at H1[2,0]
+  x=1 y=1/3  min gap=1/18 at K10[1,0]
+OK: integral target and strict agreement on the stated open boundaries.
+
+python3 -B check_adelic.py
+two-flag corners 4548 including tied cutoffs 1348
+graded interleavings 65536 nontrivial signs 32256
+graded four-site contracted matrices 14 through n=4
+marked coordinate minors 640
+coordinate obstruction at mean 1/10 confirmed
+Walsh rectangular slices 54 through n=9, independent dyadic elimination
+balanced n 50 slope difference / sqrt(n) 0.5590873123353806
+balanced n 200 slope difference / sqrt(n) 0.5920855374463103
+balanced n 800 slope difference / sqrt(n) 0.6091752600127059
+balanced n 3200 slope difference / sqrt(n) 0.6178671933880657
+limit 0.6266570686577501
+weighted slices 465 rank below min dimensions 59
+
+python3 -B check_ballot.py
+injective chain deletions with inverse 35120 through n=15
+exact rational tilt certificates 11907 tilt < 1 5778 sharp 25 through n=10
+primitive pair matrices 420 deficient 83
+
+python3 -B check_quarter.py 4
+v(2)=1, e=4, precision=32, quarter=4
+m=2 c=1/4  rows=16 s=16  min height=0  min error height=1/4
+m=2 c=1/2  rows=16 s=16  min height=0  min error height=1/4
+m=1 c=1/2  rows=16 s=16  min height=0  min error height=1/4
+m=1 c=3/4  rows=16 s=16  min height=0  min error height=1/4
+m=1 c=1  rows=16 s=16  min height=0  min error height=0
+OK: every row and translation, both basis charts and all c in their ranges.
+
+python3 -B check_quarter.py 5
+v(2)=1, e=5, precision=32, quarter=8
+m=2 c=1/4  rows=32 s=32  min height=0  min error height=1/4
+m=2 c=1/2  rows=32 s=32  min height=0  min error height=1/4
+m=1 c=1/2  rows=32 s=32  min height=0  min error height=1/4
+m=1 c=3/4  rows=32 s=32  min height=0  min error height=1/4
+m=1 c=1  rows=32 s=32  min height=0  min error height=0
+OK: every row and translation, both basis charts and all c in their ranges.
+
+python3 -B check_quarter.py 6
+v(2)=1, e=6, precision=32, quarter=16
+m=2 c=1/4  rows=64 s=64  min height=0  min error height=1/4
+m=2 c=1/2  rows=64 s=64  min height=0  min error height=1/4
+m=1 c=1/2  rows=64 s=64  min height=0  min error height=1/4
+m=1 c=3/4  rows=64 s=64  min height=0  min error height=1/4
+m=1 c=1  rows=64 s=64  min height=0  min error height=0
+OK: every row and translation, both basis charts and all c in their ranges.
+
+python3 -B check_quarter.py 7
+v(2)=1, e=7, precision=32, quarter=32
+m=2 c=1/4  rows=128 s=128  min height=0  min error height=1/4
+m=2 c=1/2  rows=128 s=128  min height=0  min error height=1/4
+m=1 c=1/2  rows=128 s=128  min height=0  min error height=1/4
+m=1 c=3/4  rows=128 s=128  min height=0  min error height=1/4
+m=1 c=1  rows=128 s=128  min height=0  min error height=0
+OK: every row and translation, both basis charts and all c in their ranges.
+
+python3 -B check_quarter.py 8
+v(2)=1, e=8, precision=32, quarter=64
+m=2 c=1/4  rows=256 s=256  min height=0  min error height=1/4
+m=2 c=1/2  rows=256 s=256  min height=0  min error height=1/4
+m=1 c=1/2  rows=256 s=256  min height=0  min error height=1/4
+m=1 c=3/4  rows=256 s=256  min height=0  min error height=1/4
+m=1 c=1  rows=256 s=256  min height=0  min error height=0
+OK: every row and translation, both basis charts and all c in their ranges.
+
+python3 -B check_quarter.py 4 --linear
+v(2)=1, e=4, precision=32, quarter=4
+linear correction, j = 0, 1, 2, both values of the opposite bit
+m=2 c=1/4  rows=16 s=16  min height=0  min error height=1/4
+m=2 c=1/2  rows=16 s=16  min height=0  min error height=1/4
+m=1 c=1/2  rows=16 s=16  min height=0  min error height=1/4
+m=1 c=3/4  rows=16 s=16  min height=0  min error height=1/4
+m=1 c=1  rows=16 s=16  min height=0  min error height=0
+OK: every row and translation, both basis charts and all c in their ranges.
+
+python3 -B check_quarter.py 5 --linear
+v(2)=1, e=5, precision=32, quarter=8
+linear correction, j = 0, 1, 2, both values of the opposite bit
+m=2 c=1/4  rows=32 s=32  min height=0  min error height=1/4
+m=2 c=1/2  rows=32 s=32  min height=0  min error height=1/4
+m=1 c=1/2  rows=32 s=32  min height=0  min error height=1/4
+m=1 c=3/4  rows=32 s=32  min height=0  min error height=1/4
+m=1 c=1  rows=32 s=32  min height=0  min error height=0
+OK: every row and translation, both basis charts and all c in their ranges.
+
+python3 -B check_quarter.py 6 --linear
+v(2)=1, e=6, precision=32, quarter=16
+linear correction, j = 0, 1, 2, both values of the opposite bit
+m=2 c=1/4  rows=64 s=64  min height=0  min error height=1/4
+m=2 c=1/2  rows=64 s=64  min height=0  min error height=1/4
+m=1 c=1/2  rows=64 s=64  min height=0  min error height=1/4
+m=1 c=3/4  rows=64 s=64  min height=0  min error height=1/4
+m=1 c=1  rows=64 s=64  min height=0  min error height=0
+OK: every row and translation, both basis charts and all c in their ranges.
+
+python3 -B check_quarter.py 7 --linear
+v(2)=1, e=7, precision=32, quarter=32
+linear correction, j = 0, 1, 2, both values of the opposite bit
+m=2 c=1/4  rows=128 s=128  min height=0  min error height=1/4
+m=2 c=1/2  rows=128 s=128  min height=0  min error height=1/4
+m=1 c=1/2  rows=128 s=128  min height=0  min error height=1/4
+m=1 c=3/4  rows=128 s=128  min height=0  min error height=1/4
+m=1 c=1  rows=128 s=128  min height=0  min error height=0
+OK: every row and translation, both basis charts and all c in their ranges.
+
+python3 -B check_quarter.py 8 --linear
+v(2)=1, e=8, precision=32, quarter=64
+linear correction, j = 0, 1, 2, both values of the opposite bit
+m=2 c=1/4  rows=256 s=256  min height=0  min error height=1/4
+m=2 c=1/2  rows=256 s=256  min height=0  min error height=1/4
+m=1 c=1/2  rows=256 s=256  min height=0  min error height=1/4
+m=1 c=3/4  rows=256 s=256  min height=0  min error height=1/4
+m=1 c=1  rows=256 s=256  min height=0  min error height=0
+OK: every row and translation, both basis charts and all c in their ranges.

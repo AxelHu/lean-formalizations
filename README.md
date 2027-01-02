@@ -11,6 +11,22 @@ The **proof** connects the same claims to the development in that directory.
 
 ## Standalone projects
 
+- [Singular mass in multiplicative orbit averages](empirical-spectrum/) · [Verification guide](empirical-spectrum/Routes.lean) · Lean 4.29.0
+- [Spatial profiles of multiplicative orbits](box-profiles/) · [Verification guide](box-profiles/Routes.lean) · Lean 4.29.0
+- [From the Borel map to Whitney extension on closed sets](whitney-extension/) · [Verification guide](whitney-extension/Routes.lean) · Lean 4.29.0
+- [Linear Whitney extension and complemented ideals of flat functions](linear-whitney/) · [Verification guide](linear-whitney/Routes.lean) · Lean 4.29.0
+- [The dimensions of countably many linear sumsets](linear-sums/) · [Verification guide](linear-sums/Routes.lean) · Lean 4.29.0
+- [Smooth images of Cartesian powers of thin Cantor sets](thin-sums/) · [Verification guide](thin-sums/Routes.lean) · Lean 4.29.0
+- [A Cantor square invisible to quasianalytic functions](flat-jets/) · [Verification guide](flat-jets/Routes.lean) · Lean 4.29.0
+- [Sharp weight thresholds for the mean Hausdorff dimension of full shifts](weighted-shifts/) · [Verification guide](weighted-shifts/Lean/WeightBlocksStatement.lean) · Lean 4.37.1
+- [Integral multiples and delay in restrictions of prefix tensors](prefix-delay/) · [Verification guide](prefix-delay/Lean/PrefixDelayStatement.lean) · Lean 4.37.1
+- [Two integral prices for sharing a table of product vectors](integer-differences/) · [Verification guide](integer-differences/Lean/IntegerDifferencesStatement.lean) · Lean 4.37.1
+- [Common translate windows at every prefix](cantor-windows/) · [Verification guide](cantor-windows/Lean/CantorWindowsStatement.lean) · Lean 4.37.1
+- [The number of leaves with bounded lists at every prefix](window-tables/) · [Verification guide](window-tables/Lean/WindowTablesStatement.lean) · Lean 4.37.1
+- [Rank error and growing depth in restrictions of prefix tensors](prefix-rank/) · [Verification guide](prefix-rank/Lean/WholeRowsStatement.lean) · Lean 4.37.1
+- [Sharp moduli for maps and embeddings of Cantor spaces](cantor-moduli/) · [Verification guide](cantor-moduli/Lean/PairedClocksStatement.lean) · Lean 4.37.1
+- [Collinear tensors and simultaneous Smith profiles](collinear-tensors/) · [Verification guide](collinear-tensors/Lean/README.md) · Lean 4.37.1
+
 - [Whitney jets without a Schauder basis](jet-bases/) · [Statements](jet-bases/JBObstruction.lean) · Lean 4.29.0
 - [Rigidity of Cantor differences under separate changes of coordinates](difference-rigidity/) · [Statements](difference-rigidity/Lean/DifferenceRigidityStatement.lean) · Lean 4.37.1
 - [Finite distance tests for smooth Whitney extension](finite-whitney/) · [Statements](finite-whitney/Routes.lean) · Lean 4.29.0
